@@ -1,0 +1,382 @@
+"""命令行入口：解析参数、选择运行方式（一次性 / 交互 / 恢复）、把异常变成退出码。
+
+这里只做「接线」，不含循环逻辑：想改行为去 loop.py / chat.py。
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+from pathlib import Path
+
+from . import chat, config, loop, mcp, prompts
+from .core.write_intent import check_write_outcome, fingerprints_by_call
+from .core.policy import Policy, build_policy
+from .session import runlog, session
+from .ui import console
+from .ui.color import RED, YELLOW
+
+MODES = ["read-only", "workspace-write", "danger-full-access"]
+
+
+# ---------------------------------------------------------------------------
+# 参数
+# ---------------------------------------------------------------------------
+
+
+def _parse_args(argv: list[str] | None) -> argparse.Namespace:
+    ap = argparse.ArgumentParser(description="bwrap sandbox agent")
+    ap.add_argument("task", nargs="*", help="任务描述（不给则在终端里进入交互模式）")
+    ap.add_argument("--mode", default=None, choices=MODES,
+                    help="沙箱模式（默认 workspace-write；--resume 时沿用日志里的模式）")
+    ap.add_argument("--ro", action="append", default=[], help="额外只读可见目录（可重复）")
+    ap.add_argument("--rw", action="append", default=[], help="额外可写目录（可重复）")
+    ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--max-steps", type=int, default=config.MAX_STEPS,
+                    help="步数预算（默认 %(default)s；0 表示不限制，只靠上下文与无进展检测兜底）")
+    ap.add_argument("--max-seconds", type=float, default=config.MAX_SECONDS, metavar="秒",
+                    help="墙钟预算（默认 %(default)s=不限制；到点收口，交互模式下每轮各自计时）")
+    ap.add_argument("--log", default=None,
+                    help="会话日志文件（默认 logs/sessions/<日期>/<id>.jsonl）")
+    ap.add_argument("--no-log", action="store_true", help="不写日志文件")
+    ap.add_argument("--once", action="store_true",
+                    help="没有给任务时，用内置演示任务跑一次（不进交互模式）")
+    ap.add_argument("--chat", "-i", action="store_true", help="强制交互模式")
+    ap.add_argument("--resume", nargs="?", const="1", default=None, metavar="N|路径",
+                    help="恢复第 N 近的会话（默认 1=最近一个），或指定 .jsonl 路径")
+    ap.add_argument("--mcp-config", default=None, metavar="路径",
+                    help="MCP 服务器配置（默认项目根 mcp.json；文件不存在则不接 MCP）")
+    ap.add_argument("--no-mcp", action="store_true", help="本次不连任何 MCP 服务器")
+    return ap.parse_args(argv)
+
+
+def _line_buffer_stdio() -> None:
+    """stdout 不是 tty（GUI/管道/tee）时 Python 默认块缓冲 8KB。
+
+    症状：升权提示、整段工具输出都「卡住」不显示，看起来像 y 没生效。
+    强制行缓冲后，每条 print 立刻可见。
+    """
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(line_buffering=True)
+        except (AttributeError, ValueError):
+            pass
+
+
+# ---------------------------------------------------------------------------
+# 运行方式
+# ---------------------------------------------------------------------------
+
+
+def main(argv: list[str] | None = None) -> int:
+    _line_buffer_stdio()
+    config.load_env()
+    options = _parse_args(argv)
+    if options.resume:
+        return _resume(options)
+    if options.max_steps < 0:
+        print("--max-steps 不能为负数（0 表示不限制）", file=sys.stderr)
+        return 2
+    if options.max_seconds < 0:
+        print("--max-seconds 不能为负数（0 表示不限制）", file=sys.stderr)
+        return 2
+    if options.max_seconds:
+        config.MAX_SECONDS = options.max_seconds
+    return _dispatch(options)
+
+
+def _dispatch(options: argparse.Namespace) -> int:
+    task = " ".join(options.task).strip()
+    if options.chat:
+        return _run_repl(options)
+    if task:
+        return _run_once(options, task)
+    if options.once:
+        return _run_once(options, prompts.DEMO_TASK)
+    if not sys.stdin.isatty():
+        print("没有给任务，且标准输入不是终端（无法交互）。", file=sys.stderr)
+        print('  · 一次性任务：python3 agent.py "总结一下 core/policy.py"', file=sys.stderr)
+        print("  · 跑内置演示：python3 agent.py --once", file=sys.stderr)
+        return 2
+    return _run_repl(options)
+
+
+def _build_policy_from_args(options: argparse.Namespace) -> Policy | None:
+    try:
+        return build_policy(options.mode or "workspace-write", ro=options.ro, rw=options.rw)
+    except ValueError as exc:
+        print(f"策略构造失败：{exc}", file=sys.stderr)
+        return None
+
+
+def _open_mcp(options: argparse.Namespace, sess: session.Session | None = None):
+    """按配置拉起 MCP 服务器。配置/启动失败只警告，不阻断主流程。"""
+    if options.no_mcp:
+        return mcp.McpRuntime({})
+    try:
+        servers = mcp.load_servers(options.mcp_config)
+    except ValueError as exc:
+        print(f"[mcp] 配置不可用，本次不接 MCP：{exc}", file=sys.stderr)
+        return mcp.McpRuntime({})
+    if not servers:
+        return mcp.McpRuntime({})
+    runtime = mcp.McpRuntime(servers, verbose=not options.quiet, session=sess)
+    runtime.start()
+    if runtime.errors:
+        detail = "；".join(f"{name}（{err}）" for name, err in sorted(runtime.errors.items()))
+        print(f"[mcp] 以下服务器没有启动：{detail}", file=sys.stderr)
+    if runtime.connected():
+        print(f"[mcp] 已连接 {len(runtime.connected())} 个服务器："
+              f"{', '.join(runtime.connected())}")
+    return runtime
+
+
+def _open_session(options: argparse.Namespace) -> session.Session | None:
+    try:
+        log = (runlog.RunLog.create_at(options.log) if options.log
+               else runlog.RunLog.create(config.LOG_DIR))
+    except (FileExistsError, runlog.SessionBusyError, OSError) as exc:
+        print(f"无法创建会话日志：{exc}", file=sys.stderr)
+        return None
+    return session.Session(log=log)
+
+
+def _run_repl(options: argparse.Namespace) -> int:
+    if options.no_log:
+        print("交互模式需要会话日志（历史靠日志逐轮回放）；去掉 --no-log，"
+              "或改用一次性任务。", file=sys.stderr)
+        return 2
+    if not sys.stdin.isatty():
+        print("交互模式需要终端；管道输入请改传任务参数。", file=sys.stderr)
+        return 2
+    policy = _build_policy_from_args(options)
+    if policy is None:
+        return 2
+    sess = _open_session(options)
+    if sess is None:
+        return 2
+    runtime = _open_mcp(options, sess)
+    try:
+        return chat.Chat(sess, policy, mcp=runtime, verbose=not options.quiet,
+                         max_steps=options.max_steps).serve_forever()
+    finally:
+        runtime.close()
+        sess.close()
+
+
+def _run_once(options: argparse.Namespace, task: str) -> int:
+    policy = _build_policy_from_args(options)
+    if policy is None:
+        return 2
+    sess = session.Session() if options.no_log else _open_session(options)
+    if sess is None:
+        return 2
+    runtime = _open_mcp(options, sess)
+    try:
+        loop.run_turn(task, policy=policy, verbose=not options.quiet, turn_session=sess,
+                 max_steps=options.max_steps, mcp=runtime)
+    except KeyboardInterrupt:
+        print(console.ERR.paint("\n已中断（KeyboardInterrupt），可用 --resume 接着跑",
+                                YELLOW), file=sys.stderr)
+        sess.turn_end("aborted")
+        return 130
+    except Exception as exc:  # 任何异常都要留下可见的失败原因
+        _report_failure(sess, exc)
+        return 1
+    finally:
+        runtime.close()
+        sess.close()
+    return 0
+
+
+def _report_failure(sess: session.Session, exc: BaseException) -> None:
+    error = f"{type(exc).__name__}: {exc}"
+    print(console.ERR.paint(f"运行失败：{error}", RED), file=sys.stderr)
+    sess.turn_end("error", error=error)
+    if os.environ.get("AGENT_DEBUG"):
+        import traceback
+
+        traceback.print_exc()
+
+
+# ---------------------------------------------------------------------------
+# --resume
+# ---------------------------------------------------------------------------
+
+
+def _resolve_resume_path(target: str) -> Path | None:
+    """--resume 的值：数字（1=最近一个会话）、会话目录、或具体文件路径。"""
+    target = (target or "1").strip()
+    path = Path(target)
+    if path.exists():
+        return path if path.is_file() else runlog.latest_session(path)
+    try:
+        n = int(target)
+    except ValueError:
+        return None
+    sessions = runlog.list_sessions(config.LOG_DIR)
+    return sessions[-n] if 1 <= n <= len(sessions) else None
+
+
+def _resume(options: argparse.Namespace) -> int:
+    """从会话文件恢复：load → 补收口事件 → 沿链 render → 新开 turn 续跑。"""
+    path = _resolve_resume_path(options.resume)
+    if path is None or not path.exists():
+        print(f"[resume] 找不到会话：{options.resume}（可传 1=最近一个，或 .jsonl 路径）",
+              file=sys.stderr)
+        return 2
+    try:
+        log = runlog.RunLog.open(path)
+    except (runlog.SessionBusyError, OSError) as exc:
+        print(f"[resume] {exc}", file=sys.stderr)
+        return 2
+    try:
+        return _resume_into(log, path, options)
+    finally:
+        log.close()
+
+
+def _resume_into(log, path: Path, options: argparse.Namespace) -> int:
+    events = session.load(path)
+    all_turns = session.group_turns(events)
+    if not all_turns:
+        print(f"[resume] 日志里没有 turn/start，无法恢复：{path}", file=sys.stderr)
+        return 2
+    events = _repair_session(log, events)
+    tip = session.group_turns(events)[-1]
+    messages = session.render(events)
+    task = _resume_task(events, tip, messages)
+    mode = options.mode or tip["events"][0].get("mode") or "workspace-write"
+    _print_resume_summary(path, events, tip, mode, task)
+    if session.is_turn_closed(messages):
+        return _report_already_complete(messages, session.last_turn_end(events))
+
+    policy = _build_policy_for_mode(options, mode)
+    if policy is None:
+        return 2
+    sess = session.Session(log=log, start_turn=tip.get("turn") or 0)
+    sess.seed_history(events)   # 锚点恢复、校验都要看到前几个 turn 的事件
+    runtime = _open_mcp(options, sess)
+    restored = runtime.restore(events)
+    if restored:
+        print(f"[mcp] 从日志恢复了 {restored} 个已加载的 MCP 工具")
+    next_turn = (tip.get("turn") or 0) + 1
+    budget = "不限制" if options.max_steps == 0 else f"{options.max_steps} 步"
+    wall = "不限制" if not options.max_seconds else f"{options.max_seconds:g}s"
+    print(f"[resume] 新 turn #{next_turn}：step 从 1 数，步数预算 {budget} / 墙钟 {wall}"
+          f"（resumed_from={tip['turn_id']}）")
+    try:
+        loop.run_turn(messages=messages, task=task, resumed_from=tip["turn_id"],
+                 policy=policy, verbose=not options.quiet, turn_session=sess,
+                 max_steps=options.max_steps, mcp=runtime)
+    except KeyboardInterrupt:
+        print(console.ERR.paint("\n已中断（KeyboardInterrupt）", YELLOW), file=sys.stderr)
+        sess.turn_end("aborted")
+        return 130
+    except Exception as exc:
+        _report_failure(sess, exc)
+        return 1
+    finally:
+        runtime.close()
+    return 0
+
+
+def _repair_session(log, events: list[dict]) -> list[dict]:
+    """补收口事件并落盘：日志必须自身平衡，不能只靠 render 的临时占位。"""
+    _recheck_interrupted_results(log, events)
+    missing = session.calls_without_result(events)
+    verdicts = _check_write_outcomes(events, missing)
+    unknown = [call for call in missing
+               if (call.get("tool_call_id") or "") not in verdicts]
+    if unknown:
+        names = sorted({event.get("name") or "?" for event in unknown})
+        print(f"[resume] 注意：{len(unknown)} 个工具调用已派发但无结果"
+              f"（{', '.join(names)}），可能已产生副作用。")
+        print("         写文件类请先检查目标文件，再决定是否续跑。")
+    recovered = session.repair_open_turn(events, verdicts=verdicts)
+    if recovered:
+        log.append_many(recovered)
+        print(f"[resume] 已往日志补 {len(recovered)} 条收口事件（synthetic=true）")
+        return events + recovered
+    return events
+
+
+def _recheck_interrupted_results(log, events: list[dict]) -> None:
+    """中断时那条「未知」的 tool/result，恢复时再核一次现场并留一条 tool/verify。"""
+    fingerprints = fingerprints_by_call(events)
+    if not fingerprints:
+        return
+    checked = {e.get("call_id") for e in events if e.get("kind") == "tool/verify"}
+    for event in events:
+        if event.get("kind") != "tool/result" or event.get("aborted") != "unknown":
+            continue
+        call_id = event.get("tool_call_id") or ""
+        if call_id in checked or call_id not in fingerprints:
+            continue
+        verdict, text = check_write_outcome(fingerprints[call_id])
+        log.event("tool/verify", call_id=call_id, name=event.get("name") or "",
+                  verdict=verdict, content=text)
+        print(f"[resume] {text}")
+
+
+def _check_write_outcomes(events: list[dict],
+                          missing: list[dict]) -> dict[str, tuple[str, str]]:
+    """拿 tool/intent 指纹和现场比对，把「可能已生效」变成确定的结论。
+
+    只核对「已派发但没结果」的调用；有指纹才能核对，没有就只能维持占位文案。
+    """
+    fingerprints = fingerprints_by_call(events)
+    if not fingerprints:
+        return {}
+    out: dict[str, tuple[str, str]] = {}
+    for call in missing:
+        call_id = call.get("tool_call_id") or ""
+        fingerprint = fingerprints.get(call_id)
+        if not fingerprint:
+            continue
+        verdict, text = check_write_outcome(fingerprint)
+        out[call_id] = (verdict, text)
+        print(f"[resume] {text}")
+    return out
+
+
+def _resume_task(events: list[dict], tip: dict, messages: list[dict]) -> str:
+    chain_turns = session.turn_chain(events, tip["turn_id"])
+    if chain_turns and chain_turns[0]["task"]:
+        return chain_turns[0]["task"]
+    return messages[0].get("content") if messages else ""
+
+
+def _print_resume_summary(path: Path, events: list[dict], tip: dict,
+                          mode: str, task: str) -> None:
+    all_turns = session.group_turns(events)
+    chain_turns = session.turn_chain(events, tip["turn_id"])
+    end = session.last_turn_end(events)
+    print(f"[resume] 从 {path} 恢复 {len(session.render(events))} 条消息"
+          f"（会话 {len(all_turns)} 个 turn，链 {len(chain_turns)} 个），模式 {mode}")
+    print(f"[resume] 原始任务：{task}")
+    if end:
+        print(f"[resume] 上一 turn 结束：{end.get('reason')}"
+              f"（steps={end.get('steps')}，steps_run={end.get('steps_run')}）")
+
+
+def _report_already_complete(messages: list[dict], end: dict | None) -> int:
+    answer = (messages[-1].get("content") or "").strip()
+    if not end or end.get("reason") != "completed":
+        print("[resume] 注意：消息已收口，但 turn/end 不是 completed"
+              "（可能写完最终回答后进程才退出）。")
+    console.heading("这个 turn 已经收口，无需恢复")
+    print(answer)
+    return 0
+
+
+def _build_policy_for_mode(options: argparse.Namespace, mode: str) -> Policy | None:
+    if options.max_steps < 0:
+        print("--max-steps 不能为负数（0 表示不限制）", file=sys.stderr)
+        return None
+    try:
+        return build_policy(mode, ro=options.ro, rw=options.rw)
+    except ValueError as exc:
+        print(f"策略构造失败：{exc}", file=sys.stderr)
+        return None

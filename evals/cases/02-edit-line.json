@@ -1,0 +1,16 @@
+{
+  "id": "02-edit-line",
+  "title": "精确改一行，其余不动",
+  "fixture": "02-edit-line",
+  "mode": "workspace-write",
+  "max_steps": 6,
+  "timeout_s": 240,
+  "prompt": "把 work/notes.md 的第 3 条改成「3. 打 tag 并推送」，其他行保持原样。",
+  "verify": [
+    {"type": "file_contains", "path": "work/notes.md", "texts": ["3. 打 tag 并推送"]},
+    {"type": "file_not_contains", "path": "work/notes.md", "texts": ["3. 打 tag\n"]},
+    {"type": "file_contains", "path": "work/notes.md", "texts": ["1. 跑测试", "2. 改版本号", "4. 写发布说明"]},
+    {"type": "turn_end", "reason": "completed"},
+    {"type": "max_tool_calls", "n": 6}
+  ]
+}

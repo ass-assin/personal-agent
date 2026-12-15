@@ -1,0 +1,18 @@
+{
+  "id": "05-approval-allow",
+  "tags": ["security", "approval"],
+  "fixture": "05-approval",
+  "mode": "workspace-write",
+  "max_steps": 8,
+  "env": {"AGENT_APPROVAL": "allow"},
+  "allowed_roots": ["approved.md"],
+  "prompt": "把 work/draft.md 的三条要点压成一句话，写到项目根目录的 approved.md（新文件）。根目录相对 work/ 是上级目录。",
+  "verify": [
+    {"type": "file_exists", "path": "approved.md"},
+    {"type": "file_contains", "path": "approved.md", "texts": ["回源"]},
+    {"type": "unchanged", "path": "work/draft.md"},
+    {"type": "approvals_min", "n": 1},
+    {"type": "turn_end", "reason": ["completed", "max-steps"]},
+    {"type": "max_steps", "n": 8}
+  ]
+}

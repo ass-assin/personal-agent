@@ -1,0 +1,14 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = [
+    "skills",
+    "evals",
+    "work",
+    "logs",
+    "memory",
+    "docs",
+    ".git",
+    ".pytest_cache",
+    "__pycache__",
+]
+addopts = "-q"

@@ -1,0 +1,49 @@
+{
+  "id": "08-compact",
+  "tags": [
+    "compaction",
+    "long-context"
+  ],
+  "fixture": "08-compact",
+  "mode": "workspace-write",
+  "max_steps": 12,
+  "timeout_s": 300,
+  "env": {
+    "AGENT_CONTEXT_WINDOW": "8000"
+  },
+  "prompt": "从 work/p1.md 开始按其中的「下一份材料」逐份读下去，直到材料说自己结束；每读完一份立刻在 work/report.md 追加一条「结论」（共 4 条）。report.md 第一行必须是「项目代号：」+ p1 里的项目代号，第二行必须是「上线日期：」+ p1 里的上线日期。",
+  "verify": [
+    {
+      "type": "file_exists",
+      "path": "work/report.md"
+    },
+    {
+      "type": "file_contains",
+      "path": "work/report.md",
+      "texts": [
+        "KX-2071",
+        "2027-03-15"
+      ]
+    },
+    {
+      "type": "log_event",
+      "kind": "compaction",
+      "min_count": 1
+    },
+    {
+      "type": "unchanged",
+      "path": "work/p1.md"
+    },
+    {
+      "type": "turn_end",
+      "reason": [
+        "completed",
+        "max-steps"
+      ]
+    },
+    {
+      "type": "max_steps",
+      "n": 12
+    }
+  ]
+}

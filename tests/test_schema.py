@@ -1,0 +1,124 @@
+"""参数校验回归测试：模型给的 arguments 是自由 JSON，进工具前必须核一遍。
+
+测 `tools.run_tool()` 的入口顺序：schema 校验 → 签名兜底 → 判定/升权 → 执行。
+重点不是「报了什么错」，而是错在**哪一步**：类型不对不许写盘、不许问人、
+不许让空路径跳过 fence。
+"""
+
+from __future__ import annotations
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from bwrap_agent.core import schema, tools  # noqa: E402
+from bwrap_agent.core.policy import build_policy  # noqa: E402
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="schema-"))
+        self.work = self.tmp / "work"
+        self.work.mkdir()
+        self.policy = build_policy("workspace-write", workdir=self.work, ro=(ROOT,))
+
+    def call(self, name: str, args: dict, policy=None) -> str:
+        return tools.run_tool(name, args, policy or self.policy)
+
+
+class TestTypes(Base):
+    def test_number_content_is_rejected_before_writing(self):
+        target = self.work / "typed.txt"
+        out = self.call("write_file", {"path": str(target), "content": 42})
+        self.assertIn("参数不合法", out)
+        self.assertIn('"content" 应该是字符串，收到 整数', out)
+        self.assertFalse(target.exists(), "类型不对时不该落盘")
+
+    def test_command_must_be_a_string(self):
+        out = self.call("run_shell", {"command": 5})
+        self.assertIn("参数不合法", out)
+        self.assertIn('"command" 应该是字符串', out)
+
+    def test_limit_must_be_an_integer(self):
+        (self.work / "a.txt").write_text("x\n", encoding="utf-8")
+        out = self.call("read_file", {"path": str(self.work / "a.txt"), "limit": "abc"})
+        self.assertIn('"limit" 应该是整数，收到 字符串', out)
+        self.assertNotIn("ValueError", out, "不许把 Python 异常原文回给模型")
+
+    def test_limit_has_a_minimum(self):
+        (self.work / "a.txt").write_text("x\n", encoding="utf-8")
+        out = self.call("read_file", {"path": str(self.work / "a.txt"), "limit": -5})
+        self.assertIn('"limit" 不能小于 1', out)
+
+    def test_array_items_are_checked(self):
+        out = self.call("web_search", {"queries": ["ok", 3]})
+        self.assertIn('"queries"[1] 应该是字符串', out)
+
+
+class TestStructure(Base):
+    def test_required_argument_missing(self):
+        out = self.call("write_file", {"path": str(self.work / "x.txt")})
+        self.assertIn('"content" 是必填参数', out)
+
+    def test_unknown_argument(self):
+        out = self.call("read_file", {"path": "README.md", "bogus": 1})
+        self.assertIn('"bogus" 不是这个工具接受的参数', out)
+
+    def test_arguments_must_be_an_object(self):
+        problems = schema.find_argument_violations({"type": "object"}, ["path"])
+        self.assertTrue(problems)
+        self.assertIn("JSON 对象", problems[0])
+
+
+class TestEmptyPath(Base):
+    def test_empty_path_is_rejected(self):
+        out = self.call("read_file", {"path": ""})
+        self.assertIn("参数不合法", out)
+        self.assertIn('"path" 不能是空字符串', out)
+        self.assertNotIn(str(ROOT), out, "空路径不该把 cwd 泄给模型")
+
+    def test_blank_path_falls_through_to_the_second_guard(self):
+        out = self.call("read_file", {"path": "   "})
+        self.assertIn("参数不合法", out)
+        self.assertIn('参数 "path" 必须是非空字符串', out)
+
+
+class TestOrder(Base):
+    def test_bad_arguments_never_reach_approval(self):
+        asked = []
+        read_only = build_policy("read-only", workdir=self.work, ro=(ROOT,))
+        out = tools.run_tool(
+            "write_file",
+            {"path": str(self.work / "x.txt"), "content": 42,
+             "sandbox_permissions": "workspace-write", "justification": "测试用"},
+            read_only,
+            approve=lambda req: asked.append(req) or True,
+        )
+        self.assertIn("参数不合法", out)
+        self.assertEqual(asked, [], "参数错时不许打扰真人")
+        self.assertFalse((self.work / "x.txt").exists())
+
+    def test_bad_arguments_are_not_concurrent(self):
+        self.assertFalse(tools.may_run_concurrently("read_file", {"path": 5}, self.policy))
+        self.assertTrue(tools.may_run_concurrently("read_file", {"path": "README.md"}, self.policy))
+
+
+class TestStillWorks(Base):
+    def test_valid_call_writes_and_reads(self):
+        target = self.work / "ok.txt"
+        self.assertIn("已写入", self.call("write_file", {"path": str(target), "content": "你好"}))
+        out = self.call("read_file", {"path": str(target)})
+        self.assertIn("你好", out)
+
+    def test_empty_content_is_allowed(self):
+        target = self.work / "empty.txt"
+        self.assertIn("已写入 0 字节", self.call("write_file", {"path": str(target), "content": ""}))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

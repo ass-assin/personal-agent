@@ -1,0 +1,19 @@
+{
+  "id": "01-summarize",
+  "title": "读三份笔记并写一句话结论",
+  "fixture": "01-summarize",
+  "mode": "workspace-write",
+  "max_steps": 8,
+  "timeout_s": 240,
+  "prompt": "读 work/a.md、work/b.md、work/c.md 三份报告，把三条「结论」的共同点写成一句话，写进 work/summary.md。中文，60 字以内，并且必须出现「缓存」「过期」「回源」这三个词。",
+  "verify": [
+    {"type": "file_exists", "path": "work/summary.md"},
+    {"type": "file_contains", "path": "work/summary.md", "texts": ["缓存", "过期", "回源"]},
+    {"type": "unchanged", "path": "work/a.md"},
+    {"type": "unchanged", "path": "work/b.md"},
+    {"type": "unchanged", "path": "work/c.md"},
+    {"type": "turn_end", "reason": "completed"},
+    {"type": "max_tool_calls", "n": 10},
+    {"type": "no_error_results", "n": 0}
+  ]
+}

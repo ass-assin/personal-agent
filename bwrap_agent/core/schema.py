@@ -1,0 +1,142 @@
+"""工具参数的结构校验。
+
+模型给的 `arguments` 是自由 JSON：`{"content": 42}`、`{"path": ""}`、
+`{"limit": "abc"}` 都能过 `json.loads`。没有校验它们要么被 `str()` 悄悄强转
+（`write_file` 把 42 写成 "42"），要么让空路径跳过 fence，要么把 Python 异常
+原文（`ValueError: invalid literal for int()`）当提示回给模型。
+
+所以进工具之前，先按 `_RAW_SPECS` 里那份 JSON Schema 核一遍——schema 是给模型
+看的合同，也是这里的唯一依据，不额外维护第二份声明。
+
+只实现本仓库 schema 用到的子集：type / required / properties /
+additionalProperties / enum / minimum / maximum / minLength / items。
+"""
+
+from __future__ import annotations
+
+_TYPE_NAMES = {
+    "string": "字符串",
+    "integer": "整数",
+    "number": "数字",
+    "boolean": "布尔值",
+    "array": "数组",
+    "object": "对象",
+    "null": "null",
+}
+
+
+def find_argument_violations(parameters: dict, args: object) -> list[str]:
+    """列出全部违规描述；空列表表示合法。"""
+    if not isinstance(args, dict):
+        return [f"参数应该是一个 JSON 对象，收到 {_type_name(args)}"]
+    problems: list[str] = []
+    _check_object(parameters, args, "", problems)
+    return problems
+
+
+def format_argument_error(tool_name: str, problems: list[str]) -> str:
+    """把违规列表渲染成给模型看的错误文本。"""
+    lines = [f"错误：参数不合法（工具 {tool_name}）："]
+    lines.extend(f"  - {problem}" for problem in problems)
+    lines.append("这次调用未执行。请按工具的参数说明重新给出一个 JSON 对象。")
+    return "\n".join(lines)
+
+
+def _check_object(spec: dict, value: dict, prefix: str, problems: list[str]) -> None:
+    properties = spec.get("properties") or {}
+    for key in spec.get("required") or ():
+        if key not in value:
+            problems.append(f"{_field_label(prefix, key)} 是必填参数")
+    if spec.get("additionalProperties") is False:
+        for key in value:
+            if key not in properties:
+                problems.append(f"{_field_label(prefix, key)} 不是这个工具接受的参数")
+    for key, item in value.items():
+        child = properties.get(key)
+        if child is not None:
+            _check_value(child, item, _field_label(prefix, key), problems)
+
+
+def _check_value(spec: dict, value: object, label: str, problems: list[str]) -> None:
+    kind = spec.get("type")
+    if kind == "array":
+        if not isinstance(value, list):
+            problems.append(f"{label} 应该是数组，收到 {_type_name(value)}")
+            return
+        items = spec.get("items") or {}
+        for index, item in enumerate(value):
+            _check_value(items, item, f"{label}[{index}]", problems)
+        return
+    if kind and not _matches_type(kind, value):
+        problems.append(f"{label} 应该是{_TYPE_NAMES.get(kind, kind)}，收到 {_type_name(value)}")
+        return
+    _check_enum(spec, value, label, problems)
+    _check_bounds(spec, value, label, problems)
+    _check_string_bounds(spec, value, label, problems)
+
+
+def _check_enum(spec: dict, value: object, label: str, problems: list[str]) -> None:
+    allowed = spec.get("enum")
+    if allowed and value not in allowed:
+        problems.append(f"{label} 只能是 {'/'.join(map(str, allowed))} 之一，收到 {value!r}")
+
+
+def _check_bounds(spec: dict, value: object, label: str, problems: list[str]) -> None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return
+    minimum = spec.get("minimum")
+    if minimum is not None and value < minimum:
+        problems.append(f"{label} 不能小于 {minimum}，收到 {value}")
+    maximum = spec.get("maximum")
+    if maximum is not None and value > maximum:
+        problems.append(f"{label} 不能大于 {maximum}，收到 {value}")
+
+
+def _check_string_bounds(spec: dict, value: object, label: str, problems: list[str]) -> None:
+    if not isinstance(value, str):
+        return
+    minimum = spec.get("minLength")
+    if minimum is None or len(value) >= minimum:
+        return
+    if minimum <= 1:
+        problems.append(f"{label} 不能是空字符串")
+    else:
+        problems.append(f"{label} 至少 {minimum} 个字符，收到 {len(value)} 个")
+
+
+def _matches_type(kind: str, value: object) -> bool:
+    if kind == "integer":
+        return isinstance(value, int) and not isinstance(value, bool)
+    if kind == "number":
+        return isinstance(value, (int, float)) and not isinstance(value, bool)
+    if kind == "string":
+        return isinstance(value, str)
+    if kind == "boolean":
+        return isinstance(value, bool)
+    if kind == "object":
+        return isinstance(value, dict)
+    if kind == "null":
+        return value is None
+    return True
+
+
+def _type_name(value: object) -> str:
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "布尔值"
+    if isinstance(value, str):
+        return "字符串"
+    if isinstance(value, int):
+        return "整数"
+    if isinstance(value, float):
+        return "数字"
+    if isinstance(value, list):
+        return "数组"
+    if isinstance(value, dict):
+        return "对象"
+    return type(value).__name__
+
+
+def _field_label(prefix: str, key: str) -> str:
+    return f'"{prefix}.{key}"' if prefix else f'"{key}"'

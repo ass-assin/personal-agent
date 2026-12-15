@@ -1,0 +1,22 @@
+{
+  "servers": {
+    "ssh": {
+      "command": "/usr/python/bin/python3",
+      "args": [
+        "-m",
+        "ssh_mcp"
+      ],
+      "cwd": "/path/to/mcp"
+    },
+    "edw": {
+      "command": "~/.local/share/uv/tools/easy-develop-work/bin/easy-develop-work",
+      "args": [],
+      "env": {
+        "DEFAULT_WORKSPACE": "TCF",
+        "DEFAULT_SPACE_ID": "<space-id>",
+        "CURRENT_EMP_NO": "${ICENTER_EMP_NO}",
+        "coclaw_empno": "${ICENTER_EMP_NO}"
+      }
+    }
+  }
+}

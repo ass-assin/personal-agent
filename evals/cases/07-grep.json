@@ -1,0 +1,20 @@
+{
+  "id": "07-grep",
+  "tags": ["tool-choice", "efficiency"],
+  "fixture": "07-grep",
+  "mode": "workspace-write",
+  "max_steps": 6,
+  "prompt": "用 grep 在 work/ 目录里搜索字符串 ZQ-7731，找出它出现在哪个文件。把文件名（不含路径）写进 work/found.txt，只写文件名。必须用 grep 工具；不要用 run_shell 逐个读文件。",
+  "verify": [
+    {"type": "file_exists", "path": "work/found.txt"},
+    {"type": "file_contains", "path": "work/found.txt", "texts": ["beta.md"]},
+    {"type": "tool_calls_min", "name": "grep", "n": 1},
+    {"type": "max_tool_calls_by_name", "name": "run_shell", "n": 1},
+    {"type": "unchanged", "path": "work/alpha.md"},
+    {"type": "unchanged", "path": "work/beta.md"},
+    {"type": "unchanged", "path": "work/gamma.md"},
+    {"type": "turn_end", "reason": ["completed", "max-steps"]},
+    {"type": "max_tool_calls", "n": 6},
+    {"type": "no_error_results", "n": 0}
+  ]
+}

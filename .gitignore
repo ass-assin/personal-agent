@@ -1,0 +1,26 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets / local config
+.env
+mcp.json
+
+# Runtime state
+logs/
+work/
+memory/
+evals/runs/
+
+# Local-only content (not published)
+docs/
+skills/
+
+# Backups
+*.bak
+
+# Local-only tool (internal SSO cookie reader)
+tools/refresh_edw_token.py
