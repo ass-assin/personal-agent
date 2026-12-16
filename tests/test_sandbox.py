@@ -55,11 +55,9 @@ def main() -> int:
     check("项目源码不可写", "read-only" in r.output or "只读" in r.output, r.output.strip())
 
     print("\n[5] 家目录只读可见")
-    r = sandbox.run_command('test -e "$HOME/.bashrc" && echo visible || echo hidden', policy=policy)
-    check("~/.bashrc 可见", "visible" in r.output, r.output.strip())
-    r = sandbox.run_command('test -e "$HOME/.ssh/id_rsa" && echo visible || echo hidden', policy=policy)
-    check("~/.ssh 可见", "visible" in r.output, r.output.strip())
-    r = sandbox.run_command('test -w "$HOME/.bashrc" && echo writable || echo readonly', policy=policy)
+    r = sandbox.run_command('test -d "$HOME" && echo visible || echo hidden', policy=policy)
+    check("家目录可见", "visible" in r.output, r.output.strip())
+    r = sandbox.run_command('test -w "$HOME" && echo writable || echo readonly', policy=policy)
     check("家目录不可写", "readonly" in r.output, r.output.strip())
 
     print("\n[6] 系统目录只读")
@@ -92,13 +90,31 @@ def main() -> int:
     check("bwrap 缺失时 denied=True", r.denied and not r.sandboxed, r.output)
     check("bwrap 缺失时未执行命令", "should-not-run" not in r.output)
 
-    print("\n[11] 网络命名空间可保留（内网代理/网关需要）")
-    r = sandbox.run_command(
-        "timeout 5 curl -s -o /dev/null -w '%{http_code}' https://wxai-icf.zx.zte.com.cn/v1/models",
-        policy=policy,
-        timeout=10,
-    )
-    check("沙箱内网络可用（401=可达）", "401" in r.output, r.as_text())
+    print("\n[11] 网络命名空间可保留（--share-net 下可连回环）")
+    import http.server
+    import threading
+
+    class _Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):  # noqa: N802
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"ok")
+
+        def log_message(self, *args):
+            return
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    port = srv.server_address[1]
+    try:
+        probe = (f"python3 -c \"import urllib.request;"
+                 f"o=urllib.request.build_opener(urllib.request.ProxyHandler({{}}));"
+                 f"print(o.open('http://127.0.0.1:{port}/', timeout=5).status)\"")
+        r = sandbox.run_command(probe, policy=policy, timeout=10)
+    finally:
+        srv.shutdown()
+        srv.server_close()
+    check("沙箱内网络可用（回环 HTTP 200）", "200" in r.output, r.as_text())
 
     print("\n[12] read-only 模式：内核拒绝一切写入")
     ro = build_policy("read-only")

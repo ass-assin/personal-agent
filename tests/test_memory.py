@@ -29,6 +29,7 @@ from bwrap_agent import llm, loop
 from bwrap_agent.core import tools
 from bwrap_agent.core.policy import Policy, canonical_path
 from bwrap_agent.memory.store import MemoryStore
+from bwrap_agent.skills import SkillRegistry
 from bwrap_agent.session.runlog import RunLog
 from bwrap_agent.session.session import Session
 
@@ -155,8 +156,12 @@ class TestWiring(unittest.TestCase):
 
             old, llm.complete = llm.complete, fake
             try:
-                loop.TurnRunner(sess, policy, verbose=False).run(
-                    [{"role": "user", "content": "你好"}])
+                loop.TurnRunner(
+                    sess, policy, verbose=False,
+                    # 测试目录在仓库 work/ 下：git init 后会向上找到仓库根并发现 skills，
+                    # 这里只要验证记忆基线，显式关掉技能目录。
+                    skills=SkillRegistry(policy, roots=()),
+                ).run([{"role": "user", "content": "你好"}])
             finally:
                 llm.complete = old
             self.assertEqual([m["role"] for m in seen[0]], ["system", "user", "user"])

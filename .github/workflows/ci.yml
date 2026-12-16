@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends bubblewrap ripgrep
+          bwrap --version
+          bwrap --unshare-all --ro-bind / / --dev /dev --proc /proc -- true
+          echo "bubblewrap works"
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest
+
+      - name: Unit tests
+        run: |
+          mkdir -p work logs memory
+          python -m pytest
+
+      - name: Contract snapshot (L0)
+        run: python -m evals.snapshot
+
+      - name: Deterministic replay (L2, no model/token)
+        run: python -m evals.replay --keep-runs 0

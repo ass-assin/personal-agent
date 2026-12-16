@@ -340,6 +340,7 @@ def build_policy(
     """
     work = canonical_path(workdir or DEFAULT_WORKDIR)
     memory = canonical_path(DEFAULT_MEMORY_DIR)
+    work.mkdir(parents=True, exist_ok=True)        # 新克隆的仓库没有 work/，必须主动建
     memory.mkdir(parents=True, exist_ok=True)      # 长期记忆的落点，必须存在才能挂
     writable = [work, memory, *(canonical_path(p) for p in rw)]
     return Policy(
