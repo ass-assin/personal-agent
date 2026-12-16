@@ -9,15 +9,15 @@ __pycache__/
 .env
 mcp.json
 
-# Runtime state
-logs/
-work/
-memory/
-evals/runs/
+# Runtime state (repo-root only; must NOT ignore bwrap_agent/memory/ package)
+/logs/
+/work/
+/memory/
+/evals/runs/
 
 # Local-only content (not published)
-docs/
-skills/
+/docs/
+/skills/
 
 # Backups
 *.bak
