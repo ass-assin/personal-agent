@@ -9,6 +9,8 @@ jobs:
   test:
     runs-on: ubuntu-22.04
     timeout-minutes: 20
+    env:
+      TZ: Asia/Shanghai
     steps:
       - uses: actions/checkout@v4
 

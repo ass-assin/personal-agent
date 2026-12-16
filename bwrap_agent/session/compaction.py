@@ -85,7 +85,10 @@ def estimate_text(text: str) -> int:
     enc = _encoder()
     if enc is not None:
         return len(enc.encode(text))
-    return max(1, len(text) // 3)
+    # tiktoken 不可用时的退化估算：按注释的实测比例（中文约 0.6/字，英文约 1/4 字符）
+    cjk = sum(1 for ch in text if ord(ch) >= 0x2E80)
+    other = len(text) - cjk
+    return max(1, int(cjk * 0.6 + other / 4 + 0.5))
 
 
 def _env_gate() -> int | None:
