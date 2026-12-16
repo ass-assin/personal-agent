@@ -87,7 +87,9 @@ def render_catalog(servers: dict[str, list[dict]], loaded: set[str]) -> str:
              f"以下工具不在你的工具列表里。需要时先调用 `{LOADER_TOOL}`：",
              f'  {{"server": "ssh", "tools": ["ssh_execute"]}}',
              "加载后它们以 `mcp__<服务器>__<工具>` 出现在工具列表里，下一轮可直接调用。",
-             "一次把要用的都加载上；加载过的不用再加载。", ""]
+             "一次把要用的都加载上；加载过的不用再加载。",
+             "这些工具运行在宿主侧，不依赖沙箱内是否有同名命令；"
+             "若工具报认证/网络错误，按错误提示报告或处理，不要改去安装 CLI。", ""]
     for server in sorted(servers):
         tools = servers[server]
         mark = "（已加载）" if tools and all(namespaced(server, str(t.get("name")))

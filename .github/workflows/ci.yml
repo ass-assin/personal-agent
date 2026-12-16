@@ -37,7 +37,7 @@ jobs:
           python -m pytest
 
       - name: Contract snapshot (L0)
-        run: python -m evals.snapshot
+        run: python -m evals.L0.snapshot
 
       - name: Deterministic replay (L2, no model/token)
-        run: python -m evals.replay --keep-runs 0
+        run: python -m evals.L2.replay --keep-runs 0

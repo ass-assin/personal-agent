@@ -9,7 +9,8 @@
 看的合同，也是这里的唯一依据，不额外维护第二份声明。
 
 只实现本仓库 schema 用到的子集：type / required / properties /
-additionalProperties / enum / minimum / maximum / minLength / items。
+additionalProperties / enum / minimum / maximum / minLength / maxLength /
+minItems / maxItems / items。
 """
 
 from __future__ import annotations
@@ -63,12 +64,16 @@ def _check_value(spec: dict, value: object, label: str, problems: list[str]) -> 
         if not isinstance(value, list):
             problems.append(f"{label} 应该是数组，收到 {_type_name(value)}")
             return
+        _check_array_bounds(spec, value, label, problems)
         items = spec.get("items") or {}
         for index, item in enumerate(value):
             _check_value(items, item, f"{label}[{index}]", problems)
         return
     if kind and not _matches_type(kind, value):
         problems.append(f"{label} 应该是{_TYPE_NAMES.get(kind, kind)}，收到 {_type_name(value)}")
+        return
+    if kind == "object":
+        _check_object(spec, value, label, problems)
         return
     _check_enum(spec, value, label, problems)
     _check_bounds(spec, value, label, problems)
@@ -92,16 +97,33 @@ def _check_bounds(spec: dict, value: object, label: str, problems: list[str]) ->
         problems.append(f"{label} 不能大于 {maximum}，收到 {value}")
 
 
+def _check_array_bounds(spec: dict, value: list, label: str,
+                        problems: list[str]) -> None:
+    minimum = spec.get("minItems")
+    maximum = spec.get("maxItems")
+    if minimum is not None and len(value) < minimum:
+        if minimum == 1:
+            problems.append(f"{label} 不能为空（必须是非空数组，至少 1 项）")
+        else:
+            hint = f"（允许 {minimum}-{maximum} 项）" if maximum is not None else ""
+            problems.append(
+                f"{label} 至少需要 {minimum} 项{hint}，收到 {len(value)} 项")
+    if maximum is not None and len(value) > maximum:
+        problems.append(f"{label} 最多 {maximum} 项，收到 {len(value)} 项")
+
+
 def _check_string_bounds(spec: dict, value: object, label: str, problems: list[str]) -> None:
     if not isinstance(value, str):
         return
     minimum = spec.get("minLength")
-    if minimum is None or len(value) >= minimum:
-        return
-    if minimum <= 1:
-        problems.append(f"{label} 不能是空字符串")
-    else:
-        problems.append(f"{label} 至少 {minimum} 个字符，收到 {len(value)} 个")
+    if minimum is not None and len(value) < minimum:
+        if minimum <= 1:
+            problems.append(f"{label} 不能是空字符串")
+        else:
+            problems.append(f"{label} 至少 {minimum} 个字符，收到 {len(value)} 个")
+    maximum = spec.get("maxLength")
+    if maximum is not None and len(value) > maximum:
+        problems.append(f"{label} 太长（最多 {maximum} 个字符，收到 {len(value)}）")
 
 
 def _matches_type(kind: str, value: object) -> bool:
@@ -139,4 +161,4 @@ def _type_name(value: object) -> str:
 
 
 def _field_label(prefix: str, key: str) -> str:
-    return f'"{prefix}.{key}"' if prefix else f'"{key}"'
+    return f"{prefix}.{key}" if prefix else f'"{key}"'

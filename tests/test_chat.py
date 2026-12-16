@@ -188,7 +188,7 @@ class TestInterruptInsideBatch(unittest.TestCase):
                 seen.append([dict(m) for m in messages])
                 return replies.pop(0)
 
-            def fake_call(name, args, policy, approve=None):
+            def fake_call(name, args, policy, approve=None, **kwargs):
                 if args["path"] == "/b.py":
                     raise KeyboardInterrupt          # 模拟中断落在这一个 body 上
                 return f"{args['path']} 的正文"
@@ -240,11 +240,11 @@ class TestApprovalRouting(unittest.TestCase):
                                                       f'"justification": "验证 REPL 审批路由"}}'}}])
                 return msg("写好了")
 
-            asked: list[str] = []
+            approval_requests: list[str] = []
 
-            def approve(req, *, ask=None):
-                asked.append(f"{req.tool}:{req.from_mode}->{req.to_mode}")
-                self.assertIsNotNone(ask, "审批必须拿到 REPL 的输入函数")
+            def approve(req, *, read_line=None):
+                approval_requests.append(f"{req.tool}:{req.from_mode}->{req.to_mode}")
+                self.assertIsNotNone(read_line, "审批必须拿到 REPL 的输入函数")
                 return True
 
             old = llm.complete
@@ -255,12 +255,12 @@ class TestApprovalRouting(unittest.TestCase):
                 chat.serve_forever()
             finally:
                 llm.complete = old
-            self.assertEqual(asked, ["write_file:read-only->workspace-write"])
+            self.assertEqual(approval_requests, ["write_file:read-only->workspace-write"])
             self.assertTrue((work / "new.txt").exists())
 
 
     def test_real_approve_through_reader(self):
-        """escalation.ask_for_approval 拿到 ask 时不再查 tty，直接问注入的输入流。"""
+        """escalation.ask_for_approval 拿到 read_line 时不再查 tty，直接问注入的输入流。"""
         from bwrap_agent.core import escalation
 
         req = escalation.EscalationRequest(
@@ -271,11 +271,11 @@ class TestApprovalRouting(unittest.TestCase):
             prompts.append(text)
             return "y\n"
 
-        self.assertTrue(escalation.ask_for_approval(req, ask=reader))
+        self.assertTrue(escalation.ask_for_approval(req, read_line=reader))
         self.assertEqual(len(prompts), 1)
         self.assertIn("批准这次调用", prompts[0])
-        self.assertFalse(escalation.ask_for_approval(req, ask=lambda _: "n\n"))
-        self.assertFalse(escalation.ask_for_approval(req, ask=lambda _: None))
+        self.assertFalse(escalation.ask_for_approval(req, read_line=lambda _: "n\n"))
+        self.assertFalse(escalation.ask_for_approval(req, read_line=lambda _: None))
 
 
 # ---------------------------------------------------------------------------

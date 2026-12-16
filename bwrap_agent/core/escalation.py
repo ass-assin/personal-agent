@@ -19,11 +19,11 @@ DSH 的做法（`dsh-sandbox/src/escalation.ts`）：
 from __future__ import annotations
 
 import os
-import select
-import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
+
+from . import user_prompt
 
 # 从某个模式可以升到哪些更宽的模式（顺序即提示顺序）
 WIDER_MODES: dict[str, tuple[str, ...]] = {
@@ -130,22 +130,19 @@ def _read_answer_line(
     timeout: float | None = None,
     stream=None,
 ) -> str | None:
-    """打印 prompt 并等一行输入；超时返回 None，EOF 返回空串。
+    """打印 prompt 并等一行输入；超时/不可读返回 None，EOF 返回空串。
 
-    用 select 做超时，避免终端断开/用户离开时 agent 永久挂在 read(2) 上。
-    注意终端是规范模式：必须先按 Enter，readline 才拿得到这一行。
+    底层读取复用 `user_prompt.read_line_with_timeout`，这里只保留审批侧的
+    legacy 返回值约定（None = 超时，空串 = EOF）。
     """
-    stream = sys.stdin if stream is None else stream
     wait = _approval_timeout() if timeout is None else timeout
-    sys.stdout.write(prompt)
-    sys.stdout.flush()
-    try:
-        ready, _, _ = select.select([stream], [], [], wait)
-    except (OSError, ValueError):
-        return None
-    if not ready:
-        return None
-    return stream.readline()
+    text, status = user_prompt.read_line_with_timeout(
+        prompt, timeout=wait, stream=stream)
+    if status == "answered":
+        return text
+    if status == "eof":
+        return ""
+    return None
 
 
 def _env_verdict(req: EscalationRequest) -> bool | None:
@@ -179,7 +176,7 @@ def _interpret_answer(answer: str | None) -> bool:
 def ask_for_approval(
     req: EscalationRequest,
     *,
-    ask: Callable[[str], str | None] | None = None,
+    read_line: Callable[[str], str | None] | None = None,
 ) -> bool:
     """问人。默认拒绝（fail-closed）。
 
@@ -190,20 +187,19 @@ def ask_for_approval(
         AGENT_APPROVAL_TIMEOUT=120  等多久没输入就拒绝
 
     Args:
-        ask: 读一行的函数（交互模式注入 `Chat` 的输入流，避免和提示符抢
+        read_line: 读一行的函数（交互模式注入 `Chat` 的输入流，避免和提示符抢
             stdin）。None 时用自带的 `_read_answer_line`，并做 tty 检查。
     """
     verdict = _env_verdict(req)
     if verdict is not None:
         return verdict
-    if ask is None and not sys.stdin.isatty():
+    if read_line is None and not user_prompt.stream_is_tty():
         print(render_approval_request(req))
         print("非交互环境，无法询问 → 拒绝（fail-closed）", flush=True)
         return False
 
-    print(render_approval_request(req))
-    sys.stdout.flush()
-    reader = ask or _read_answer_line
+    print(render_approval_request(req), flush=True)
+    reader = read_line or _read_answer_line
     try:
         answer = reader("批准这次调用? 输入 y 后按 Enter [y/N] ")
     except KeyboardInterrupt:

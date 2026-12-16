@@ -104,14 +104,31 @@ class CommandResult:
         )
 
     def as_text(self, *, full: bool = False) -> str:
-        """给模型看的紧凑形式；`full=True` 用未截断的原始输出（spill 用）。"""
+        """给模型看的紧凑形式；`full=True` 用未截断的原始输出（spill 用）。
+
+        失败时以 `错误：` 开头（对应 loop 的 `_is_failed_reply` / `_error_signature`）：
+        没有这道标记，模型和主循环会把非零退出当成普通成功结果，`ok` 恒为 True，
+        同类错误统计与重复检测都看不到。
+        """
         if self.denied:
             return f"[沙箱拒绝] {self.output}"
-        status = "超时" if self.timed_out else f"退出码={self.exit_code}"
         body = self.raw_output if full and self.raw_output else self.output
+        if self.timed_out:
+            return (
+                f"错误：命令超时：{self.command}\n"
+                f"超时  耗时={self.elapsed:.2f}s\n"
+                f"{body or '(无输出)'}"
+            )
+        if self.exit_code != 0:
+            return (
+                f"错误：命令失败（退出码={self.exit_code}）：{self.command}\n"
+                f"$ {self.command}\n"
+                f"退出码={self.exit_code}  耗时={self.elapsed:.2f}s\n"
+                f"{body or '(无输出)'}"
+            )
         return (
             f"$ {self.command}\n"
-            f"{status}  耗时={self.elapsed:.2f}s\n"
+            f"退出码={self.exit_code}  耗时={self.elapsed:.2f}s\n"
             f"{body or '(无输出)'}"
         )
 
@@ -146,8 +163,29 @@ def _filtered_env() -> dict[str, str]:
     return env
 
 
+def _bash_argv(command: str) -> list[str]:
+    """bash 启动参数：开启 pipefail，并把「下游 head 提前关管道」的 SIGPIPE 当成功。
+
+    `pipefail` 解决 `cmd 2>&1 | head` 掩盖 cmd 非零退出的问题（退出码取管道里
+    最后一个非零项，而不是只看 head）。但 `... | head -1` 会让上游收到 SIGPIPE
+    返回 141，这在交互里是正常现象；直接按失败上报会让模型频繁误判，所以这里
+    只把 141 归一为 0，其余非零照常冒出来。
+
+    脚本放在 `-c` 里而不是改原命令的字符串拼接：把 command 放在前面单独执行，
+    保留它的引号/换行/heredoc；后面的收尾只在命令正常返回时运行（`exit`/`exec`
+    会直接带着原状态退出，不会吞掉）。
+    """
+    script = (
+        f"{command}\n"
+        '__bwrap_rc=$?\n'
+        'if [ "$__bwrap_rc" -eq 141 ]; then __bwrap_rc=0; fi\n'
+        'exit "$__bwrap_rc"'
+    )
+    return ["/bin/bash", "-o", "pipefail", "-c", script]
+
+
 def build_bwrap_argv(policy: Policy, command: str, *, network: bool = True) -> list[str]:
-    """把 Policy + 命令拼成完整 bwrap argv（命令作为单个参数传给 bash -c）。
+    """把 Policy + 命令拼成完整 bwrap argv（命令交给 bash -c，带 pipefail）。
 
     挂载部分（根只读、隐藏前缀、ro/rw 根、chdir）全部来自
     `policy.bwrap_mount_args()`，这里只追加命名空间与生命周期开关。
@@ -162,7 +200,7 @@ def build_bwrap_argv(policy: Policy, command: str, *, network: bool = True) -> l
         "--die-with-parent",
         "--new-session",
         # 真正要跑的命令
-        "--", "/bin/bash", "-c", command,
+        "--", *_bash_argv(command),
     ]
 
 
@@ -304,7 +342,7 @@ def _run_without_sandbox(command: str, workdir: Path, timeout: float) -> Command
     start = time.monotonic()
     try:
         proc = subprocess.Popen(
-            ["/bin/bash", "-c", command],
+            _bash_argv(command),
             cwd=str(workdir),
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,

@@ -120,5 +120,158 @@ class TestStillWorks(Base):
         self.assertIn("已写入 0 字节", self.call("write_file", {"path": str(target), "content": ""}))
 
 
+class TestBounds(Base):
+    def test_array_min_and_max_items(self):
+        out = self.call("ask_user", {
+            "question": "q", "options": [{"label": "A"}]})
+        self.assertIn('"options" 至少需要 2 项（允许 2-6 项）', out)
+        too_many = {"question": "q", "options": [
+            {"label": f"选项{i}"} for i in range(7)]}
+        out = self.call("ask_user", too_many)
+        self.assertIn('"options" 最多 6 项', out)
+
+    def test_ask_user_option_bounds_share_definition(self):
+        from bwrap_agent.core import ask_user as ask_user_mod
+
+        options = (tools.TOOL_REGISTRY["ask_user"].spec["function"]["parameters"]
+                   ["properties"]["options"])
+        self.assertEqual(options["minItems"], ask_user_mod.MIN_OPTIONS)
+        self.assertEqual(options["maxItems"], ask_user_mod.MAX_OPTIONS)
+
+    def test_string_max_length(self):
+        out = self.call("ask_user", {
+            "question": "q",
+            "options": [{"label": "A" * 61}, {"label": "B"}]})
+        self.assertIn("太长", out)
+        self.assertIn("最多 60 个字符", out)
+        self.assertIn('"question" 太长', self.call("ask_user", {
+            "question": "问" * 501,
+            "options": [{"label": "A"}, {"label": "B"}]}))
+
+
+class TestOutputContract(Base):
+    def _register(self, name: str, impl, dependencies: tuple[str, ...] = ()):
+        spec = {
+            "type": "function",
+            "function": {
+                "name": name,
+                "description": "测试工具",
+                "parameters": {
+                    "type": "object",
+                    "additionalProperties": False,
+                    "properties": {
+                        "value": {"type": "string"},
+                    },
+                },
+            },
+        }
+        tools.register_tool(tools.Tool(name, "read", impl, spec,
+                                       dependencies=dependencies))
+        self.addCleanup(tools.unregister_tool, name)
+
+    def test_non_string_output_is_reported(self):
+        self._register("test_returns_none", lambda policy: None)
+        out = tools.run_tool("test_returns_none", {}, self.policy)
+        self.assertIn("test_returns_none", out)
+        self.assertIn("NoneType", out)
+        self.assertIn("必须返回字符串", out)
+
+        self._register("test_returns_dict", lambda policy: {"ok": True})
+        out = tools.run_tool("test_returns_dict", {}, self.policy)
+        self.assertIn("dict", out)
+        self.assertIn("必须返回字符串", out)
+
+    def test_declared_dependencies_are_injected_and_validated(self):
+        seen = {}
+
+        def impl(policy, state, jobs, skills, ask_handler, value="x"):
+            seen.update({"state": state, "jobs": jobs, "skills": skills,
+                         "ask_handler": ask_handler, "value": value})
+            return "ok"
+
+        self._register("test_deps", impl,
+                       dependencies=("state", "jobs", "skills", "ask_handler"))
+        state = {"todos": []}
+        jobs, skills, handler = object(), object(), object()
+        runtime = tools.ToolRuntime(
+            state=state, jobs=jobs, skills=skills, ask_handler=handler)
+        out = tools.run_tool("test_deps", {"value": "v"}, self.policy,
+                             runtime=runtime)
+        self.assertEqual(out, "ok")
+        self.assertIs(seen["state"], state)
+        self.assertIs(seen["jobs"], jobs)
+        self.assertIs(seen["skills"], skills)
+        self.assertIs(seen["ask_handler"], handler)
+        self.assertEqual(seen["value"], "v")
+
+    def test_unknown_dependency_is_rejected_at_registration(self):
+        spec = {"function": {"name": "bad_dep",
+                             "parameters": {"type": "object", "properties": {}}}}
+        with self.assertRaises(ValueError) as caught:
+            tools.Tool("bad_dep", "read", lambda policy: "x", spec,
+                       dependencies=("unknown_dep",))
+        self.assertIn("unknown_dep", str(caught.exception))
+
+    def test_dependency_declarations_are_strict_at_registration(self):
+        spec = {"function": {"name": "bad_dep",
+                             "parameters": {"type": "object", "properties": {}}}}
+        with self.assertRaises(TypeError) as caught:
+            tools.Tool("bad_dep", "read", lambda policy: "x", spec,
+                       dependencies=["state"])
+        self.assertIn("tuple", str(caught.exception))
+
+        with self.assertRaises(ValueError) as caught:
+            tools.Tool("bad_dep", "read", lambda policy: "x", spec,
+                       dependencies=("state", "state"))
+        self.assertIn("重复依赖", str(caught.exception))
+
+        with self.assertRaises(ValueError) as caught:
+            tools.Tool("bad_dep", "read", lambda policy: "x", spec,
+                       dependencies=("jobs",))
+        self.assertIn("实现签名与声明不匹配", str(caught.exception))
+
+    def test_runtime_default_ask_handler_vs_explicit_disable(self):
+        self.assertIs(tools.ToolRuntime().ask_handler, tools.prompt_user)
+        self.assertIsNone(tools.ToolRuntime(ask_handler=None).ask_handler)
+
+    def test_runtime_dependencies_are_resolved_and_conflicts_rejected(self):
+        seen = {}
+
+        def impl(policy, state, jobs, value="x"):
+            seen.update({"state": state, "jobs": jobs, "value": value})
+            return "ok"
+
+        self._register("test_runtime", impl, dependencies=("state", "jobs"))
+        runtime = tools.ToolRuntime(state={"todos": []}, jobs=object())
+        out = tools.run_tool("test_runtime", {"value": "v"}, self.policy,
+                             runtime=runtime)
+        self.assertEqual(out, "ok")
+        self.assertIs(seen["state"], runtime.state)
+        self.assertIs(seen["jobs"], runtime.jobs)
+        self.assertEqual(seen["value"], "v")
+
+        with self.assertRaises(TypeError):
+            tools.run_tool("test_runtime", {}, self.policy,
+                           runtime=runtime, state={})
+
+    def test_internal_type_error_is_not_reported_as_argument_mismatch(self):
+        def impl(policy, value="x"):
+            raise TypeError("实现内部错误")
+
+        self._register("test_internal_type_error", impl)
+        out = tools.run_tool("test_internal_type_error", {"value": "v"},
+                             self.policy)
+        self.assertIn("工具内部异常", out)
+        self.assertIn("TypeError", out)
+        self.assertNotIn("参数不匹配", out)
+
+    def test_builtin_tools_declare_expected_dependencies(self):
+        self.assertEqual(tools.TOOL_REGISTRY["todo_write"].dependencies, ("state",))
+        self.assertEqual(tools.TOOL_REGISTRY["ask_user"].dependencies,
+                         ("ask_handler",))
+        self.assertEqual(tools.TOOL_REGISTRY["skill"].dependencies, ("skills",))
+        self.assertEqual(tools.TOOL_REGISTRY["job_start"].dependencies, ("jobs",))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

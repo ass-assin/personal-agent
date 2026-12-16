@@ -12,11 +12,64 @@
 
 from __future__ import annotations
 
+import json
+
 from ..core import tools as tool_registry
 from . import config as mcp_config
 from .catalog import (LOADER_TOOL, namespaced, render_catalog, split_namespaced,
                       tool_spec, loader_spec)
 from .client import McpError, StdioServer
+
+
+_AUTH_ERROR_MARKERS = (
+    "token check", "token", "401", "403", "unauthorized", "forbidden",
+    "认证", "鉴权", "凭证", "登录失效", "登录已过期",
+)
+_NETWORK_ERROR_MARKERS = (
+    "网络请求失败", "connection", "connect", "timeout", "timed out",
+    "resolve", "dns", "0002", "没有响应",
+)
+
+
+def _json_error_text(text: str) -> str:
+    """从 JSON 负载里取 error 字段；不是错误负载返回空串。"""
+    stripped = text.strip()
+    if not stripped.startswith("{"):
+        return ""
+    try:
+        data = json.loads(stripped)
+    except (json.JSONDecodeError, TypeError):
+        return ""
+    if isinstance(data, dict):
+        error = data.get("error")
+        if isinstance(error, str) and error.strip():
+            return error.strip()
+    return ""
+
+
+def _server_error_guidance(server: str, error_text: str) -> str:
+    """给认证/网络类 MCP 错误附可操作建议，避免模型绕去重装 CLI 或探测无关服务。"""
+    lowered = error_text.lower()
+    common_tail = (
+        "不要为此安装或重装命令行工具，不要改走其他无关 MCP（如 SSH）反复探测，"
+        "也不要在同一错误上连续重试；请直接向用户报告阻塞原因和需要用户处理的步骤。"
+    )
+    if any(marker in lowered for marker in _AUTH_ERROR_MARKERS):
+        lines = [f"\n提示：这是远程 MCP 服务器 {server} 的认证/凭据问题，"
+                 "不是沙箱缺少命令行工具。"]
+        if server == "edw":
+            lines.append(
+                "可在宿主机刷新 EDW 凭据：python3 tools/refresh_edw_token.py"
+                "（或检查 ~/.edw/config.json 的 coclaw_token），重启 agent 后重试。")
+        else:
+            lines.append("请在宿主机检查或刷新该 MCP 服务器的凭据后重试。")
+        lines.append(common_tail)
+        return "".join(lines)
+    if any(marker in lowered for marker in _NETWORK_ERROR_MARKERS):
+        return (
+            f"\n提示：这是远程 MCP 服务器 {server} 的网络/服务可达性问题。"
+            "先确认宿主网络、代理或服务状态；" + common_tail)
+    return ""
 
 
 class McpRuntime:
@@ -139,11 +192,16 @@ class McpRuntime:
             text, is_error = client.call_tool(raw, arguments,
                                               timeout=mcp_config.CALL_TIMEOUT)
         except McpError as exc:
-            return f"错误：{exc}"
+            return f"错误：{exc}" + _server_error_guidance(server, str(exc))
         # 不再自己截断：超长结果由 core/spill.py 落盘，模型按指针分页读全文
         if is_error:
-            return "错误：" + (text or "服务器返回失败，没有附带信息")
-        return text or "（工具没有返回内容）"
+            payload = text or "服务器返回失败，没有附带信息"
+            return "错误：" + payload + _server_error_guidance(server, payload)
+        payload = text or "（工具没有返回内容）"
+        error_text = _json_error_text(payload)
+        if error_text:
+            return payload + _server_error_guidance(server, error_text)
+        return payload
 
     # -- 内部 -------------------------------------------------------------
 

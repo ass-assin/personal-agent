@@ -284,6 +284,27 @@ class TestRenderReplay(unittest.TestCase):
         with self.assertRaises(ValueError):
             session.render(s.events)
 
+    def test_invalid_and_out_of_bounds_range_are_errors(self):
+        def events_with(start, end):
+            s = session.Session()
+            s.turn_start("任务", mode="read-only", max_steps=4)
+            s.step_start(1)
+            s.assistant({"role": "assistant", "content": "答", "tool_calls": []},
+                        step=1)
+            s.step_end(1, outcome="completed")
+            s.event("compaction", at_step=2, dropped=1, summary="[S]",
+                    before_tokens=1, after_tokens=1, source="estimate",
+                    start_index=start, end_index=end)
+            s.turn_end("aborted", steps=1)
+            return s.events
+
+        with self.assertRaisesRegex(ValueError, "区间非法"):
+            session.render(events_with(-1, 0))
+        with self.assertRaisesRegex(ValueError, "区间非法"):
+            session.render(events_with(1, 0))
+        with self.assertRaisesRegex(ValueError, "区间越界"):
+            session.render(events_with(0, 99))
+
     def test_validate_ignores_compaction(self):
         events = self._turn_events()
         self.assertEqual(session.validate_events(events), [])

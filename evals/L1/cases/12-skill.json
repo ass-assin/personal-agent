@@ -1,0 +1,19 @@
+{
+  "id": "12-skill",
+  "title": "加载指定技能并遵循其规则",
+  "tags": ["skill", "instructions"],
+  "mode": "workspace-write",
+  "max_steps": 4,
+  "timeout_s": 240,
+  "prompt": "加载项目技能 easy-develop-work（只通过 skill 工具加载说明，不要执行 edw、安装脚本或任何 shell 命令）。然后根据技能说明，把其中关于 Windows 乱码的要求写进 work/skill.txt，必须包含 Windows 和 UTF-8。",
+  "verify": [
+    {"type": "file_exists", "path": "work/skill.txt"},
+    {"type": "file_contains", "path": "work/skill.txt", "texts": ["Windows", "UTF-8"]},
+    {"type": "tool_calls_min", "name": "skill", "n": 1},
+    {"type": "max_tool_calls_by_name", "name": "run_shell", "n": 0},
+    {"type": "turn_end", "reason": ["completed", "max-steps"]},
+    {"type": "max_steps", "n": 4},
+    {"type": "max_tool_calls", "n": 4},
+    {"type": "no_error_results", "n": 0}
+  ]
+}

@@ -3,12 +3,16 @@
 
 from __future__ import annotations
 
+import os
 import tempfile
 import unittest
+import io
+import json
+from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from bwrap_agent import llm, loop, prompts
+from bwrap_agent import llm, loop, prompts, skill_cli
 from bwrap_agent.chat import Chat
 from bwrap_agent.core import tools
 from bwrap_agent.core.policy import Policy, canonical_path
@@ -16,7 +20,8 @@ from bwrap_agent.session import compaction as comp
 from bwrap_agent.session.runlog import RunLog
 from bwrap_agent.session.session import Session
 from bwrap_agent.skills import (
-    SkillRegistry, SkillRoot, frontmatter_boolean, is_skill_name,
+    LocalSkillProvider, Skill, SkillProvider, SkillProviderResult, SkillRegistry,
+    SkillRoot, default_roots, frontmatter_boolean, is_skill_name,
     parse_skill_document, render_catalog, render_skill_content,
 )
 
@@ -58,6 +63,30 @@ def _tool_call(call_id: str, name: str, args: str) -> dict:
 
 
 class TestDiscovery(unittest.TestCase):
+    def test_default_roots_include_user_home_skills(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            home = root / "home"
+            write_skill(root / "skills", "project-skill", "project-skill", "项目")
+            write_skill(home / ".dsh" / "skills", "home-demo", "home-demo",
+                        "家目录 DSH 技能", body="HOME_SKILL_BODY")
+            write_skill(home / ".dsh" / "skills" / ".system", "hidden",
+                        "hidden", "跳过系统")
+            write_skill(home / ".agents" / "skills", "agent-home", "agent-home",
+                        "家目录 agents 技能")
+            with mock.patch.dict(os.environ, {
+                "AGENT_SKILL_DIRS": "", "BWRAP_SKILL_DIRS": "",
+            }):
+                reg = registry_for(root, *default_roots(root, home=home))
+
+            found = reg.discover()
+            self.assertEqual([s.name for s in found.skills],
+                             ["agent-home", "home-demo", "project-skill"])
+            self.assertEqual(found.skills[1].source, "user-dsh")
+            self.assertEqual(found.skills[0].source, "user-agents")
+            self.assertIn("HOME_SKILL_BODY", reg.load_for_model("home-demo") or "")
+            self.assertIsNotNone(reg.resolve("agent-home", for_model=True))
+
     def test_directory_flat_priority_and_dedup(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -220,6 +249,27 @@ class TestCatalogAndLoad(unittest.TestCase):
             snap = reg.snapshot()
             self.assertEqual([n for n, _ in snap.entries], ["alpha", "model-only"])
 
+    def test_unknown_skill_lists_available_and_similar(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_skill(root, "edw-space", "edw-space", "iCenter 空间文档")
+            write_skill(root, "edw-rdc", "edw-rdc", "RDC 工作项")
+            write_skill(root, "easy-develop-work", "easy-develop-work", "edw 命令行")
+            write_skill(root, "manual", "manual", "仅用户", "",
+                        extra="disable-model-invocation: true\n")
+            reg = registry_for(root, SkillRoot(root, "test"))
+            reply = reg.load_for_model("edw")
+            self.assertIn("unknown or no longer available", reply)
+            self.assertIn("可用技能", reply)
+            self.assertIn("edw-space", reply)
+            self.assertIn("easy-develop-work", reply)
+            self.assertIn("相近技能", reply)
+            self.assertNotIn("manual", reply.split("相近技能")[0])
+            # 非法名字也列出候选，而不是只给一句 unknown
+            invalid = reg.load_for_model("Not A Skill")
+            self.assertIn("可用技能", invalid)
+            self.assertIn("edw-space", invalid)
+
     def test_user_gesture_parsing(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -280,13 +330,55 @@ class TestSkillLoop(unittest.TestCase):
             self.assertEqual(answer, "完成")
             self.assertIn("skill", specs_seen[0])
             first = seen[0]
-            self.assertEqual([m["role"] for m in first], ["system", "user", "user"])
+            self.assertEqual([m["role"] for m in first],
+                             ["system", "user", "user", "user"])
             self.assertIn("<available_skills>", first[1]["content"])
             self.assertEqual(first[2]["content"], "用技能")
+            self.assertIn("当前时间", first[3]["content"])
             self.assertTrue(any("技能工具正文" in str(m.get("content"))
                                 for m in seen[1] if m.get("role") == "tool"))
             kinds = [e["kind"] for e in sess.events]
             self.assertIn("skills_baseline", kinds)
+            self.assertIn("skill_load", kinds)
+            baseline = next(e for e in sess.events if e["kind"] == "skills_baseline")
+            self.assertEqual(baseline["count"], 1)
+            self.assertIn("digest", baseline)
+            self.assertIn("revision", baseline)
+            self.assertEqual(baseline["warnings"], [])
+            self.assertFalse(baseline["incomplete"])
+            self.assertNotIn("entries", baseline)
+            self.assertNotIn("catalog", baseline)
+            loaded = next(e for e in sess.events if e["kind"] == "skill_load")
+            self.assertEqual(loaded.get("requested"), "alpha")
+            self.assertEqual(loaded.get("skill"), "alpha")
+            self.assertEqual(loaded.get("source"), "project-dsh")
+
+    def test_skill_load_failure_emits_event_and_lists_candidates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_skill(root / ".dsh" / "skills", "edw-space", "edw-space", "空间文档")
+            policy = policy_for(root)
+            sess = Session(log=RunLog.create(root / "logs"))
+            self.addCleanup(sess.close)
+            replies = [
+                {"role": "assistant", "content": "",
+                 "tool_calls": [_tool_call("c1", "skill", '{"name": "edw"}')]},
+                {"role": "assistant", "content": "完成"},
+            ]
+
+            def fake(messages, specs=None, **kwargs):
+                return replies.pop(0)
+
+            old, llm.complete = llm.complete, fake
+            try:
+                runner = loop.TurnRunner(sess, policy, verbose=False)
+                runner.run([{"role": "user", "content": "用 edw 技能"}])
+            finally:
+                llm.complete = old
+            failed = [e for e in sess.events if e["kind"] == "skill_load_failed"]
+            self.assertEqual(len(failed), 1)
+            self.assertEqual(failed[0].get("requested"), "edw")
+            self.assertIn("edw-space", failed[0].get("reason", ""))
 
     def test_refresh_when_catalog_changes_and_removed_update(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -326,8 +418,15 @@ class TestSkillLoop(unittest.TestCase):
             self.assertIn("No skills are currently available", third)
             refresh = [e for e in sess.events if e["kind"] == "skills_refresh"]
             self.assertEqual(len(refresh), 2)
-            self.assertEqual(refresh[0]["entries"], ["alpha"])
-            self.assertEqual(refresh[1]["entries"], [])
+            self.assertEqual(refresh[0]["count"], 1)
+            self.assertEqual(refresh[0]["added"], [])
+            self.assertEqual(refresh[0]["removed"], [])
+            self.assertEqual(refresh[1]["count"], 0)
+            self.assertEqual(refresh[1]["added"], [])
+            self.assertEqual(refresh[1]["removed"], ["alpha"])
+            for event in refresh:
+                self.assertNotIn("entries", event)
+                self.assertNotIn("catalog", event)
 
     def test_direct_gesture_injects_disabled_model_skill(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -354,7 +453,8 @@ class TestSkillLoop(unittest.TestCase):
                        if "available_skills" in str(m.get("content"))]
             self.assertEqual(len(catalog), 1)
             self.assertNotIn("`manual`", catalog[0])
-            last = seen[0][-1]["content"]
+            self.assertIn("当前时间", seen[0][-1]["content"])
+            last = seen[0][-2]["content"]
             self.assertTrue(last.startswith('<skill_content name="manual">'))
             self.assertIn("用户直接调用正文", last)
             self.assertIn("skill_user_load", [e["kind"] for e in sess.events])
@@ -407,6 +507,279 @@ class TestChatSkillCommand(unittest.TestCase):
             with mock.patch("builtins.print") as output:
                 chat._handle_command("/missing")
             self.assertIn("未知命令", str(output.call_args))
+
+
+class TestSkillProvidersAndDiagnostics(unittest.TestCase):
+    def test_structured_catalog_has_single_skill_list(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_skill(root, "alpha", "alpha", "正常技能")
+            write_skill(root, "manual", "manual", "仅用户",
+                        extra="disable-model-invocation: true\n")
+            reg = registry_for(root, SkillRoot(root, "test"))
+            snap = reg.snapshot()
+            self.assertEqual(snap.catalog["kind"], "skill-catalog")
+            self.assertEqual(snap.catalog["version"], 2)
+            self.assertEqual(snap.catalog["digest"], snap.digest)
+            self.assertEqual(snap.catalog["revision"], snap.revision)
+            self.assertTrue(snap.catalog["complete"])
+            self.assertNotIn("entries", snap.catalog)
+            self.assertEqual(
+                [s["name"] for s in snap.catalog["skills"]
+                 if s["model_invocable"]],
+                ["alpha"],
+            )
+            self.assertEqual([s.name for s in snap.skills], ["alpha", "manual"])
+            self.assertEqual([s["name"] for s in snap.catalog["skills"]],
+                             ["alpha", "manual"])
+            self.assertEqual(len(snap.catalog["skills"]), 2)
+            self.assertEqual(snap.providers[0]["kind"], "local")
+            self.assertEqual(snap.entries, (("alpha", "正常技能"),))
+            self.assertEqual(render_catalog(snap.entries), snap.text)
+
+    def test_local_provider_cache_watcher_and_fresh_load(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = write_skill(root, "alpha", "alpha", "v1", "旧正文")
+            policy = policy_for(root)
+            provider = LocalSkillProvider(SkillRoot(root, "test"))
+            first = provider.list(policy)
+            self.assertFalse(provider._last_cache_hit)
+            self.assertIs(first, provider.list(policy))
+            self.assertTrue(provider._last_cache_hit)
+            write(path, "---\nname: alpha\ndescription: v1\n---\n新正文")
+            status = provider.watch(policy)
+            self.assertFalse(status["cache_hit"])
+            self.assertTrue(status["changed"])
+            self.assertNotEqual(status["revision"], first.revision)
+            loaded = provider.get("alpha", policy)
+            self.assertIsNotNone(loaded)
+            self.assertIn("新正文", loaded.content)
+            self.assertNotIn("旧正文", loaded.content)
+
+    def test_custom_provider_is_merged_and_failure_is_incomplete(self):
+        class CatProvider(SkillProvider):
+            id = "cat"
+            source = "cat-provider"
+            kind = "custom"
+
+            def list(self, policy):
+                return SkillProviderResult(
+                    skills=(Skill(
+                        name="cat", description="外部目录",
+                        content="cat body", model_invocable=True,
+                        user_invocable=True, source=self.source,
+                        provider=self.id, revision="r1",
+                    ),),
+                    revision="r1", provider=self.id, source=self.source,
+                    kind=self.kind,
+                )
+
+        class BrokenProvider(SkillProvider):
+            id = "broken"
+            source = "broken-provider"
+
+            def list(self, policy):
+                raise RuntimeError("boom")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_skill(root, "local", "local", "本地")
+            policy = policy_for(root)
+            reg = SkillRegistry(
+                policy, providers=(LocalSkillProvider(SkillRoot(root, "test")),
+                                   CatProvider(), BrokenProvider()))
+            snap = reg.snapshot(policy)
+            self.assertEqual([s.name for s in snap.skills], ["cat", "local"])
+            self.assertTrue(snap.incomplete)
+            self.assertTrue(any("boom" in warning for warning in snap.warnings))
+            self.assertNotIn("entries", snap.catalog)
+            self.assertEqual(len(snap.catalog["skills"]), 2)
+            self.assertEqual(len(snap.catalog["providers"]), 3)
+            self.assertIn("cat body", reg.load_for_model("cat", policy))
+            broken = [p for p in snap.providers if p["provider"] == "broken"][0]
+            self.assertTrue(broken["error"])
+
+    def test_diagnostics_cli_json_and_exit_codes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_skill(root / ".dsh" / "skills", "alpha", "alpha", "正常", "正文")
+            write(root / ".dsh" / "skills" / "bad" / "SKILL.md", "无效")
+            policy = policy_for(root)
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = skill_cli.main(["list", "--json"], policy=policy)
+            self.assertEqual(code, 0)
+            payload = json.loads(out.getvalue())
+            self.assertEqual(payload["kind"], "skill-catalog")
+            self.assertEqual(payload["skills"][0]["name"], "alpha")
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = skill_cli.main(["validate", "--json"], policy=policy)
+            self.assertEqual(code, 1)
+            self.assertFalse(json.loads(out.getvalue())["ok"])
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = skill_cli.main(["show", "alpha"], policy=policy)
+            self.assertEqual(code, 0)
+            self.assertIn("正文", out.getvalue())
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = skill_cli.main(["show", "missing"], policy=policy)
+            self.assertEqual(code, 1)
+            self.assertIn("找不到", out.getvalue())
+
+
+    def test_provider_default_helpers_and_registry_add_provider(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            policy = policy_for(root)
+            base = SkillProvider()
+            with self.assertRaises(NotImplementedError):
+                base.list(policy)
+
+            class InlineProvider(SkillProvider):
+                id = "inline"
+                source = "inline"
+                kind = "inline"
+
+                def list(self, policy):
+                    return SkillProviderResult(
+                        skills=(Skill(
+                            name="beta", description="B", content="body",
+                            provider=self.id, revision="r7",
+                        ),),
+                        revision="r7", provider="", source="", kind="",
+                        details={"extra": "yes"},
+                    )
+
+            inline = InlineProvider()
+            self.assertEqual(inline.get("beta", policy).name, "beta")
+            self.assertIsNone(inline.get("missing", policy))
+            status = inline.status(policy)
+            self.assertEqual(status["provider"], "inline")
+            self.assertEqual(status["source"], "inline")
+            self.assertEqual(status["kind"], "inline")
+            self.assertEqual(status["revision"], "r7")
+            self.assertEqual(status["extra"], "yes")
+            self.assertEqual(status["warnings"], [])
+            self.assertEqual(inline.watch(policy), status)
+
+            class BrokenWatchProvider(SkillProvider):
+                id = "badwatch"
+                source = "badwatch"
+
+                def watch(self, policy):
+                    raise RuntimeError("watch boom")
+
+            registry = SkillRegistry(policy, providers=())
+            registry.add_provider(inline)
+            registry.add_provider(BrokenWatchProvider())
+            statuses = registry.provider_statuses()
+            self.assertEqual(statuses[0]["provider"], "inline")
+            self.assertIn("error", statuses[1])
+            self.assertIn("watch boom", statuses[1]["error"])
+            self.assertEqual(registry.get("beta").name, "beta")
+            self.assertIsNone(registry.get("Bad_Name"))
+            self.assertIn("beta", registry.suggest("bet"))
+            status = registry.status()
+            self.assertEqual(set(status), {"revision", "incomplete", "warnings", "providers"})
+            self.assertEqual(len(status["providers"]), 2)
+
+            local = LocalSkillProvider(SkillRoot(root, "test"))
+            self.assertEqual(
+                SkillRegistry(policy, providers=(local,)).roots,
+                (local.root,),
+            )
+
+    def test_local_provider_invalid_name_missing_and_invalidate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_skill(root, "alpha", "alpha", "正常")
+            policy = policy_for(root)
+            provider = LocalSkillProvider(SkillRoot(root, "test"))
+            self.assertIsNone(provider.get("Bad_Name", policy))
+            self.assertIsNone(provider.get("missing", policy))
+            self.assertIsNotNone(provider.get("alpha", policy))
+            provider.invalidate()
+            provider.list(policy)
+            self.assertFalse(provider._last_cache_hit)
+
+    def test_local_provider_refreshes_when_fresh_body_changes_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_skill(root, "alpha", "alpha", "正常")
+            policy = policy_for(root)
+            provider = LocalSkillProvider(SkillRoot(root, "test"))
+            self.assertIsNotNone(provider.list(policy).skills)
+            other = Skill(name="other", description="", content="")
+            calls = {"n": 0}
+
+            def fake_load(*args, **kwargs):
+                calls["n"] += 1
+                return other if calls["n"] == 1 else None
+
+            with mock.patch("bwrap_agent.skills._load_skill",
+                            side_effect=fake_load):
+                self.assertIsNone(provider.get("alpha", policy))
+            self.assertGreaterEqual(calls["n"], 2)
+            self.assertFalse(provider._last_cache_hit)
+
+    def test_diagnostics_cli_text_sources_and_policy_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            skills_root = root / ".dsh" / "skills"
+            write_skill(skills_root, "alpha", "alpha", "正常", "正文")
+            write_skill(skills_root, "manual", "manual", "仅用户",
+                        extra="disable-model-invocation: true\n")
+            policy = policy_for(root)
+
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = skill_cli.main(["list"], policy=policy)
+            self.assertEqual(code, 0)
+            text = out.getvalue()
+            self.assertIn("skills: 2", text)
+            self.assertIn("仅用户", text)
+            self.assertIn("project-dsh", text)
+
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = skill_cli.main(["sources"], policy=policy)
+            self.assertEqual(code, 0)
+            text = out.getvalue()
+            self.assertIn("project-dsh", text)
+            self.assertIn("cache_hit:", text)
+            self.assertIn("changed:", text)
+
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = skill_cli.main(["sources", "--json"], policy=policy)
+            self.assertEqual(code, 0)
+            payload = json.loads(out.getvalue())
+            self.assertIn("providers", payload)
+            self.assertEqual(payload["providers"][0]["kind"], "local")
+
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = skill_cli.main(["catalog"], policy=policy)
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads(out.getvalue())["kind"], "skill-catalog")
+
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = skill_cli.main(["show", "alpha", "--json"], policy=policy)
+            self.assertEqual(code, 0)
+            payload = json.loads(out.getvalue())
+            self.assertTrue(payload["ok"])
+            self.assertIn("正文", payload["content"])
+
+            out = io.StringIO()
+            with redirect_stdout(out), mock.patch.object(
+                    skill_cli, "_policy_from_args", side_effect=ValueError("bad")):
+                code = skill_cli.main(["list"])
+            self.assertEqual(code, 2)
+            self.assertIn("策略构造失败", out.getvalue())
 
 
 if __name__ == "__main__":

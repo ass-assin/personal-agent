@@ -28,11 +28,12 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from pathlib import Path
 
 SCHEMA_VERSION = 2        # 事件 schema 版本；v 缺失的旧日志不再兼容
-MAX_FIELD_CHARS = 2000          # 单个长字段（content/result）落盘上限
+MAX_FIELD_CHARS = 2000          # 单个长字段（content/result/args/raw）落盘上限
 SCHEMA_NAME = "bwrap-agent.event-log"
 SESSIONS_SUBDIR = "sessions"
 LATEST_LINK = "latest.jsonl"   # 指向最新会话文件的相对符号链（原子替换）
@@ -57,6 +58,122 @@ def _truncate_field(text: str, limit: int = MAX_FIELD_CHARS) -> str:
     if len(text) <= limit:
         return text
     return text[:limit] + f"…[截断 {len(text) - limit} 字符]"
+
+
+# ---------------------------------------------------------------------------
+# 敏感字段脱敏
+# ---------------------------------------------------------------------------
+#
+# 日志是磁盘上的长期文件，工具输出/命令/assistant 消息里经常夹带凭据
+# （coclaw_token=...、password: ...、Authorization: Bearer ... 等）。
+# 模型里只靠「记得自己 mask」不可靠：这里在 append 边界统一做一次递归脱敏，
+# 落盘和内存事件链都拿不到明文。占位符（${EDW_TOKEN}）和计数类字段
+# （prompt_tokens / max_tokens / tokens_in）保持原样。
+
+REDACTED = "***"
+
+_KV_QUOTED = re.compile(
+    r"""(?is)(["'])([A-Za-z_][A-Za-z0-9_.-]*)\1([ \t]*[:=][ \t]*)(["'])(.*?)\4""")
+_KV_BARE = re.compile(
+    r"""(?i)\b([A-Za-z_][A-Za-z0-9_.-]*)([ \t]*[:=][ \t]*)([^\s,;'"\])]*)""")
+_AUTH = re.compile(
+    r"""(?i)\b(Authorization[ \t]*[:=][ \t]*)(?:(Bearer|Basic|Token)[ \t]+)?([^\s,;}'"\])]+)""")
+_BEARER = re.compile(
+    r"""(?i)\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]{6,}""")
+_PLACEHOLDER = re.compile(r"^\$\{[A-Z][A-Z0-9_]*\}$")
+
+_SENSITIVE_KEY_PARTS = frozenset({
+    "token", "password", "passwd", "secret", "cookie",
+    "apikey", "authorization", "credential", "credentials",
+})
+_SENSITIVE_KEY_SUFFIXES = (
+    "token", "password", "passwd", "secret", "cookie",
+    "apikey", "api_key", "authorization", "credential", "credentials",
+    "private_key",
+)
+
+
+def _is_sensitive_key(key: object) -> bool:
+    """字段名是否像凭据。用分段/后缀判断，避免误伤 prompt_tokens / max_tokens。"""
+    lowered = str(key).strip().lower()
+    if not lowered:
+        return False
+    if lowered in _SENSITIVE_KEY_PARTS or lowered in {
+            "api_key", "private_key", "client_secret", "access_token"}:
+        return True
+    if any(lowered.endswith(suffix) for suffix in _SENSITIVE_KEY_SUFFIXES):
+        return True
+    parts = [part for part in re.split(r"[^a-z0-9]+", lowered) if part]
+    return any(part in _SENSITIVE_KEY_PARTS for part in parts)
+
+
+def _mask_value(value: object) -> object:
+    """敏感值：空值/占位符保持原样，其余替换成固定掩码。"""
+    if value is None or value == "":
+        return value
+    if isinstance(value, str):
+        stripped = value.strip()
+        if not stripped or _PLACEHOLDER.match(stripped) or stripped == REDACTED:
+            return value
+    return REDACTED
+
+
+def _redact_text(text: str) -> str:
+    """对自由文本里的凭据形态做脱敏（键值对 / Authorization 头）。"""
+    if not text or not any(marker in text.lower() for marker in (
+            "token", "password", "passwd", "secret", "cookie", "bearer",
+            "basic ", "api_key", "apikey", "authorization", "credential")):
+        return text
+
+    def quoted(match: re.Match) -> str:
+        quote, key, sep, value_quote, value = match.groups()
+        if not _is_sensitive_key(key):
+            return match.group(0)
+        masked = _mask_value(value)
+        return (f"{quote}{key}{quote}{sep}{value_quote}"
+                f"{masked}{value_quote}")
+
+    def bare(match: re.Match) -> str:
+        key, sep, value = match.groups()
+        if not _is_sensitive_key(key) or key.strip().lower() == "authorization":
+            return match.group(0)
+        masked = _mask_value(value)
+        if masked == value:
+            return match.group(0)
+        return f"{key}{sep}{masked}"
+
+    def auth(match: re.Match) -> str:
+        prefix, scheme, value = match.groups()
+        masked = _mask_value(value)
+        if masked == value:
+            return match.group(0)
+        head = f"{scheme} " if scheme else ""
+        return f"{prefix}{head}{masked}"
+
+    text = _BEARER.sub(lambda m: f"{m.group(1)} {REDACTED}", text)
+    text = _AUTH.sub(auth, text)
+    text = _KV_QUOTED.sub(quoted, text)
+    text = _KV_BARE.sub(bare, text)
+    return text
+
+
+def _redact_record(value: object) -> object:
+    """递归脱敏：敏感字段整值掩码，其余字符串跑自由文本规则。"""
+    if isinstance(value, dict):
+        out: dict = {}
+        for item_key, item_value in value.items():
+            if _is_sensitive_key(item_key):
+                out[item_key] = _mask_value(item_value)
+            else:
+                out[item_key] = _redact_record(item_value)
+        return out
+    if isinstance(value, list):
+        return [_redact_record(item) for item in value]
+    if isinstance(value, tuple):
+        return tuple(_redact_record(item) for item in value)
+    if isinstance(value, str):
+        return _redact_text(value)
+    return value
 
 
 def _to_json_line(record: dict) -> str:
@@ -173,7 +290,12 @@ class RunLog:
                 f"会话文件正被另一个进程写入：{self.path}（{exc}）") from exc
 
     def append(self, record: dict):
-        """原样追加一条事件（恢复时补的合成事件也走这里）。"""
+        """追加一条事件（恢复时补的合成事件也走这里）。
+
+        先复制并脱敏再入内存和落盘：调用方手里的原对象（比如刚发给模型的
+        tool 结果）不受影响；日志文件与内存事件链都只保留掩码后的值。
+        """
+        record = _redact_record(record)
         record.setdefault("ts", time.strftime("%Y-%m-%dT%H:%M:%S"))
         record.setdefault("v", self.version)
         self.records.append(record)
@@ -190,10 +312,14 @@ class RunLog:
         return records
 
     def event(self, kind: str, *, truncate: bool = True, **fields):
-        """truncate=False 供 session 的结构事件用：内容必须原样落盘，才能续跑。"""
+        """truncate=False 供 session 的结构事件用：内容必须原样落盘，才能续跑。
+
+        `answer` 不在截断集合里：`final_answer` 与 `assistant` 里的正文保持
+        同一份完整文本，避免 logview/统计看到被砍掉尾巴的回答。
+        """
         record = {"kind": kind}
         for key, value in fields.items():
-            if truncate and key in ("content", "result", "answer", "args", "raw"):
+            if truncate and key in ("content", "result", "args", "raw"):
                 value = _truncate_field(value)
             record[key] = value
         self.append(record)

@@ -164,8 +164,11 @@ class TestWiring(unittest.TestCase):
                 ).run([{"role": "user", "content": "你好"}])
             finally:
                 llm.complete = old
-            self.assertEqual([m["role"] for m in seen[0]], ["system", "user", "user"])
+            self.assertEqual([m["role"] for m in seen[0]],
+                             ["system", "user", "user", "user"])
             self.assertIn("基线记忆", seen[0][1]["content"])
+            self.assertEqual(seen[0][2]["content"], "你好")
+            self.assertIn("当前时间", seen[0][3]["content"])
             self.assertIn("memory_baseline", [e["kind"] for e in sess.events])
 
     def test_memory_written_mid_turn_appears_next_step(self):

@@ -1,6 +1,6 @@
 """集中配置：默认常量与 `.env` 加载。
 
-只放「运行参数」，不放行为：想改循环去 loop.py，想改提示词去 prompts.py。
+只放「运行参数」，不放行为：想改循环去 loop/，想改提示词去 prompts.py。
 测试里可以直接改本模块的属性（例如把 LLM_BACKOFF 调成 0）。
 """
 
@@ -27,8 +27,9 @@ def _read_env_int(name: str, default: int) -> int:
 TEMPERATURE = 0.0
 REQUEST_TIMEOUT = 120
 MAX_STEPS = 40            # 步数预算：0 表示不限制（见 loop.TurnRunner）
-# 墙钟预算（秒）：0 表示不限制。步数管「做几步」，它管「最多多久」（core/budget.py）
-MAX_SECONDS = _read_env_int("AGENT_MAX_SECONDS", 0)
+# 墙钟预算（秒）：默认 5 分钟；0 表示不限制。步数管「做几步」，它管「最多多久」
+# （core/budget.py）。默认非零，避免长安装/轮询把一步任务拖成无限等待。
+MAX_SECONDS = _read_env_int("AGENT_MAX_SECONDS", 300)
 MAX_DENIALS = 3
 # 单次响应的输出上限。reasoning 模型的 reasoning_content 也计入
 # completion_tokens：2000 时模型「想完就没钱写正文」，最终回答会是空串。
@@ -39,9 +40,14 @@ REPEAT_WARN = 3           # 同工具同参数连续成功 N 次 → 提醒换�
 REPEAT_STOP = 5           # 连续成功仍重复 N 次 → 判定原地打转，结束本轮
 RETRY_WARN = 5            # 同参数重复、但上次失败 → 这是重试，阈值放宽
 RETRY_STOP = 8            # 失败后仍重试 N 次 → 判定卡死
+SAME_ERROR_WARN = 3       # 同类错误（不同参数/工具）累计 N 次 → 提醒换思路
+SAME_ERROR_STOP = 5       # 同类错误累计 N 次 → 判定根因阻塞，停止本轮
 INVALID_WARN = 3          # 连续 N 次工具参数不是合法 JSON → 提醒
 INVALID_STOP = 5          # 连续 N 次仍是坏参数 → 结束本轮
 MAX_PARALLEL_CALLS = 4    # 一步内最多同时跑几个只读工具
+# 流式响应是否请求服务端在最后一个分片附带 usage（便于上下文预算校准）。
+# 个别 OpenAI 兼容网关不接受 stream_options，llm.py 会在 400 时自动回退。
+STREAM_INCLUDE_USAGE = True
 # 待办清单是否允许多项同时 in_progress。默认只允许一项（进度没有歧义）；
 # 后台任务/子任务并行时可以用 AGENT_TODO_PARALLEL=1 放开
 TODO_ALLOW_PARALLEL = os.environ.get("AGENT_TODO_PARALLEL", "").lower() in ("1", "true", "yes")

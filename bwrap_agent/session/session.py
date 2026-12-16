@@ -253,14 +253,17 @@ class Session:
         )
 
     def approval_decided(self, req, decision: str, *, step: int | None = None,
-                         error: str | None = None):
+                         error: str | None = None,
+                         elapsed_s: float | None = None):
         """granted / denied / error；无论批准与否都要落一条。"""
-        self._emit(
-            "approval/decided",
-            step=step, tool=req.tool, subject=req.subject,
+        fields = dict(
+            tool=req.tool, subject=req.subject,
             from_mode=req.from_mode, to_mode=req.to_mode,
             decision=decision, error=error,
         )
+        if elapsed_s is not None:
+            fields["elapsed_s"] = elapsed_s
+        self._emit("approval/decided", step=step, **fields)
 
     def compaction(self, *, at_step: int, dropped: int, summary: str,
                    before_tokens: int, after_tokens: int, source: str,
@@ -644,6 +647,121 @@ def render(events: list[dict], turn_id: str | None = None) -> list[dict]:
         summary_msg = {"role": "user", "content": event.get("summary") or ""}
         messages = messages[:start] + [summary_msg] + messages[end + 1:]
     return messages
+
+
+# ---------------------------------------------------------------------------
+# 检索与导出（纯函数，logview 复用）
+# ---------------------------------------------------------------------------
+
+# 这些字段是元数据，不是正文；检索时跳过，避免搜 "assistant" 命中一堆事件
+_SEARCH_SKIP_KEYS = frozenset({
+    "ts", "kind", "turn", "turn_id", "v", "step", "tool_call_id",
+    "resumed_from", "session_id", "schema", "pid",
+})
+
+
+def _iter_searchable_strings(value: object):
+    """递归产出事件里的可搜索字符串（跳过元数据键）。"""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            if key in _SEARCH_SKIP_KEYS:
+                continue
+            yield from _iter_searchable_strings(item)
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            yield from _iter_searchable_strings(item)
+
+
+def _make_snippet(text: str, position: int, match_length: int,
+                  snippet_chars: int) -> str:
+    half = max(1, snippet_chars // 2)
+    start = max(0, position - half)
+    end = min(len(text), position + match_length + half)
+    snippet = " ".join(text[start:end].split())
+    if start > 0:
+        snippet = "…" + snippet
+    if end < len(text):
+        snippet = snippet + "…"
+    return snippet
+
+
+def find_text(events: list[dict], query: str, *, case_sensitive: bool = False,
+              snippet_chars: int = 120) -> list[dict]:
+    """在事件链里搜索关键词，返回匹配事件与命中片段。
+
+    每个事件最多返回一条命中（按事件内字段出现顺序取第一处）；结果供
+    `logview --grep` 跨会话检索使用，也方便测试/脚本直接调用。
+    """
+    if not query:
+        return []
+    needle = query if case_sensitive else query.lower()
+    hits: list[dict] = []
+    for index, event in enumerate(events):
+        for text in _iter_searchable_strings(event):
+            haystack = text if case_sensitive else text.lower()
+            position = haystack.find(needle)
+            if position < 0:
+                continue
+            hits.append({
+                "index": index,
+                "turn": event.get("turn"),
+                "step": event.get("step"),
+                "kind": event.get("kind"),
+                "ts": event.get("ts", ""),
+                "snippet": _make_snippet(
+                    text, position, len(query), snippet_chars),
+            })
+            break
+    return hits
+
+
+def _markdown_fence(content: str) -> str:
+    return "````" if "```" in content else "```"
+
+
+def export_markdown(events: list[dict], *, title: str = "") -> str:
+    """把会话事件导出成可读 Markdown（按 turn 分组，保留工具调用与结果）。"""
+    lines: list[str] = []
+    if title:
+        lines += [f"# {title}", ""]
+    for turn in group_turns(events):
+        task = turn.get("task") or "（无任务）"
+        lines += [f"## Turn {turn.get('turn')} · {task}", ""]
+        for event in turn["events"]:
+            kind = event.get("kind")
+            if kind == "user":
+                content = str(event.get("content") or "").strip()
+                if content:
+                    lines += ["### 用户", "", content, ""]
+            elif kind == "assistant":
+                message = event.get("message") or {}
+                content = str(message.get("content") or "").strip()
+                if content:
+                    lines += ["### 助手", "", content, ""]
+                calls = message.get("tool_calls") or []
+                if calls:
+                    for call in calls:
+                        function = call.get("function") or {}
+                        name = function.get("name") or "?"
+                        arguments = function.get("arguments") or ""
+                        lines.append(f"- 调用工具 `{name}`：`{arguments}`")
+                    lines.append("")
+            elif kind == "tool/result":
+                name = event.get("name") or "?"
+                content = str(event.get("content") or "")
+                fence = _markdown_fence(content)
+                lines += [
+                    f"### 工具结果 `{name}`", "",
+                    f"{fence}text", content, fence, "",
+                ]
+            elif kind == "turn/end":
+                reason = event.get("reason") or ""
+                steps = event.get("steps")
+                tail = f"，steps={steps}" if steps is not None else ""
+                lines += [f"_turn {turn.get('turn')} 结束：{reason}{tail}_", ""]
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def is_turn_closed(messages: list[dict]) -> bool:

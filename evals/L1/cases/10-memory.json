@@ -1,0 +1,21 @@
+{
+  "id": "10-memory",
+  "title": "把结论写入长期记忆",
+  "tags": ["memory"],
+  "fixture": "10-memory",
+  "mode": "workspace-write",
+  "max_steps": 6,
+  "timeout_s": 240,
+  "prompt": "读 work/memo.md，提炼一条长期有效的结论并用 memory_add 记入长期记忆；同时把同一结论写进 work/conclusion.txt。结论必须包含「回源超时」和「统一配置」。",
+  "verify": [
+    {"type": "file_exists", "path": "work/conclusion.txt"},
+    {"type": "file_contains", "path": "work/conclusion.txt", "texts": ["回源超时", "统一配置"]},
+    {"type": "file_contains", "path": "memory/MEMORY.md", "texts": ["回源超时", "统一配置"]},
+    {"type": "tool_calls_min", "name": "memory_add", "n": 1},
+    {"type": "unchanged", "path": "work/memo.md"},
+    {"type": "turn_end", "reason": ["completed", "max-steps"]},
+    {"type": "max_steps", "n": 6},
+    {"type": "max_tool_calls", "n": 5},
+    {"type": "no_error_results", "n": 0}
+  ]
+}

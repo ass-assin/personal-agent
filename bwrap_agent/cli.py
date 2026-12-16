@@ -1,6 +1,6 @@
 """命令行入口：解析参数、选择运行方式（一次性 / 交互 / 恢复）、把异常变成退出码。
 
-这里只做「接线」，不含循环逻辑：想改行为去 loop.py / chat.py。
+这里只做「接线」，不含循环逻辑：想改行为去 loop/ / chat.py。
 """
 
 from __future__ import annotations
@@ -10,8 +10,9 @@ import os
 import sys
 from pathlib import Path
 
-from . import chat, config, loop, mcp, prompts
+from . import chat, config, loop, mcp, prompts, skill_cli
 from .core.write_intent import check_write_outcome, fingerprints_by_call
+from .core.user_prompt import ensure_line_buffered
 from .core.policy import Policy, build_policy
 from .session import runlog, session
 from .ui import console
@@ -36,7 +37,7 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     ap.add_argument("--max-steps", type=int, default=config.MAX_STEPS,
                     help="步数预算（默认 %(default)s；0 表示不限制，只靠上下文与无进展检测兜底）")
     ap.add_argument("--max-seconds", type=float, default=config.MAX_SECONDS, metavar="秒",
-                    help="墙钟预算（默认 %(default)s=不限制；到点收口，交互模式下每轮各自计时）")
+                    help="墙钟预算（秒；默认 %(default)s，0 表示不限制；到点收口，交互模式下每轮各自计时）")
     ap.add_argument("--log", default=None,
                     help="会话日志文件（默认 logs/sessions/<日期>/<id>.jsonl）")
     ap.add_argument("--no-log", action="store_true", help="不写日志文件")
@@ -55,13 +56,9 @@ def _line_buffer_stdio() -> None:
     """stdout 不是 tty（GUI/管道/tee）时 Python 默认块缓冲 8KB。
 
     症状：升权提示、整段工具输出都「卡住」不显示，看起来像 y 没生效。
-    强制行缓冲后，每条 print 立刻可见。
+    复用 user_prompt 的公共实现，强制行缓冲后每条 print 立刻可见。
     """
-    for stream in (sys.stdout, sys.stderr):
-        try:
-            stream.reconfigure(line_buffering=True)
-        except (AttributeError, ValueError):
-            pass
+    ensure_line_buffered()
 
 
 # ---------------------------------------------------------------------------
@@ -72,6 +69,9 @@ def _line_buffer_stdio() -> None:
 def main(argv: list[str] | None = None) -> int:
     _line_buffer_stdio()
     config.load_env()
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+    if raw_argv and raw_argv[0] == "skills":
+        return skill_cli.main(raw_argv[1:])
     options = _parse_args(argv)
     if options.resume:
         return _resume(options)

@@ -1,0 +1,41 @@
+{
+  "id": "13-chat-multiturn",
+  "tags": [
+    "chat",
+    "multiturn",
+    "memory"
+  ],
+  "fixture": "01-summarize",
+  "mode": "workspace-write",
+  "max_steps": 8,
+  "timeout_s": 300,
+  "interactive": [
+    "请记住口令码 ZX-9173，不要写文件。",
+    "把刚才的口令码写到 work/code.txt，只写口令码。",
+    "/exit"
+  ],
+  "verify": [
+    {
+      "type": "file_exists",
+      "path": "work/code.txt"
+    },
+    {
+      "type": "file_contains",
+      "path": "work/code.txt",
+      "texts": [
+        "ZX-9173"
+      ]
+    },
+    {
+      "type": "turn_end",
+      "reason": [
+        "completed",
+        "max-steps"
+      ]
+    },
+    {
+      "type": "max_steps",
+      "n": 8
+    }
+  ]
+}

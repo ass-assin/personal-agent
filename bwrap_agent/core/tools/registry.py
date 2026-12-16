@@ -1,0 +1,161 @@
+"""工具声明、签名校验与动态注册表。"""
+
+from __future__ import annotations
+
+import inspect
+from dataclasses import dataclass
+from typing import Callable
+
+from .file_tools import edit_file, glob, grep, read_file, write_file
+from .job_tools import job_kill, job_poll, job_start
+from .runtime import TOOL_DEPENDENCIES
+from .session_tools import ask_user, memory_add, skill_load, todo_write
+from .shell_tools import run_shell
+from .specs import _SPECS_BY_NAME
+from .web_tools import web_fetch, web_search
+
+@dataclass(frozen=True)
+class Tool:
+    """一个工具的全部声明。
+
+    并发默认**关着**：`concurrency_safe()` 返回 False，模型一次发多个调用时
+    它就是一段屏障（前一段先落地、它单独跑、然后才继续）。忘记声明只会让
+    工具变慢，不会让它和别的调用抢同一个文件——fail-closed 是默认值。
+    """
+
+    name: str
+    permission: str
+    impl: Callable[..., str]
+    spec: dict
+    # 实现需要的运行时依赖名；按声明顺序以关键字参数注入：
+    #     impl(policy, **{dep: value for dep in dependencies}, **args)
+    # 可选值见 TOOL_DEPENDENCIES；不声明就只接收 policy + 模型参数。
+    dependencies: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.dependencies, tuple):
+            raise TypeError(
+                f"工具 {self.name} 的 dependencies 必须是 tuple，"
+                f"收到 {type(self.dependencies).__name__}")
+        if any(not isinstance(dep, str) for dep in self.dependencies):
+            raise TypeError(
+                f"工具 {self.name} 的 dependencies 只能包含字符串")
+        duplicates = []
+        for dependency in self.dependencies:
+            if self.dependencies.count(dependency) > 1 and dependency not in duplicates:
+                duplicates.append(dependency)
+        if duplicates:
+            raise ValueError(
+                f"工具 {self.name} 声明了重复依赖：{', '.join(duplicates)}")
+        unknown = [dep for dep in self.dependencies
+                   if dep not in TOOL_DEPENDENCIES]
+        if unknown:
+            raise ValueError(
+                f"工具 {self.name} 声明了未知依赖：{', '.join(unknown)}；"
+                f"可用依赖：{', '.join(TOOL_DEPENDENCIES)}")
+        self._validate_signature()
+
+    def _validate_signature(self) -> None:
+        """在注册时尽早发现实现签名与声明不一致。
+
+        只检查 policy、声明的依赖和 schema 的必填参数：可选参数可能由实现
+        自己忽略，调用时再由 `_signature_error_text()` 兜底。
+        """
+        try:
+            signature = inspect.signature(self.impl)
+        except (TypeError, ValueError):
+            return
+        parameters = self.spec.get("function", {}).get("parameters", {})
+        if not isinstance(parameters, dict):
+            parameters = {}
+        required = parameters.get("required", ())
+        if not isinstance(required, (list, tuple)):
+            required = ()
+        probe = {dependency: None for dependency in self.dependencies}
+        probe.update({name: None for name in required
+                      if isinstance(name, str)})
+        try:
+            signature.bind(None, **probe)
+        except TypeError as exc:
+            raise ValueError(
+                f"工具 {self.name} 的实现签名与声明不匹配：{exc}") from exc
+
+    def concurrency_safe(self, args: dict) -> bool:
+        """这个工具 + 这组参数能否与相邻调用同时跑。默认：不能。"""
+        return False
+
+
+class ReadOnlyTool(Tool):
+    """只读、无副作用（对应 DSH 的 `isConcurrencySafe: () => true`）。
+
+    「声明可以」只是允许，真正并发还要过 `may_run_concurrently()` 的策略与升权检查：
+    只读也可能被 fence 拒，而被拒的调用要去问真人，问人必须独占终端。
+    """
+
+    def concurrency_safe(self, args: dict) -> bool:
+        return True
+
+
+def _register_tool(cls: type[Tool], name: str, permission: str,
+          impl: Callable[..., str], *,
+          dependencies: tuple[str, ...] = ()) -> Tool:
+    """按名字取 schema 合同，声明里只写「类别 + 权限 + 实现 + 依赖」。"""
+    return cls(name, permission, impl, _SPECS_BY_NAME[name],
+               dependencies=dependencies)
+
+
+TOOL_REGISTRY: dict[str, Tool] = {tool.name: tool for tool in (
+    _register_tool(ReadOnlyTool, "read_file", "read", read_file),
+    _register_tool(ReadOnlyTool, "glob", "read", glob),
+    _register_tool(ReadOnlyTool, "grep", "read", grep),
+    _register_tool(Tool, "write_file", "write", write_file),
+    _register_tool(Tool, "edit_file", "write", edit_file),
+    _register_tool(Tool, "run_shell", "exec", run_shell),
+    _register_tool(ReadOnlyTool, "web_search", "net", web_search),
+    _register_tool(ReadOnlyTool, "web_fetch", "net", web_fetch),
+    _register_tool(Tool, "memory_add", "write", memory_add),
+    _register_tool(ReadOnlyTool, "skill", "read", skill_load,
+                   dependencies=("skills",)),
+    # 待办是会话状态，不是文件写入：放在 read 档，read-only 模式也能用
+    _register_tool(Tool, "todo_write", "read", todo_write,
+                   dependencies=("state",)),
+    # 提问要独占终端（非并发）：注册成普通 Tool，权限放 read 让 read-only 也能问
+    _register_tool(Tool, "ask_user", "read", ask_user,
+                   dependencies=("ask_handler",)),
+    _register_tool(Tool, "job_start", "exec", job_start,
+                   dependencies=("jobs",)),
+    _register_tool(Tool, "job_poll", "exec", job_poll,
+                   dependencies=("jobs",)),
+    _register_tool(Tool, "job_kill", "exec", job_kill,
+                   dependencies=("jobs",)),
+)}
+
+# 派生视图：给模型看的 schema 清单、权限位表（两者都由 TOOL_REGISTRY 决定）
+TOOL_SPECS: list[dict] = [tool.spec for tool in TOOL_REGISTRY.values()]
+TOOL_PERMISSIONS: dict[str, str] = {name: tool.permission for name, tool in TOOL_REGISTRY.items()}
+
+
+def register_tool(tool: Tool) -> None:
+    """动态注册一个工具（MCP 用）。新工具追加在末尾：顺序稳定，前缀才好复用。"""
+    TOOL_REGISTRY[tool.name] = tool
+    TOOL_PERMISSIONS[tool.name] = tool.permission
+    if all(s["function"]["name"] != tool.name for s in TOOL_SPECS):
+        TOOL_SPECS.append(tool.spec)
+
+
+def unregister_tool(name: str) -> None:
+    """摘掉一个动态工具；不存在的名字当作成功（close 可能被调用两次）。"""
+    TOOL_REGISTRY.pop(name, None)
+    TOOL_PERMISSIONS.pop(name, None)
+    TOOL_SPECS[:] = [s for s in TOOL_SPECS if s["function"]["name"] != name]
+
+
+def specs_for_granted(granted: frozenset[str]) -> list[dict]:
+    """只把已授予权限的工具暴露给模型（未授予的连 schema 都不给）。"""
+    return [s for s in TOOL_SPECS if TOOL_PERMISSIONS[s["function"]["name"]] in granted]
+
+
+__all__ = [
+    "Tool", "ReadOnlyTool", "TOOL_REGISTRY", "TOOL_SPECS", "TOOL_PERMISSIONS",
+    "register_tool", "unregister_tool", "specs_for_granted",
+]

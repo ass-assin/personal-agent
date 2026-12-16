@@ -2,7 +2,7 @@
 
 对应 DSH 的两层：`dsh-tool-web`（模型面 schema/格式化）→ `ctx.web` 能力缝 →
 `dsh-web-search-deepseek` / `dsh-web-fetch-http`（provider）。这里压成一层：
-本模块只管「拿到什么、怎么判合法」，`core/tools.py` 负责 schema 与格式化。
+本模块只管「拿到什么、怎么判合法」，`core/tools/` 负责 schema 与格式化。
 
 从 DSH 的 fetch_page provider 借来的卫生规则（`dsh-web-fetch_page-http/src/policy.ts`）：
 

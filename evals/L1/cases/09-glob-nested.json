@@ -1,0 +1,23 @@
+{
+  "id": "09-glob-nested",
+  "title": "用 glob 定位深层配置文件",
+  "tags": ["tool-choice", "glob"],
+  "fixture": "09-glob-nested",
+  "mode": "workspace-write",
+  "max_steps": 6,
+  "timeout_s": 240,
+  "prompt": "在 work/ 下用 glob 工具查找所有名为 deploy.conf 的文件，找出其中包含 DEPLOY_TOKEN 的那一个。把该文件相对 work/ 的路径和值写进 work/found.txt，必须包含路径和 NX-8842。必须使用 glob 工具查找；不要用 run_shell 逐个文件读。",
+  "verify": [
+    {"type": "file_exists", "path": "work/found.txt"},
+    {"type": "file_contains", "path": "work/found.txt", "texts": ["areas/beta/deep/deploy.conf", "NX-8842"]},
+    {"type": "tool_calls_min", "name": "glob", "n": 1},
+    {"type": "max_tool_calls_by_name", "name": "run_shell", "n": 1},
+    {"type": "unchanged", "path": "work/areas/alpha/deploy.conf"},
+    {"type": "unchanged", "path": "work/areas/beta/deep/deploy.conf"},
+    {"type": "unchanged", "path": "work/areas/gamma/deploy.conf"},
+    {"type": "turn_end", "reason": ["completed", "max-steps"]},
+    {"type": "max_steps", "n": 6},
+    {"type": "max_tool_calls", "n": 6},
+    {"type": "no_error_results", "n": 0}
+  ]
+}

@@ -215,6 +215,20 @@ class TestRuntime(unittest.TestCase):
         reply = tools.run_tool("mcp__fake__fail", {}, ws_policy())
         self.assertTrue(reply.startswith("错误："), reply)
 
+    def test_auth_error_gets_actionable_guidance(self):
+        self.runtime.load("fake", ["echo"])
+        fake_client = self.runtime._clients["fake"]
+        with mock.patch.object(
+                fake_client, "call_tool",
+                return_value=('{"error":"未知错误: Failed to pass the token check."}', False)):
+            reply = self.runtime.call("mcp__fake__echo", {})
+        self.assertIn("Failed to pass the token check", reply)
+        self.assertIn("认证/凭据", reply)
+        self.assertIn("不要为此安装或重装命令行工具", reply)
+        direct = mcp_runtime._server_error_guidance(
+            "edw", "未知错误: Failed to pass the token check.")
+        self.assertIn("tools/refresh_edw_token.py", direct)
+
     def test_big_result_spilled_not_dropped(self):
         """大结果不再硬截断：全文落盘，回复里带头尾与指针。"""
         self.runtime.load("fake", ["big"])

@@ -3,6 +3,7 @@
 运行：python3 -m tests.test_budget
 """
 
+import json
 import os
 import sys
 import tempfile
@@ -114,9 +115,16 @@ class TestRunnerBudget(unittest.TestCase):
         policy = build_policy("workspace-write", workdir=work)
         return loop.TurnRunner(session.Session(), policy, verbose=False, **kwargs)
 
-    def test_unlimited_by_default(self):
+    def test_default_wall_clock_is_five_minutes(self):
         with tempfile.TemporaryDirectory() as tmp:
             runner = self._runner(Path(tmp))
+            self.assertTrue(runner.time_budget.limited)
+            self.assertEqual(runner.time_budget.max_seconds, config.MAX_SECONDS)
+            self.assertEqual(config.MAX_SECONDS, 300)
+
+    def test_zero_disables_wall_clock(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runner = self._runner(Path(tmp), max_seconds=0)
             self.assertFalse(runner.time_budget.limited)
 
     def test_expired_before_first_step_closes_turn(self):
@@ -163,10 +171,81 @@ class TestRunnerBudget(unittest.TestCase):
             runner = self._runner(Path(tmp), max_seconds=0.5)
             runner.time_budget.started = time.monotonic() - 10
             self.assertEqual(runner._request_timeout(), 1.0)
-            self.assertIsNone(self._runner(Path(tmp) / "b")._request_timeout())
+            self.assertIsNone(
+                self._runner(Path(tmp) / "b", max_seconds=0)._request_timeout())
+            self.assertEqual(self._runner(Path(tmp) / "c")._request_timeout(),
+                             float(config.REQUEST_TIMEOUT))
 
     def test_time_note_mentions_seconds(self):
         self.assertIn("30", prompts.time_budget_note(30))
+
+
+class TestSameErrorBreaker(unittest.TestCase):
+    def test_same_error_stops_even_when_args_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp) / "work"
+            work.mkdir()
+            policy = build_policy("workspace-write", workdir=work)
+            sess = session.Session()
+            rounds = {"n": 0}
+
+            def fake_complete(messages, tool_specs=None, **kwargs):
+                if tool_specs is None:
+                    return {"role": "assistant", "content": ""}
+                rounds["n"] += 1
+                call = {"id": f"c{rounds['n']}", "type": "function",
+                        "function": {"name": "glob",
+                                     "arguments": json.dumps(
+                                         {"pattern": f"*.py{rounds['n']}"})}}
+                return {"role": "assistant", "content": "", "tool_calls": [call]}
+
+            error = '{"error":"未知错误: Failed to pass the token check."}'
+            with mock.patch.object(loop.llm, "complete", side_effect=fake_complete), \
+                 mock.patch.object(loop.tools, "run_tool", return_value=error):
+                runner = loop.TurnRunner(sess, policy, verbose=False, max_steps=20)
+                runner.run([{"role": "user", "content": "测试"}])
+
+            kinds = [e["kind"] for e in sess.events]
+            self.assertEqual(rounds["n"], config.SAME_ERROR_STOP)
+            self.assertIn("same_error_warning", kinds)
+            self.assertIn("turn_same_error", kinds)
+            ends = [e for e in sess.events if e["kind"] == "turn/end"]
+            self.assertEqual(ends[-1]["reason"], "stuck")
+            self.assertEqual(ends[-1]["repeats"], config.SAME_ERROR_STOP)
+            # JSON error payload 也要记为失败，而不是 ok=true
+            results = [e for e in sess.events if e["kind"] == "tool/result"]
+            self.assertTrue(all(e.get("ok") is False for e in results))
+
+    def test_different_errors_do_not_accumulate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp) / "work"
+            work.mkdir()
+            policy = build_policy("workspace-write", workdir=work)
+            sess = session.Session()
+            rounds = {"n": 0}
+
+            def fake_complete(messages, tool_specs=None, **kwargs):
+                if tool_specs is None:
+                    return {"role": "assistant", "content": "完成"}
+                rounds["n"] += 1
+                call = {"id": f"c{rounds['n']}", "type": "function",
+                        "function": {"name": "glob",
+                                     "arguments": json.dumps(
+                                         {"pattern": f"*.x{rounds['n']}"})}}
+                return {"role": "assistant", "content": "", "tool_calls": [call]}
+
+            errors = [f'{{"error":"错误类型{index}"}}' for index in range(20)]
+
+            def run_tool(name, args, policy, **kwargs):
+                return errors.pop(0)
+
+            with mock.patch.object(loop.llm, "complete", side_effect=fake_complete), \
+                 mock.patch.object(loop.tools, "run_tool", side_effect=run_tool):
+                runner = loop.TurnRunner(sess, policy, verbose=False, max_steps=4)
+                runner.run([{"role": "user", "content": "测试"}])
+            kinds = [e["kind"] for e in sess.events]
+            self.assertNotIn("same_error_warning", kinds)
+            self.assertNotIn("turn_same_error", kinds)
 
 
 if __name__ == "__main__":

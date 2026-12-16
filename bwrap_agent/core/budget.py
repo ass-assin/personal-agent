@@ -48,6 +48,11 @@ class TimeBudget:
     def spent(self) -> float:
         return time.monotonic() - self.started
 
+    def extend(self, seconds: float) -> None:
+        """把已消耗的时间往回推：等待用户回答的时长不计入墙钟预算。"""
+        if self.limited and seconds > 0:
+            self.started += seconds
+
     def expired(self) -> bool:
         left = self.remaining()
         return left is not None and left <= 0

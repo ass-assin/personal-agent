@@ -1,0 +1,5 @@
+"""logview 渲染常量。"""
+
+WIDTH = 100
+CONTENT_PREVIEW = 160
+ARGS_PREVIEW = 60

@@ -103,7 +103,8 @@ class TestJobRegistry(Base):
 
 class TestJobTools(Base):
     def run_tool(self, name, **args):
-        return tools.run_tool(name, args, self.policy, jobs=self.jobs)
+        runtime = tools.ToolRuntime(jobs=self.jobs)
+        return tools.run_tool(name, args, self.policy, runtime=runtime)
 
     def test_start_poll_kill_flow(self):
         start = self.run_tool("job_start", command="echo hello; sleep 0.3")

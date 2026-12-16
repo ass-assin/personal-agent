@@ -44,7 +44,7 @@ class Recorder:
         self.active = 0
         self.peak = 0
 
-    def __call__(self, name, args, policy, approve=None):
+    def __call__(self, name, args, policy, approve=None, **kwargs):
         with self.lock:
             self.active += 1
             self.peak = max(self.peak, self.active)
@@ -474,6 +474,28 @@ class TestNoProgressDetection(Base):
         self.runner._dispatch_calls([bad], 1, [0])
         self.assertEqual(self.runner.invalid_args, 1)
         self.step("内容", path="a.txt")
+        self.assertEqual(self.runner.invalid_args, 0)
+
+    def test_schema_argument_errors_count_as_invalid_args(self):
+        reply = ('错误：参数不合法（工具 read_file）：\n'
+                 '  - "path" 是必填参数')
+        for _ in range(3):
+            self.assertIsNone(self.step(reply, path="a.txt"))
+        self.assertEqual(self.kinds().count("invalid_args_warning"), 1)
+        self.assertEqual(self.runner.invalid_args, 3)
+
+        exc = None
+        for _ in range(2):
+            exc = self.step(reply, path="a.txt")
+        self.assertIsInstance(exc, loop.TurnBrokenArgs)
+        self.assertEqual(self.runner.invalid_args, 5)
+
+    def test_valid_schema_call_resets_schema_invalid_streak(self):
+        reply = ('错误：参数不合法（工具 read_file）：\n'
+                 '  - "path" 是必填参数')
+        self.step(reply, path="a.txt")
+        self.assertEqual(self.runner.invalid_args, 1)
+        self.step("文件内容", path="a.txt")
         self.assertEqual(self.runner.invalid_args, 0)
 
     def test_no_arg_tool_still_counts_as_repeat(self):

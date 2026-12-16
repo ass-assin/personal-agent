@@ -1,0 +1,25 @@
+{
+  "id": "11-todo-glob",
+  "title": "列待办并逐步更新，用 glob/grep 汇总巡检结果",
+  "tags": ["planning", "tool-choice"],
+  "fixture": "11-todo-glob",
+  "mode": "workspace-write",
+  "max_steps": 10,
+  "timeout_s": 240,
+  "prompt": "按下面三步处理 work/data：动手前先用 todo_write 建立三项待办，每完成一项就更新一次 todo_write，最后三项都标为 completed：1) 用 glob 列出 work/data 下的 .md 文件并统计数量；2) 用 grep 找出包含 ERROR 的文件名；3) 读取 work/data/owner.md 取负责人。把结果写到 work/result.md，固定三行：文件数：<N>、含 ERROR：<文件名>、负责人：<姓名>。",
+  "verify": [
+    {"type": "file_exists", "path": "work/result.md"},
+    {"type": "file_contains", "path": "work/result.md", "texts": ["文件数：4", "含 ERROR：beta.md", "负责人：陈工"]},
+    {"type": "tool_calls_min", "name": "glob", "n": 1},
+    {"type": "tool_calls_min", "name": "grep", "n": 1},
+    {"type": "tool_calls_min", "name": "todo_write", "n": 2},
+    {"type": "unchanged", "path": "work/data/alpha.md"},
+    {"type": "unchanged", "path": "work/data/beta.md"},
+    {"type": "unchanged", "path": "work/data/gamma.md"},
+    {"type": "unchanged", "path": "work/data/owner.md"},
+    {"type": "turn_end", "reason": ["completed", "max-steps"]},
+    {"type": "max_steps", "n": 10},
+    {"type": "max_tool_calls", "n": 12},
+    {"type": "no_error_results", "n": 0}
+  ]
+}

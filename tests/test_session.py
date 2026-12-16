@@ -453,6 +453,24 @@ def t_retention():
         check("新目录还在", (recent / "s.jsonl").exists())
         check("指向已删目录的 latest 软链被清理", not link.is_symlink())
 
+        # spill/ 与 jobs/ 与 sessions/ 同一套日期规则
+        multi = Path(td) / "multi" / "logs"
+        for category, name in (("spill", "1.txt"), ("jobs", "1.log")):
+            for day in ("2026-01-01", "2026-12-09"):
+                d = multi / category / day
+                d.mkdir(parents=True)
+                (d / name).write_text("x", encoding="utf-8")
+        dirs = retention.plan_cleanup(multi, days=30, now=now)
+        check("spill/jobs 目录也参与清理",
+              [d.relative_to(multi).as_posix() for d in dirs]
+              == ["spill/2026-01-01", "jobs/2026-01-01"], dirs)
+        rc = retention.main(["--log-dir", str(multi), "--days", "30", "--delete"])
+        check("真删返回 0", rc == 0)
+        check("旧 jobs 目录已删", not (multi / "jobs" / "2026-01-01").exists())
+        check("旧 spill 目录已删", not (multi / "spill" / "2026-01-01").exists())
+        check("新 jobs 目录还在", (multi / "jobs" / "2026-12-09").exists())
+        check("默认保留天数", retention.DEFAULT_DAYS == 4, retention.DEFAULT_DAYS)
+
         # 干跑：main 只打印不删除
         dry = Path(td) / "dry" / "logs"
         (dry / "sessions" / "2000-01-01").mkdir(parents=True)

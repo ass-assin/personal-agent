@@ -182,9 +182,11 @@ class TestWiring(unittest.TestCase):
             finally:
                 llm.complete = old
             self.assertEqual(answer, "好")
-            self.assertEqual([m["role"] for m in seen[0]], ["system", "user", "user"])
+            self.assertEqual([m["role"] for m in seen[0]],
+                             ["system", "user", "user", "user"])
             self.assertIn("项目约定", seen[0][1]["content"])
             self.assertEqual(seen[0][2]["content"], "你好")
+            self.assertIn("当前时间", seen[0][3]["content"])
             kinds = [e["kind"] for e in sess.events]
             self.assertIn("instructions_baseline", kinds)
 
@@ -206,7 +208,11 @@ class TestWiring(unittest.TestCase):
                 runner.run([{"role": "user", "content": "你好"}])
             finally:
                 llm.complete = old
-            self.assertEqual([m["role"] for m in seen[0]], ["system", "user"])
+            # system + 本轮任务 + 轮内末尾的时间消息；没有 AGENTS 基线
+            self.assertEqual([m["role"] for m in seen[0]],
+                             ["system", "user", "user"])
+            self.assertEqual(seen[0][1]["content"], "你好")
+            self.assertIn("当前时间", seen[0][2]["content"])
             kinds = [e["kind"] for e in sess.events]
             self.assertNotIn("instructions_baseline", kinds)
 

@@ -13,19 +13,44 @@
 bwrap-agent/
 ├── bwrap_agent/                 # 源码包
 │   ├── cli.py                   # 命令行接线：一次性 / 交互 / --resume，只解析参数与收退出码
-│   ├── loop.py                  # 一个 turn 的 step 循环：调 LLM → 解析 tool_calls → 执行 → 回填
+│   ├── loop/                    # 一个 turn 的 step 循环
+│   │   ├── __init__.py          # 兼容导出：TurnRunner / run_turn / 异常与辅助函数
+│   │   ├── runner.py            # TurnRunner 生命周期与入口
+│   │   ├── execution.py         # 执行、批量工具派发与结算
+│   │   ├── context.py           # 指令 / 记忆 / 技能 / 待办 / 压缩
+│   │   ├── helpers.py           # 异常、类型别名与纯函数
+│   │   └── entry.py             # run_turn 入口
 │   ├── llm.py                   # 一次模型调用：重试、心跳、上下文溢出识别
 │   ├── chat.py                  # 交互模式：REPL、命令、Ctrl+C 只打断当前轮
 │   ├── config.py                # 常量与 env（模型地址、上限、日志目录）
 │   ├── prompts.py               # system prompt 与给模型看的提示语
-│   ├── skills.py                # skill 发现 / frontmatter / 目录与正文渲染
+│   ├── skills/                  # skill 发现 / 目录与正文渲染
+│   │   ├── __init__.py          # SkillProvider / LocalSkillProvider / SkillRegistry
+│   │   ├── catalog.py           # skill 目录摘要与结构化 catalog
+│   │   ├── roots.py             # skill 根目录与发现
+│   │   ├── models.py            # Skill / SkillSnapshot 数据模型
+│   │   ├── watcher.py           # skill 目录变更检测
+│   │   ├── constants.py         # skill 规则与渲染常量
+│   │   └── document/            # Markdown 文档解析子目录
+│   │       ├── frontmatter.py   # frontmatter 与 skill 文档解析
+│   │       └── loader.py        # skill 正文加载
 │   ├── core/                    # 权限与执行面
 │   │   ├── policy.py            # 唯一真相源：模式 / 可写根 / 可见根 / 隐藏前缀
 │   │   │                        #   ├── check(path, action)  → 进程内 fence
 │   │   │                        #   └── bwrap_args()         → bash 子进程（内核强制）
-│   │   ├── tools.py             # 15 个工具：read_file / glob / grep / write_file / edit_file /
-│   │   │                        #   run_shell / web_search / web_fetch / memory_add / todo_write /
-│   │   │                        #   job_start / job_poll / job_kill / mcp_load_tools / skill
+│   │   ├── tools/               # 工具实现按功能拆分，由 __init__.py 统一导出
+│   │   │   ├── specs.py         # 给模型的工具 schema
+│   │   │   ├── file_tools.py    # read_file / glob / grep / write_file / edit_file
+│   │   │   ├── job_tools.py     # job_start / job_poll / job_kill
+│   │   │   ├── session_tools.py # todo_write / memory_add / ask_user / skill
+│   │   │   ├── shell_tools.py   # run_shell
+│   │   │   ├── web_tools.py     # web_search / web_fetch
+│   │   │   ├── paths.py         # 路径 fence / glob 编译 / 文件遍历
+│   │   │   ├── registry.py      # Tool / ReadOnlyTool / 工具注册表
+│   │   │   ├── runtime.py       # ToolRuntime 与依赖解析
+│   │   │   ├── validation.py    # schema 与签名校验
+│   │   │   ├── authorization.py # 权限 / 升权 / 并发判定
+│   │   │   └── pipeline.py      # 洋葱中间件与 run_tool 入口
 │   │   ├── spill.py             # 大输出落盘：头尾内联 + 指针 + 读回提示，全文进 logs/spill/
 │   │   ├── budget.py            # 墙钟预算：剩余时间、到期判定、提醒阈值
 │   │   ├── write_intent.py      # 写操作指纹：调用前后 sha256，恢复时核对现场
@@ -38,14 +63,19 @@ bwrap-agent/
 │   │   ├── session.py           # 事件日志：JSONL → messages 渲染、--resume 断点续跑
 │   │   └── compaction.py        # 上下文预算与折叠（纯函数）
 │   ├── commands/                # 面向人的查看/统计/清理/归档命令
-│   │   ├── logview.py           # 彩色查看器：把 JSONL 渲染成一行一条、带颜色的日志
+│   │   ├── logview/             # 彩色查看器：把 JSONL 渲染成一行一条、带颜色的日志
+│   │   │   ├── __init__.py      # 兼容导出：main / render_event / highlight_json 等
+│   │   │   ├── cli.py           # 命令行入口、会话选择、搜索与导出
+│   │   │   ├── render.py        # 事件详情渲染与事件行格式化
+│   │   │   ├── highlight.py     # JSON 高亮与配色模式检测
+│   │   │   ├── stream.py        # 事件流读取、过滤与跟随
+│   │   │   └── constants.py     # 渲染常量
 │   │   ├── stats.py             # 只读统计：会话列表 + 每轮步数/工具/耗时
 │   │   ├── usage.py             # 用量与成本：按天/会话汇总，单价走环境变量
 │   │   ├── retention.py         # 按天清理旧会话（默认干跑，--delete 才删）
 │   └── ui/                      # color.py ANSI 配色（tty / NO_COLOR / --color 三态）
 │                                # console.py 统一输出与心跳
 ├── tests/                       # 离线回归测试（python3 -m pytest 全量运行）
-├── examples/demo_escalation.py  # 升权演示
 ├── docs/ARCHITECTURE.md         # 架构演进
 ├── docs/PERMISSIONS.md          # 权限与升权：谁能做什么、被拒之后怎么办、怎么留痕
 ├── docs/ROADMAP.md              # 第二批 P1（能力补齐）/ P2 实时性 / P3 常驻服务
@@ -73,7 +103,7 @@ bwrap-agent/
 **下文所有命令都在 `bwrap-agent/` 目录下执行**（模块方式依赖 cwd 在项目根，
 或设置了 `PYTHONPATH=bwrap-agent`）；从别处跑请用绝对路径，例如
 `python3 /path/to/bwrap-agent/agent.py …`。
-`bwrap_agent/` 内的每个文件都只负责一件事：`cli.py` 只接线、`loop.py` 只跑一轮、
+`bwrap_agent/` 内的每个文件都只负责一件事：`cli.py` 只接线、`loop/` 只跑一轮、
 `llm.py` 只管一次请求、`chat.py` 只管交互；单文件里的函数都不超过 50 行。
 
 ## 为什么这样切
@@ -177,7 +207,8 @@ python3 agent.py "glob 看看 work 下所有文件（含子目录），再挑最
 
 DSH 那边是两层：`dsh-tool-web`（schema + 格式化）→ `ctx.web` 能力缝 →
 provider（`dsh-web-search-deepseek` / `dsh-web-fetch-http`）。这里压成一层：
-`core/web.py` 负责传输与合规判定，`core/tools.py` 负责 schema 与给模型的文案。
+`core/web.py` 负责传输与合规判定，`core/tools/specs.py` 和
+`core/tools/web_tools.py` 负责 schema 与给模型的文案。
 
 ```bash
 python3 agent.py "搜一下 Python 3.11 的发布日期，再用 web_fetch 打开 python.org 的下载页确认"
@@ -367,8 +398,18 @@ EOF
 - **直接调用**：用户在消息里写 `/技能名`，该技能正文立即作为 `<skill_content>`
   注入（即使设置了 `disable-model-invocation`），同时持久化到会话事件；
   `/skills` 列出当前技能。模型侧用 `skill` 工具加载，它挂 `read` 权限位，
-  只读模式也可用。项目目录受 `Policy` 可见性约束，用户级目录按宿主配置入口读取，
-  但仍禁止软链逃逸。
+  只读模式也可用；加载成功/失败分别写 `skill_load` / `skill_load_failed` 诊断事件，
+  未命中时错误里列出可用技能与相近候选（支持 "edw" → `edw-*` 这类族简称）。
+  项目目录受 `Policy` 可见性约束，用户级目录按宿主配置入口读取，但仍禁止软链逃逸。
+- **provider 与缓存**：本地目录通过 `LocalSkillProvider` 接入，目录/文件元数据用
+  stat 签名缓存，`revision` 随来源变化；正文加载仍每次重读，避免陈旧内容。
+  `incomplete` 表示某个 provider 或目录未能完整确认，错误会进入 warnings 而不是
+  静默丢弃。新增来源可以实现 `SkillProvider` 接口接入，不改变现有本地文件行为。
+- **诊断命令**：`python3 -m bwrap_agent skills list` 查看技能，
+  `skills list --json` / `skills catalog` 输出含 provider、revision、warnings 的
+  结构化 catalog；catalog 的 `skills` 是唯一的技能列表（含 `model_invocable` 标记，
+  模型目录可由其推导），不再重复保存 `entries`；`skills validate` 校验发现完整性（失败返回非零），
+  `skills sources` 查看来源与缓存状态，`skills show <name>` 查看单个技能元数据和正文。
 
 ## 长期记忆（MEMORY.md）
 
@@ -377,7 +418,7 @@ agent 自己往 `memory/MEMORY.md` 里写「值得跨会话记住的结论」，
 
 ```
 - 2026-12-12：EDW token 用 tools/refresh_edw_token.py 刷新，失败先看 Chrome 的 PORTALSSOCookie
-- 2026-12-12：改 tools.py 的 schema 只能加在末尾——中间插入会让前缀缓存整体失效
+- 2026-12-12：改 core/tools/specs.py 的 schema 只能加在末尾——中间插入会让前缀缓存整体失效
 ```
 
 写入 / 注入 / 优先级 / 压缩时的处理，逐种情况见 [`docs/memory/`](docs/memory/README.md)。
@@ -477,6 +518,8 @@ python3 agent.py --max-steps 8 "小任务"         # 明确压缩预算
 | 原地打转 | 同调用连续成功 3 次 | 注入 `repeat_note`，写 `repeat_warning` |
 | 重复卡死 | 同调用连续成功 5 次 | 先写一条 `repeat_warning`（留痕），再走收口请求，`turn/end.reason=stuck` |
 | 反复重试 | 同调用连续失败 5 次 | 注入 `retry_note`，写 `retry_warning`（阈值比「重复」宽，给网络抖动留余量） |
+| 同类错误 | 不同参数/工具累计同一错误签名 3 次 | 注入 `same_error_note`，写 `same_error_warning`（换参数绕不过根因） |
+| 同类错误卡死 | 同一错误签名累计 5 次 | 收口并标 `turn/end.reason=stuck`，写 `turn_same_error` |
 | 重试卡死 | 同调用连续失败 8 次 | 先留痕，再走收口请求，`turn/end.reason=stuck` |
 | 参数损坏 | 连续 3 次参数不是合法 JSON | 注入 `invalid_note`，写 `invalid_args_warning` |
 | 参数熔断 | 连续 5 次仍是坏参数 | 写 `turn/end.reason=args_invalid`，直接收口（不再烧步数） |
@@ -501,7 +544,7 @@ max-tokens / concluded」三种正常收口），所以这里的定位是：**�
 
 ```bash
 python3 agent.py --max-seconds 300 "查三个仓库并写总结"   # 最多 5 分钟
-python3 agent.py --max-seconds 0 "慢慢来"                  # 默认：不限制
+python3 agent.py --max-seconds 0 "慢慢来"                  # 关闭墙钟限制
 ```
 
 | 位置 | 行为 |
@@ -513,7 +556,8 @@ python3 agent.py --max-seconds 0 "慢慢来"                  # 默认：不限�
 
 到点后是**收口**而不是硬截断：先写 `turn_timeout` 事件，再发一次不带工具的
 请求；有回答就记 `turn/end.reason=completed(fallback)`，没回答才记 `timeout`。
-环境变量 `AGENT_MAX_SECONDS` 给默认值，`--max-seconds` 覆盖它。
+环境变量 `AGENT_MAX_SECONDS` 给默认值（默认 300 秒），`--max-seconds` 覆盖它；
+`--max-seconds 0` 表示不限制。
 
 ## 工具并发
 
@@ -536,7 +580,7 @@ python3 agent.py "分别读取 a.py、b.py、c.py 前 15 行，再总结三者�
 | 异常 | 单个调用抛异常只影响它自己（转成 `错误：工具执行异常…`），其余照常落地 |
 | 中止 | Ctrl+C 落在批里：先等 body 排空，再按调用序结算——算完的用**真实结果**，没跑起来的才补占位（`tool/result.aborted`） |
 
-并发声明住在工具对象上，不是一张独立白名单：`tools.py` 里 `Tool` 基类的
+并发声明住在工具对象上，不是一张独立白名单：`tools/registry.py` 里 `Tool` 基类的
 `concurrency_safe()` 返回 `False`，只有显式继承 `ReadOnlyTool` 的工具才可能并发——
 漏写声明的后果是「变慢」，不是「和别的调用抢同一个文件」。真正并发还要再过
 策略与升权两道关（被拒的调用要问人，问人必须独占终端）。对应 DSH 的
@@ -636,6 +680,26 @@ python3 agent.py "后台跑 seq 1 2000000，用 job_poll 看两次进度，再 j
 逐行时序（8 步真实记录、字节偏移表、四种收尾、排错表）见
 [`docs/tools/后台任务.md`](docs/tools/后台任务.md)。
 
+## 结构化提问（`ask_user`）
+
+模型遇到需要用户决定的分歧（多个合理选项、技能名/意图歧义、不可逆操作等）时，
+可以调用 `ask_user` 提一个问题 + 2~6 个选项（可多选）：
+
+```json
+{"question": "没有名为 edw 的技能，你指的是哪一个？",
+ "options": [{"label": "edw-space", "description": "iCenter 空间文档"},
+             {"label": "easy-develop-work"}],
+ "multi_select": false}
+```
+
+- 交互模式下问题走 `Chat` 的同一个 `InputReader`（不和审批弹窗抢 stdin），
+  支持按序号/标签选择、多选逗号分隔，或直接输入自由文本；结果以工具结果回到
+  模型上下文。等待回答的时长不计入墙钟预算。
+- 非交互环境（非 tty / EOF / 超时）返回 `unavailable`，模型据此收口并在最终
+  回答里列出候选，而不是猜测继续。
+- 审计事件：`ask_user/asked`、`ask_user/answered`（含 `status` / `answer` /
+  `source` / `elapsed_s`），`logview` 可直接渲染。
+
 ## 待办清单（`todo_write`）
 
 三步以上的任务，模型可以先列清单，每完成一项整份更新：
@@ -643,7 +707,7 @@ python3 agent.py "后台跑 seq 1 2000000，用 job_poll 看两次进度，再 j
 ```
 [todo_write] → [计划 2/3 完成]
                [x] 1. 用 run_shell 确认输出规模
-               [~] 2. 读 core/tools.py 的前 5 行
+               [~] 2. 读 core/tools/file_tools.py 的前 5 行
                [ ] 3. 汇总并给出结论
                待办 1 / 进行中 1 / 已完成 1
 ```
@@ -673,6 +737,7 @@ schema 就是给模型看的那份合同，没有第二份声明：
 | 必填 / 未知键 | `{}`、多一个 `bogus` | 变成 `TypeError` 英文原文，模型看不懂 |
 | 取值 | `limit=-5`、`offset=0` | 被 `max(1, …)` 悄悄改掉，模型无从知道 |
 | 非空 | `read_file path=""` | `Policy.resolve("")` 落到 cwd → **fence 被整个跳过** |
+| 长度 / 数量 | 选项不足 2 项、`label` >60 字符 | 业务限制留到实现层，甚至被静默接受 |
 
 校验发生在**升权之前**：参数错了就直接回错误，不会先弹一次审批、批准后才发现
 参数不合法。第二道保险在 `_target_path_of_call()`：空/空白路径直接抛错，宁可报错也
@@ -735,10 +800,10 @@ python3 -m tests.test_shell_escalation  # 16 项：内核拒绝识别（含不�
 python3 -m tests.test_intent    # 31 项：原子写（覆盖/rename 失败/无残留）、写操作指纹、恢复时三态核对、中断前 killpg
 python3 -m tests.test_instructions  # 15 项：AGENTS.md 发现顺序/去重/预算/转义/digest 刷新/基线位置/删文件提示
 python3 -m tests.test_memory    # 13 项：追加/单行化/框架与 digest/转义/预算裁剪/不可写拒写/read-only 无工具/基线位置/本轮写入下一步可见/中途删除提示/`/remember`
-python3 -m tests.test_skills    # 17 项：发现优先级/flat/跳过 .system/frontmatter/转义/目录刷新/压缩补发/直接 `/name`
+python3 -m tests.test_skills    # 18 项：发现优先级/flat/跳过 .system/家目录技能/frontmatter/转义/目录刷新/压缩补发/直接 `/name`
+python3 -m tests.test_ask_user  # 16 项：ask_user 解析/校验/工具事件/墙钟暂停/Chat 路由/日志渲染
+python3 -m tests.test_session_search  # 5 项：find_text / export_markdown / logview --grep/--export
 python3 -m pytest                                    # 全部：上面的 unittest 套件一起跑（根目录 pyproject.toml 已限定 testpaths=tests）
-python3 examples/demo_escalation.py                  # 非交互 → 预期拒绝
-printf 'y\n' | script -qec "python3 examples/demo_escalation.py" /dev/null   # 真 input() 批准
 ```
 
 `tests/test_parity.py` 的白名单只有两条，且都写明了原因：
@@ -753,23 +818,38 @@ printf 'y\n' | script -qec "python3 examples/demo_escalation.py" /dev/null   # �
 四层分工与 L0 / L1 的完整说明见 [`docs/evals/`](docs/evals/README.md)。
 
 ```bash
-python3 -m evals.snapshot          # L0 契约快照：系统提示 / 工具 schema / 请求载荷 / 事件还原，零 token
-python3 -m evals.run               # L1 任务评测：8 个 case，读 baseline 标回归
-python3 -m evals.run --runs 3      # 同一份代码跑 3 次，先看噪声底
-python3 -m evals.run --update-baseline
-python3 -m evals.run --case 02 --list
-python3 -m evals.replay            # L2 假模型回放：并发/重试/预算/审批/压缩/MCP，零 token
+python3 -m evals.L0.snapshot          # L0 契约快照：系统提示 / 工具 schema / 请求载荷 / 事件还原，零 token
+python3 -m evals.L1.run               # L1 任务评测：14 个 case，读 baseline 标回归
+python3 -m evals.L1.run --runs 3      # 同一份代码跑 3 次，先看噪声底
+python3 -m evals.L1.run --serial      # 按需串行（默认并发）
+python3 -m evals.L1.run --update-baseline
+python3 -m evals.L1.run --case 02 --list
+python3 -m evals.L1.prompts.run --list  # L1 prompt 变体：固定任务/模型，对比 system/task prompt
+python3 -m evals.L1.prompts.run --case 01 --variant baseline,system-concise --runs 3
+python3 -m evals.L2.replay            # L2 假模型回放：并发/重试/预算/审批/压缩/MCP，零 token
+python3 -m evals.L2.replay --serial   # 按需串行（默认并发）
+python3 -m evals.L2.replay --suite security   # 安全红队：越权/敏感文件/软链/注入
+python3 -m evals.L2.replay --suite recovery   # 故障注入与恢复：SIGKILL/日志损坏
+python3 -m evals.L2.replay --suite perf       # 性能与成本基准
+python3 -m evals.trends               # 历史通过率/token/成本趋势
 ```
 
-每个 case 在 `tempfile.TemporaryDirectory()` 工作区里跑（`AGENT_PROJECT_ROOT` 等环境变量把
-工作区/日志/记忆指到临时目录，直接运行真实源码，不复制仓库），日志/记忆/产物天然隔离；
-断言只读产物文件与事件日志，另加两条默认检查：工作区外零改动、`session.validate_events` 结构合法。
+每个 case 在临时工作区里跑（默认 `work/eval-tmp`，`AGENT_PROJECT_ROOT` 等环境变量把
+工作区/日志/记忆指到临时目录，并使用隔离的 `HOME`；直接运行真实源码，不复制仓库），日志/记忆/产物天然隔离；
+断言只读产物文件与事件日志，另加默认检查：工作区外零改动、`session.validate_events` 结构合法、
+请求契约、工具调用/结果配对及假模型脚本未耗尽；失败场景默认保留工作区供排查。
 覆盖：摘要、精确改行、只读、**注入、升权批准/拒绝、工具选择（grep vs shell）、压缩保留性**；
-回放层用本地假端点覆盖并发、重试、坏响应、坏参数、重复调用这些真模型很难稳定触发的机制路径。
+回放层用本地假端点覆盖并发、重试、预算、坏响应、坏参数、重复调用、审批、压缩、MCP 与家目录技能加载这些真模型很难稳定触发的机制路径；
+另含安全红队（越权写入/敏感文件/软链/提示注入/只读模式）、故障注入与恢复（真实 SIGKILL、日志缺 turn-end 或末行截断后 `--resume`）以及性能/成本固定负载基准。
 新增 case 只需写一个 JSON：fixture + prompt + 断言列表。详见 `evals/README.md`。
+Prompt 变体套件位于 `evals/L1/prompts/`：按内容类型作为 L1 的子目录，复用 L1 runner 与断言引擎，
+比较不同 prompt 的通过率、步数、工具错误、token、耗时及重复运行波动，并以 `kind:"prompt"`
+写入 `evals/history.jsonl`，可用 `python3 -m evals.trends --kind prompt` 查看趋势。
 
 历史产物默认只留最近 5 次（回放 3 次）/ 30 天（`--keep-runs 0` 跑完即删，`--no-prune` 不清理）；
-每次跑的通过率、步数、token 追加到 `evals/history.jsonl`，删目录不丢趋势。
+每次跑的通过率、步数、token 追加到 `evals/history.jsonl`，删目录不丢趋势；
+`python3 -m evals.trends` 汇总历史趋势与成本（需用 `AGENT_PRICE_IN`/`AGENT_PRICE_OUT`
+或 `--price-in/--price-out` 提供 $/百万 token 单价）。
 
 ## 与 DSH 的对照
 
@@ -779,10 +859,10 @@ python3 -m evals.replay            # L2 假模型回放：并发/重试/预算/�
 | `bwrap_args()` | `dsh-sandbox-local/src/profiles.ts` |
 | `check()` | `dsh-fs-sandbox/src/containment.ts`（`isPathUnder`） |
 | `core/escalation.py` | `dsh-sandbox/src/escalation.ts`（`WIDER_MODES`） |
-| `core/tools.py` 的 6 个文件/命令工具 | 内置文件工具 + bash 工具 |
+| `core/tools/` 的文件/命令工具 | 内置文件工具 + bash 工具 |
 | `core/web.py` + `web_search`/`web_fetch` | `dsh-tool-web/src/{search,fetch,trust}.ts` + `dsh-web-fetch-http/src/policy.ts` + `dsh-web-search-deepseek` |
-| `loop.py` 的 `TurnRunner` | `dsh-agent-loop/src/agent.ts`（`turn()` → `step()`） |
-| `loop.py` 的 `_batches` / `_run_batch` | `dsh-tools/src/batch.ts`（`maxParallelToolCalls`、独占调用作屏障、按调用序回填） |
+| `loop/runner.py` 的 `TurnRunner` | `dsh-agent-loop/src/agent.ts`（`turn()` → `step()`） |
+| `loop/execution.py` 的 `_batches` / `_run_batch` | `dsh-tools/src/batch.ts`（`maxParallelToolCalls`、独占调用作屏障、按调用序回填） |
 | `chat.py` 的 REPL | DSH 的 turn + inbox（运行中排队输入，这里只做 Ctrl+C 中断） |
 | `session/compaction.py` | `dsh-compaction/src/index.ts`（`CompactionTrigger`） |
 | `mcp/runtime.py` + `mcp/catalog.py` | `dsh-mcp-client/src/{tool-loading,registry}.ts`（目录 + loader + 命名空间） |
@@ -790,6 +870,7 @@ python3 -m evals.replay            # L2 假模型回放：并发/重试/预算/�
 | `core/spill.py`（大输出落盘） | 无直接对应物；DSH 用 `read_file` 的 offset 分段读，这里补一层「先落盘再分段」 |
 | `core/budget.py`（墙钟预算） | `dsh-agent-loop` 无墙钟闸门（只有 max-tokens 与工具中止） |
 | `todo_write` | DSH 的同名工具（`dsh-tool-todo`），这里只做内存版、注入方式相同 |
+| `ask_user` | DSH 的 `dsh-tool-ask-user`（问题 + 选项 + 多选）；非交互环境返回 `unavailable` |
 | `commands/usage.py` | DSH 的用量面板（按会话/模型聚合；这里只按天/会话，单价靠环境变量） |
 | `core/jobs.py` + `job_start`/`job_poll`/`job_kill` | `dsh-tool-background`（`JobRegistry`/`start`/`poll`/`kill`）+ `dsh-tool-bash` 的后台分支 |
 | `prompts.time_line()` | DSH 每轮采样的 `Time sampled while preparing turn` |
@@ -834,16 +915,8 @@ DSH 的围栏**只覆盖变更**（write/edit/patch/delete/move），读取不�
 提示符能看到；**批准之后**的 `[sandbox: escalation granted]` 和工具结果全在
 缓冲区里，要等缓冲区满或进程退出才吐出来 —— 看起来就像 y 没生效。
 
-修复：`bwrap_agent/cli.py` / `bwrap_agent/chat.py` / `examples/demo_escalation.py` 启动时
-`reconfigure(line_buffering=True)`，`core/tools.py` 的 granted 行和大段输出也显式 flush。
-已经踩过一次的复现方法：
-
-```bash
-printf 'y\n' | script -qec "python3 examples/demo_escalation.py > out.log" /dev/null
-```
-
-行缓冲生效时 `out.log` 里能立刻看到 `[sandbox: escalation granted]`；
-没有修复时这里只有授权块和提示符。
+修复：`bwrap_agent/cli.py` / `bwrap_agent/chat.py` 启动时
+`reconfigure(line_buffering=True)`，`core/tools/` 的 granted 行和大段输出也显式 flush。
 
 ### 排错：整轮任务没有任何输出就「结束」
 
@@ -932,6 +1005,8 @@ python3 logview.py --session 1         # 第 1 个（= 最近写入的那个）
 python3 logview.py --session 2 --all   # 第 2 个会话的全部 turn
 python3 logview.py --session logs/sessions/2026-12-11/xxx.jsonl   # 也可直接给文件
 python3 logview.py -f                  # 跟随：发现更新的会话会自动切（不再只认软链当时的值）
+python3 logview.py --grep 沙箱 --since 2026-12-01   # 跨会话搜索并给 --session 号
+python3 logview.py --session 1 -o work/session.md    # 导出会话为 Markdown（- 输出到 stdout）
 ```
 
 多轮会话的 turn 链：`turn/start.turn` 是会话内从 1 递增的序号，`step` 在每个
@@ -951,7 +1026,9 @@ turn 内从 1 数；`steps_run` 只是「实际执行了几个 step」的统计�
   「问了但没等到回答」；
 - **诊断事件**（截断到 2000 字符，给人看）：`run_start`、`llm_response`、
   `llm_retry`、`tool_args_invalid`、`repeat_warning`、`retry_warning`、
-  `invalid_args_warning`、`breaker`、`final_answer`、`resume`、`fatal`、
+  `same_error_warning`、`turn_same_error`、`invalid_args_warning`、`breaker`、
+  `skill_load`、`skill_load_failed`、`ask_user/asked`、`ask_user/answered`、
+  `final_answer`、`resume`、`fatal`、
   `budget/observed`（`{step, tokens, est, est_raw, factor}`，每次真实调用后的校准审计，
   `--resume` 用它恢复估算锚点）。
 
@@ -994,7 +1071,7 @@ crash / 超时 / Ctrl+C 之后不用重来——`render()` 会把日志折回 me
 `tool/call` 区分占位），step 在新 turn 内从 1 数：
 
 ```bash
-python3 agent.py "glob 看看有哪些 .py，再读 bwrap_agent/core/policy.py 和 bwrap_agent/core/tools.py，最后写 work/x.md 总结"
+python3 agent.py "glob 看看有哪些 .py，再读 bwrap_agent/core/policy.py 和 bwrap_agent/core/tools/file_tools.py，最后写 work/x.md 总结"
 # 跑到一半 Ctrl+C（日志里留下 turn/end reason=aborted）
 python3 agent.py --resume            # 等价 --resume 1：恢复最近一个会话
 python3 agent.py --resume 2          # 第 2 近的会话
@@ -1074,7 +1151,7 @@ AGENT_CONTEXT_WINDOW=1500 \
 
 ### 彩色查看
 
-JSONL 是给机器恢复历史用的，直接 `cat` 不直观；`commands/logview.py` 只做一层渲染
+JSONL 是给机器恢复历史用的，直接 `cat` 不直观；`commands/logview/` 只做一层渲染
 （不改日志本身，`--resume` 仍读原始 JSONL）：
 
 ```bash
@@ -1102,15 +1179,16 @@ python3 -m bwrap_agent.commands.stats --session 1                  # 最近一�
 python3 -m bwrap_agent.commands.stats --json | jq '.[0]'           # 机器可读
 ```
 
-清理旧日志（按天目录，默认干跑）：
+清理旧日志（按天目录，默认保留 4 天、默认干跑）：
 
 ```bash
-python3 -m bwrap_agent.commands.retention --days 30           # 只打印将删的目录
-python3 -m bwrap_agent.commands.retention --days 30 --delete  # 真删
+python3 -m bwrap_agent.commands.retention              # 只打印将删的目录
+python3 -m bwrap_agent.commands.retention --delete     # 真删
 python3 -m bwrap_agent.commands.retention --days 7 --log-dir /path/to/logs
 ```
 
-只认 `sessions/YYYY-MM-DD` 这种目录名，其它文件（含 latest.jsonl）不碰；
+覆盖 `sessions/`、`spill/`、`jobs/` 三类，都只认 `<类别>/YYYY-MM-DD` 这种目录名，
+其它文件（含 latest.jsonl）不碰；保留最近 `--days` 天（默认 4），更早的整目录删除。
 删除后如果 `latest.jsonl` 指向已删目录，会顺手清掉。
 
 `--json` 保留 JSON 结构：key 青、字符串绿、数字黄、`true/false/null` 品红、
@@ -1151,14 +1229,21 @@ python3 -c "from bwrap_agent.session import session; print([m['role'] for m in s
 ```
 bwrap_agent/
 ├── cli.py                   # 命令行接线：一次性 / 交互 / --resume
-├── loop.py                  # 一个 turn 的 step 循环（ReAct）
+├── loop/                    # 一个 turn 的 step 循环（ReAct）
+│   ├── __init__.py          # 兼容导出
+│   ├── runner.py            # TurnRunner 生命周期
+│   ├── execution.py         # 工具派发与结算
+│   ├── context.py           # 指令 / 记忆 / 技能 / 压缩
+│   ├── helpers.py           # 异常与辅助函数
+│   └── entry.py             # run_turn
 ├── llm.py                   # 一次模型调用（重试 / 心跳 / 溢出识别）
 ├── chat.py                  # 交互模式（REPL / 命令 / Ctrl+C）
 ├── config.py                # 常量与 env
 ├── prompts.py               # system prompt 与提示语
+├── skills/                  # skill 包：document/ 解析子目录
 ├── core/
 │   ├── policy.py            # 唯一真相源：判定顺序、可写/可见/隐藏根
-│   ├── tools.py             # 13 个工具对象（schema + 权限位 + 实现 + 并发声明）
+│   ├── tools/               # 工具包：schema / 实现 / 依赖 / 权限 / 流水线按功能拆分
 │   ├── schema.py            # 参数校验（类型 / 必填 / 未知键 / 取值 / 非空）
 │   ├── web.py               # 联网：Bing RSS 搜索 + HTML→文本（同源重定向 / 私网拦截）
 │   ├── sandbox.py           # bwrap 执行器（namespace / 超时 / 输出截断）
@@ -1176,7 +1261,12 @@ bwrap_agent/
 │   ├── catalog.py           # mcp__<server>__<tool> 命名、schema 转换、目录文本
 │   └── runtime.py           # 启动服务器、注册 loader、按需加载、转发调用
 ├── commands/
-│   ├── logview.py           # 彩色查看器（过滤 / 跟随切换 / 会话文件）
+│   ├── logview/             # 彩色查看器（过滤 / 跟随切换 / 会话文件）
+│   │   ├── __init__.py      # 兼容导出
+│   │   ├── cli.py           # 命令行入口与搜索 / 导出
+│   │   ├── render.py        # 事件详情渲染
+│   │   ├── highlight.py     # JSON 高亮
+│   │   └── stream.py        # 事件流读取与跟随
 │   ├── stats.py             # 只读统计（会话列表 / 每轮明细 / --json）
 │   ├── usage.py             # 用量与成本（按天/会话汇总，单价走环境变量）
 │   └── retention.py         # 按天清理（干跑 / --delete）
@@ -1188,9 +1278,8 @@ bwrap_agent/
     └── console.py           # 统一输出（心跳 / 标题 / 分隔线）
 
 tests/                       # 26 个回归测试（python3 -m tests.test_xxx）
-evals/                       # 效果评测（L0 契约快照 + L1 任务 smoke，会调用真实模型）
+evals/                       # 效果评测：L0 快照 / L1 任务 / L2 回放分目录，runs 与 history 共享
 mcp.json                     # MCP 服务器配置（mcp.json.example 是模板）
-examples/demo_escalation.py  # 升权演示
 docs/ARCHITECTURE.md         # 架构演进：v1 日志 → v2 事件日志
 docs/PERMISSIONS.md          # 权限与升权（三层权限 / 三类拒绝 / 升权走查）
 docs/mcp.md                  # 一次 MCP 加载的运行时序（日志 → 事件 → 代码行号）

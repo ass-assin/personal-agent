@@ -10,7 +10,8 @@
 from __future__ import annotations
 
 from . import config, loop
-from .core import escalation
+from .core import escalation, tools
+from .core.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
 from .core.policy import MODES, Policy
 from .skills import SkillRegistry, is_skill_name
 from .session import session as session_mod
@@ -60,7 +61,9 @@ class Chat:
                  verbose: bool = True,
                  max_steps: int | None = None,
                  approve: loop.Approve | None = None,
-                 reader: InputReader | None = None):
+                 ask_handler: AskUserHandler | None = None,
+                 reader: InputReader | None = None,
+                 tool_pipeline: tools.ToolPipeline | None = None):
         self.sess = sess
         self.policy = policy
         self.mcp = mcp
@@ -68,6 +71,8 @@ class Chat:
         self.max_steps = config.MAX_STEPS if max_steps is None else max_steps
         self.reader = reader or InputReader()
         self._approve: loop.Approve = approve or escalation.ask_for_approval
+        self._ask_handler: AskUserHandler | None = ask_handler
+        self.tool_pipeline = tool_pipeline
         self.messages: list[dict] = sess.render()
         self._running = True
 
@@ -113,7 +118,10 @@ class Chat:
         self.messages = self.sess.render()
         runner = loop.TurnRunner(self.sess, self.policy, mcp=self.mcp,
                                  verbose=self.verbose,
-                                 approve=self._ask_owner_to_approve, max_steps=self.max_steps)
+                                 approve=self._ask_owner_to_approve,
+                                 ask_handler=self._ask_user,
+                                 max_steps=self.max_steps,
+                                 tool_pipeline=self.tool_pipeline)
         try:
             runner.run(self.messages, task=text)
         except KeyboardInterrupt:
@@ -129,7 +137,13 @@ class Chat:
 
     def _ask_owner_to_approve(self, req: escalation.EscalationRequest) -> bool:
         """把 REPL 的输入流交给审批，避免两处抢 stdin。"""
-        return self._approve(req, ask=self.reader.read_line)
+        return self._approve(req, read_line=self.reader.read_line)
+
+    def _ask_user(self, req: AskRequest) -> AskResult:
+        """把 REPL 的输入流交给结构化提问；外部注入的提问回调优先。"""
+        if self._ask_handler is not None:
+            return self._ask_handler(req)
+        return prompt_user(req, read_line=self.reader.read_line)
 
     def _close_turn_aborted(self) -> None:
         print()
@@ -209,9 +223,14 @@ class Chat:
     def _show_skills(self) -> None:
         snap = SkillRegistry(self.policy).snapshot(self.policy)
         if not snap.skills:
-            print("当前没有可用技能。")
+            status = "（发现不完整）" if snap.incomplete else ""
+            print(f"当前没有可用技能。{status}")
+            for warning in snap.warnings:
+                print(console.paint(f"  警告：{warning}", YELLOW))
             return
-        print(console.paint("可用技能：", GREEN))
+        print(console.paint(
+            f"可用技能： revision={snap.revision[:12] if snap.revision else '-'}",
+            GREEN))
         for skill in snap.skills:
             tags = [skill.source or "unknown"]
             if not skill.model_invocable:
@@ -223,6 +242,8 @@ class Chat:
             print(console.paint(f"      [{', '.join(tags)}]", DIM))
         if snap.warnings:
             print(console.paint(f"（有 {len(snap.warnings)} 个技能无法确认）", YELLOW))
+        if snap.incomplete:
+            print(console.paint("（技能发现不完整，详见 skills sources / validate）", YELLOW))
 
     def _show_log_path(self) -> None:
         path = self.sess.log.path

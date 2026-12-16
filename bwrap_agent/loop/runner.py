@@ -1,0 +1,346 @@
+"""TurnRunner 生命周期与入口。"""
+
+from __future__ import annotations
+
+import json
+import time
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, replace
+from typing import Callable
+
+from .. import config, llm, prompts
+from ..core import escalation, tools, write_intent
+from ..core.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
+from ..core.jobs import JobRegistry
+from ..core.budget import TimeBudget
+from ..memory.instructions import InstructionChain
+from ..memory.store import MemoryStore
+from ..core.policy import PROJECT_ROOT, Policy, build_policy
+from ..skills import SkillRegistry, render_catalog, render_skill_content
+from ..session import compaction, runlog, session
+from ..ui import console
+from ..ui.color import CYAN, MAGENTA, RED, YELLOW
+
+from .helpers import (
+    _ToolJob, TurnStuck, TurnSameError, TurnBrokenArgs, TurnTruncated,
+Approve, _is_denial_reply, _is_failed_reply, _is_argument_error_reply,
+_error_signature, _denial_kind, _escalation_of, _parse_tool_arguments,
+_abbreviate_arguments, _subject_of_tool_call, _step_outcome_for,
+_take_finished_result, _first_user_text,
+)
+from .execution import ExecutionMixin
+from .context import ContextMixin
+
+
+class TurnRunner(ExecutionMixin, ContextMixin):
+    """跑一个 turn。构造后调用 run(history)，返回模型最终回答。"""
+
+    def __init__(self, sess: session.Session, policy: Policy, *,
+                 mcp=None,
+                 verbose: bool = True,
+                 approve: Approve = escalation.ask_for_approval,
+                 ask_handler: AskUserHandler = prompt_user,
+                 max_steps: int | None = None,
+                 max_seconds: float | None = None,
+                 instructions: InstructionChain | None = None,
+                 skills: SkillRegistry | None = None,
+                 tool_pipeline: tools.ToolPipeline | None = None):
+        self.sess = sess
+        self.policy = policy
+        self.mcp = mcp
+        # 工作区指令记忆：基线在 run() 注入，之后每步只看 digest 变没变
+        self.instructions = instructions or InstructionChain(
+            PROJECT_ROOT, policy.cwd,
+            max_bytes=config.INSTRUCTIONS_MAX_BYTES, policy=policy)
+        self.instructions_digest = ""
+        self.instructions_files: dict[str, str] = {}
+        # 长期记忆：每轮整份注入（按预算裁最旧的），本轮内 memory_add 改了就在下一步补
+        self.memory = MemoryStore(policy.memory_path(),
+                                  budget=config.MEMORY_BUDGET_BYTES)
+        self.memory_digest = ""
+        self.verbose = verbose
+        self.approve = approve
+        self.ask_handler = ask_handler
+        self.tool_pipeline = tool_pipeline
+        # 0 = 不限制（只靠时间/上下文/无进展检测兜底），None = 用默认预算
+        self.max_steps = config.MAX_STEPS if max_steps is None else max_steps
+        self.policy = self._attach_wall_clock(policy, max_seconds)
+        # 技能目录：每步按 digest 检查是否变化；首次发布后变化时发完整替换目录。
+        self.skills = skills or SkillRegistry(self.policy)
+        self.skills_digest = ""
+        self.skills_published = False
+        self.skills_names: set[str] = set()
+        self.user_skills = []
+        self.budget = compaction.Budget.from_env()
+        self.budget.restore_anchor(sess.events)   # --resume：把上一条 budget/observed 的锚点取回来
+        self.messages: list[dict] = []
+        self.finish_reason: str | None = None   # 最近一次响应的 finish_reason
+        # 流式正文：仅 verbose 模式下把增量内容实时打印；打印过的不再在收口时重复。
+        self._streamed_this_response = False
+        self._current_stream_text = ""
+        self._last_streamed_text = ""
+        self._stream_line_open = False
+        self.denials = 0
+        # 本轮待办（todo_write 写、每步注入一次）。只在内存里，跨轮不保留。
+        self.todos: dict = {"todos": []}
+        self.todos_digest = ""
+        # 后台任务：一轮之内有效，run() 结束时统一 killpg（不留孤儿）
+        self.jobs = JobRegistry()
+        self.step = 0
+        self._init_progress_state()
+
+    def _attach_wall_clock(self, policy: Policy, max_seconds: float | None) -> Policy:
+        """建墙钟预算；有限时把绝对截止时刻挂到策略副本上。
+
+        挂在 policy 上而不是逐层传参：每个工具都拿得到 policy，shell 与 HTTP
+        就能就地读剩余时间，调用链不用多一个参数。
+        """
+        seconds = config.MAX_SECONDS if max_seconds is None else max_seconds
+        self.time_budget = TimeBudget(float(seconds))
+        if not self.time_budget.limited:
+            return policy
+        return replace(policy, deadline=self.time_budget.deadline)
+
+    def _init_progress_state(self) -> None:
+        """无进展检测与预算提醒的那一堆计数器（放在 __init__ 之后单独列出）。"""
+        self.compactions = 0
+        self.forced_compactions = 0      # 本轮因「上下文溢出」强制折叠的次数
+        self.last_compact_step = -compaction.COOLDOWN_STEPS
+        # 无进展检测：连续相同的工具+参数。是否「重试」取决于上一次的成败：
+        # 上一次成功还重复 → 真·原地打转；上一次失败还重复 → 这是重试，阈值放宽。
+        self.repeat_sig: str | None = None
+        self.repeat_tool = ""
+        self.same_count = 0        # 连续「同工具 + 同参数」的次数（含第一次）
+        self.last_ok = True        # 最近一次调用的结果是否成功
+        self.repeat_noted = False
+        self.retry_noted = False
+        # 同类错误：不同参数/工具也可能撞上同一个根因（如 token 失效）。
+        # 按签名累计整轮次数，提醒阈值低、停止阈值高；换参数不能绕过。
+        self.error_signatures: dict[str, int] = {}
+        self.error_sig: str | None = None
+        self.error_display = ""
+        self.error_tool = ""
+        self.same_error_noted = False
+        # 参数连坏：模型连续发不合法 JSON，既不算重复也不算拒绝，得单独计数
+        self.invalid_args = 0
+        self.invalid_noted = False
+        self.budget_noted = False
+
+    @property
+    def specs(self) -> list[dict]:
+        """当前该发给模型的工具数组。
+
+        每次取都重新按授予集算：MCP 加载工具后注册表变了，下一步的请求要立刻
+        带上新工具。代价是一次很小的列表过滤，比在加载处手动失效缓存可靠。
+        """
+        return tools.specs_for_granted(self.policy.permissions())
+
+    @property
+    def catalog(self) -> str:
+        return self.mcp.catalog_text(self.policy) if self.mcp is not None else ""
+
+    def run(self, history: list[dict], *, task: str = "",
+            resumed: bool = False) -> str:
+        self.messages = [prompts.system_message(self.policy, self.catalog), *history]
+        self._inject_instructions()
+        self._inject_memory()
+        self._inject_skills(task=task, history_len=len(history))
+        # 时间放在本轮消息末尾：system 前缀跨轮保持不变，KV cache 才能命中。
+        self.messages.append(prompts.time_message())
+        self._announce_run(history, task, resumed)
+        try:
+            return self._run_steps()
+        finally:
+            # 后台任务活不过一轮：不留孤儿进程
+            self.jobs.close()
+
+    def _run_steps(self) -> str:
+        step = 1
+        while not self.max_steps or step <= self.max_steps:
+            self.step = step
+            if self.time_budget.expired():
+                return self._force_close_turn(
+                    "turn_timeout", prompts.TIME_BUDGET_NOTE, "timeout",
+                    seconds=round(self.time_budget.max_seconds, 1),
+                    spent_s=round(self.time_budget.spent(), 1))
+            self._maybe_warn_budget(step)
+            self._maybe_warn_time(step)
+            try:
+                done, answer = self._run_step(step)
+            except TurnStuck as exc:
+                return self._force_close_turn(
+                    "turn_stuck", prompts.stuck_note(exc.tool, exc.repeats),
+                    "stuck", tool=exc.tool, repeats=exc.repeats)
+            except TurnSameError as exc:
+                return self._force_close_turn(
+                    "turn_same_error",
+                    prompts.same_error_note(exc.tool, exc.error, exc.times, final=True),
+                    "stuck", tool=exc.tool, error=exc.error, repeats=exc.times)
+            except TurnBrokenArgs as exc:
+                return self._force_close_turn(
+                    "turn_args_invalid", prompts.broken_args_note(exc.times),
+                    "bad_args", times=exc.times)
+            except TurnTruncated:
+                return self._close_turn_truncated(step)
+            if done:
+                return self._close_turn_completed(answer, step)
+            step += 1
+        return self._force_close_turn("step_budget_exhausted", prompts.BUDGET_NOTE,
+                              "give_up")
+
+    def _maybe_warn_budget(self, step: int) -> None:
+        """预算用到 80% 时提醒一次：让模型主动收口，而不是被硬截断。"""
+        if self.budget_noted or not self.max_steps:
+            return
+        trigger = max(1, int(self.max_steps * config.STEP_WARN_RATIO))
+        if step < trigger:
+            return
+        self.budget_noted = True
+        left = self.max_steps - step + 1
+        note = prompts.step_budget_note(left)
+        self.messages.append({"role": "user", "content": note})
+        self.sess.notice(note, step=step)
+        self.sess.event("budget_warning", step=step, max_steps=self.max_steps,
+                        left=left)
+        if self.verbose:
+            console.heartbeat(f"[budget] 第 {step} 步：还剩 {left} 步预算")
+
+    def _maybe_warn_time(self, step: int) -> None:
+        """墙钟快用完时提醒一次：让模型自己收口，而不是被硬截断。"""
+        tb = self.time_budget
+        left = tb.remaining()
+        if left is None or tb.warned or left > tb.warn_at():
+            return
+        tb.warned = True
+        note = prompts.time_budget_note(int(left))
+        self.messages.append({"role": "user", "content": note})
+        self.sess.notice(note, step=step)
+        self.sess.event("time_warning", step=step, left_s=round(left, 1),
+                        max_seconds=round(tb.max_seconds, 1))
+        if self.verbose:
+            console.heartbeat(f"[budget] 第 {step} 步：墙钟还剩 {left:.0f}s")
+
+    def _announce_run(self, history: list[dict], task: str, resumed: bool) -> None:
+        sess = self.sess
+        sess.event("run_start", task=task, mode=self.policy.mode, resumed=resumed,
+                   tools=[s["function"]["name"] for s in self.specs],
+                   max_steps=self.max_steps,
+                   max_seconds=round(self.time_budget.max_seconds, 1))
+        if sess.log.path and self.verbose:
+            console.heartbeat(f"[log] {sess.log.path}")
+        if not self.verbose:
+            return
+        print(f"策略：{self.policy.describe()}")
+        print(f"工具：{', '.join(s['function']['name'] for s in self.specs)}")
+        print(f"任务：{task or _first_user_text(history)}")
+        console.rule()
+
+    def _close_turn_with_answer(self, step: int, message: dict) -> str:
+        """没有工具调用 = 本轮收口；正文被截断成空时补问一次再决定。"""
+        answer = (message.get("content") or "").strip()
+        if self.finish_reason == "length":
+            # 截断是事实：哪怕这次有正文，日志也要记下「这段可能不完整」
+            self.sess.event("output_truncated", step=step,
+                            max_tokens=config.MAX_OUTPUT_TOKENS, empty=not answer)
+            if not answer:
+                # 正文为空 = 一个字都没写出来（reasoning 吃光了输出预算）。
+                # 空回答不是「最终回答」：补问一次；仍空就如实标 max-tokens。
+                self.sess.assistant(message, step=step)   # 留证据，但不进历史
+                if self._retry_after_truncation(step):
+                    answer = (self.messages[-1].get("content") or "").strip()
+                    self.sess.event("final_answer", step=step, answer=answer,
+                                    fallback=True)
+                    return answer
+                raise TurnTruncated()
+        self.messages.append(message)
+        self.sess.assistant(message, step=step)
+        self.sess.event("final_answer", step=step, answer=answer)
+        return answer
+
+    def _close_turn_completed(self, answer: str, step: int) -> str:
+        self.sess.turn_end("completed", steps=step, max_steps=self.max_steps)
+        self._print_final_answer(answer)
+        return answer
+
+    def _print_final_answer(self, answer: str) -> None:
+        if self.verbose:
+            if answer and answer.strip() == self._last_streamed_text.strip():
+                return
+            console.heading("最终回答")
+            print(answer)
+
+    def _retry_after_truncation(self, step: int) -> bool:
+        """截断且正文为空：注入收口提示，不带工具再问一次。返回是否拿到正文。"""
+        note = prompts.TRUNCATED_NOTE
+        self.messages.append({"role": "user", "content": note})
+        self.sess.notice(note, step=step)
+        message = self._ask_without_tools()
+        if not message:
+            return False
+        self.messages.append(message)
+        self.sess.assistant(message, step=step)
+        return bool((message.get("content") or "").strip())
+
+    def _close_turn_truncated(self, step: int) -> str:
+        """补问后仍无正文：如实收口为 max-tokens，而不是假装「答完了」。"""
+        self.sess.event("turn_truncated", step=step, max_tokens=config.MAX_OUTPUT_TOKENS)
+        self.sess.turn_end("max-tokens", steps=step, max_tokens=config.MAX_OUTPUT_TOKENS)
+        if self.verbose:
+            print(console.paint(
+                f"\n[截断] 第 {step} 步：回答被 max_tokens={config.MAX_OUTPUT_TOKENS} 截断，"
+                "补问一次仍没有正文；本轮按 max-tokens 结束（--resume 可继续）"))
+        return ""
+
+    def _ask_without_tools(self) -> dict:
+        finish: dict = {}
+        self._streamed_this_response = False
+        self._current_stream_text = ""
+        extra: dict = {}
+        if self.verbose:
+            extra["on_text"] = self._stream_text
+        try:
+            # 不带工具：逼模型只能回答，不能继续调工具
+            try:
+                message = llm.complete(self.messages, None, log=self.sess.log,
+                                       finish_out=finish, **extra)
+            finally:
+                self._finish_stream_line()
+            self._last_streamed_text = (
+                self._current_stream_text if self._streamed_this_response else ""
+            )
+        except RuntimeError as exc:
+            self.sess.event("final_answer_failed", error=str(exc))
+            return {}
+        self.finish_reason = finish.get("reason")
+        return message
+
+    def _force_close_turn(self, event: str, note: str, reason: str, **fields) -> str:
+        """收口：注入提示 → 再问一次（不带工具）→ 有回答算 completed，否则按 reason 结束。
+
+        步数用尽和「原地打转」都走这里：不要因为预算到了就丢掉已经做完的工作。
+        """
+        step = self.step
+        self.sess.event(event, step=step, max_steps=self.max_steps, **fields)
+        if self.verbose:
+            console.heartbeat(f"\n[收口] 第 {step} 步：{event}，请求模型给出最终回答 …")
+        self.messages.append({"role": "user", "content": note})
+        self.sess.notice(note, step=step)
+        message = self._ask_without_tools()
+        if message:
+            self.messages.append(message)
+            self.sess.assistant(message)
+        answer = (message.get("content") or "").strip()
+        if answer:
+            self.sess.event("final_answer", step=step, answer=answer, fallback=True)
+            self.sess.turn_end("completed", steps=step, fallback=True,
+                               max_steps=self.max_steps)
+            self._print_final_answer(answer)
+            return answer
+        self.sess.event("give_up", step=step, reason=reason, **fields)
+        self.sess.turn_end(reason, steps=step, max_steps=self.max_steps, **fields)
+        if self.verbose:
+            print(console.paint(f"\n[放弃] 第 {step} 步结束（{reason}），未给出最终结论",
+                                MAGENTA))
+            if self.sess.log.path:
+                print(f"      复盘看日志：{self.sess.log.path}")
+        return ""

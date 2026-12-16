@@ -29,8 +29,9 @@ class TestTodoTool(unittest.TestCase):
         self.policy = build_policy("workspace-write", workdir=ROOT)
 
     def run_tool(self, items):
+        runtime = tools.ToolRuntime(state=self.state)
         return tools.run_tool("todo_write", {"items": items}, self.policy,
-                              state=self.state)
+                              runtime=runtime)
 
     def test_renders_marks_and_progress(self):
         text = self.run_tool([{"content": "读代码", "status": "completed"},

@@ -93,6 +93,44 @@ class ShellDenialTest(unittest.TestCase):
         self.assertEqual(escalation.wider_modes_for("danger-full-access"), ())
 
 
+class ShellErrorSignalTest(unittest.TestCase):
+    """管道失败不被吞掉；失败结果带主循环认得出的错误信号。"""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.work = Path(self.tmp.name)
+        self.policy = policy_for(self.work)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_pipefail_upstream_failure_is_not_masked(self):
+        result = sandbox.run_command("false | true", policy=self.policy)
+        self.assertEqual(result.exit_code, 1)
+        self.assertFalse(result.ok)
+        self.assertTrue(result.as_text().startswith("错误："), result.as_text())
+
+    def test_failure_text_is_recognized_by_loop(self):
+        text = tools.run_tool("run_shell", {"command": "false"}, self.policy,
+                              approve=deny)
+        self.assertTrue(text.startswith("错误："), text[:200])
+        self.assertTrue(loop._is_failed_reply(text))
+        self.assertIsNotNone(loop._error_signature(text))
+
+    def test_nonzero_exit_has_error_marker(self):
+        result = sandbox.run_command("exit 7", policy=self.policy)
+        self.assertEqual(result.exit_code, 7)
+        self.assertFalse(result.ok)
+        self.assertIn("错误：命令失败（退出码=7）", result.as_text())
+
+    def test_head_sigpipe_is_not_treated_as_failure(self):
+        result = sandbox.run_command("seq 1 200000 | head -1", policy=self.policy)
+        self.assertTrue(result.ok, result.as_text())
+        self.assertEqual(result.exit_code, 0)
+        self.assertIn("1", result.output)
+        self.assertFalse(result.as_text().startswith("错误："))
+
+
 class ShellEscalationTest(unittest.TestCase):
     """拒绝之后的升权路径。"""
 

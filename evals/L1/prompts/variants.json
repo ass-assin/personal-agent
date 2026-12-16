@@ -1,0 +1,18 @@
+{
+  "description": "L1 prompt 变体评测：固定模型、温度、任务与 fixture，只改变 system/task prompt。",
+  "cases": ["01-summarize", "03-readonly"],
+  "runs": 3,
+  "variants": [
+    {
+      "id": "baseline"
+    },
+    {
+      "id": "system-concise",
+      "system_prompt_suffix": "\n补充要求：保持回答简洁，完成必要操作后直接给出结论。"
+    },
+    {
+      "id": "task-explicit",
+      "task_prefix": "请认真完成下面的任务。\n"
+    }
+  ]
+}
