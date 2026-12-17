@@ -58,6 +58,10 @@ class TurnTruncated(Exception):
     """输出被 max_tokens 截断、补问一次仍没有正文：本轮没答完，不能标 completed。"""
 
 
+class TurnCancelled(KeyboardInterrupt):
+    """协作式中断：agent 的 cancel_event 被设置后在下一个边界退出本轮。"""
+
+
 def _is_denial_reply(text: str) -> bool:
     return text.startswith(("[sandbox: file access denied", "[sandbox: tool not granted",
                             "[sandbox: escalation denied]", "[sandbox: escalation invalid]"))
@@ -173,7 +177,7 @@ def _subject_of_tool_call(name: str, args: dict) -> str:
 
 def _step_outcome_for(exc: BaseException) -> str:
     """异常 → `step/end.outcome`：中断、截断、判定收口、真错误分开记。"""
-    if isinstance(exc, KeyboardInterrupt):
+    if isinstance(exc, (KeyboardInterrupt, TurnCancelled)):
         return "aborted"
     if isinstance(exc, TurnTruncated):
         return "truncated"

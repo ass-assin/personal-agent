@@ -1,6 +1,6 @@
 # bwrap-agent
 
-一个**最小但完整**的沙箱 agent：15 个工具、3 档权限、单次升权、两个执行面共用一份策略，
+一个**最小但完整**的沙箱 agent：20 个工具、3 档权限、单次升权、两个执行面共用一份策略，
 既能一次性跑完一个任务，也能像终端助手一样一轮一轮地聊（历史靠事件日志回放）。
 长输出自动落盘、有步数与墙钟两道预算、多步任务有可见的待办清单、能算 token 花销。
 纯标准库，无第三方依赖，在 bubblewrap 0.4.0 + 内核 4.19 上跑通。
@@ -63,6 +63,7 @@ bwrap-agent/
 │   │   │   ├── ask_user.py      # ask_user 工具与问答交互
 │   │   │   └── user_prompt.py   # 用户输入读取
 │   │   └── tools/               # 工具实现按功能拆分，由 __init__.py 统一导出
+│   │       ├── agent_tools.py   # spawn_agent / send_message / wait_agent / list_agents / interrupt_agent
 │   │       ├── specs.py         # 给模型的工具 schema
 │   │       ├── file_tools.py    # read_file / glob / grep / write_file / edit_file
 │   │       ├── job_tools.py     # job_start / job_poll / job_kill
@@ -717,6 +718,31 @@ python3 agent.py "后台跑 seq 1 2000000，用 job_poll 看两次进度，再 j
 
 逐行时序（8 步真实记录、字节偏移表、四种收尾、排错表）见
 [`docs/tools/后台任务.md`](docs/tools/后台任务.md)。
+
+## 子 agent 工具（`spawn_agent` / `send_message` / `wait_agent` / `list_agents` / `interrupt_agent`）
+
+模型可以在后台派生一层子 agent，并行处理相互独立的子任务：
+
+```
+spawn_agent(prompt="检查测试失败原因", name="worker")
+  → 已启动子 agent worker（agent_id=...，session_id=...）。它在后台独立运行，
+    完成或失败时会自动发消息通知你。
+list_agents()            → 当前 agent 树、状态、session 与容量（总数/并发/深度）
+wait_agent(target="worker", timeout_seconds=60)
+send_message(target="worker", message="补充要求")
+interrupt_agent(target="worker")  → 请求在下一个模型/步骤边界协作式停止
+```
+
+- 子 agent 有独立 `AgentDescriptor` 与 session（日志、父子关系、root_id 可追溯到根）；
+- 完成结果/失败/取消会通过 `AgentInbox` 通知父 agent：父 agent 正在运行时作为
+  `steer` 在下一步注入，空闲时落入队列并由宿主下一轮唤醒；
+- 运行受 `AgentRuntime` 的 `max_agents` / `max_children` / `max_depth` /
+  `max_concurrent` 限制；5 个工具权限位均为 `read`，依赖 `agents` 与 `agent_id`，
+  只能通过 `ToolRuntime` 注入运行时与当前身份；
+- 中断是协作式的：`AgentHandle.interrupt()` 只设置 `cancel_event`，由 TurnRunner
+  在步骤/模型边界抛出 `TurnCancelled`，日志收口为 `turn/end reason=aborted`；
+- 一次性 CLI、交互 `Chat`、`--resume` 都会创建/传递 root agent 与 `AgentRuntime`；
+- 当前只支持一层子 agent（默认 `max_depth=1`），暂不支持子 agent 再派生孙 agent。
 
 ## 结构化提问（`ask_user`）
 

@@ -13,6 +13,7 @@ from ..isolation.policy import Policy
 if TYPE_CHECKING:
     # registry 依赖本模块的 TOOL_DEPENDENCIES，运行时导入会成环
     from .registry import Tool, ToolScope
+    from ..runtime.runtime import AgentRuntime
 
 
 @dataclass(frozen=True)
@@ -29,6 +30,8 @@ class ToolRuntime:
     skills: skills_mod.SkillRegistry | None = None
     scope: "ToolScope | None" = None
     ask_handler: AskUserHandler | None = prompt_user
+    agents: "AgentRuntime | None" = None
+    agent_id: str | None = None
 
 
 def _resolve_state_dependency(runtime: ToolRuntime,
@@ -74,6 +77,20 @@ def _resolve_scope_dependency(runtime: ToolRuntime,
     return runtime.scope, ""
 
 
+def _resolve_agents_dependency(runtime: ToolRuntime,
+                               policy: Policy) -> tuple[object, str]:
+    if runtime.agents is None:
+        return None, "错误：子 agent 工具只在 AgentRuntime 运行时中可用（这里没有 agent 运行时）"
+    return runtime.agents, ""
+
+
+def _resolve_agent_id_dependency(runtime: ToolRuntime,
+                                 policy: Policy) -> tuple[object, str]:
+    if not isinstance(runtime.agent_id, str) or not runtime.agent_id.strip():
+        return None, "错误：当前调用没有 agent 身份，不能使用子 agent 工具"
+    return runtime.agent_id, ""
+
+
 # 依赖名 → 解析器。工具在 Tool.dependencies 里声明名字，执行时按声明顺序
 # 解析成关键字参数注入给 impl，所以「名字」同时就是 impl 的形参名。
 #
@@ -93,6 +110,8 @@ _DEPENDENCY_RESOLVERS: dict[
     "skills": _resolve_skills_dependency,
     "ask_handler": _resolve_ask_handler_dependency,
     "scope": _resolve_scope_dependency,
+    "agents": _resolve_agents_dependency,
+    "agent_id": _resolve_agent_id_dependency,
 }
 
 # 工具实现可声明的运行时依赖（值名即注入时的关键字参数名）

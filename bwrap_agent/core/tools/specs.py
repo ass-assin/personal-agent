@@ -365,6 +365,128 @@ _RAW_SPECS: list[dict] = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "spawn_agent",
+            "description": (
+                "启动一个子 agent 在后台执行独立任务，并立刻返回 agent_id。"
+                "子 agent 拥有独立会话和收件箱，继承当前策略与模型配置；"
+                "完成或失败时会自动发消息通知你。适合可并行、职责边界清晰的任务。"
+            ),
+            "parameters": {
+                "type": "object",
+                "additionalProperties": False,
+                "properties": {
+                    "prompt": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "交给子 agent 的完整任务说明（它看不到你的上下文）",
+                    },
+                    "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64,
+                        "description": "可选的名字标签，便于在列表和消息中识别（默认 worker）",
+                    },
+                },
+                "required": ["prompt"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "send_message",
+            "description": (
+                "给另一个 agent 发送消息。目标正在运行时，消息会在它下一个 step "
+                "开头注入；目标空闲时，会唤醒它开始一个新的 turn。"
+                "target 可填 agent_id，或唯一的 name。"
+            ),
+            "parameters": {
+                "type": "object",
+                "additionalProperties": False,
+                "properties": {
+                    "target": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "目标 agent 的 agent_id 或唯一 name",
+                    },
+                    "message": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "要发送的消息内容",
+                    },
+                },
+                "required": ["target", "message"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "wait_agent",
+            "description": (
+                "等待指定 agent 当前运行结束，并返回最终回答或错误摘要。"
+                "默认最多等 60 秒；超时后对方仍在后台运行，可稍后再等。"
+            ),
+            "parameters": {
+                "type": "object",
+                "additionalProperties": False,
+                "properties": {
+                    "target": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "目标 agent 的 agent_id 或唯一 name",
+                    },
+                    "timeout_seconds": {
+                        "type": "number",
+                        "minimum": 0.1,
+                        "maximum": 600,
+                        "description": "最多等待多少秒（默认 60）",
+                    },
+                },
+                "required": ["target"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "list_agents",
+            "description": (
+                "列出当前运行时的 agent 树、状态和容量，并标出当前 agent。"
+            ),
+            "parameters": {
+                "type": "object",
+                "additionalProperties": False,
+                "properties": {},
+                "required": [],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "interrupt_agent",
+            "description": (
+                "请求协作式中断指定 agent 当前运行的任务；它会在下一个模型/步骤"
+                "边界停止，当前 turn 以 aborted 收口。agent 本身仍可再次接收任务。"
+            ),
+            "parameters": {
+                "type": "object",
+                "additionalProperties": False,
+                "properties": {
+                    "target": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "目标 agent 的 agent_id 或唯一 name",
+                    },
+                },
+                "required": ["target"],
+            },
+        },
+    },
 ]
 
 _SPECS_BY_NAME: dict[str, dict] = {s["function"]["name"]: s for s in _RAW_SPECS}

@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import json
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
-from typing import Callable
+from typing import Callable, TYPE_CHECKING
 
 from .. import config, llm
 from ..llm import prompts
@@ -29,6 +30,9 @@ from ..ui.color import CYAN, MAGENTA, RED, YELLOW
 from .helpers import _first_user_text
 from .runner import TurnRunner
 
+if TYPE_CHECKING:
+    from ..core.runtime.runtime import AgentRuntime
+
 
 def run_turn(
     task: str | None = None,
@@ -47,6 +51,9 @@ def run_turn(
     steering: Callable[[], list[str | InboxMessage]] | None = None,
     inbox: AgentInbox | None = None,
     jobs: JobRegistry | None = None,
+    agents: "AgentRuntime | None" = None,
+    agent_id: str | None = None,
+    cancel_event: threading.Event | None = None,
     tool_scope: tools.ToolScope | None = None,
     tool_pipeline: tools.ToolPipeline | None = None,
     run_config: RunConfig | None = None,
@@ -86,6 +93,9 @@ def run_turn(
                         max_seconds=max_seconds, steering=steering,
                         inbox=inbox,
                         jobs=jobs,
+                        agents=agents,
+                        agent_id=agent_id,
+                        cancel_event=cancel_event,
                         tool_scope=tool_scope,
                         tool_pipeline=tool_pipeline, run_config=run_config,
                         model_settings=model_settings, prompt_spec=prompt_spec)

@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import json
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
-from typing import Callable
+from typing import Callable, TYPE_CHECKING
 
 from .. import config, llm
 from ..llm import prompts
@@ -28,6 +29,7 @@ from ..ui.color import CYAN, MAGENTA, RED, YELLOW
 
 from .helpers import (
     _ToolJob, TurnStuck, TurnSameError, TurnBrokenArgs, TurnTruncated,
+    TurnCancelled,
 Approve, _is_denial_reply, _is_failed_reply, _is_argument_error_reply,
 _error_signature, _denial_kind, _escalation_of, _parse_tool_arguments,
 _abbreviate_arguments, _subject_of_tool_call, _step_outcome_for,
@@ -35,6 +37,9 @@ _take_finished_result, _first_user_text,
 )
 from .execution import ExecutionMixin
 from .context import ContextMixin
+
+if TYPE_CHECKING:
+    from ..core.runtime.runtime import AgentRuntime
 
 
 class TurnRunner(ExecutionMixin, ContextMixin):
@@ -52,6 +57,9 @@ class TurnRunner(ExecutionMixin, ContextMixin):
                  steering: Callable[[], list[str | InboxMessage]] | None = None,
                  inbox: AgentInbox | None = None,
                  jobs: JobRegistry | None = None,
+                 agents: "AgentRuntime | None" = None,
+                 agent_id: str | None = None,
+                 cancel_event: threading.Event | None = None,
                  tool_scope: tools.ToolScope | None = None,
                  tool_pipeline: tools.ToolPipeline | None = None,
                  run_config: RunConfig | None = None,
@@ -93,6 +101,9 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         self.ask_handler = ask_handler
         self.steering = steering
         self.inbox = inbox
+        self.agents = agents
+        self.agent_id = agent_id
+        self.cancel_event = cancel_event
         self._pending_steering: list[InboxMessage] = []
         self.tool_pipeline = tool_pipeline
         # 0 = 不限制（只靠时间/上下文/无进展检测兜底），None = 用默认预算
@@ -215,12 +226,18 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         # 时间放在本轮消息末尾：system 前缀跨轮保持不变，KV cache 才能命中。
         self.messages.append(prompts.time_message())
         self._announce_run(history, task, resumed)
-        return self._run_steps()
+        try:
+            return self._run_steps()
+        except TurnCancelled:
+            self.sess.turn_end("aborted", steps=self.step)
+            raise
 
     def _run_steps(self) -> str:
         step = 1
         while not self.max_steps or step <= self.max_steps:
             self.step = step
+            if self.cancel_event is not None and self.cancel_event.is_set():
+                raise TurnCancelled("agent 已请求中断")
             if self.time_budget.expired():
                 return self._force_close_turn(
                     "turn_timeout", prompts.TIME_BUDGET_NOTE, "timeout",
@@ -246,6 +263,8 @@ class TurnRunner(ExecutionMixin, ContextMixin):
             except TurnTruncated:
                 return self._close_turn_truncated(step)
             if done:
+                if self.cancel_event is not None and self.cancel_event.is_set():
+                    raise TurnCancelled("agent 已请求中断")
                 # DSH 语义：最终回答之后若用户已经插话，插话属于同一 turn 的
                 # 下一个 step，不先收口；预算也已用尽时仍按本轮收口，剩余插话
                 # 由交互层留到下一轮。

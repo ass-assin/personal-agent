@@ -18,6 +18,7 @@ from ..core import tools
 from ..core.isolation import escalation
 from ..core.interaction.inbox import AgentInbox, InboxMessage
 from ..core.runtime.jobs import format_notification
+from ..core.runtime.runtime import AgentHandle, AgentRuntime
 from ..core.interaction.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
 from ..core.isolation.policy import MODES, Policy
 from ..llm.prompts import PromptSpec
@@ -84,7 +85,8 @@ class Chat:
                  run_config: RunConfig | None = None,
                  model_settings: ModelSettings | None = None,
                  prompt_spec: PromptSpec | None = None,
-                 inbox: AgentInbox | None = None):
+                 inbox: AgentInbox | None = None,
+                 agents: AgentRuntime | None = None):
         self.sess = sess
         self.policy = policy
         self.mcp = mcp
@@ -106,11 +108,22 @@ class Chat:
         self._background_input = bool(getattr(self.reader, "supports_background", False))
         self._input_cond = threading.Condition()
         self.inbox = inbox if inbox is not None else AgentInbox()
+        self._owns_agents = agents is None
+        self.agents = agents if agents is not None else AgentRuntime()
+        self.root: AgentHandle = self._bind_root()
         self._prompt_waiters: deque[queue.Queue[str | None]] = deque()
         self._eof = False
         self._turn_running = False
         self._pump_started = False
         self._pending_job_notes: list[dict] = []
+
+    def _bind_root(self) -> AgentHandle:
+        """把当前会话注册成 runtime 的 root agent。"""
+        for handle in self.agents.list():
+            if handle.session is self.sess:
+                self.inbox = handle.inbox
+                return handle
+        return self.agents.create_root(session=self.sess, inbox=self.inbox)
 
     # -- 对外入口 ------------------------------------------------------
     def serve_forever(self) -> int:
@@ -196,6 +209,8 @@ class Chat:
                                      approve=self._ask_owner_to_approve,
                                      ask_handler=self._ask_user,
                                      max_steps=self.max_steps,
+                                     agents=self.agents,
+                                     agent_id=self.root.agent_id,
                                      inbox=self.inbox,
                                      tool_scope=self.tool_scope,
                                      tool_pipeline=self.tool_pipeline,
@@ -203,7 +218,8 @@ class Chat:
                                      model_settings=self.model_settings,
                                      prompt_spec=self.prompt_spec)
             try:
-                runner.run(self.messages, task=text)
+                with self.root.active():
+                    runner.run(self.messages, task=text)
             except KeyboardInterrupt:
                 self._close_turn_aborted()
             except Exception as exc:  # 单轮失败不该结束整个会话
@@ -418,8 +434,13 @@ class Chat:
         except OSError as exc:
             print(f"新建会话失败：{exc}（--log 指定的固定文件无法另开）")
             return
+        try:
+            self.agents.dispose(self.root.agent_id, recursive=True)
+        except Exception as exc:
+            print(f"结束旧 agent 失败：{exc}")
         old, self.sess = self.sess, session_mod.Session(log=log)
         self.messages = []
+        self.root = self._bind_root()
         old.close()
         print(console.paint(f"[chat] 已切换到新会话：{log.path}", DIM))
 
@@ -538,6 +559,13 @@ class Chat:
         if missing:
             self.sess.log.append_many(missing)
             print(console.paint(f"[chat] 补齐 {len(missing)} 条收口事件", DIM))
+        try:
+            if self._owns_agents:
+                self.agents.close()
+            else:
+                self.agents.dispose(self.root.agent_id, recursive=True)
+        except Exception:
+            pass
         self.sess.close()
         if self.sess.log.path:
             print(console.paint(f"[chat] 日志：{self.sess.log.path}", DIM))

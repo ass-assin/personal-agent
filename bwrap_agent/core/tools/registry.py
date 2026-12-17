@@ -7,6 +7,9 @@ from dataclasses import dataclass
 from typing import Callable
 
 from .file_tools import edit_file, glob, grep, read_file, write_file
+from .agent_tools import (
+    interrupt_agent, list_agents, send_message, spawn_agent, wait_agent,
+)
 from .job_tools import job_kill, job_poll, job_start
 from ..isolation.policy import MODE_PERMISSIONS, Mode, Policy
 from .runtime import TOOL_DEPENDENCIES
@@ -172,6 +175,16 @@ TOOL_REGISTRY: dict[str, Tool] = {tool.name: tool for tool in (
                    dependencies=("jobs",)),
     _register_tool(Tool, "job_kill", "exec", job_kill,
                    dependencies=("jobs",)),
+    _register_tool(Tool, "spawn_agent", "read", spawn_agent,
+                   dependencies=("agents", "agent_id")),
+    _register_tool(Tool, "send_message", "read", send_message,
+                   dependencies=("agents", "agent_id")),
+    _register_tool(Tool, "wait_agent", "read", wait_agent,
+                   dependencies=("agents", "agent_id")),
+    _register_tool(Tool, "list_agents", "read", list_agents,
+                   dependencies=("agents", "agent_id")),
+    _register_tool(Tool, "interrupt_agent", "read", interrupt_agent,
+                   dependencies=("agents", "agent_id")),
 )}
 
 # 派生视图：给模型看的 schema 清单、权限位表（两者都由 TOOL_REGISTRY 决定）

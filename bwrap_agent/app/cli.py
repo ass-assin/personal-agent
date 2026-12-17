@@ -15,8 +15,10 @@ from .. import config, loop, mcp
 from ..commands import skill
 from ..llm import prompts
 from ..core.runtime.write_intent import check_write_outcome, fingerprints_by_call
+from ..core.runtime.runtime import AgentRuntime
 from ..core.interaction.user_prompt import ensure_line_buffered
 from ..core.isolation.policy import Policy, build_policy
+from ..loop.helpers import TurnCancelled
 from ..session import runlog, session
 from ..ui import console
 from ..ui.color import RED, YELLOW
@@ -176,9 +178,16 @@ def _run_once(options: argparse.Namespace, task: str) -> int:
     if sess is None:
         return 2
     runtime = _open_mcp(options, sess)
+    agents = AgentRuntime()
+    root = agents.create_root(session=sess)
     try:
-        loop.run_turn(task, policy=policy, verbose=not options.quiet, turn_session=sess,
-                 max_steps=options.max_steps, mcp=runtime)
+        with root.active():
+            loop.run_turn(task, policy=policy, verbose=not options.quiet, turn_session=sess,
+                          max_steps=options.max_steps, mcp=runtime,
+                          agents=agents, agent_id=root.agent_id)
+    except TurnCancelled:
+        print(console.ERR.paint("\n已中断（agent 请求中断）", YELLOW), file=sys.stderr)
+        return 130
     except KeyboardInterrupt:
         print(console.ERR.paint("\n已中断（KeyboardInterrupt），可用 --resume 接着跑",
                                 YELLOW), file=sys.stderr)
@@ -189,6 +198,7 @@ def _run_once(options: argparse.Namespace, task: str) -> int:
         return 1
     finally:
         runtime.close()
+        agents.close()
         sess.close()
     return 0
 
@@ -261,6 +271,8 @@ def _resume_into(log, path: Path, options: argparse.Namespace) -> int:
     sess = session.Session(log=log, start_turn=tip.get("turn") or 0)
     sess.seed_history(events)   # 锚点恢复、校验都要看到前几个 turn 的事件
     runtime = _open_mcp(options, sess)
+    agents = AgentRuntime()
+    root = agents.create_root(session=sess)
     restored = runtime.restore(events)
     if restored:
         print(f"[mcp] 从日志恢复了 {restored} 个已加载的 MCP 工具")
@@ -270,9 +282,14 @@ def _resume_into(log, path: Path, options: argparse.Namespace) -> int:
     print(f"[resume] 新 turn #{next_turn}：step 从 1 数，步数预算 {budget} / 墙钟 {wall}"
           f"（resumed_from={tip['turn_id']}）")
     try:
-        loop.run_turn(messages=messages, task=task, resumed_from=tip["turn_id"],
-                 policy=policy, verbose=not options.quiet, turn_session=sess,
-                 max_steps=options.max_steps, mcp=runtime)
+        with root.active():
+            loop.run_turn(messages=messages, task=task, resumed_from=tip["turn_id"],
+                          policy=policy, verbose=not options.quiet, turn_session=sess,
+                          max_steps=options.max_steps, mcp=runtime,
+                          agents=agents, agent_id=root.agent_id)
+    except TurnCancelled:
+        print(console.ERR.paint("\n已中断（agent 请求中断）", YELLOW), file=sys.stderr)
+        return 130
     except KeyboardInterrupt:
         print(console.ERR.paint("\n已中断（KeyboardInterrupt）", YELLOW), file=sys.stderr)
         sess.turn_end("aborted")
@@ -282,6 +299,7 @@ def _resume_into(log, path: Path, options: argparse.Namespace) -> int:
         return 1
     finally:
         runtime.close()
+        agents.close()
     return 0
 
 

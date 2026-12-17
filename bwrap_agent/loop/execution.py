@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import json
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
-from typing import Callable
+from typing import Callable, TYPE_CHECKING
 
 from .. import config, llm
 from ..llm import prompts
@@ -28,11 +29,15 @@ from ..ui.color import CYAN, MAGENTA, RED, YELLOW
 
 from .helpers import (
     _ToolJob, TurnStuck, TurnSameError, TurnBrokenArgs, TurnTruncated,
+    TurnCancelled,
 Approve, _is_denial_reply, _is_failed_reply, _is_argument_error_reply,
 _error_signature, _denial_kind, _escalation_of, _parse_tool_arguments,
 _abbreviate_arguments, _subject_of_tool_call, _step_outcome_for,
 _take_finished_result, _first_user_text,
 )
+
+if TYPE_CHECKING:
+    from ..core.runtime.runtime import AgentRuntime
 
 
 class ExecutionMixin:
@@ -48,6 +53,9 @@ class ExecutionMixin:
     ask_handler: AskUserHandler
     steering: Callable[[], list[str | InboxMessage]] | None
     inbox: AgentInbox | None
+    agents: "AgentRuntime | None"
+    agent_id: str | None
+    cancel_event: threading.Event | None
     tool_pipeline: tools.ToolPipeline | None
     step: int
     finish_reason: str | None
@@ -165,6 +173,8 @@ class ExecutionMixin:
 
     def _run_step(self, step: int) -> tuple[bool, str]:
         """跑一步；返回 (是否已给出最终回答, 回答内容)。"""
+        if self.cancel_event is not None and self.cancel_event.is_set():
+            raise TurnCancelled("agent 已请求中断")
         self._inject_steering(step)
         self._inject_job_notifications(step)
         self._maybe_compact_context(step)
@@ -179,7 +189,11 @@ class ExecutionMixin:
         results = [0]
         outcome = "completed"
         try:
+            if self.cancel_event is not None and self.cancel_event.is_set():
+                raise TurnCancelled("agent 已请求中断")
             message = self._ask_model(step)
+            if self.cancel_event is not None and self.cancel_event.is_set():
+                raise TurnCancelled("agent 已请求中断")
             calls = message.get("tool_calls") or []
             if not calls:
                 return True, self._close_turn_with_answer(step, message)
@@ -615,6 +629,8 @@ class ExecutionMixin:
                 skills=self.skills,
                 scope=self.tool_scope,
                 ask_handler=self._ask_user,
+                agents=self.agents,
+                agent_id=self.agent_id,
             )
             return tools.run_tool(name, args, self.policy,
                                   approve=self._ask_for_approval, runtime=runtime,

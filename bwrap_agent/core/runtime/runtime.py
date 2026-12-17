@@ -18,6 +18,7 @@
 from __future__ import annotations
 
 import threading
+from contextlib import contextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, TypeVar
 
@@ -79,6 +80,27 @@ class AgentHandle:
         """传给 worker 的协作式取消事件；每次新的 start 会重置。"""
         with self._lock:
             return self._cancel_event
+
+    @contextmanager
+    def active(self):
+        """把 handle 标记为 running，供直接在调用线程跑 turn 的宿主使用。
+
+        这样子 agent 完成时 `_notify_parent` 能看到父 agent 正在运行，把通知
+        投递为 steer，在下一次 step 边界注入；退出时回到 idle。
+        """
+        with self._cond:
+            if self._state != STATE_IDLE:
+                raise RuntimeError(
+                    f"agent {self.agent_id} 当前状态为 {self._state}，不能进入 active")
+            self._state = STATE_RUNNING
+            self._cond.notify_all()
+        try:
+            yield self
+        finally:
+            with self._cond:
+                if self._state == STATE_RUNNING:
+                    self._state = STATE_IDLE
+                    self._cond.notify_all()
 
     @property
     def last_error(self) -> BaseException | None:
@@ -556,6 +578,9 @@ class AgentRuntime:
                 "run_config": run_config,
                 "model_settings": effective_model,
                 "prompt_spec": effective_prompt,
+                "agents": self,
+                "agent_id": h.agent_id,
+                "cancel_event": h.cancel_event,
             }
             if effective_policy is not None:
                 kwargs["policy"] = effective_policy
@@ -600,8 +625,13 @@ class AgentRuntime:
         if parent is None or parent.state == STATE_STOPPED:
             return None
         if error is not None:
-            text = (f"子 agent {child.name}（{child.agent_id}）执行失败："
-                    f"{type(error).__name__}: {error}")
+            from ...loop.helpers import TurnCancelled
+
+            if isinstance(error, TurnCancelled):
+                text = f"子 agent {child.name}（{child.agent_id}）已被中断。"
+            else:
+                text = (f"子 agent {child.name}（{child.agent_id}）执行失败："
+                        f"{type(error).__name__}: {error}")
         else:
             raw = "" if answer is None else str(answer)
             text = raw if raw.strip() else "子 agent 已完成，但没有返回文本"
