@@ -39,7 +39,8 @@ def _color_for_kind(event: dict) -> str:
         return RED + BOLD
     if kind in ("assistant",):
         return BLUE
-    if kind in ("turn/start", "step/start", "resume", "session/start"):
+    if kind in ("turn/start", "step/start", "resume", "session/start",
+                "agent/created"):
         return CYAN
     if kind == "tool/call":
         return CYAN
@@ -91,9 +92,34 @@ def _preview_content(text: str, palette: Palette, color: str = "") -> list[str]:
 
 # 每种事件一行详情：拆成小函数，`_detail` 只做查表
 def _detail_session(event: dict, palette: Palette) -> list[str]:
-    return [palette.paint(
+    head = palette.paint(
         f"session={event.get('session_id', '')} schema={event.get('schema', '')} "
-        f"pid={event.get('pid', '')}", DIM)]
+        f"pid={event.get('pid', '')}", DIM)
+    agent = _agent_summary(event)
+    if agent:
+        head += palette.paint(f" {agent}", DIM)
+    return [head]
+
+
+def _agent_summary(event: dict) -> str:
+    """日志里携带 Agent 身份时的一行摘要；旧日志没有该字段时返回空串。"""
+    agent_id = event.get("agent_id")
+    if not agent_id:
+        return ""
+    fields = [f"agent={agent_id}"]
+    if event.get("name"):
+        fields.append(f"name={event.get('name')}")
+    if event.get("parent_id"):
+        fields.append(f"parent={event.get('parent_id')}")
+    if event.get("root_id"):
+        fields.append(f"root={event.get('root_id')}")
+    if event.get("depth") is not None:
+        fields.append(f"depth={event.get('depth')}")
+    return " ".join(fields)
+
+
+def _detail_agent(event: dict, palette: Palette) -> list[str]:
+    return [palette.paint(_agent_summary(event) or "（无身份字段）", DIM)]
 
 
 def _detail_turn_start(event: dict, palette: Palette) -> list[str]:
@@ -340,6 +366,7 @@ _DETAIL_RENDERERS = {
     "step/start": _detail_step_start,
     "step_start": _detail_step_start,
     "step/end": _detail_step_end,
+    "agent/created": _detail_agent,
     "tool/call": _detail_tool_call,
     "approval/asked": _detail_approval,
     "approval/decided": _detail_approval,

@@ -1,0 +1,256 @@
+"""AgentRuntime.spawn：子 agent 身份、独立 session 与并发上限测试。"""
+
+from __future__ import annotations
+
+import threading
+
+import pytest
+
+from bwrap_agent.core.runtime import (
+    STATE_IDLE,
+    STATE_STOPPED,
+    AgentDescriptor,
+    AgentRuntime,
+)
+from bwrap_agent.session.runlog import RunLog
+from bwrap_agent.session.session import Session
+
+
+def _root(agent_id: str = "root-1", **kwargs) -> AgentDescriptor:
+    return AgentDescriptor.root(agent_id=agent_id, **kwargs)
+
+
+def test_spawn_creates_child_with_independent_session_and_identity():
+    runtime = AgentRuntime(max_agents=4, max_depth=1)
+    root = runtime.create_root(descriptor=_root("root-1"))
+    child = runtime.spawn(root, name="worker", agent_id="child-1")
+
+    assert child.agent_id == "child-1"
+    assert child.name == "worker"
+    assert child.descriptor.parent_id == "root-1"
+    assert child.descriptor.root_id == "root-1"
+    assert child.descriptor.depth == 1
+    assert child.descriptor.session_id is not None
+    assert child.session is not root.session
+    assert child.session.agent == child.descriptor
+    assert child.inbox is not root.inbox
+    assert child.state == STATE_IDLE
+    assert runtime.children("root-1") == [child]
+    assert runtime.tree("root-1")["children"][0]["agent_id"] == "child-1"
+    assert runtime.tree("root-1")["children"][0]["session_id"] == child.session.session_id
+
+    second = runtime.spawn("root-1", name="worker-2", agent_id="child-2")
+    assert second.session is not child.session
+    assert second.session.session_id != child.session.session_id
+    runtime.close()
+
+
+def test_spawn_inherits_config_and_allows_override():
+    model = object()
+    prompt = object()
+    scope = object()
+    policy = object()
+    runtime = AgentRuntime()
+    root = runtime.create_root(descriptor=_root(
+        "root-1", model=model, prompt=prompt, tool_scope=scope, policy=policy))
+    inherited = runtime.spawn(root, name="inherited")
+    assert inherited.descriptor.model is model
+    assert inherited.descriptor.prompt is prompt
+    assert inherited.descriptor.tool_scope is scope
+    assert inherited.descriptor.policy is policy
+
+    override = object()
+    replaced = runtime.spawn(root, name="replaced", model=override)
+    assert replaced.descriptor.model is override
+    assert replaced.descriptor.prompt is prompt
+    runtime.close()
+
+
+def test_spawn_accepts_matching_child_descriptor_and_rejects_bad_chain():
+    runtime = AgentRuntime(max_agents=8, max_depth=2)
+    root = runtime.create_root(descriptor=_root("root-1"))
+    desc = AgentDescriptor.child(root.descriptor, name="child", agent_id="child-1")
+    child = runtime.spawn(root, desc)
+    assert child.descriptor.agent_id == "child-1"
+    assert child.descriptor.parent_id == "root-1"
+    assert child.descriptor.depth == 1
+
+    # 根 descriptor 不是子 agent
+    with pytest.raises(ValueError, match="parent_id 不能为空"):
+        runtime.spawn(root, _root("root-2"))
+
+    # parent_id / root_id / depth 必须与父一致
+    wrong_parent = AgentDescriptor(
+        agent_id="bad-parent", parent_id="other", root_id="other",
+        name="bad", depth=1,
+    )
+    with pytest.raises(ValueError, match="parent_id"):
+        runtime.spawn(root, wrong_parent)
+
+    wrong_root = AgentDescriptor(
+        agent_id="bad-root", parent_id="root-1", root_id="other",
+        name="bad", depth=1,
+    )
+    with pytest.raises(ValueError, match="root_id"):
+        runtime.spawn(root, wrong_root)
+
+    wrong_depth = AgentDescriptor(
+        agent_id="bad-depth", parent_id="root-1", root_id="root-1",
+        name="bad", depth=2,
+    )
+    with pytest.raises(ValueError, match="depth"):
+        runtime.spawn(root, wrong_depth)
+
+    # 父 agent 未注册
+    with pytest.raises(KeyError, match="未知父 agent"):
+        runtime.spawn("missing", name="orphan")
+
+    # 已停止的父 agent 不能再派生子 agent
+    root.stop()
+    with pytest.raises(RuntimeError, match="已停止"):
+        runtime.spawn(root, name="late")
+    runtime.close()
+
+
+def test_spawn_enforces_agent_children_and_depth_limits():
+    with pytest.raises(ValueError, match="max_children"):
+        AgentRuntime(max_children=0)
+    with pytest.raises(ValueError, match="max_concurrent"):
+        AgentRuntime(max_concurrent=0)
+
+    runtime = AgentRuntime(max_agents=3, max_depth=1, max_children=1)
+    root = runtime.create_root(descriptor=_root("root-1"))
+    first = runtime.spawn(root, name="first", agent_id="child-1")
+    with pytest.raises(RuntimeError, match="子 agent 数量达到上限 1"):
+        runtime.spawn(root, name="second", agent_id="child-2")
+
+    # 到达 depth 上限
+    deep_runtime = AgentRuntime(max_agents=4, max_depth=1)
+    deep_root = deep_runtime.create_root(descriptor=_root("root-deep"))
+    child = deep_runtime.spawn(deep_root, name="child", agent_id="deep-child")
+    with pytest.raises(RuntimeError, match="depth=2 超过上限 1"):
+        deep_runtime.spawn(child, name="grandchild", agent_id="deep-grandchild")
+    deep_runtime.close()
+
+    # 总注册容量
+    cap_runtime = AgentRuntime(max_agents=2, max_depth=1)
+    cap_root = cap_runtime.create_root(descriptor=_root("root-cap"))
+    cap_runtime.spawn(cap_root, name="only-child", agent_id="cap-child")
+    with pytest.raises(RuntimeError, match="agent 数量达到上限 2"):
+        cap_runtime.spawn(cap_root, name="too-many", agent_id="cap-child-2")
+
+    # 重复 id 在创建 session 前拒绝
+    with pytest.raises(ValueError, match="agent 已注册"):
+        runtime.spawn(root, name="dup", agent_id=first.agent_id)
+    runtime.close()
+    cap_runtime.close()
+
+
+def test_spawn_with_log_dir_creates_persisted_independent_sessions(tmp_path):
+    runtime = AgentRuntime(max_agents=4, max_depth=1)
+    root_log = RunLog.create(tmp_path / "logs", session_id="root-s")
+    root = runtime.create_root(log=root_log)
+    child_a = runtime.spawn(root, name="a", agent_id="child-a", log_dir=tmp_path / "logs")
+    child_b = runtime.spawn(root, name="b", agent_id="child-b", log_dir=tmp_path / "logs")
+
+    assert child_a.session.path is not None
+    assert child_b.session.path is not None
+    assert child_a.session.path != root.session.path
+    assert child_a.session.path != child_b.session.path
+    assert child_a.session.session_id
+    assert child_b.session.session_id
+    assert child_a.session.session_id != child_b.session.session_id
+    assert child_a.session.agent.parent_id == "root-s"
+    assert child_a.session.agent.depth == 1
+    path_a = child_a.session.path
+    path_b = child_b.session.path
+    runtime.close()
+
+    reopened = RunLog.open(path_a)
+    try:
+        assert reopened.header["agent_id"] == "child-a"
+        assert reopened.header["parent_id"] == "root-s"
+        assert reopened.header["root_id"] == "root-s"
+        assert reopened.header["depth"] == 1
+    finally:
+        reopened.close()
+    reopened_b = RunLog.open(path_b)
+    try:
+        assert reopened_b.header["agent_id"] == "child-b"
+    finally:
+        reopened_b.close()
+
+
+def test_spawn_accepts_explicit_session_and_log_but_requires_identity_match(tmp_path):
+    runtime = AgentRuntime(max_agents=6, max_depth=1)
+    root = runtime.create_root(descriptor=_root("root-1"))
+
+    # 显式 session 且未指定 builder 参数时从 session.agent 恢复身份
+    inferred_desc = AgentDescriptor.child(root.descriptor, name="inferred", agent_id="inferred-1")
+    inferred_session = Session(agent=inferred_desc)
+    inferred = runtime.spawn(root, session=inferred_session)
+    assert inferred.session is inferred_session
+    assert inferred.agent_id == "inferred-1"
+
+    # 显式 session 与 builder 参数不一致时报错
+    mismatch_desc = AgentDescriptor.child(root.descriptor, name="other", agent_id="other-1")
+    mismatch_session = Session(agent=mismatch_desc)
+    with pytest.raises(ValueError, match="身份与 descriptor 不一致|身份"):
+        runtime.spawn(root, name="wanted", agent_id="wanted-1", session=mismatch_session)
+
+    # 不能复用父 session
+    with pytest.raises(ValueError, match="独立 session"):
+        runtime.spawn(root, session=root.session)
+    # 已归属其他 agent 的 session 也不能复用
+    with pytest.raises(ValueError, match="已归属 agent|身份"):
+        runtime.spawn(root, session=inferred_session, descriptor=AgentDescriptor.child(
+            root.descriptor, name="dup-session", agent_id="dup-session-1"))
+
+    # 显式 RunLog：header 必须是该子身份
+    log_desc = AgentDescriptor.child(root.descriptor, name="logged", agent_id="logged-1")
+    log = RunLog.create(tmp_path / "logs", agent=log_desc)
+    logged = runtime.spawn(root, descriptor=log_desc, log=log)
+    assert logged.session.session_id == log.session_id
+    assert logged.descriptor.session_id == log.session_id
+    runtime.close()
+
+
+def test_spawn_start_concurrency_limit_releases_slots():
+    runtime = AgentRuntime(max_agents=4, max_depth=1, max_concurrent=1)
+    root = runtime.create_root(descriptor=_root("root-1"))
+    child_a = runtime.spawn(root, name="a", agent_id="child-a")
+    child_b = runtime.spawn(root, name="b", agent_id="child-b")
+    started = threading.Event()
+    release = threading.Event()
+
+    def slow(handle):
+        assert handle is child_a
+        started.set()
+        assert release.wait(timeout=2)
+        return "a-done"
+
+    runtime.start(child_a.agent_id, slow)
+    assert started.wait(timeout=2)
+    assert runtime.running_count == 1
+    with pytest.raises(RuntimeError, match="并发 agent 数达到上限 1"):
+        runtime.start(child_b.agent_id, lambda handle: "b-done")
+    with pytest.raises(RuntimeError, match="并发 agent 数达到上限 1"):
+        child_b.start(lambda handle: "direct-start")
+    assert runtime.running_count == 1
+    release.set()
+    assert runtime.wait(child_a.agent_id, timeout=2) == "a-done"
+    assert runtime.running_count == 0
+    assert child_a.state == STATE_IDLE
+
+    assert runtime.start(child_b.agent_id, lambda handle: "b-done").wait(timeout=2) == "b-done"
+    assert runtime.running_count == 0
+
+    def boom(handle):
+        raise ValueError("worker boom")
+
+    runtime.start(child_a.agent_id, boom)
+    with pytest.raises(ValueError, match="worker boom"):
+        runtime.wait(child_a.agent_id, timeout=2)
+    assert runtime.running_count == 0
+    runtime.close()
+    assert child_a.state == STATE_STOPPED

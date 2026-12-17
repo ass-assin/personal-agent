@@ -45,6 +45,7 @@ SUITE_PREFIXES = {
     "mcp": ("mcp-",),
     "skills": ("skill-",),
     "interactive": ("interactive-",),
+    "agents": ("agent-",),
 }
 
 
@@ -59,7 +60,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="bwrap-agent 确定性回放（假模型）")
     ap.add_argument("--scenario", default=None, help="场景名前缀（默认全部）")
     ap.add_argument("--suite", default="all",
-                    choices=["all", "security", "recovery", "perf"],
+                    choices=["all", *SUITE_PREFIXES],
                     help="按套件筛选（默认 all）")
     ap.add_argument("--list", action="store_true", help="只列场景")
     jobs = ap.add_mutually_exclusive_group()

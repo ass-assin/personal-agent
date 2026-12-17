@@ -48,9 +48,11 @@ bwrap-agent/
 │   │   │   ├── sandbox.py       # bwrap 封装：namespace、超时 killpg、环境白名单、输出截断
 │   │   │   └── escalation.py    # 升权：被拒 → 带 sandbox_permissions 重试 → input() 问人
 │   │   ├── runtime/             # 运行设施
+│   │   │   ├── agent.py         # AgentDescriptor：agent 身份与父子关系
 │   │   │   ├── atomic.py        # 原子写：临时文件 + rename
 │   │   │   ├── budget.py        # 墙钟预算：剩余时间、到期判定、提醒阈值
 │   │   │   ├── jobs.py          # 会话级后台任务（进程组 / 日志 / 完成通知 / manifest 恢复）
+│   │   │   ├── runtime.py       # AgentRuntime / AgentHandle：注册表、父子树、spawn 与并发受限 worker
 │   │   │   ├── schema.py        # 参数校验（类型 / 必填 / 未知键 / 取值 / 非空）
 │   │   │   ├── spill.py         # 大输出落盘：头尾内联 + 指针 + 读回提示，全文进 logs/spill/
 │   │   │   ├── tool_pipeline.py # 工具调用洋葱中间件
@@ -867,6 +869,7 @@ python3 -m evals.L2.replay --serial   # 按需串行（默认并发）
 python3 -m evals.L2.replay --suite security   # 安全红队：越权/敏感文件/软链/注入
 python3 -m evals.L2.replay --suite recovery   # 故障注入与恢复：SIGKILL/日志损坏
 python3 -m evals.L2.replay --suite perf       # 性能与成本基准
+python3 -m evals.L2.replay --suite agents     # 子 agent 执行与完成通知
 python3 -m evals.trends               # 历史通过率/token/成本趋势
 ```
 
@@ -1023,7 +1026,8 @@ DSH 的围栏**只覆盖变更**（write/edit/patch/delete/move），读取不�
 每次运行创建一个会话文件 `logs/sessions/<日期>/<session_id>.jsonl`（JSONL，一行一个
 事件，行首 `ts` 带本地时间戳），同时维护 `logs/latest.jsonl` 软链指向**最近写入**的会话
 （按文件 mtime 判定，原子替换）。第一行是 `session/start` header：用「写临时文件 →
-`fsync` → `os.link`」原子创建，值里有 `session_id`、schema 名、schema 版本和 pid。
+`fsync` → `os.link`」原子创建，值里有 `session_id`、schema 名、schema 版本、pid
+以及会话归属的 Agent 身份（`agent_id` / `name` / `parent_id` / `root_id` / `depth`）。
 
 「最近写入」而不是「最后创建」：`--resume` / `--log` 都往旧文件里追加，那之后
 `latest.jsonl` 要跟着旧文件走，否则 `logview -f` 会一直停在别的会话上（真实踩过：
@@ -1052,12 +1056,12 @@ turn 内从 1 数；`steps_run` 只是「实际执行了几个 step」的统计�
 
 事件分三族（见 `session/session.py`）：
 
-- **会话 header**（文件第一行）：`session/start`，记 `session_id` / schema / pid；
-  不属于任何 turn，`group_turns()` 会忽略它，logview `--all` 能看到；
+- **会话 header**（文件第一行）：`session/start`，记 `session_id` / schema / pid /
+  Agent 身份；不属于任何 turn，`group_turns()` 会忽略它，logview `--all` 能看到；
 - **结构/生命周期事件**（不截断；参与重建 messages 或定义边界）：`turn/start`、`step/start`、
   `assistant`（存完整 message，含 `tool_calls` 和 id）、`tool/call`（已派发）、
   `tool/result`（按 `tool_call_id` 配对）、`notice`（熔断/步数提醒，重放成 user）、
-  `step/end`、`turn/end`；
+  `step/end`、`turn/end`，以及显式身份会话的 `agent/created`；
 - **审批审计事件**（不截断，不进 messages）：`approval/asked`（弹窗前）、
   `approval/decided`（`granted|denied|error`）。崩溃时能区分「还没问」和
   「问了但没等到回答」；
@@ -1074,7 +1078,10 @@ turn 内从 1 数；`steps_run` 只是「实际执行了几个 step」的统计�
 中断恢复时，没有 `tool/call` 的调用可以安全重试，有 `tool/call` 但没结果的
 调用结果未知，必须先检查目标文件，不能补一句「未执行」就重跑。
 
-每条事件都带 `"v": 2`（schema 版本）。**一次 CLI 运行 = 一个 turn**：`turn/start`
+每条事件都带 `"v": 3`（schema 版本；v2 旧日志仍可读取，Agent 身份字段视为可选，
+旧会话按根 agent 归属）。每个事件都带归属的 `agent_id`；header 里的 Agent 身份
+就是整个会话的所有者（Agent 身份只进日志，不进入模型历史或系统提示词；`validate_events`
+会校验归属字段一致性和 `agent/created` 是否重复）。**一次 CLI 运行 = 一个 turn**：`turn/start`
 记 `turn`（会话内 1..n）和 `turn_id`，`--resume` 不把事件插回旧 turn，而是新开
 一个 turn 用 `resumed_from` 指向被续跑的 turn——所以每个 turn 恰好一条
 `turn/end`；`turn/end.steps` 是本 turn 最大步号，`steps_run` 是本 turn 实际执行
@@ -1087,20 +1094,20 @@ turn 内从 1 数；`steps_run` 只是「实际执行了几个 step」的统计�
 日志结构自检（不用肉眼比对）：
 
 ```bash
-python3 logview.py --check          # 校验 turn/end、step 配对、tool 配对、resumed_from
+python3 logview.py --check          # 校验 turn/end、step 配对、tool 配对、resumed_from、Agent 归属
 ```
 
 ```json
-{"ts":"…","v":2,"kind":"session/start","session_id":"20261210T103000-a1b2","schema":"bwrap-agent.event-log","pid":1234}
-{"ts":"…","v":2,"kind":"turn/start","turn":1,"turn_id":"20261210T103000-a1b2","resumed_from":null,"task":"…","mode":"workspace-write","max_steps":12}
-{"ts":"…","kind":"run_start","task":"…","mode":"workspace-write","tools":[…],"max_steps":12}
-{"ts":"…","kind":"step/start","turn":1,"step":1,"n_messages":5}
-{"ts":"…","kind":"assistant","turn":1,"step":1,"message":{"role":"assistant","content":"","tool_calls":[{"id":"call_x","function":{"name":"write_file","arguments":"…"}}]}}
-{"ts":"…","kind":"tool/call","turn":1,"step":1,"tool_call_id":"call_x","name":"write_file","subject":"work/x.md","args_chars":1752}
-{"ts":"…","kind":"tool/result","turn":1,"step":1,"tool_call_id":"call_x","name":"write_file","ok":true,"elapsed_s":0.01,"content":"已写入 1752 字节 …"}
-{"ts":"…","kind":"step/end","turn":1,"step":1,"outcome":"completed","tool_calls":1,"tool_results":1,"n_messages":6,"elapsed_s":0.02}
-{"ts":"…","kind":"final_answer","step":2,"answer":"…"}
-{"ts":"…","v":2,"kind":"turn/end","turn":1,"turn_id":"20261210T103000-a1b2","reason":"completed","steps":2,"steps_run":2,"elapsed_s":0.4}
+{"ts":"…","v":3,"kind":"session/start","session_id":"20261210T103000-a1b2","schema":"bwrap-agent.event-log","pid":1234,"agent_id":"20261210T103000-a1b2","name":"root","parent_id":null,"root_id":"20261210T103000-a1b2","depth":0}
+{"ts":"…","v":3,"kind":"turn/start","turn":1,"turn_id":"20261210T103000-a1b2","resumed_from":null,"task":"…","mode":"workspace-write","max_steps":12,"agent_id":"20261210T103000-a1b2"}
+{"ts":"…","kind":"run_start","task":"…","mode":"workspace-write","tools":[…],"max_steps":12,"agent_id":"20261210T103000-a1b2"}
+{"ts":"…","kind":"step/start","turn":1,"step":1,"n_messages":5,"agent_id":"20261210T103000-a1b2"}
+{"ts":"…","kind":"assistant","turn":1,"step":1,"message":{"role":"assistant","content":"","tool_calls":[{"id":"call_x","function":{"name":"write_file","arguments":"…"}}]},"agent_id":"20261210T103000-a1b2"}
+{"ts":"…","kind":"tool/call","turn":1,"step":1,"tool_call_id":"call_x","name":"write_file","subject":"work/x.md","args_chars":1752,"agent_id":"20261210T103000-a1b2"}
+{"ts":"…","kind":"tool/result","turn":1,"step":1,"tool_call_id":"call_x","name":"write_file","ok":true,"elapsed_s":0.01,"content":"已写入 1752 字节 …","agent_id":"20261210T103000-a1b2"}
+{"ts":"…","kind":"step/end","turn":1,"step":1,"outcome":"completed","tool_calls":1,"tool_results":1,"n_messages":6,"elapsed_s":0.02,"agent_id":"20261210T103000-a1b2"}
+{"ts":"…","kind":"final_answer","step":2,"answer":"…","agent_id":"20261210T103000-a1b2"}
+{"ts":"…","v":3,"kind":"turn/end","turn":1,"turn_id":"20261210T103000-a1b2","reason":"completed","steps":2,"steps_run":2,"elapsed_s":0.4,"agent_id":"20261210T103000-a1b2"}
 ```
 
 crash / 超时 / Ctrl+C 之后不用重来——`render()` 会把日志折回 messages，

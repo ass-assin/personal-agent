@@ -48,6 +48,13 @@ from .performance import (
     scenario_perf_sequential,
     scenario_perf_single,
 )
+from .agents import (
+    scenario_agent_turn_basic,
+    scenario_agent_turn_failure,
+    scenario_agent_turn_notify_false,
+    scenario_agent_turn_running_parent,
+    scenario_agent_turn_two_children,
+)
 
 SCENARIOS = {
     "parallel": scenario_parallel,
@@ -101,4 +108,9 @@ SCENARIOS = {
     "perf-sequential": scenario_perf_sequential,
     "perf-parallel": scenario_perf_parallel,
     "perf-large-output": scenario_perf_large_output,
+    "agent-turn-basic": scenario_agent_turn_basic,
+    "agent-turn-failure": scenario_agent_turn_failure,
+    "agent-turn-notify-false": scenario_agent_turn_notify_false,
+    "agent-turn-two-children": scenario_agent_turn_two_children,
+    "agent-turn-running-parent": scenario_agent_turn_running_parent,
 }

@@ -342,7 +342,7 @@ def t_approval_events_not_rendered():
 
 def t_schema_and_turn_id():
     s = _events()
-    check("每个事件都带 v=2", all(event.get("v") == 2 for event in s.events),
+    check("每个事件都带 v=3", all(event.get("v") == 3 for event in s.events),
           set(event.get("v") for event in s.events))
     tid = s.events[0].get("turn_id") or ""
     check("turn/start 带 turn_id", len(tid) > 8, s.events[0])

@@ -345,7 +345,7 @@ def t_runlog_session_file():
     check("文件在 sessions/<日期>/ 下", log.path.parent.parent.name == "sessions")
     check("同时打开同一会话被锁拒绝", busy)
     check("不再产生轮转文件", not list(base.glob("agent-*")))
-    check("header 带 schema 版本", json.loads(lines[0]).get("v") == 2)
+    check("header 带 schema 版本", json.loads(lines[0]).get("v") == 3)
 
 def t_resume_new_turn():
     """--resume 必须新开一个 turn：不往旧 turn 里插事件，step 在新 turn 内从 1 数。"""

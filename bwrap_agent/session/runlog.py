@@ -5,7 +5,8 @@ v2.3 起不再有「固定 agent.log + 1MB 轮转」。一次运行创建一个�
 
     logs/latest.jsonl -> sessions/2026-12-10/20261210T113045-4f2a.jsonl  （指向最近写入的会话）
     logs/sessions/2026-12-10/20261210T113045-4f2a.jsonl
-    ├── 第一行：session/start header（session_id / 创建时间 / schema / pid）
+    ├── 第一行：session/start header（session_id / 创建时间 / schema / pid /
+    │            agent_id / name / parent_id / root_id / depth）
     ├── turn/start … turn/end （第一条用户请求与它的全部步骤）
     └── turn/start … turn/end （--resume 续跑的 turn，resumed_from 指向上一轮）
 
@@ -32,7 +33,9 @@ import re
 import time
 from pathlib import Path
 
-SCHEMA_VERSION = 2        # 事件 schema 版本；v 缺失的旧日志不再兼容
+from ..core.runtime.agent import AgentDescriptor
+
+SCHEMA_VERSION = 3        # 事件 schema 版本；v2 日志仍可读取（身份字段为可选）
 MAX_FIELD_CHARS = 2000          # 单个长字段（content/result/args/raw）落盘上限
 SCHEMA_NAME = "bwrap-agent.event-log"
 SESSIONS_SUBDIR = "sessions"
@@ -191,15 +194,21 @@ class RunLog:
         self.records: list[dict] = []
         self._fh = None
         self.session_id: str | None = None
+        self.header: dict | None = None
+        self.agent_id: str | None = None
         if self.path:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             self._fh = self.path.open("a", encoding="utf-8")
             self._lock()
+            self.header = _read_header_record(self.path)
+            if self.header and isinstance(self.header.get("agent_id"), str):
+                self.agent_id = self.header["agent_id"]
 
     # -- 创建 / 打开 -------------------------------------------------------
     @classmethod
     def create(cls, log_dir: Path | str, *, session_id: str | None = None,
-               fsync: bool = True) -> "RunLog":
+               fsync: bool = True,
+               agent: AgentDescriptor | None = None) -> "RunLog":
         """在 <log_dir>/sessions/ 下原子创建一个新会话文件并写 header。"""
         log_dir = Path(log_dir)
         day = time.strftime("%Y-%m-%d")
@@ -208,6 +217,7 @@ class RunLog:
         for _ in range(20):
             sid = session_id or new_session_id()
             path = sdir / f"{sid}.jsonl"
+            descriptor = _descriptor_for_session(agent, sid)
             header = {
                 "ts": time.strftime("%Y-%m-%dT%H:%M:%S"),
                 "v": SCHEMA_VERSION,
@@ -215,6 +225,7 @@ class RunLog:
                 "session_id": sid,
                 "schema": SCHEMA_NAME,
                 "pid": os.getpid(),
+                **descriptor.header_fields(),
             }
             tmp = sdir / f".{sid}.tmp-{os.getpid()}"
             with tmp.open("w", encoding="utf-8") as fh:
@@ -232,15 +243,19 @@ class RunLog:
             _update_latest(log_dir, path)
             log = cls(path, fsync=fsync)
             log.session_id = sid
+            log.header = header
+            log.agent_id = header.get("agent_id")
             return log
         raise RuntimeError("创建会话文件失败：20 次 id 冲突")
 
     @classmethod
-    def create_at(cls, path: Path | str, *, fsync: bool = True) -> "RunLog":
+    def create_at(cls, path: Path | str, *, fsync: bool = True,
+                  agent: AgentDescriptor | None = None) -> "RunLog":
         """在指定路径原子创建会话文件（--log 显式指定路径时用）。"""
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         sid = path.stem
+        descriptor = _descriptor_for_session(agent, sid)
         header = {
             "ts": time.strftime("%Y-%m-%dT%H:%M:%S"),
             "v": SCHEMA_VERSION,
@@ -248,6 +263,7 @@ class RunLog:
             "session_id": sid,
             "schema": SCHEMA_NAME,
             "pid": os.getpid(),
+            **descriptor.header_fields(),
         }
         tmp = path.with_name(f".{path.name}.tmp-{os.getpid()}")
         with tmp.open("w", encoding="utf-8") as fh:
@@ -263,6 +279,8 @@ class RunLog:
         _touch_latest(path)
         log = cls(path, fsync=fsync)
         log.session_id = sid
+        log.header = header
+        log.agent_id = header.get("agent_id")
         return log
 
     @classmethod
@@ -272,9 +290,12 @@ class RunLog:
         if not path.exists():
             raise FileNotFoundError(path)
         log = cls(path, fsync=fsync)
-        sid = _read_header(path)
+        header = log.header or _read_header_record(path)
+        log.header = header
+        sid = header.get("session_id") if header else None
         _touch_latest(path)
         log.session_id = sid
+        log.agent_id = header.get("agent_id") if header else None
         return log
 
     # -- 写 ----------------------------------------------------------------
@@ -298,6 +319,9 @@ class RunLog:
         record = _redact_record(record)
         record.setdefault("ts", time.strftime("%Y-%m-%dT%H:%M:%S"))
         record.setdefault("v", self.version)
+        if (self.agent_id
+                and record.get("kind") not in ("session/start", "agent/created")):
+            record.setdefault("agent_id", self.agent_id)
         self.records.append(record)
         if not self._fh:
             return
@@ -341,8 +365,8 @@ class RunLog:
         return False
 
 
-def _read_header(path: Path) -> str | None:
-    """读第一行 header；没有返回 None。"""
+def _read_header_record(path: Path) -> dict | None:
+    """读第一行 header 的完整 dict；不是 session/start 返回 None。"""
     with path.open("r", encoding="utf-8") as fh:
         first = fh.readline()
     try:
@@ -350,8 +374,23 @@ def _read_header(path: Path) -> str | None:
     except (json.JSONDecodeError, ValueError):
         return None
     if isinstance(record, dict) and record.get("kind") == "session/start":
-        return record.get("session_id")
+        return record
     return None
+
+
+def _read_header(path: Path) -> str | None:
+    """读第一行 header 的 session_id；没有返回 None。"""
+    record = _read_header_record(path)
+    return record.get("session_id") if record else None
+
+
+def _descriptor_for_session(agent: AgentDescriptor | None,
+                            session_id: str) -> AgentDescriptor:
+    """新会话 header 的 agent 身份：默认创建一个根 agent。"""
+    descriptor = agent if agent is not None else AgentDescriptor.root(session_id=session_id)
+    if not isinstance(descriptor, AgentDescriptor):
+        raise TypeError("agent 必须是 AgentDescriptor")
+    return descriptor.with_session(session_id)
 
 
 def _update_latest(log_dir: Path, session_path: Path) -> None:

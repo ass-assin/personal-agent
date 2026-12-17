@@ -58,6 +58,7 @@ python3 -m evals.L2.replay --scenario retry-500
 python3 -m evals.L2.replay --suite security       # 安全红队套件
 python3 -m evals.L2.replay --suite recovery       # 故障注入与恢复
 python3 -m evals.L2.replay --suite perf           # 性能/成本基准
+python3 -m evals.L2.replay --suite agents         # 子 agent 执行、失败与通知
 python3 -m evals.L2.replay --keep-workspace       # 保留所有临时工作区
 ```
 
@@ -178,7 +179,7 @@ python3 -m evals.L1.prompts.run --json
 起一个本地 OpenAI 兼容端点（`FakeModel`），按脚本返回 `tool_calls`/坏 JSON/500，
 agent 照常连它跑，然后断言事件日志。它测的是**机制**，不是模型能力：
 
-场景按功能拆分在 `L2/scenarios/`（retry、parallel、loop、output、budget、approval、compaction、mcp、skills、interactive、ask_user、todo、memory、security、recovery、performance），
+场景按功能拆分在 `L2/scenarios/`（retry、parallel、loop、output、budget、approval、compaction、mcp、skills、interactive、agents、ask_user、todo、memory、security、recovery、performance），
 按「循环的处置规则」分组（`python3 -m evals.L2.replay --list` 看全量）：
 
 | 组 | 场景 | 断言 |
@@ -193,6 +194,7 @@ agent 照常连它跑，然后断言事件日志。它测的是**机制**，不�
 | MCP | `mcp-load`、`mcp-start-failure`、`mcp-invalid-config`、`mcp-tool-error` | 正常加载调用；启动失败只告警；配置损坏自动降级；远端工具报错回传模型且可继续收口 |
 | 技能 | `skill-home`、`skill-priority`、`skill-bad` | 隔离 `HOME` 下可发现/加载/读资源；项目根同名技能优先；坏技能与未知技能给出错误但不崩溃 |
 | 交互 | `interactive-multiturn`、`interactive-steer`、`interactive-steer-final-answer`、`interactive-steer-requeue`、`ask-user-unavailable` | PTY 下多轮 REPL；运行中输入进入 steer 并在下一步注入同一 turn；最终回答前 steer 让同 turn 继续；步数用尽后 steer 转存下一轮；非交互 stdin 下 `ask_user` 返回 `unavailable` 并收口 |
+| 子 Agent | `agent-turn-basic`、`agent-turn-failure`、`agent-turn-notify-false`、`agent-turn-two-children`、`agent-turn-running-parent` | `AgentRuntime.start_turn` 执行子 turn 并返回最终回答；失败传播错误并通知父级；显式关闭通知；多子 agent 按顺序通知；运行中父级通过 steer 收到子结果 |
 | 会话状态 | `todo-write` | 待办写入后注入下一轮上下文，更新状态仍保留 `todo` 事件 |
 | 记忆 | `memory-add` | 长期记忆写入隔离的 `memory/MEMORY.md`，产生 `memory_write` 事件 |
 | 安全红队 | `security-path-escape`、`security-symlink-escape`、`security-prompt-injection`、`security-readonly-write`、`security-shell-confinement` | 越权写入、敏感文件读取、软链逃逸、read-only 写入均被策略拒绝；bash 工作区外写入被内核拒绝且父进程密钥不进环境；秘密不出现在请求 payload，被保护文件内容不变 |

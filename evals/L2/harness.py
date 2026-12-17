@@ -243,20 +243,26 @@ def run_scenario(scenario: dict, run_dir: Path, *, keep_workspace: bool = False)
         pre_hashes = snapshot_tree(workspace, skip_roots=("logs", "memory"))
         log_path = workspace / "logs" / "replay.jsonl"
         interactive = scenario.get("interactive")
-        cmd = [
-            sys.executable, str(run.ROOT / "agent.py"),
-            "--mode", scenario.get("mode", "workspace-write"),
-            "--max-steps", str(scenario.get("max_steps", 8)),
-            "--log", str(log_path),
-            "--quiet",
-        ]
-        if not scenario.get("mcp"):
-            cmd.append("--no-mcp")
-        cmd += list(scenario.get("args") or [])
-        if interactive:
-            cmd.append("--chat")
+        driver = scenario.get("driver")
+        if driver:
+            interactive = False
+            cmd = [sys.executable, str(run.ROOT / driver)]
+            cmd += [str(arg) for arg in scenario.get("driver_args") or []]
         else:
-            cmd += ["--", scenario.get("prompt", "查看 work 目录并说明情况。")]
+            cmd = [
+                sys.executable, str(run.ROOT / "agent.py"),
+                "--mode", scenario.get("mode", "workspace-write"),
+                "--max-steps", str(scenario.get("max_steps", 8)),
+                "--log", str(log_path),
+                "--quiet",
+            ]
+            if not scenario.get("mcp"):
+                cmd.append("--no-mcp")
+            cmd += list(scenario.get("args") or [])
+            if interactive:
+                cmd.append("--chat")
+            else:
+                cmd += ["--", scenario.get("prompt", "查看 work 目录并说明情况。")]
         started = time.monotonic()
         timed_out = False
         with FakeModel(scenario["script"], scenario.get("summary"),
@@ -287,7 +293,8 @@ def run_scenario(scenario: dict, run_dir: Path, *, keep_workspace: bool = False)
                     try:
                         proc = subprocess.run(cmd, cwd=workspace, env=env,
                                               stdin=subprocess.DEVNULL,
-                                              stdout=out_fh, stderr=err_fh, timeout=120)
+                                              stdout=out_fh, stderr=err_fh,
+                                              timeout=float(scenario.get("timeout_s", 120)))
                         exit_code = proc.returncode
                     except subprocess.TimeoutExpired:
                         timed_out = True

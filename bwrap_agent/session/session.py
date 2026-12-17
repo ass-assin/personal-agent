@@ -55,8 +55,8 @@ final_answer … 够 jq 复盘，但重建不出发给模型的 messages。v2 �
      不能混为一谈：没有 `tool/call` 的调用可以安全重试；有 `tool/call`、没有
      `tool/result` 的调用结果未知，写文件可能已经落盘，必须先检查现场。
 
-schema 版本：每个事件带 `v`（当前 2）。没有 `v` 的旧日志不再兼容，`validate_events()`
-会直接报 error。
+schema 版本：每个事件带 `v`（当前 3）。没有 `v` 的旧日志不再兼容，`validate_events()`
+会直接报 error；v2 日志可继续读取，Agent 身份字段视为可选（旧会话按根 agent 归属）。
 
 落盘布局：一 session 一文件 `logs/sessions/<日期>/<session_id>.jsonl`，第一行是
 `session/start` header；`--resume` 在原文件里追加新 turn。
@@ -69,6 +69,7 @@ import os
 import time
 from pathlib import Path
 
+from ..core.runtime.agent import AgentDescriptor, new_agent_id
 from .runlog import SCHEMA_VERSION, RunLog
 
 STRUCTURAL_EVENTS = (
@@ -76,6 +77,7 @@ STRUCTURAL_EVENTS = (
     "user",
     "user/inject",
     "job/notify",
+    "agent/created",
     "step/start",
     "assistant",
     "tool/call",
@@ -105,11 +107,74 @@ def new_turn_id() -> str:
     return time.strftime("%Y%m%dT%H%M%S-") + os.urandom(2).hex()
 
 
+def _agent_from_header(header: dict | None,
+                       session_id: str | None) -> AgentDescriptor | None:
+    """从 session/start header 读 Agent 身份；旧 header 没有身份字段返回 None。"""
+    if not header or header.get("agent_id") is None:
+        return None
+    try:
+        return AgentDescriptor.from_mapping(header, session_id=session_id)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"session/start 的 Agent 身份无效：{exc}") from exc
+
+
+def _agent_from_events(events: list[dict],
+                       session_id: str | None) -> AgentDescriptor | None:
+    """从已有事件链恢复 Agent 身份（header > agent/created > 首个事件 agent_id）。"""
+    if not events:
+        return None
+    first = events[0]
+    if first.get("kind") == "session/start" and first.get("agent_id") is not None:
+        try:
+            return AgentDescriptor.from_mapping(first, session_id=session_id)
+        except (TypeError, ValueError):
+            return None
+    for event in events:
+        if event.get("kind") == "agent/created" and event.get("agent_id") is not None:
+            try:
+                return AgentDescriptor.from_mapping(event, session_id=session_id)
+            except (TypeError, ValueError):
+                return None
+    for event in events:
+        aid = event.get("agent_id")
+        if isinstance(aid, str) and aid.strip():
+            if any(key in event for key in ("parent_id", "root_id", "depth", "name")):
+                try:
+                    return AgentDescriptor.from_mapping(event, session_id=session_id)
+                except (TypeError, ValueError):
+                    pass
+            try:
+                return AgentDescriptor.root(session_id=session_id, agent_id=aid)
+            except (TypeError, ValueError):
+                return None
+    return None
+
+
+def _agent_conflict(header_agent: AgentDescriptor,
+                    explicit: AgentDescriptor) -> str:
+    """比较 header 与显式传入的身份，返回不一致说明（空串表示一致）。"""
+    for field in ("agent_id", "parent_id", "root_id", "name", "depth"):
+        left = getattr(header_agent, field)
+        right = getattr(explicit, field)
+        if left != right:
+            return f"{field}: header={left!r} / 当前={right!r}"
+    if (header_agent.session_id and explicit.session_id
+            and header_agent.session_id != explicit.session_id):
+        return ("session_id: "
+                f"header={header_agent.session_id!r} / 当前={explicit.session_id!r}")
+    return ""
+
+
 class Session:
     """写事件；path/log 二选一。path=None 时只记内存（测试、--no-log）。"""
 
     def __init__(self, path: Path | str | None = None, *,
-                 log: RunLog | None = None, start_turn: int = 0):
+                 log: RunLog | None = None, start_turn: int = 0,
+                 agent: AgentDescriptor | None = None,
+                 agent_id: str | None = None, name: str | None = None,
+                 parent_id: str | None = None, root_id: str | None = None,
+                 depth: int | None = None,
+                 record_agent: bool | None = None):
         self.log = log if log is not None else RunLog(path)
         self.path = self.log.path
         self.turn_no = start_turn   # 会话内序号；新 turn 从 turn_no + 1 开始
@@ -121,9 +186,80 @@ class Session:
         self._step_count = 0
         # 后台任务归 session 所有，跨 turn 存活；只有 session.close() 才统一回收。
         self._jobs = None
-        self._session_id = ""
-        if self.path is not None:
+        self._session_id = self.log.session_id or ""
+        if not self._session_id and self.path is not None:
             self._session_id = Path(self.path).stem
+        header_agent = _agent_from_header(self.log.header,
+                                         self._session_id or None)
+        shorthand = any(value is not None
+                        for value in (agent_id, name, parent_id, root_id, depth))
+        if agent is not None and shorthand:
+            raise ValueError("agent 与简写身份字段不能同时提供")
+        explicit: AgentDescriptor | None = None
+        if agent is not None:
+            if not isinstance(agent, AgentDescriptor):
+                raise TypeError("agent 必须是 AgentDescriptor")
+            explicit = agent
+        elif shorthand:
+            if parent_id is None:
+                if depth is not None and depth != 0:
+                    raise ValueError("根 agent 的 depth 必须为 0")
+                aid = agent_id or (self._session_id or new_agent_id("root"))
+                if root_id is not None and root_id != aid:
+                    raise ValueError("根 agent 的 root_id 必须等于 agent_id")
+                explicit = AgentDescriptor.root(
+                    session_id=self._session_id or None,
+                    agent_id=aid, name=name or "root")
+            else:
+                aid = agent_id or new_agent_id("agent")
+                explicit = AgentDescriptor(
+                    agent_id=aid, parent_id=parent_id,
+                    root_id=root_id, name=name or aid,
+                    depth=1 if depth is None else depth,
+                    session_id=self._session_id or None)
+        self._agent_explicit = explicit is not None
+        if explicit is not None:
+            if self._session_id:
+                if explicit.session_id not in (None, self._session_id):
+                    raise ValueError(
+                        f"agent 归属 session {explicit.session_id}，"
+                        f"但当前会话是 {self._session_id}")
+                explicit = explicit.with_session(self._session_id)
+            elif explicit.session_id is not None:
+                self._session_id = explicit.session_id
+            if header_agent is not None:
+                conflict = _agent_conflict(header_agent, explicit)
+                if conflict:
+                    raise ValueError(f"Agent 身份与日志 header 不一致：{conflict}")
+            self.agent = explicit
+        elif header_agent is not None:
+            if self._session_id and header_agent.session_id is None:
+                header_agent = header_agent.with_session(self._session_id)
+            self.agent = header_agent
+        else:
+            self.agent = AgentDescriptor.root(session_id=self._session_id or None)
+        # RunLog 用它给直接写日志的路径（如 llm_response）补默认归属；
+        # Session._emit 仍会逐条显式写入当前身份。
+        self.log.agent_id = self.agent.agent_id
+
+        # 显式指定身份且日志 header 没写身份时落一条 agent/created；
+        # 默认隐式 root（内存日志/旧测试）不额外插事件，保证 turn/start 仍是首条。
+        if header_agent is None and record_agent is not False:
+            if record_agent is True or explicit is not None:
+                self.log.event("agent/created", **self.agent.identity())
+
+    @property
+    def session_id(self) -> str | None:
+        """本会话 id；只有内存且未指定 session_id 时为 None。"""
+        return self._session_id or None
+
+    @property
+    def agent_id(self) -> str:
+        return self.agent.agent_id
+
+    @property
+    def agent_name(self) -> str:
+        return self.agent.name
 
     @property
     def jobs(self):
@@ -146,19 +282,36 @@ class Session:
         （``budget/observed``）和审计都看不到前一个 turn 发生过什么。
         """
         self.log.records = list(events)
+        if self.log.header is None and self.log.records \
+                and self.log.records[0].get("kind") == "session/start":
+            self.log.header = self.log.records[0]
+        if not self._session_id and self.log.header:
+            sid = self.log.header.get("session_id")
+            if isinstance(sid, str) and sid.strip():
+                self._session_id = sid
+        if not self._agent_explicit:
+            discovered = _agent_from_events(self.log.records,
+                                            self._session_id or None)
+            if discovered is not None:
+                if not self._session_id and discovered.session_id:
+                    self._session_id = discovered.session_id
+                self.agent = discovered
+                self.log.agent_id = self.agent.agent_id
 
     # -- 诊断事件（runlog 原有形状，jq 复盘继续可用）------------------------
     def event(self, kind: str, **fields):
+        fields["agent_id"] = self.agent.agent_id
         self.log.event(kind, **fields)
 
     # -- 结构事件 ----------------------------------------------------------
     def _emit(self, kind: str, **fields):
         """结构事件带 turn 序号与 turn_id；字段顺序固定为二者在前。"""
+        payload = {**fields, "agent_id": self.agent.agent_id}
         if self.turn_id:
             self.log.event(kind, truncate=False, turn=self.turn_no,
-                           turn_id=self.turn_id, **fields)
+                           turn_id=self.turn_id, **payload)
         else:
-            self.log.event(kind, truncate=False, turn=self.turn_no, **fields)
+            self.log.event(kind, truncate=False, turn=self.turn_no, **payload)
 
     def turn_start(self, task: str, *, mode: str = "", max_steps: int = 0,
                    resumed_from: str | None = None, record_input: bool | None = None,
@@ -181,7 +334,8 @@ class Session:
         # turn/start 不走 _emit：turn 序号与 turn_id 是本事件自己定义的
         self.log.event("turn/start", truncate=False, turn=self.turn_no,
                        turn_id=self.turn_id, resumed_from=resumed_from,
-                       task=task, mode=mode, max_steps=max_steps)
+                       task=task, mode=mode, max_steps=max_steps,
+                       agent_id=self.agent.agent_id)
         if record_input is None:
             record_input = resumed_from is None
         if record_input:
@@ -527,6 +681,13 @@ def repair_open_turn(events: list[dict], *, cause: str = "recovered",
     base = {"ts": now or time.strftime("%Y-%m-%dT%H:%M:%S"), "v": SCHEMA_VERSION,
             "turn": last["turn"], "turn_id": last["turn_id"],
             "synthetic": True, "cause": cause}
+    agent_id = last["events"][0].get("agent_id")
+    if agent_id is None:
+        agent_id = next((event.get("agent_id")
+                         for event in last["events"] if event.get("agent_id")),
+                        None)
+    if agent_id is not None:
+        base["agent_id"] = agent_id
     out = [_finish_tool_result(base, call, state, verdicts or {})
            for call in state["missing"]]
     out += [_finish_step(base, st) for st in _open_steps(state)]
@@ -882,6 +1043,7 @@ def validate_events(events: list[dict]) -> list[dict]:
         return [{"severity": "error", "turn_id": "",
                  "msg": "没有任何 turn/start，无法校验"}]
     issues = _IssueCollector()
+    _check_agents(issues, events)
     index = {turn["turn_id"]: i for i, turn in enumerate(all_turns)}
     seen: set[str] = set()
     for i, turn in enumerate(all_turns):
@@ -896,6 +1058,59 @@ def validate_events(events: list[dict]) -> list[dict]:
         _check_end(issues, turn, state)
         _check_resumed(issues, turn, i, index)
     return issues.items
+
+
+def _check_agents(issues: _IssueCollector, events: list[dict]) -> None:
+    """校验会话的 Agent 归属与事件归属字段的一致性。
+
+    v2/无身份 header 的旧日志保持兼容：没有归属信息时不额外报错。
+    """
+    header = events[0] if events and events[0].get("kind") == "session/start" else None
+    owner: AgentDescriptor | None = None
+    header_sid = header.get("session_id") if header else None
+    if header is not None and header.get("agent_id") is not None:
+        try:
+            owner = AgentDescriptor.from_mapping(header, session_id=header_sid)
+        except (TypeError, ValueError) as exc:
+            issues.add_issue("error", "", f"session/start 的 Agent 身份无效：{exc}")
+    created: set[str] = set()
+    for event in events:
+        if event.get("kind") != "agent/created":
+            continue
+        try:
+            desc = AgentDescriptor.from_mapping(event, session_id=header_sid)
+        except (TypeError, ValueError) as exc:
+            issues.add_issue("error", "", f"agent/created 的 Agent 身份无效：{exc}")
+            continue
+        if desc.agent_id in created:
+            issues.add_issue("error", "", f"agent/created 重复：{desc.agent_id}")
+        created.add(desc.agent_id)
+        if owner is None:
+            owner = desc
+        elif desc.agent_id != owner.agent_id:
+            issues.add_issue(
+                "error", "",
+                f"会话只能归属一个 Agent：已有 {owner.agent_id}，"
+                f"agent/created 又声明 {desc.agent_id}")
+        if header_sid and desc.session_id and desc.session_id != header_sid:
+            issues.add_issue(
+                "error", "",
+                f"agent/created 的 session_id={desc.session_id} 与 header={header_sid} 不一致")
+    if owner is None:
+        return
+    for event in events:
+        kind = event.get("kind")
+        if kind in ("session/start", "agent/created"):
+            continue
+        aid = event.get("agent_id")
+        if aid is None:
+            issues.add_issue(
+                "error", "",
+                f"{kind} 缺少 agent_id（会话归属 {owner.agent_id}）")
+        elif aid != owner.agent_id:
+            issues.add_issue(
+                "error", "",
+                f"{kind} 的 agent_id={aid} 不属于会话归属 {owner.agent_id}")
 
 
 def _scan_turn(turn: dict) -> tuple[dict, list[str]]:
