@@ -11,12 +11,13 @@ from typing import Callable
 from .. import config, llm, prompts
 from ..core import escalation, tools, write_intent
 from ..core.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
-from ..core.jobs import JobRegistry
+from ..core.jobs import JobRegistry, format_notification
 from ..core.budget import TimeBudget
 from ..memory.instructions import InstructionChain
 from ..memory.store import MemoryStore
 from ..core.policy import PROJECT_ROOT, Policy, build_policy
 from ..skills import SkillRegistry, render_catalog, render_skill_content
+from ..settings import ModelSettings
 from ..session import compaction, runlog, session
 from ..ui import console
 from ..ui.color import CYAN, MAGENTA, RED, YELLOW
@@ -41,11 +42,14 @@ class ExecutionMixin:
     todos_digest: str
     approve: Approve
     ask_handler: AskUserHandler
+    steering: Callable[[], list[str]] | None
     tool_pipeline: tools.ToolPipeline | None
     step: int
     finish_reason: str | None
     budget: compaction.Budget
     time_budget: TimeBudget
+    model_settings: ModelSettings
+    _explicit_model_settings: ModelSettings | None
 
     compactions: int
     forced_compactions: int
@@ -85,8 +89,61 @@ class ExecutionMixin:
             print(flush=True)
             self._stream_line_open = False
 
+    def _inject_steering(self, step: int) -> None:
+        """在上一步收尾、下一步请求模型前，注入用户排队的普通文本。"""
+        self._append_steering(step, self._claim_steering())
+
+    def _inject_job_notifications(self, step: int) -> None:
+        """在 step 边界注入已完成的后台任务通知（模型下一步可见）。"""
+        notes = self.jobs.drain_notifications()
+        for note in notes:
+            content = format_notification(note)
+            self.messages.append({
+                "role": "user",
+                "content": session.job_notify_message(content),
+            })
+            self.sess.job_notify(content, step=step,
+                                 job_id=note.get("job_id"))
+            self.sess.event(
+                "job/finished",
+                turn=self.sess.turn_no,
+                turn_id=self.sess.turn_id,
+                step=step,
+                job_id=note.get("job_id"),
+                exit_code=note.get("exit_code"),
+                killed=note.get("killed", False),
+                kill_reason=note.get("kill_reason"),
+                elapsed_s=note.get("elapsed_s"),
+                log_path=note.get("display_log") or note.get("log_path"),
+            )
+            if self.verbose:
+                console.heartbeat(
+                    f"[job] 第 {step} 步注入后台任务完成通知：{note.get('job_id')}"
+                )
+
+    def _claim_steering(self) -> list[str]:
+        """取走当前排队的普通文本插话，过滤空内容。"""
+        texts = list(self._pending_steering)
+        self._pending_steering.clear()
+        if self.steering is not None:
+            for text in self.steering():
+                content = str(text).strip()
+                if content:
+                    texts.append(content)
+        return texts
+
+    def _append_steering(self, step: int, texts: list[str]) -> None:
+        """把已经取出的插话作为 user 消息追加到下一步上下文。"""
+        for content in texts:
+            self.messages.append({"role": "user", "content": content})
+            self.sess.user_inject(content, step=step)
+            if self.verbose:
+                console.heartbeat(f"[steering] 第 {step} 步注入用户补充：{content[:80]}")
+
     def _run_step(self, step: int) -> tuple[bool, str]:
         """跑一步；返回 (是否已给出最终回答, 回答内容)。"""
+        self._inject_steering(step)
+        self._inject_job_notifications(step)
         self._maybe_compact_context(step)
         self._refresh_instructions(step)
         self._refresh_memory(step)
@@ -134,12 +191,15 @@ class ExecutionMixin:
                 timeout = self._request_timeout()
                 # 剩余墙钟还高于默认单次超时时，不改变旧调用形状（timeout 缺省
                 # 就是 REQUEST_TIMEOUT），既省参数也兼容测试里的假实现。
-                if timeout is not None and timeout < float(config.REQUEST_TIMEOUT):
+                request_timeout = float(self.model_settings.request_timeout)
+                if timeout is not None and timeout < request_timeout:
                     extra = {"timeout": timeout}
                 else:
                     extra = {}
                 if self.verbose:
                     extra["on_text"] = self._stream_text
+                if self._explicit_model_settings is not None:
+                    extra["settings"] = self._explicit_model_settings
                 try:
                     message = llm.complete(self.messages, self.specs,
                                            log=self.sess.log,
@@ -179,7 +239,8 @@ class ExecutionMixin:
     def _request_timeout(self) -> float | None:
         """单次模型调用的 HTTP 超时：不超剩余墙钟。"""
         left = self.time_budget.remaining()
-        return None if left is None else max(1.0, min(left, float(config.REQUEST_TIMEOUT)))
+        timeout = float(self.model_settings.request_timeout)
+        return None if left is None else max(1.0, min(left, timeout))
 
     def _dispatch_calls(self, calls: list[dict], step: int, results: list[int]) -> None:
         for batch in self._split_into_batches(calls):
@@ -277,7 +338,11 @@ class ExecutionMixin:
         function = call.get("function") or {}
         name = function.get("name") or ""
         args = _parse_tool_arguments(function.get("arguments") or "")
-        return args is not None and tools.may_run_concurrently(name, args, self.policy)
+        permission = tools.TOOL_PERMISSIONS.get(name)
+        if permission is None or not self.tool_scope.allows(name, permission):
+            return False
+        return (args is not None
+                and tools.may_run_concurrently(name, args, self.policy))
 
     def _run_parallel_batch(self, batch: list[dict], step: int) -> None:
         """并发跑一段只读调用；结果按调用序回填，与串行语义完全一致。
@@ -525,11 +590,13 @@ class ExecutionMixin:
                 state=self.todos,
                 jobs=self.jobs,
                 skills=self.skills,
+                scope=self.tool_scope,
                 ask_handler=self._ask_user,
             )
             return tools.run_tool(name, args, self.policy,
                                   approve=self._ask_for_approval, runtime=runtime,
-                                  pipeline=self.tool_pipeline)
+                                  pipeline=self.tool_pipeline,
+                                  scope=self.tool_scope)
         except Exception as exc:  # 工具层理论上不抛；兜住也保住配对
             return f"错误：工具执行异常：{type(exc).__name__}: {exc}"
 

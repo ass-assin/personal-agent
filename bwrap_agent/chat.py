@@ -9,11 +9,18 @@
 
 from __future__ import annotations
 
+import queue
+import threading
+from collections import deque
+
 from . import config, loop
 from .core import escalation, tools
+from .core.jobs import format_notification
 from .core.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
 from .core.policy import MODES, Policy
+from .prompts import PromptSpec
 from .skills import SkillRegistry, is_skill_name
+from .settings import ModelSettings, RunConfig
 from .session import session as session_mod
 from .ui import console
 from .ui.color import CYAN, DIM, GREEN, YELLOW
@@ -28,11 +35,18 @@ COMMANDS = {
     "/mode [名称]": f"查看或切换沙箱模式（{', '.join(MODES)}）",
     "/remember <内容>": "把这句写进长期记忆（memory/MEMORY.md），下次运行自动带上",
     "/skills": "列出当前可用技能（含仅用户直接调用的技能）",
+    "/jobs": "列出当前会话的后台任务",
+    "/kill <job_id>": "终止指定的后台任务",
 }
+
+
+_JOB_WAKE = object()
 
 
 class InputReader:
     """统一从 stdin 读一行；有 readline 就记历史（方向键可翻）。"""
+
+    supports_background = True
 
     def __init__(self) -> None:
         self._readline = None
@@ -63,22 +77,43 @@ class Chat:
                  approve: loop.Approve | None = None,
                  ask_handler: AskUserHandler | None = None,
                  reader: InputReader | None = None,
-                 tool_pipeline: tools.ToolPipeline | None = None):
+                 tool_scope: tools.ToolScope | None = None,
+                 tool_pipeline: tools.ToolPipeline | None = None,
+                 run_config: RunConfig | None = None,
+                 model_settings: ModelSettings | None = None,
+                 prompt_spec: PromptSpec | None = None):
         self.sess = sess
         self.policy = policy
         self.mcp = mcp
         self.verbose = verbose
-        self.max_steps = config.MAX_STEPS if max_steps is None else max_steps
+        self.run_config = run_config
+        self.model_settings = model_settings
+        self.prompt_spec = prompt_spec
+        default_max_steps = (
+            run_config.max_steps if run_config is not None else config.MAX_STEPS
+        )
+        self.max_steps = default_max_steps if max_steps is None else max_steps
+        self.tool_scope = tool_scope
         self.reader = reader or InputReader()
         self._approve: loop.Approve = approve or escalation.ask_for_approval
         self._ask_handler: AskUserHandler | None = ask_handler
         self.tool_pipeline = tool_pipeline
         self.messages: list[dict] = sess.render()
         self._running = True
+        self._background_input = bool(getattr(self.reader, "supports_background", False))
+        self._input_cond = threading.Condition()
+        self._idle_lines: deque[str] = deque()
+        self._steering: deque[str] = deque()
+        self._prompt_waiters: deque[queue.Queue[str | None]] = deque()
+        self._eof = False
+        self._turn_running = False
+        self._pump_started = False
+        self._pending_job_notes: list[dict] = []
 
     # -- 对外入口 ------------------------------------------------------
     def serve_forever(self) -> int:
         self._print_banner()
+        self._start_input_pump()
         try:
             while self.is_running:
                 self._handle_one_input()
@@ -93,10 +128,19 @@ class Chat:
         return self._running
 
     def _handle_one_input(self) -> None:
+        if not self._background_input:
+            notes = self._drain_job_notifications()
+            if notes:
+                self._run_turn(self._job_turn_text(notes), job_finished=notes)
+                return
         try:
-            line = self.reader.read_line(self._prompt_text())
+            line = self._read_idle_line(self._prompt_text())
         except KeyboardInterrupt:
             print(console.paint("\n（输入已取消；/exit 或 Ctrl+D 退出）", DIM))
+            return
+        if line is _JOB_WAKE:
+            notes, self._pending_job_notes = self._pending_job_notes, []
+            self._run_turn(self._job_turn_text(notes), job_finished=notes)
             return
         if line is None:
             print()
@@ -111,24 +155,59 @@ class Chat:
             self._run_turn(text)
 
     # -- 一个 turn -----------------------------------------------------
-    def _run_turn(self, text: str) -> None:
-        self.sess.turn_start(text, mode=self.policy.mode,
-                             resumed_from=self._latest_turn_id(),
-                             record_input=True, max_steps=self.max_steps)
-        self.messages = self.sess.render()
-        runner = loop.TurnRunner(self.sess, self.policy, mcp=self.mcp,
-                                 verbose=self.verbose,
-                                 approve=self._ask_owner_to_approve,
-                                 ask_handler=self._ask_user,
-                                 max_steps=self.max_steps,
-                                 tool_pipeline=self.tool_pipeline)
+    def _drain_job_notifications(self) -> list[dict]:
+        registry = self.sess.existing_jobs()
+        if registry is None:
+            return []
+        return registry.drain_notifications()
+
+    @staticmethod
+    def _job_turn_text(notes: list[dict]) -> str:
+        body = "\n\n".join(format_notification(note) for note in notes)
+        return f"后台任务完成通知（系统自动唤醒，不是用户输入）：\n{body}"
+
+    def _run_turn(self, text: str, *, job_finished: list[dict] | None = None) -> None:
+        self._begin_turn_input()
+        job_turn = bool(job_finished)
         try:
-            runner.run(self.messages, task=text)
-        except KeyboardInterrupt:
-            self._close_turn_aborted()
-        except Exception as exc:  # 单轮失败不该结束整个会话
-            self._report_turn_failure(exc)
+            self.sess.turn_start(text, mode=self.policy.mode,
+                                 resumed_from=self._latest_turn_id(),
+                                 record_input=not job_turn,
+                                 max_steps=self.max_steps)
+            for note in job_finished or []:
+                self.sess.job_notify(format_notification(note),
+                                     job_id=note.get("job_id"))
+                self.sess.event(
+                    "job/finished",
+                    turn=self.sess.turn_no,
+                    turn_id=self.sess.turn_id,
+                    job_id=note.get("job_id"),
+                    exit_code=note.get("exit_code"),
+                    killed=note.get("killed", False),
+                    kill_reason=note.get("kill_reason"),
+                    elapsed_s=note.get("elapsed_s"),
+                    log_path=note.get("display_log") or note.get("log_path"),
+                )
+            self.messages = self.sess.render()
+            runner = loop.TurnRunner(self.sess, self.policy, mcp=self.mcp,
+                                     verbose=self.verbose,
+                                     approve=self._ask_owner_to_approve,
+                                     ask_handler=self._ask_user,
+                                     max_steps=self.max_steps,
+                                     steering=self._take_steering,
+                                     tool_scope=self.tool_scope,
+                                     tool_pipeline=self.tool_pipeline,
+                                     run_config=self.run_config,
+                                     model_settings=self.model_settings,
+                                     prompt_spec=self.prompt_spec)
+            try:
+                runner.run(self.messages, task=text)
+            except KeyboardInterrupt:
+                self._close_turn_aborted()
+            except Exception as exc:  # 单轮失败不该结束整个会话
+                self._report_turn_failure(exc)
         finally:
+            self._end_turn_input()
             self.messages = self.sess.render()
 
     def _latest_turn_id(self) -> str | None:
@@ -137,13 +216,133 @@ class Chat:
 
     def _ask_owner_to_approve(self, req: escalation.EscalationRequest) -> bool:
         """把 REPL 的输入流交给审批，避免两处抢 stdin。"""
-        return self._approve(req, read_line=self.reader.read_line)
+        return self._approve(req, read_line=self._read_prompt_line)
 
     def _ask_user(self, req: AskRequest) -> AskResult:
         """把 REPL 的输入流交给结构化提问；外部注入的提问回调优先。"""
         if self._ask_handler is not None:
             return self._ask_handler(req)
-        return prompt_user(req, read_line=self.reader.read_line)
+        return prompt_user(req, read_line=self._read_prompt_line)
+
+    # -- 后台输入（运行中普通文本排队，下一步开头注入）-----------------
+    def _start_input_pump(self) -> None:
+        if not self._background_input or self._pump_started:
+            return
+        self._pump_started = True
+        threading.Thread(target=self._pump_input, name="chat-stdin",
+                         daemon=True).start()
+
+    def _pump_input(self) -> None:
+        """唯一读取 stdin 的后台线程；普通文本排队，提问/审批行单独交付。"""
+        while self._running:
+            try:
+                raw = self.reader.read_line("")
+            except KeyboardInterrupt:
+                continue
+            except Exception:
+                raw = None
+            if raw is None:
+                with self._input_cond:
+                    self._eof = True
+                    while self._prompt_waiters:
+                        self._prompt_waiters.popleft().put(None)
+                    self._input_cond.notify_all()
+                return
+            if not self._running:
+                return
+            self._route_input(raw)
+
+    def _route_input(self, raw: str) -> None:
+        text = raw.strip()
+        notice = ""
+        with self._input_cond:
+            if self._prompt_waiters:
+                self._prompt_waiters.popleft().put(raw)
+                return
+            if self._turn_running:
+                if not text:
+                    return
+                if text.startswith("/"):
+                    notice = f"[chat] 运行中只支持普通文本排队，命令请在轮次结束后输入：{text}"
+                else:
+                    self._steering.append(text)
+                    notice = "[chat] 已排队，将在下一步开始前注入"
+            else:
+                self._idle_lines.append(raw)
+                self._input_cond.notify_all()
+                return
+        if notice:
+            print(console.paint(notice, DIM), flush=True)
+
+    def _read_idle_line(self, prompt: str) -> str | object | None:
+        if not self._background_input:
+            return self.reader.read_line(prompt)
+        # 用户已排队的输入优先于后台任务通知；真正空闲时才自动唤醒通知 turn。
+        with self._input_cond:
+            if self._idle_lines:
+                return self._idle_lines.popleft()
+            if self._eof:
+                return None
+        notes = self._drain_job_notifications()
+        if notes:
+            self._pending_job_notes.extend(notes)
+            return _JOB_WAKE
+        print(prompt, end="", flush=True)
+        while True:
+            with self._input_cond:
+                if self._idle_lines:
+                    return self._idle_lines.popleft()
+                if self._eof:
+                    return None
+            notes = self._drain_job_notifications()
+            if notes:
+                self._pending_job_notes.extend(notes)
+                return _JOB_WAKE
+            with self._input_cond:
+                if self._idle_lines or self._eof:
+                    continue
+                self._input_cond.wait(timeout=0.1)
+
+    def _read_prompt_line(self, prompt: str) -> str | None:
+        """审批/结构化提问读一行：主线程显示 prompt，后台线程交付终端的行。"""
+        if not self._background_input:
+            return self.reader.read_line(prompt)
+        waiter: queue.Queue[str | None] = queue.Queue()
+        with self._input_cond:
+            if self._eof:
+                return None
+            self._prompt_waiters.append(waiter)
+        print(prompt, end="", flush=True)
+        try:
+            return waiter.get()
+        finally:
+            with self._input_cond:
+                try:
+                    self._prompt_waiters.remove(waiter)
+                except ValueError:
+                    pass
+
+    def _begin_turn_input(self) -> None:
+        with self._input_cond:
+            self._turn_running = True
+
+    def _end_turn_input(self) -> None:
+        with self._input_cond:
+            self._turn_running = False
+            # 本轮已经结束时还没注入的补充，不能丢，也不能塞进已收口的历史；
+            # 留作下一条输入，保证每条输入最终都能被读到。
+            if self._steering:
+                self._idle_lines.extend(self._steering)
+                self._steering.clear()
+            self._input_cond.notify_all()
+
+    def _take_steering(self) -> list[str]:
+        if not self._background_input:
+            return []
+        with self._input_cond:
+            texts = list(self._steering)
+            self._steering.clear()
+        return texts
 
     def _close_turn_aborted(self) -> None:
         print()
@@ -178,6 +377,8 @@ class Chat:
             "mode": lambda: self._switch_mode(arg.strip()),
             "remember": lambda: self._remember(arg.strip()),
             "skills": self._show_skills,
+            "jobs": self._show_jobs,
+            "kill": lambda: self._kill_job(arg.strip()),
         }.get(name)
         if handler is None:
             if is_skill_name(name):
@@ -244,6 +445,29 @@ class Chat:
             print(console.paint(f"（有 {len(snap.warnings)} 个技能无法确认）", YELLOW))
         if snap.incomplete:
             print(console.paint("（技能发现不完整，详见 skills sources / validate）", YELLOW))
+
+    def _show_jobs(self) -> None:
+        registry = self.sess.existing_jobs()
+        if registry is None:
+            print("[后台任务] 没有任务。用 job_start 起一条命令。")
+            return
+        print(registry.render_jobs())
+
+    def _kill_job(self, job_id: str) -> None:
+        if not job_id:
+            print("用法：/kill <job_id>")
+            return
+        registry = self.sess.existing_jobs()
+        if registry is None:
+            print("[后台任务] 没有任务。")
+            return
+        job = registry.get(job_id)
+        if job is None:
+            print(f"没有 job {job_id}（现有："
+                  f"{', '.join(item.job_id for item in registry.all()) or '无'}）")
+            return
+        print(registry.kill(job))
+        self.sess.event("job/kill", job_id=job.job_id, result="command")
 
     def _show_log_path(self) -> None:
         path = self.sess.log.path

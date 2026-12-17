@@ -57,7 +57,7 @@ bwrap-agent/
 │   │   ├── web.py               # 联网能力：Bing RSS 搜索 + HTML→文本抓取（卫生规则与 SSRF 防护）
 │   │   ├── sandbox.py           # bwrap 封装：namespace、超时 killpg、环境白名单、输出截断
 │   │   ├── escalation.py        # 升权：被拒 → 带 sandbox_permissions 重试 → input() 问人
-│   │   └── jobs.py              # 后台任务（进程组 / 日志文件 / 增量 poll）
+│   │   └── jobs.py              # 会话级后台任务（进程组 / 日志 / 完成通知 / manifest 恢复）
 │   ├── session/                 # 事件日志、恢复与上下文压缩
 │   │   ├── runlog.py            # 会话文件：原子 header + fsync + 单写者锁 + latest 软链
 │   │   ├── session.py           # 事件日志：JSONL → messages 渲染、--resume 断点续跑
@@ -86,7 +86,7 @@ bwrap-agent/
 ├── docs/loop/待办与注入.md       # todo_write 与「指纹变了才注入」
 ├── docs/loop/一轮任务的时间线.md   # 六个运行时能力 + 一条真实日志的逐步对照
 ├── docs/tools/中断处理.md        # 工具调用被打断时：进程 / 文件 / 日志 / 恢复四层
-├── docs/tools/后台任务.md        # job_* 一次 turn 里的时序、偏移语义、整组回收、排错
+├── docs/tools/后台任务.md        # job_* 会话级生命周期、等待与完成通知、manifest 恢复、排错
 ├── docs/context/README.md       # 上下文压缩：五道闸门 + 情况索引（一~十四）
 ├── docs/memory/README.md        # 长期记忆：写入 / 注入 / 优先级链 / 压缩保护（四篇）
 ├── docs/evals/README.md         # 评测四层：L0 契约快照 / L1 任务 / L2 回放 / 成本基线
@@ -651,27 +651,37 @@ python3 agent.py "跑 seq 1 3000，然后告诉我第 1500 行是什么"
 
 ## 后台任务（`job_start` / `job_poll` / `job_kill`）
 
-`run_shell` 是同步的，默认 20 秒就杀。编译、跑全量测试这类命令，模型只能把超时
-调大或者放弃。后台任务把「等」变成「问」：
+`run_shell` 默认 20 秒超时；有任务表时，超时不再杀进程，而是自动转入后台 job
+并返回 job id（快速完成的命令仍按普通同步结果返回，临时日志会被删除）；没有
+任务表的直接调用保持原来的同步超时行为。编译、跑全量测试这类长命令因此不必
+重跑或放弃。后台任务把「等」变成「问」：
 
 ```
 job_start("pytest tests -q")        → [job j1 已启动] pid=5 日志 logs/jobs/2026-12-12/215521-0001.log
-job_poll("j1")                      → [job j1 运行中 3.2s] ... 1 passed ...
+run_shell("sleep 30 && ls")        → [job j2 已在后台继续] pid=... 已自动转入后台
+job_poll("j1", wait_seconds=10)     → [job j1 运行中 3.2s] ... 1 passed ...
 job_poll("j1")                      → [job j1 已退出（退出码 0）] ... 286 passed in 70.13s
 job_kill("j2")                      → [job j2 已终止] 退出码 -9
 ```
 
-三条实现要点：
+实现要点：
 
 | 关注点 | 做法 | 为什么 |
 |---|---|---|
-| 进程组 | `start_new_session=True`，bwrap 带 `--die-with-parent` | `killpg` 一锅端（bash + 孙子进程），agent 死了 job 跟着死，不留孤儿 |
+| 进程组与回收 | `start_new_session=True`，`killpg` 收整组；job 启动时不带 `--die-with-parent`，配合 manifest 做恢复 | 正常关闭走 `job_kill`/session/`atexit`；进程崩溃后下一个 JobRegistry 用 `/proc/<pid>/stat` 的 starttime 校验存活并收养或清理，避免孤儿和 PID 复用误判 |
 | 日志文件 | stdout/stderr 直接重定向到 `logs/jobs/<日期>/<时分秒>-<序号>.log` | 不经过内存缓冲：agent 崩了文件还在；也不需要「读干净的管道」 |
-| poll | 按**字节**偏移增量读，一次最多 6000 字节 | 不重复喂同一段、不丢中间段；按字符截断会让多字节字符切开、偏移错位 |
+| poll/wait | 按**字节**偏移增量读，一次最多 6000 字节；`job_poll.wait_seconds` 最多阻塞 60 秒等待任务退出（超时则返回当前状态）；`run_shell` 超时会自动晋升 | 不重复喂同一段、不丢中间段；长任务无需重跑或用 `run_shell sleep` 空转，20 秒默认超时保持不变 |
+| 完成通知 | watcher 检测退出并排队，下一步开头注入模型（`job/notify` + `job/finished` 事件）；交互空闲时 Chat 主动唤醒新一轮 | 不依赖模型反复轮询；通知文本包含退出码、耗时、日志路径和增量输出 |
+| 归属与生命周期 | `JobRegistry` 归 `Session` 所有，同会话所有 turn 共用；turn 结束不 kill；`session.close()`/`job_kill`/TTL（默认 3600 秒）/进程退出统一回收 | 后台任务可以跨 turn 继续运行；Chat 提供 `/jobs`、`/kill <job_id>`，模型可通过工具管理 |
 
-生命周期是**一轮之内**：`TurnRunner` 持有 `JobRegistry`，`run()` 的 `finally`
-里 `close()` 整组 SIGKILL。跨轮常驻需要服务化，记在 `docs/ROADMAP.md` 里。
+生命周期是**会话之内、跨 turn**：`TurnRunner` 接收 `Session.jobs`（或显式传入），
+`run()` 结束时不再杀 job；只有显式 `job_kill`、`session.close()`、TTL 到期或
+进程退出（`atexit`）才统一回收。manifest 在 `logs/jobs/manifests/<owner>.json`，
+记录 pid、pgid、starttime、日志路径、偏移和状态。
 权限位是 `exec`（read-only 也能用，和 `run_shell` 一样）；同时最多 8 个活任务。
+`run_shell` 的沙箱进程保留 `--die-with-parent`，即使尚未晋升就遇到 agent 崩溃也不会
+成为未登记的孤儿；显式 `job_start` 的后台任务不带该参数，由 manifest 在下次启动时
+校验收养或清理。
 
 ```bash
 python3 agent.py "后台跑 seq 1 2000000，用 job_poll 看两次进度，再 job_kill 掉它"
@@ -791,7 +801,7 @@ python3 -m tests.test_budget    # 17 项：计时器、策略上的剩余时间�
 python3 -m tests.test_todo      # 9 项：清单渲染与校验、read-only 可见、循环里「变了才注入一次」
 python3 -m tests.test_usage     # 9 项：按天/按会话聚合、单价折算、CJK 列宽对齐、无单价时只报 token
 python3 -m tests.test_time_context # 3 项：系统提示词里的当前时间（数字偏移、位置在策略之后、todo 有文档）
-python3 -m tests.test_jobs      # 12 项：增量 poll/退出码/整组 kill/close 收尾/上限与校验/无 bwrap 时 fail-closed/工具层与权限位/run() 结束时收掉后台任务
+python3 -m tests.test_jobs      # 增量 poll/退出码/整组 kill/close/TTL/manifest 收养/完成通知/wait_seconds/上限与校验/会话关闭回收
 python3 -m tests.test_spill     # 16 项：短输出不落盘、长输出全文在盘、指针可 read_file、读回提示（单行 JSON/日志/shell）、grep 与 glob 双预算落盘、动态工具兜底
 python3 -m tests.test_read      # 9 项：行级截断标注、offset 页脚与越界、50KB 字节上限、CRLF、无尾换行、60MB 单行流式
 python3 -m tests.test_glob      # 19 项：glob 语义（** / 花括号 / 锚定 / 转义 / 软链）、真实目录、ripgrep 对拍
@@ -819,7 +829,7 @@ python3 -m pytest                                    # 全部：上面的 unitte
 
 ```bash
 python3 -m evals.L0.snapshot          # L0 契约快照：系统提示 / 工具 schema / 请求载荷 / 事件还原，零 token
-python3 -m evals.L1.run               # L1 任务评测：14 个 case，读 baseline 标回归
+python3 -m evals.L1.run               # L1 任务评测：15 个 case，读 baseline 标回归
 python3 -m evals.L1.run --runs 3      # 同一份代码跑 3 次，先看噪声底
 python3 -m evals.L1.run --serial      # 按需串行（默认并发）
 python3 -m evals.L1.run --update-baseline
@@ -863,7 +873,7 @@ Prompt 变体套件位于 `evals/L1/prompts/`：按内容类型作为 L1 的子�
 | `core/web.py` + `web_search`/`web_fetch` | `dsh-tool-web/src/{search,fetch,trust}.ts` + `dsh-web-fetch-http/src/policy.ts` + `dsh-web-search-deepseek` |
 | `loop/runner.py` 的 `TurnRunner` | `dsh-agent-loop/src/agent.ts`（`turn()` → `step()`） |
 | `loop/execution.py` 的 `_batches` / `_run_batch` | `dsh-tools/src/batch.ts`（`maxParallelToolCalls`、独占调用作屏障、按调用序回填） |
-| `chat.py` 的 REPL | DSH 的 turn + inbox（运行中排队输入，这里只做 Ctrl+C 中断） |
+| `chat.py` 的 REPL | DSH 的 turn + inbox（普通文本运行中排队，在下一个 step 前注入；命令/多行编辑未做） |
 | `session/compaction.py` | `dsh-compaction/src/index.ts`（`CompactionTrigger`） |
 | `mcp/runtime.py` + `mcp/catalog.py` | `dsh-mcp-client/src/{tool-loading,registry}.ts`（目录 + loader + 命名空间） |
 | `mcp/client.py` | `dsh-mcp-client/src/transport.ts`（stdio JSON-RPC） |
@@ -881,9 +891,10 @@ DSH 的围栏**只覆盖变更**（write/edit/patch/delete/move），读取不�
 
 ## 已知取舍 / 限制
 
-- 后台任务活不过一轮（`run()` 结束时整组 SIGKILL）：跨轮常驻要服务化；也没有
-  「完成通知」——DSH 会在 job 结束时往对话里插一条 `job-finished`，这里得模型自己
-  `job_poll`；
+- 后台任务归 session 所有、跨 turn 存活；Chat 空闲时会收到完成通知，工具结果也能
+  在下一步看到 `job-finished` 通知。一次性运行结束后 session 关闭，仍会统一回收；
+  TTL 默认 3600 秒，可通过 `AGENT_JOB_TTL_SECONDS` 调整。日志目前不轮转，且没有
+  全量 `job_log` 工具（可直接 `read_file` 日志路径）；
 - `deny_globs` 只在 fence 层：bash 仍可 `cat work/.env`；彻底封死需要逐文件
   `--ro-bind /dev/null`，代价过高；
 - 沙箱 `/tmp` 是独立 tmpfs：`run_shell` 里写的东西随命令消失，而 `write_file`
@@ -892,8 +903,8 @@ DSH 的围栏**只覆盖变更**（write/edit/patch/delete/move），读取不�
   白名单过滤，`/tmp` 大小不可控；
 - `danger-full-access` 是**真的裸跑**（宿主直接 Popen），只用于对照演示；
 - 升权是非交互环境默认拒绝；CI 里可用 `AGENT_APPROVAL=allow/deny` 覆盖；
-- 交互模式**不支持运行中插话**：模型正在跑时按回车不排队，只能 Ctrl+C 打断本轮再重说；
-  DSH 的 inbox 会把输入存起来在下个 step 前插入，这里没做（P1 只求「能持续聊」）；
+- 交互模式支持运行中插话，但只排队**普通文本**，在下一个 step 开头注入；最终回答后仍有插话且预算允许时会继续同一 turn 的下一个 step；运行中输入的
+  `/` 命令不会执行，轮次结束后才能输入；多行编辑仍未做；
 - 交互模式一轮一个会话文件：`/new` 另开一个，而不是把多轮塞进同一个文件。
 - 并发只做「一步之内」：跨 step 的流水线（边跑边发下一批）没做，因为模型要拿到
   本批结果才决定下一步；并发也不改变审批语义——会弹审批的调用永远单独跑。
@@ -1284,7 +1295,7 @@ docs/ARCHITECTURE.md         # 架构演进：v1 日志 → v2 事件日志
 docs/PERMISSIONS.md          # 权限与升权（三层权限 / 三类拒绝 / 升权走查）
 docs/mcp.md                  # 一次 MCP 加载的运行时序（日志 → 事件 → 代码行号）
 docs/tools/中断处理.md      # 工具调用中断：进程收尸 / 原子写 / 指纹核对 / 恢复
-docs/tools/后台任务.md      # 后台任务：一次 turn 的时序 / poll 偏移 / kill 整组 / 四种收尾 / 排错
+docs/tools/后台任务.md      # 后台任务：会话级生命周期 / poll 与 wait / 完成通知 / manifest 恢复 / 排错
 docs/loop/README.md         # loop 层：一轮任务的推进、收口与预算
 docs/loop/预算.md          # 步数与墙钟：三个上限 / 三处检查 / 提醒与收口
 docs/loop/待办与注入.md    # 待办清单与指纹注入（指令 / 记忆 / todo 三处共用）

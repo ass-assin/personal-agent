@@ -210,6 +210,48 @@ class TestRuntime(unittest.TestCase):
         self.assertIn("已经加载过", self.runtime.load("fake", ["echo"]))
         self.assertEqual(tools.run_tool("mcp__fake__echo", {"text": "x"}, policy), "echo:x")
 
+    def test_scope_filters_catalog_loading_and_invocation(self):
+        policy = ws_policy()
+        scope = tools.ToolScope(
+            "workspace-write",
+            frozenset({catalog.LOADER_TOOL, "mcp__fake__echo"}),
+        )
+        text = self.runtime.catalog_text(policy, scope=scope)
+        self.assertIn("服务器 fake（1 个工具）", text)
+        self.assertIn("- echo(text*)", text)
+        self.assertNotIn("- fail(", text)
+        self.assertNotIn("- big(", text)
+
+        reply = tools.run_tool(
+            catalog.LOADER_TOOL,
+            {"server": "fake", "tools": ["echo"]},
+            policy,
+            runtime=tools.ToolRuntime(scope=scope),
+            scope=scope,
+        )
+        self.assertIn("已加载 1 个工具", reply)
+        self.assertIn(
+            "mcp__fake__echo",
+            {spec["function"]["name"] for spec in tools.specs_for_scope(scope)},
+        )
+        self.assertEqual(
+            tools.run_tool(
+                "mcp__fake__echo", {"text": "scoped"}, policy, scope=scope),
+            "echo:scoped",
+        )
+
+        denied = self.runtime.load("fake", ["fail"], scope=scope)
+        self.assertIn("不在当前 agent 的工具范围内", denied)
+        self.assertNotIn("mcp__fake__fail", tools.TOOL_REGISTRY)
+
+        self.runtime.load("fake", ["fail"])
+        denied_call = tools.run_tool(
+            "mcp__fake__fail", {}, policy, scope=scope)
+        self.assertTrue(
+            denied_call.startswith("[sandbox: tool not granted]"),
+            denied_call[:200],
+        )
+
     def test_error_result_is_prefixed(self):
         self.runtime.load("fake", ["fail"])
         reply = tools.run_tool("mcp__fake__fail", {}, ws_policy())

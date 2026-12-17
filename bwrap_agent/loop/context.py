@@ -17,6 +17,7 @@ from ..memory.instructions import InstructionChain
 from ..memory.store import MemoryStore
 from ..core.policy import PROJECT_ROOT, Policy, build_policy
 from ..skills import SkillRegistry, render_catalog, render_skill_content
+from ..settings import ModelSettings
 from ..session import compaction, runlog, session
 from ..ui import console
 from ..ui.color import CYAN, MAGENTA, RED, YELLOW
@@ -37,6 +38,8 @@ class ContextMixin:
     messages: list[dict]
     budget: compaction.Budget
     time_budget: TimeBudget
+    model_settings: ModelSettings
+    _explicit_model_settings: ModelSettings | None
 
     instructions: InstructionChain
     instructions_digest: str
@@ -326,6 +329,8 @@ class ContextMixin:
                           tool_specs: list[dict] | None = None,
                           **kwargs) -> dict:
         """``compaction.summarize_prefix`` 的回调：只补上日志句柄，其余原样转发。"""
+        if self._explicit_model_settings is not None:
+            kwargs = {**kwargs, "settings": self._explicit_model_settings}
         return llm.complete(messages, tool_specs, log=self.sess.log, **kwargs)
 
     def _record_fold_skipped(self, step: int, plan: dict, before: int,

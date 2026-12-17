@@ -7,7 +7,6 @@
 from __future__ import annotations
 
 import json
-import os
 import socket
 import sys
 import time
@@ -16,6 +15,7 @@ import urllib.request
 from typing import Callable
 
 from . import config
+from .settings import ModelSettings
 from .session.compaction import ContextOverflowError, is_context_overflow
 from .session.runlog import RunLog
 
@@ -30,15 +30,7 @@ RETRYABLE_ERRORS = (
 
 
 def _api_endpoint() -> tuple[str, str, str]:
-    base = (os.environ.get("COMPLETION_BASE_URL") or "").rstrip("/")
-    key = os.environ.get("COMPLETION_API_KEY") or ""
-    model = os.environ.get("COMPLETION_MODEL") or ""
-    if not base or not key or not model:
-        raise RuntimeError(
-            "缺少 COMPLETION_BASE_URL / COMPLETION_API_KEY / COMPLETION_MODEL，"
-            "请在 bwrap-agent/.env 或环境变量里配置。"
-        )
-    return base, key, model
+    return ModelSettings.from_env().endpoint()
 
 
 def _build_payload(
@@ -47,16 +39,20 @@ def _build_payload(
     tool_specs: list[dict] | None,
     stream: bool = False,
     include_usage: bool | None = None,
+    *,
+    temperature: float | None = None,
+    max_tokens: int | None = None,
 ) -> dict:
     payload: dict = {
         "model": model,
         "messages": messages,
-        "temperature": config.TEMPERATURE,
-        "max_tokens": config.MAX_OUTPUT_TOKENS,
+        "temperature": config.TEMPERATURE if temperature is None else temperature,
+        "max_tokens": config.MAX_OUTPUT_TOKENS if max_tokens is None else max_tokens,
     }
     if stream:
         payload["stream"] = True
-        if config.STREAM_INCLUDE_USAGE if include_usage is None else include_usage:
+        use_usage = config.STREAM_INCLUDE_USAGE if include_usage is None else include_usage
+        if use_usage:
             payload["stream_options"] = {"include_usage": True}
     if tool_specs:
         payload["tools"] = tool_specs
@@ -91,7 +87,8 @@ def _is_retryable(exc: BaseException) -> bool:
 
 def _record_response(*, finish_reason, usage, attempt: int, started: float,
                      log: RunLog | None, usage_out: dict | None,
-                     finish_out: dict | None) -> None:
+                     finish_out: dict | None,
+                     max_output_tokens: int | None = None) -> None:
     if usage_out is not None:
         usage_out.clear()
         usage_out.update(usage or {})
@@ -108,8 +105,9 @@ def _record_response(*, finish_reason, usage, attempt: int, started: float,
             usage=usage,
         )
     if finish_reason == "length":
+        shown = config.MAX_OUTPUT_TOKENS if max_output_tokens is None else max_output_tokens
         print(
-            f"[llm] 响应被 max_tokens={config.MAX_OUTPUT_TOKENS} 截断（finish_reason=length），"
+            f"[llm] 响应被 max_tokens={shown} 截断（finish_reason=length），"
             "工具参数可能因此损坏",
             file=sys.stderr,
             flush=True,
@@ -117,7 +115,8 @@ def _record_response(*, finish_reason, usage, attempt: int, started: float,
 
 
 def _parse_response(data: dict, *, attempt: int, started: float, log: RunLog | None,
-           usage_out: dict | None, finish_out: dict | None = None) -> dict:
+           usage_out: dict | None, finish_out: dict | None = None,
+           max_output_tokens: int | None = None) -> dict:
     choices = data.get("choices") or []
     if not choices:
         raise RuntimeError(f"响应里没有 choices：{str(data)[:200]}")
@@ -133,6 +132,7 @@ def _parse_response(data: dict, *, attempt: int, started: float, log: RunLog | N
         log=log,
         usage_out=usage_out,
         finish_out=finish_out,
+        max_output_tokens=max_output_tokens,
     )
     return message
 
@@ -205,7 +205,8 @@ def _merge_tool_call_delta(calls: dict[int, dict], delta: dict) -> None:
 
 def _consume_sse(lines, first_line, *, attempt: int, started: float,
                  log: RunLog | None, usage_out: dict | None,
-                 finish_out: dict | None, on_text) -> dict:
+                 finish_out: dict | None, on_text,
+                 max_output_tokens: int | None = None) -> dict:
     """消费 OpenAI 兼容的 SSE 流，汇总成一条完整 assistant message。"""
     content_parts: list[str] = []
     tool_calls: dict[int, dict] = {}
@@ -279,13 +280,14 @@ def _consume_sse(lines, first_line, *, attempt: int, started: float,
         log=log,
         usage_out=usage_out,
         finish_out=finish_out,
+        max_output_tokens=max_output_tokens,
     )
     return message
 
 
 def _read_response(resp, *, attempt: int, started: float, log: RunLog | None,
                   usage_out: dict | None, finish_out: dict | None,
-                  on_text) -> dict:
+                  on_text, max_output_tokens: int | None = None) -> dict:
     """读取普通 JSON 或 OpenAI SSE 响应；两者在响应形状上自动识别。"""
     lines = _iter_response_lines(resp)
     first = next(lines, None)
@@ -301,6 +303,7 @@ def _read_response(resp, *, attempt: int, started: float, log: RunLog | None,
         return _consume_sse(
             lines, first, attempt=attempt, started=started, log=log,
             usage_out=usage_out, finish_out=finish_out, on_text=on_text,
+            max_output_tokens=max_output_tokens,
         )
     rest = b""
     read = getattr(resp, "read", None)
@@ -316,7 +319,8 @@ def _read_response(resp, *, attempt: int, started: float, log: RunLog | None,
         rest = rest.encode("utf-8")
     data = json.loads((first_bytes + rest).decode("utf-8"))
     return _parse_response(data, attempt=attempt, started=started, log=log,
-                           usage_out=usage_out, finish_out=finish_out)
+                           usage_out=usage_out, finish_out=finish_out,
+                           max_output_tokens=max_output_tokens)
 
 
 def _abort_response(resp) -> None:
@@ -344,7 +348,8 @@ def _abort_response(resp) -> None:
 
 def _send_attempt(req: urllib.request.Request, *, attempt: int, log: RunLog | None,
              usage_out: dict | None, finish_out: dict | None = None,
-             timeout: float | None = None, on_text: Callable[[str], None] | None = None) -> dict:
+             timeout: float | None = None, on_text: Callable[[str], None] | None = None,
+             max_output_tokens: int | None = None) -> dict:
     """发一次请求。HTTP 上下文超限转成 ContextOverflowError（不重试）。"""
     started = time.monotonic()
     try:
@@ -353,6 +358,7 @@ def _send_attempt(req: urllib.request.Request, *, attempt: int, log: RunLog | No
                 return _read_response(
                     resp, attempt=attempt, started=started, log=log,
                     usage_out=usage_out, finish_out=finish_out, on_text=on_text,
+                    max_output_tokens=max_output_tokens,
                 )
             except BaseException:
                 _abort_response(resp)
@@ -368,38 +374,48 @@ def _send_attempt(req: urllib.request.Request, *, attempt: int, log: RunLog | No
         raise
 
 
-def _needs_output_shrink(exc: BaseException) -> bool:
+def _needs_output_shrink(exc: BaseException,
+                         max_output_tokens: int | None = None) -> bool:
     """网关拒绝大的 max_tokens（常见于只接受 2000 的灰度模型）：值得减半重试。"""
     # body 只在 _send_attempt 里读过一次（已缓存到 exc.body），这里不能再读
     body = getattr(exc, "body", "") or ""
+    limit = config.MAX_OUTPUT_TOKENS if max_output_tokens is None else max_output_tokens
     return (isinstance(exc, urllib.error.HTTPError) and exc.code == 400
-            and "max_tokens" in body and config.MAX_OUTPUT_TOKENS > 512)
+            and "max_tokens" in body and limit > 512)
 
 
-def _retry_with_smaller_output(exc: BaseException, base: str, key: str, model: str,
+def _retry_with_smaller_output(exc: BaseException, settings: ModelSettings,
                        messages: list[dict], tool_specs: list[dict] | None,
                        log: RunLog | None, *, stream: bool = False,
-                       include_usage: bool = False) -> urllib.request.Request:
+                       include_usage: bool = False,
+                       mirror_global: bool = False) -> urllib.request.Request:
     """把 MAX_OUTPUT_TOKENS 减半（下限 512）并重建请求：宁可少写一点，也别整轮失败。"""
     body = getattr(exc, "body", "") or ""
-    old = config.MAX_OUTPUT_TOKENS
-    config.MAX_OUTPUT_TOKENS = max(512, old // 2)
+    old = settings.max_output_tokens
+    new = max(512, old // 2)
+    settings.max_output_tokens = new
+    if mirror_global:
+        # 默认（未显式传入 ModelSettings）调用沿用旧行为：全局值也更新，
+        # 同一进程里后续调用直接使用降档后的上限。
+        config.MAX_OUTPUT_TOKENS = new
     if log:
-        log.event("llm_max_tokens_shrunk", old=old, new=config.MAX_OUTPUT_TOKENS,
+        log.event("llm_max_tokens_shrunk", old=old, new=new,
                   error=body[:200])
-    print(f"[llm] 网关拒绝 max_tokens={old}，自动降到 {config.MAX_OUTPUT_TOKENS} 重试",
+    print(f"[llm] 网关拒绝 max_tokens={old}，自动降到 {new} 重试",
           file=sys.stderr, flush=True)
+    base, key, model = settings.endpoint()
     return _build_request(base, key, _build_payload(
-        model, messages, tool_specs, stream=stream, include_usage=include_usage))
+        model, messages, tool_specs, stream=stream, include_usage=include_usage,
+        temperature=settings.temperature, max_tokens=new))
 
 
 def _log_retry(log: RunLog | None, attempt: int, exc: BaseException,
-                delay: float) -> None:
+                delay: float, retries: int | None = None) -> None:
     if log:
         log.event("llm_retry", attempt=attempt,
                   error=f"{type(exc).__name__}: {str(exc)[:200]}")
     print(
-        f"[llm] 第 {attempt}/{config.LLM_RETRIES} 次调用失败"
+        f"[llm] 第 {attempt}/{config.LLM_RETRIES if retries is None else retries} 次调用失败"
         f"（{type(exc).__name__}: {str(exc)[:120]}），{delay:.0f}s 后重试",
         file=sys.stderr,
         flush=True,
@@ -416,24 +432,31 @@ def complete(
     timeout: float | None = None,
     on_text: Callable[[str], None] | None = None,
     stream: bool | None = None,
+    settings: ModelSettings | None = None,
 ) -> dict:
     """一次 chat/completions 调用，返回 assistant message。
 
     网关偶发 5xx / 读超时 / 空 choices 时重试（最多 LLM_RETRIES 次，
     退避 LLM_BACKOFF 起翻倍），避免一次抖动就把整个任务变成「提前结束」。
     """
-    base, key, model = _api_endpoint()
+    managed = settings is None
+    effective = settings if settings is not None else ModelSettings.from_env()
+    base, key, model = effective.endpoint()
     use_stream = (on_text is not None) if stream is None else bool(stream)
-    include_usage = use_stream and config.STREAM_INCLUDE_USAGE
+    include_usage = use_stream and effective.stream_include_usage
+    effective_timeout = effective.request_timeout if timeout is None else timeout
     req = _build_request(base, key, _build_payload(
-        model, messages, tool_specs, stream=use_stream, include_usage=include_usage))
-    delay = config.LLM_BACKOFF
+        model, messages, tool_specs, stream=use_stream, include_usage=include_usage,
+        temperature=effective.temperature, max_tokens=effective.max_output_tokens))
+    delay = effective.backoff
     last: BaseException | None = None
     attempt = 0
-    for attempt in range(1, config.LLM_RETRIES + 1):
+    for attempt in range(1, effective.retries + 1):
         try:
             return _send_attempt(req, attempt=attempt, log=log, usage_out=usage_out,
-                            finish_out=finish_out, timeout=timeout, on_text=on_text)
+                            finish_out=finish_out, timeout=effective_timeout,
+                            on_text=on_text,
+                            max_output_tokens=effective.max_output_tokens)
         except ContextOverflowError:
             raise
         except RETRYABLE_ERRORS as exc:
@@ -448,7 +471,9 @@ def complete(
                 if include_usage and "stream_options" in body:
                     include_usage = False
                     req = _build_request(base, key, _build_payload(
-                        model, messages, tool_specs, stream=True, include_usage=False))
+                        model, messages, tool_specs, stream=True, include_usage=False,
+                        temperature=effective.temperature,
+                        max_tokens=effective.max_output_tokens))
                     continue
                 if ("stream" in body and "stream_options" not in body
                         and "max_tokens" not in body
@@ -456,16 +481,19 @@ def complete(
                     use_stream = False
                     include_usage = False
                     req = _build_request(base, key, _build_payload(
-                        model, messages, tool_specs, stream=False))
+                        model, messages, tool_specs, stream=False,
+                        temperature=effective.temperature,
+                        max_tokens=effective.max_output_tokens))
                     continue
-            if _needs_output_shrink(exc):
-                req = _retry_with_smaller_output(exc, base, key, model, messages,
+            if _needs_output_shrink(exc, effective.max_output_tokens):
+                req = _retry_with_smaller_output(exc, effective, messages,
                                          tool_specs, log, stream=use_stream,
-                                         include_usage=include_usage)
+                                         include_usage=include_usage,
+                                         mirror_global=managed)
                 continue
-            if attempt >= config.LLM_RETRIES or not _is_retryable(exc):
+            if attempt >= effective.retries or not _is_retryable(exc):
                 break
-        _log_retry(log, attempt, last, delay)
+        _log_retry(log, attempt, last, delay, effective.retries)
         time.sleep(delay)
         delay *= 2
     raise RuntimeError(

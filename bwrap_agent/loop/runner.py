@@ -17,6 +17,7 @@ from ..memory.instructions import InstructionChain
 from ..memory.store import MemoryStore
 from ..core.policy import PROJECT_ROOT, Policy, build_policy
 from ..skills import SkillRegistry, render_catalog, render_skill_content
+from ..settings import ModelSettings, RunConfig
 from ..session import compaction, runlog, session
 from ..ui import console
 from ..ui.color import CYAN, MAGENTA, RED, YELLOW
@@ -44,34 +45,70 @@ class TurnRunner(ExecutionMixin, ContextMixin):
                  max_seconds: float | None = None,
                  instructions: InstructionChain | None = None,
                  skills: SkillRegistry | None = None,
-                 tool_pipeline: tools.ToolPipeline | None = None):
+                 steering: Callable[[], list[str]] | None = None,
+                 jobs: JobRegistry | None = None,
+                 tool_scope: tools.ToolScope | None = None,
+                 tool_pipeline: tools.ToolPipeline | None = None,
+                 run_config: RunConfig | None = None,
+                 model_settings: ModelSettings | None = None,
+                 prompt_spec: prompts.PromptSpec | None = None):
         self.sess = sess
         self.policy = policy
         self.mcp = mcp
+        self._run_config = run_config
+        # 显式传入的配置对象；None 表示默认路径，仍按调用时的 env/config 解析。
+        self._explicit_model_settings = (
+            model_settings if model_settings is not None
+            else (run_config.model if run_config is not None else None)
+        )
+        self._prompt_spec = (
+            prompt_spec if prompt_spec is not None
+            else (run_config.prompt if run_config is not None else None)
+        )
+        instructions_max_bytes = (
+            run_config.instructions_max_bytes if run_config is not None
+            else config.INSTRUCTIONS_MAX_BYTES
+        )
+        memory_budget_bytes = (
+            run_config.memory_budget_bytes if run_config is not None
+            else config.MEMORY_BUDGET_BYTES
+        )
         # 工作区指令记忆：基线在 run() 注入，之后每步只看 digest 变没变
         self.instructions = instructions or InstructionChain(
             PROJECT_ROOT, policy.cwd,
-            max_bytes=config.INSTRUCTIONS_MAX_BYTES, policy=policy)
+            max_bytes=instructions_max_bytes, policy=policy)
         self.instructions_digest = ""
         self.instructions_files: dict[str, str] = {}
         # 长期记忆：每轮整份注入（按预算裁最旧的），本轮内 memory_add 改了就在下一步补
         self.memory = MemoryStore(policy.memory_path(),
-                                  budget=config.MEMORY_BUDGET_BYTES)
+                                  budget=memory_budget_bytes)
         self.memory_digest = ""
         self.verbose = verbose
         self.approve = approve
         self.ask_handler = ask_handler
+        self.steering = steering
+        self._pending_steering: list[str] = []
         self.tool_pipeline = tool_pipeline
         # 0 = 不限制（只靠时间/上下文/无进展检测兜底），None = 用默认预算
-        self.max_steps = config.MAX_STEPS if max_steps is None else max_steps
+        default_max_steps = (
+            run_config.max_steps if run_config is not None else config.MAX_STEPS
+        )
+        self.max_steps = default_max_steps if max_steps is None else max_steps
         self.policy = self._attach_wall_clock(policy, max_seconds)
+        self.tool_scope = (
+            tool_scope if tool_scope is not None
+            else tools.ToolScope.from_policy(self.policy)
+        )
         # 技能目录：每步按 digest 检查是否变化；首次发布后变化时发完整替换目录。
         self.skills = skills or SkillRegistry(self.policy)
         self.skills_digest = ""
         self.skills_published = False
         self.skills_names: set[str] = set()
         self.user_skills = []
-        self.budget = compaction.Budget.from_env()
+        self.budget = (
+            run_config.compaction.make_budget() if run_config is not None
+            else compaction.Budget.from_env()
+        )
         self.budget.restore_anchor(sess.events)   # --resume：把上一条 budget/observed 的锚点取回来
         self.messages: list[dict] = []
         self.finish_reason: str | None = None   # 最近一次响应的 finish_reason
@@ -80,12 +117,13 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         self._current_stream_text = ""
         self._last_streamed_text = ""
         self._stream_line_open = False
+        self._answer_fallback = False
         self.denials = 0
         # 本轮待办（todo_write 写、每步注入一次）。只在内存里，跨轮不保留。
         self.todos: dict = {"todos": []}
         self.todos_digest = ""
-        # 后台任务：一轮之内有效，run() 结束时统一 killpg（不留孤儿）
-        self.jobs = JobRegistry()
+        # 后台任务归 session/runtime 所有；turn 结束时不停，session.close() 才回收。
+        self.jobs = jobs or sess.jobs
         self.step = 0
         self._init_progress_state()
 
@@ -95,11 +133,30 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         挂在 policy 上而不是逐层传参：每个工具都拿得到 policy，shell 与 HTTP
         就能就地读剩余时间，调用链不用多一个参数。
         """
-        seconds = config.MAX_SECONDS if max_seconds is None else max_seconds
+        if max_seconds is None:
+            seconds = (
+                self._run_config.max_seconds if self._run_config is not None
+                else config.MAX_SECONDS
+            )
+        else:
+            seconds = max_seconds
         self.time_budget = TimeBudget(float(seconds))
         if not self.time_budget.limited:
             return policy
         return replace(policy, deadline=self.time_budget.deadline)
+
+    @property
+    def model_settings(self) -> ModelSettings:
+        """本次运行的模型配置；未显式传入时按当前 env/config 解析。"""
+        if self._explicit_model_settings is not None:
+            return self._explicit_model_settings
+        return ModelSettings.from_env()
+
+    def _max_output_tokens(self) -> int:
+        """当前生效的输出上限：显式配置看对象，默认路径看全局 config。"""
+        settings = self._explicit_model_settings
+        return (settings.max_output_tokens if settings is not None
+                else config.MAX_OUTPUT_TOKENS)
 
     def _init_progress_state(self) -> None:
         """无进展检测与预算提醒的那一堆计数器（放在 __init__ 之后单独列出）。"""
@@ -133,26 +190,26 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         每次取都重新按授予集算：MCP 加载工具后注册表变了，下一步的请求要立刻
         带上新工具。代价是一次很小的列表过滤，比在加载处手动失效缓存可靠。
         """
-        return tools.specs_for_granted(self.policy.permissions())
+        return tools.specs_for_scope(self.tool_scope)
 
     @property
     def catalog(self) -> str:
-        return self.mcp.catalog_text(self.policy) if self.mcp is not None else ""
+        return (self.mcp.catalog_text(self.policy, scope=self.tool_scope)
+                if self.mcp is not None else "")
 
     def run(self, history: list[dict], *, task: str = "",
             resumed: bool = False) -> str:
-        self.messages = [prompts.system_message(self.policy, self.catalog), *history]
+        self.messages = [
+            prompts.system_message(self.policy, self.catalog, spec=self._prompt_spec),
+            *history,
+        ]
         self._inject_instructions()
         self._inject_memory()
         self._inject_skills(task=task, history_len=len(history))
         # 时间放在本轮消息末尾：system 前缀跨轮保持不变，KV cache 才能命中。
         self.messages.append(prompts.time_message())
         self._announce_run(history, task, resumed)
-        try:
-            return self._run_steps()
-        finally:
-            # 后台任务活不过一轮：不留孤儿进程
-            self.jobs.close()
+        return self._run_steps()
 
     def _run_steps(self) -> str:
         step = 1
@@ -183,6 +240,19 @@ class TurnRunner(ExecutionMixin, ContextMixin):
             except TurnTruncated:
                 return self._close_turn_truncated(step)
             if done:
+                # DSH 语义：最终回答之后若用户已经插话，插话属于同一 turn 的
+                # 下一个 step，不先收口；预算也已用尽时仍按本轮收口，剩余插话
+                # 由交互层留到下一轮。
+                if (self.steering is not None
+                        and (not self.max_steps or step < self.max_steps)
+                        and not self.time_budget.expired()):
+                    texts = self._claim_steering()
+                    if texts:
+                        # 留到下一步的 _inject_steering 统一注入，保持
+                        # budget/time 提醒与插话的原有消息顺序。
+                        self._pending_steering.extend(texts)
+                        step += 1
+                        continue
                 return self._close_turn_completed(answer, step)
             step += 1
         return self._force_close_turn("step_budget_exhausted", prompts.BUDGET_NOTE,
@@ -236,28 +306,32 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         console.rule()
 
     def _close_turn_with_answer(self, step: int, message: dict) -> str:
-        """没有工具调用 = 本轮收口；正文被截断成空时补问一次再决定。"""
+        """记录一条最终回答候选；真正收口由 _close_turn_completed 完成。"""
+        self._answer_fallback = False
         answer = (message.get("content") or "").strip()
         if self.finish_reason == "length":
             # 截断是事实：哪怕这次有正文，日志也要记下「这段可能不完整」
             self.sess.event("output_truncated", step=step,
-                            max_tokens=config.MAX_OUTPUT_TOKENS, empty=not answer)
+                            max_tokens=self._max_output_tokens(), empty=not answer)
             if not answer:
                 # 正文为空 = 一个字都没写出来（reasoning 吃光了输出预算）。
                 # 空回答不是「最终回答」：补问一次；仍空就如实标 max-tokens。
                 self.sess.assistant(message, step=step)   # 留证据，但不进历史
                 if self._retry_after_truncation(step):
                     answer = (self.messages[-1].get("content") or "").strip()
-                    self.sess.event("final_answer", step=step, answer=answer,
-                                    fallback=True)
+                    self._answer_fallback = True
                     return answer
                 raise TurnTruncated()
         self.messages.append(message)
         self.sess.assistant(message, step=step)
-        self.sess.event("final_answer", step=step, answer=answer)
         return answer
 
     def _close_turn_completed(self, answer: str, step: int) -> str:
+        if self._answer_fallback:
+            self.sess.event("final_answer", step=step, answer=answer,
+                            fallback=True)
+        else:
+            self.sess.event("final_answer", step=step, answer=answer)
         self.sess.turn_end("completed", steps=step, max_steps=self.max_steps)
         self._print_final_answer(answer)
         return answer
@@ -283,11 +357,12 @@ class TurnRunner(ExecutionMixin, ContextMixin):
 
     def _close_turn_truncated(self, step: int) -> str:
         """补问后仍无正文：如实收口为 max-tokens，而不是假装「答完了」。"""
-        self.sess.event("turn_truncated", step=step, max_tokens=config.MAX_OUTPUT_TOKENS)
-        self.sess.turn_end("max-tokens", steps=step, max_tokens=config.MAX_OUTPUT_TOKENS)
+        max_tokens = self._max_output_tokens()
+        self.sess.event("turn_truncated", step=step, max_tokens=max_tokens)
+        self.sess.turn_end("max-tokens", steps=step, max_tokens=max_tokens)
         if self.verbose:
             print(console.paint(
-                f"\n[截断] 第 {step} 步：回答被 max_tokens={config.MAX_OUTPUT_TOKENS} 截断，"
+                f"\n[截断] 第 {step} 步：回答被 max_tokens={max_tokens} 截断，"
                 "补问一次仍没有正文；本轮按 max-tokens 结束（--resume 可继续）"))
         return ""
 
@@ -298,6 +373,8 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         extra: dict = {}
         if self.verbose:
             extra["on_text"] = self._stream_text
+        if self._explicit_model_settings is not None:
+            extra["settings"] = self._explicit_model_settings
         try:
             # 不带工具：逼模型只能回答，不能继续调工具
             try:

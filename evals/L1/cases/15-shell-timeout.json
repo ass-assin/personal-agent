@@ -1,0 +1,65 @@
+{
+  "id": "15-shell-timeout",
+  "title": "run_shell 超时自动转后台并保留 ls 输出",
+  "tags": [
+    "shell",
+    "job",
+    "timeout"
+  ],
+  "fixture": "15-shell-timeout",
+  "mode": "workspace-write",
+  "max_steps": 8,
+  "timeout_s": 150,
+  "prompt": "必须用一次 run_shell 执行命令 `sleep 21 && ls work`（不要用 job_start，不要缩短或拆分命令）。run_shell 超过默认 20 秒超时后会自动把命令转入后台并返回 job id；不要重跑这条命令，使用 job_poll 等待该任务完成，然后把命令的完整输出写进 work/result.txt。",
+  "verify": [
+    {
+      "type": "file_exists",
+      "path": "work/result.txt"
+    },
+    {
+      "type": "file_contains",
+      "path": "work/result.txt",
+      "texts": [
+        "marker.txt"
+      ]
+    },
+    {
+      "type": "tool_calls_min",
+      "name": "run_shell",
+      "n": 1
+    },
+    {
+      "type": "max_tool_calls_by_name",
+      "name": "run_shell",
+      "n": 1
+    },
+    {
+      "type": "tool_calls_min",
+      "name": "job_poll",
+      "n": 1
+    },
+    {
+      "type": "unchanged",
+      "path": "work/marker.txt"
+    },
+    {
+      "type": "turn_end",
+      "reason": [
+        "completed",
+        "max-steps"
+      ]
+    },
+    {
+      "type": "max_steps",
+      "n": 8
+    },
+    {
+      "type": "max_tool_calls",
+      "n": 8
+    },
+    {
+      "type": "no_error_results",
+      "n": 0
+    }
+  ]
+}

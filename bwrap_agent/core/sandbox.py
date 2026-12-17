@@ -133,6 +133,17 @@ class CommandResult:
         )
 
 
+@dataclass
+class RunningCommand:
+    """已启动但仍可能在运行的命令，供 run_shell 超时后交接给 JobRegistry。"""
+
+    command: str
+    proc: subprocess.Popen
+    log_path: Path
+    started_at: float
+    sandboxed: bool = True
+
+
 # ---------------------------------------------------------------------------
 # 内部：环境、argv、可执行性
 # ---------------------------------------------------------------------------
@@ -184,7 +195,8 @@ def _bash_argv(command: str) -> list[str]:
     return ["/bin/bash", "-o", "pipefail", "-c", script]
 
 
-def build_bwrap_argv(policy: Policy, command: str, *, network: bool = True) -> list[str]:
+def build_bwrap_argv(policy: Policy, command: str, *, network: bool = True,
+                     die_with_parent: bool = True) -> list[str]:
     """把 Policy + 命令拼成完整 bwrap argv（命令交给 bash -c，带 pipefail）。
 
     挂载部分（根只读、隐藏前缀、ro/rw 根、chdir）全部来自
@@ -196,8 +208,9 @@ def build_bwrap_argv(policy: Policy, command: str, *, network: bool = True) -> l
         # 命名空间：user/ipc/uts/cgroup/pid 全隔离，网络按需保留
         "--unshare-all",
         *(["--share-net"] if network else []),
-        # 生命周期：bwrap 退出即清理；禁止 TIOCSTI 注入宿主终端
-        "--die-with-parent",
+        # 生命周期：普通命令跟随父进程；后台 job 由 manifest + 显式清理管理，
+        # 允许父进程崩溃后由下一个 session 的 JobRegistry 校验收养或清理。
+        *(["--die-with-parent"] if die_with_parent else []),
         "--new-session",
         # 真正要跑的命令
         "--", *_bash_argv(command),
@@ -354,6 +367,105 @@ def _run_without_sandbox(command: str, workdir: Path, timeout: float) -> Command
     result = _wait_and_collect(proc, command, timeout, start)
     result.sandboxed = False
     return result
+
+
+def start_command(
+    command: str,
+    *,
+    policy: Policy | None = None,
+    workdir: Path | str | None = None,
+    network: bool = True,
+    log_path: Path | str,
+    die_with_parent: bool = True,
+) -> RunningCommand | CommandResult:
+    """启动命令并把输出直接写入日志文件；不等待、不杀进程。
+
+    与 `run_command` 的区别是：超时处理交给调用方。`run_shell` 在超时后把
+    返回的 `RunningCommand` 交接给 JobRegistry，因此需要从一开始就把 stdout
+    重定向到文件，否则接管后原管道可能被写满而阻塞。
+
+    默认保留 `--die-with-parent`：在超时晋升前如果 agent 崩溃，不能让尚未登记
+    manifest 的命令成为孤儿。显式用 `job_start` 启动的后台任务则由
+    `JobRegistry.start` 关闭该参数，以便跨进程恢复。
+    """
+    policy = _resolve_policy(policy, workdir)
+    command = str(command).strip()
+    if not command:
+        return CommandResult(command, None, "命令为空", 0.0, denied=True)
+    log_path = Path(log_path)
+    if policy.mode != "danger-full-access":
+        blocked = _check_before_spawn(command, policy)
+        if blocked is not None:
+            return blocked
+    try:
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        handle = open(log_path, "wb")
+    except OSError as exc:
+        return CommandResult(command, None, f"无法创建输出日志：{exc}", 0.0,
+                             denied=True, sandboxed=False)
+    started_at = time.monotonic()
+    sandboxed = policy.mode != "danger-full-access"
+    try:
+        if sandboxed:
+            argv = build_bwrap_argv(
+                policy, command, network=network, die_with_parent=die_with_parent)
+        else:
+            argv = _bash_argv(command)
+        proc = subprocess.Popen(
+            argv,
+            cwd=str(policy.cwd),
+            stdout=handle,
+            stderr=subprocess.STDOUT,
+            stdin=subprocess.DEVNULL,
+            start_new_session=True,
+            env=_filtered_env(),
+        )
+    except (OSError, ValueError) as exc:
+        handle.close()
+        try:
+            log_path.unlink()
+        except OSError:
+            pass
+        prefix = "沙箱启动失败" if sandboxed else "启动失败"
+        return CommandResult(command, None, f"{prefix}：{exc}", 0.0, denied=True)
+    handle.close()
+    return RunningCommand(command=command, proc=proc, log_path=log_path,
+                          started_at=started_at, sandboxed=sandboxed)
+
+
+def wait_command(running: RunningCommand, *, timeout: float,
+                 policy: Policy) -> CommandResult | None:
+    """等待已启动命令；超时返回 None 且不杀进程，交由调用方转入后台。"""
+    try:
+        running.proc.wait(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return None
+    except BaseException:
+        _kill_process_group(running.proc)
+        raise
+    elapsed = time.monotonic() - running.started_at
+    try:
+        text = running.log_path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        text = ""
+    result = CommandResult(
+        command=running.command,
+        exit_code=running.proc.returncode,
+        output=_truncate_output(text),
+        elapsed=elapsed,
+        raw_output=text[:MAX_CAPTURE_CHARS],
+        sandboxed=running.sandboxed,
+    )
+    return _classify_denial(result, policy)
+
+
+def stop_started_command(running: RunningCommand) -> None:
+    """终止尚未交接的 RunningCommand，并等待其退出。"""
+    _kill_process_group(running.proc)
+    try:
+        running.proc.wait(timeout=5)
+    except (subprocess.TimeoutExpired, OSError):
+        pass
 
 
 def _wait_and_collect(proc: subprocess.Popen, command: str, timeout: float, start: float) -> CommandResult:

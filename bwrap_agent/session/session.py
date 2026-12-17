@@ -16,6 +16,8 @@ final_answer … 够 jq 复盘，但重建不出发给模型的 messages。v2 �
         tool/result   {"turn": 1, "step": 1, "tool_call_id": "call_x",
                        "name": "read_file", "content": "..."}
         notice        {"turn": 1, "step": 2, "content": "..."}   ← 运行时注入的 user 提示
+        user/inject   {"turn": 1, "step": 2, "content": "..."}   ← 运行中用户插话（step 边界）
+        job/notify    {"turn": 1, "content": "..."}              ← 系统注入的后台任务通知（非用户输入）
         step/end      {"turn": 1, "step": 1, "outcome": "completed|error|aborted", ...}
         turn/end      {"turn": 1, "reason": "completed" | "aborted" | "give_up" | "error",
                        "steps": 3, "steps_run": 3, "elapsed_s": 1.2}
@@ -72,6 +74,8 @@ from .runlog import SCHEMA_VERSION, RunLog
 STRUCTURAL_EVENTS = (
     "turn/start",
     "user",
+    "user/inject",
+    "job/notify",
     "step/start",
     "assistant",
     "tool/call",
@@ -93,6 +97,7 @@ INTERRUPT_MARK_WRITE = (
     "（这次写操作已经开始执行，但结果没有落盘；目标文件可能已被修改，"
     "续跑前请先检查目标文件）"
 )
+JOB_NOTIFY_HEADER = "[系统注入的后台任务通知，不是用户输入]"
 
 
 def new_turn_id() -> str:
@@ -114,6 +119,24 @@ class Session:
         self._last_step = 0
         self._step_open = False
         self._step_count = 0
+        # 后台任务归 session 所有，跨 turn 存活；只有 session.close() 才统一回收。
+        self._jobs = None
+        self._session_id = ""
+        if self.path is not None:
+            self._session_id = Path(self.path).stem
+
+    @property
+    def jobs(self):
+        """惰性创建本会话的 JobRegistry；同一 session 的所有 turn 共用。"""
+        if self._jobs is None:
+            from ..core.jobs import JobRegistry
+
+            self._jobs = JobRegistry(session_id=self._session_id)
+        return self._jobs
+
+    def existing_jobs(self):
+        """已创建的后台任务表；不主动创建，供空闲唤醒探测使用。"""
+        return self._jobs
 
     def seed_history(self, events: list[dict]) -> None:
         """续跑：把文件里已有的整条事件链装进内存视图。
@@ -167,6 +190,15 @@ class Session:
     def user(self, content: str, *, step: int | None = None):
         """这一轮用户说的话；必须在任何 step/start 之前。"""
         self._emit("user", step=step, content=content)
+
+    def user_inject(self, content: str, *, step: int | None = None):
+        """运行中用户补充的普通文本，在 step 边界注入（不占原有 user 事件）。"""
+        self._emit("user/inject", step=step, content=content)
+
+    def job_notify(self, content: str, *, job_id: str | None = None,
+                   step: int | None = None):
+        """系统注入的后台任务通知（不是用户输入），render 时带来源标记折叠。"""
+        self._emit("job/notify", step=step, job_id=job_id, content=content)
 
     def step_start(self, step: int, *, n_messages: int = 0):
         """记录一步开始。step/start 与 step/end 必须成对，哪怕这一步抛异常。"""
@@ -339,6 +371,8 @@ class Session:
         return render(self.events)
 
     def close(self):
+        if self._jobs is not None:
+            self._jobs.close()
         self.log.close()
 
     def __enter__(self):
@@ -352,6 +386,13 @@ class Session:
 # ---------------------------------------------------------------------------
 # 纯函数：从事件列表重建 messages（不碰文件，方便单测和复用）
 # ---------------------------------------------------------------------------
+
+def job_notify_message(content: str) -> str:
+    """给后台任务通知加来源标记，避免命令输出被当成用户发言。"""
+    text = str(content or "")
+    if text.startswith(JOB_NOTIFY_HEADER):
+        return text
+    return f"{JOB_NOTIFY_HEADER}\n{text}"
 
 
 def group_turns(events: list[dict]) -> list[dict]:
@@ -552,19 +593,23 @@ def _fold_turn(turn: dict) -> list[dict]:
     started: set[str] = set()
     names: dict[str, str] = {}
     if turn["resumed_from"] is None and not any(
-            event.get("kind") == "user" for event in turn["events"]):
+            event.get("kind") in ("user", "job/notify")
+            for event in turn["events"]):
         # v2.7 之前的 turn 没写 user 事件，用 turn/start.task 顶上
         out.append({"role": "user", "content": turn["task"]})
     for event in turn["events"][1:]:
         kind = event.get("kind")
         if kind == "assistant":
             pending, names = _fold_assistant(event, out, names)
-        elif kind == "user":
+        elif kind in ("user", "user/inject"):
             out.append({"role": "user", "content": event.get("content") or ""})
         elif kind == "tool/call":
             started.add(event.get("tool_call_id") or "")
         elif kind == "notice":
             out.append({"role": "user", "content": event.get("content") or ""})
+        elif kind == "job/notify":
+            out.append({"role": "user",
+                        "content": job_notify_message(event.get("content") or "")})
         elif kind == "tool/result":
             _fold_tool_result(event, out, pending)
     out.extend(_gap_fillers(pending, started, names))
@@ -731,10 +776,15 @@ def export_markdown(events: list[dict], *, title: str = "") -> str:
         lines += [f"## Turn {turn.get('turn')} · {task}", ""]
         for event in turn["events"]:
             kind = event.get("kind")
-            if kind == "user":
+            if kind in ("user", "user/inject"):
                 content = str(event.get("content") or "").strip()
                 if content:
-                    lines += ["### 用户", "", content, ""]
+                    heading = "### 用户补充" if kind == "user/inject" else "### 用户"
+                    lines += [heading, "", content, ""]
+            elif kind == "job/notify":
+                content = str(event.get("content") or "").strip()
+                if content:
+                    lines += ["### 后台任务通知", "", content, ""]
             elif kind == "assistant":
                 message = event.get("message") or {}
                 content = str(message.get("content") or "").strip()
@@ -792,6 +842,7 @@ def validate_events(events: list[dict]) -> list[dict]:
       - 每个 turn 恰好一条 turn/end；turn/end.steps 不小于该 turn 最大 step；
       - 每个 step/start 有 step/end，序号是 1..n；
       - 每个 turn 至多一条 user，且排在第一个 step/start 之前；
+      - user/inject 只能出现在 step 边界，不能位于未闭合 step 内或 turn/end 后；
       - 已派发的 tool/call 有 tool/result（completed 的 turn 里缺失算 error，
         中断的 turn 里算 warning）；
       - turn_id 唯一，resumed_from 指向更早的 turn。
@@ -810,6 +861,7 @@ def validate_events(events: list[dict]) -> list[dict]:
             issues.add_issue("warning", turn["turn_id"], msg)
         _check_steps(issues, turn, state)
         _check_user(issues, turn)
+        _check_injections(issues, turn)
         _check_calls(issues, turn, state)
         _check_end(issues, turn, state)
         _check_resumed(issues, turn, i, index)
@@ -875,10 +927,31 @@ def _check_user(issues: _IssueCollector, turn: dict) -> None:
     first_step = next((i for i, e in enumerate(events) if e.get("kind") == "step/start"), None)
     if len(users) > 1:
         issues.add_issue("error", tid, f"user 事件出现 {len(users)} 次（每个 turn 只允许一次）")
-    if not users and turn["resumed_from"] is None:
+    has_notify = any(e.get("kind") == "job/notify" for e in events)
+    if not users and not has_notify and turn["resumed_from"] is None:
         issues.add_issue("warning", tid, "fresh turn 没有 user 事件（v2.7 之前的日志）")
     if users and first_step is not None and users[0] > first_step:
         issues.add_issue("error", tid, "user 事件排在 step/start 之后")
+
+
+def _check_injections(issues: _IssueCollector, turn: dict) -> None:
+    """user/inject 只能出现在 step 边界（不能在未闭合的 step 内或 turn/end 后）。"""
+    tid = turn["turn_id"]
+    open_steps = 0
+    ended = False
+    for event in turn["events"]:
+        kind = event.get("kind")
+        if kind == "step/start":
+            open_steps += 1
+        elif kind == "step/end":
+            open_steps = max(0, open_steps - 1)
+        elif kind == "turn/end":
+            ended = True
+        elif kind == "user/inject":
+            if open_steps:
+                issues.add_issue("error", tid, "user/inject 事件位于未闭合的 step 内")
+            if ended:
+                issues.add_issue("error", tid, "user/inject 事件排在 turn/end 之后")
 
 
 def _check_calls(issues: _IssueCollector, turn: dict, state: dict) -> None:

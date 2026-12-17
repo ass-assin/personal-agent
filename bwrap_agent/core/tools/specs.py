@@ -309,7 +309,8 @@ _RAW_SPECS: list[dict] = [
             "description": (
                 "在沙箱里后台起一条命令（自成进程组，输出写日志文件），立刻返回 job id。"
                 "适合编译、跑测试、长时间脚本这类会超过 run_shell 超时的命令。"
-                "启动后先用 job_poll 看进展；不需要了就 job_kill。"
+                "任务属于当前会话、跨 turn 继续运行；启动后可用 job_poll(wait_seconds=...) "
+                "等待/查看进展，不需要了就 job_kill。完成时会自动通知。"
             ),
             "parameters": {
                 "type": "object",
@@ -329,6 +330,7 @@ _RAW_SPECS: list[dict] = [
             "description": (
                 "读取后台任务「上次之后的新输出」并报告状态（运行中/已退出+退出码）。"
                 "不给 job_id 时列出全部后台任务。输出按字节增量读，不会重复喂同一段。"
+                "可选 wait_seconds（0-60）阻塞等待任务退出（超时则返回当前状态），避免用 sleep 空转。"
             ),
             "parameters": {
                 "type": "object",
@@ -336,6 +338,12 @@ _RAW_SPECS: list[dict] = [
                 "properties": {
                     "job_id": {"type": "string",
                                "description": "job_start 返回的 id（如 j1）；省略则列出全部"},
+                    "wait_seconds": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 60,
+                        "description": "最多等待多少秒（仅指定 job_id 时有效；默认 0 立即返回）",
+                    },
                 },
                 "required": [],
             },

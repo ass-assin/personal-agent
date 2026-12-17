@@ -103,6 +103,34 @@ def _env_gate() -> int | None:
     return value if value > 0 else None
 
 
+@dataclass(frozen=True)
+class CompactionSettings:
+    """压缩预算配置；每次 ``make_budget()`` 生成独立、带校准状态的 Budget。"""
+
+    window: int = DEFAULT_WINDOW
+    trigger_ratio: float = TRIGGER_RATIO
+    target_ratio: float = TARGET_RATIO
+    reserve: int = RESERVE_OUT
+    gate: int | None = None
+
+    @classmethod
+    def from_env(cls) -> "CompactionSettings":
+        try:
+            window = int(os.environ.get("AGENT_CONTEXT_WINDOW") or DEFAULT_WINDOW)
+        except ValueError:
+            window = DEFAULT_WINDOW
+        return cls(window=window, gate=_env_gate())
+
+    def make_budget(self) -> "Budget":
+        return Budget(
+            self.window,
+            trigger_ratio=self.trigger_ratio,
+            target_ratio=self.target_ratio,
+            reserve=self.reserve,
+            gate=self.gate,
+        )
+
+
 class Budget:
     """token 预算、usage 锚点与校准因子。
 
@@ -140,11 +168,7 @@ class Budget:
 
     @classmethod
     def from_env(cls) -> "Budget":
-        try:
-            window = int(os.environ.get("AGENT_CONTEXT_WINDOW") or DEFAULT_WINDOW)
-        except ValueError:
-            window = DEFAULT_WINDOW
-        return cls(window, gate=_env_gate())
+        return CompactionSettings.from_env().make_budget()
 
     @property
     def high(self) -> int:

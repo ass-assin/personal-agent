@@ -56,6 +56,8 @@ INSTRUCTIONS_MAX_BYTES = _read_env_int("AGENT_INSTRUCTIONS_MAX_BYTES", 8192)
 MEMORY_BUDGET_BYTES = _read_env_int("AGENT_MEMORY_BUDGET_BYTES", 4096)
 # 工具结果超过这个长度就落盘（core/spill.py），返回「头 + 指针 + 尾」
 SPILL_INLINE_CHARS = _read_env_int("AGENT_SPILL_INLINE_CHARS", 6000)
+# 后台任务记录/运行中进程的 TTL（秒）：到点自动终止并清理，避免长期占用资源。
+JOB_TTL_SECONDS = _read_env_int("AGENT_JOB_TTL_SECONDS", 3600)
 
 # 运行态目录：随 PROJECT_ROOT 走，可用 AGENT_LOG_DIR 等环境变量覆盖
 WORK_DIR = DEFAULT_WORKDIR

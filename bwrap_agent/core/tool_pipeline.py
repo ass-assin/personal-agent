@@ -37,6 +37,8 @@ class ToolCall:
     prefix: str = ""
     # 中间件可共享的附加数据；不参与工具参数，也不会直接发给模型
     metadata: dict[str, Any] = field(default_factory=dict)
+    # 当前 agent 的工具范围；None 表示沿用全局默认（按权限档全量）
+    scope: Any = None
 
 
 @dataclass(frozen=True)

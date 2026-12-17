@@ -44,13 +44,15 @@ from .web_tools import web_fetch, web_search
 from .runtime import (
     TOOL_DEPENDENCIES, ToolRuntime, _DEPENDENCY_RESOLVERS,
     _resolve_ask_handler_dependency, _resolve_jobs_dependency,
+    _resolve_scope_dependency, _resolve_shell_jobs_dependency,
     _resolve_skills_dependency, _resolve_state_dependency,
     _resolve_tool_dependencies,
 )
 from .validation import _schema_error_text, _signature_error_text
 from .registry import (
     TOOL_PERMISSIONS, TOOL_REGISTRY, TOOL_SPECS, ReadOnlyTool, Tool,
-    _register_tool, register_tool, specs_for_granted, unregister_tool,
+    ToolScope, _register_tool, register_tool, specs_for_granted,
+    specs_for_scope, unregister_tool,
 )
 from .authorization import (
     _Decision, _authorize_tool_call, _denied_text, _no_denial_decision,

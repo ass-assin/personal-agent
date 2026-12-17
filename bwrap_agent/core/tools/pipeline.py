@@ -42,7 +42,8 @@ class AuthorizeToolMiddleware:
         try:
             decision = _authorize_tool_call(
                 call.name, call.args, call.policy,
-                call.requested, call.justification, call.approve)
+                call.requested, call.justification, call.approve,
+                scope=call.scope)
         except (KeyError, ValueError) as exc:  # 防线：校验与判定不同步时也不许放行
             return ToolResult(f"错误：参数不合法：{exc}")
         if decision.policy is None:
@@ -106,6 +107,7 @@ def run_tool(
     approve: Callable[[escalation.EscalationRequest], bool] = escalation.ask_for_approval,
     runtime: ToolRuntime | None = None,
     pipeline: ToolPipeline | None = None,
+    scope=None,
 ) -> str:
     """执行一次工具调用，返回给模型看的文本。永不抛异常。
 
@@ -128,6 +130,7 @@ def run_tool(
         tool=tool,
         requested=requested,
         justification=justification,
+        scope=scope,
     )
     active_pipeline = pipeline if pipeline is not None else TOOL_PIPELINE
     return active_pipeline.run(call).text

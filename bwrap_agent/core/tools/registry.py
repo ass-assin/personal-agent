@@ -8,11 +8,54 @@ from typing import Callable
 
 from .file_tools import edit_file, glob, grep, read_file, write_file
 from .job_tools import job_kill, job_poll, job_start
+from ..policy import MODE_PERMISSIONS, Mode, Policy
 from .runtime import TOOL_DEPENDENCIES
 from .session_tools import ask_user, memory_add, skill_load, todo_write
 from .shell_tools import run_shell
 from .specs import _SPECS_BY_NAME
 from .web_tools import web_fetch, web_search
+
+
+@dataclass(frozen=True)
+class ToolScope:
+    """一个 agent 可见且可调用的工具范围。
+
+    `permission_mode` 决定权限档（read/write/exec/net/mcp），
+    `allowed_names` 是额外的固定工具名白名单；None 表示该权限档下的全部工具。
+    这是工具可见性和名称级授权的唯一来源，子 agent 创建时固定下来，不能靠
+    单次升权或动态注册扩大。
+    """
+
+    permission_mode: Mode = "workspace-write"
+    allowed_names: frozenset[str] | None = None
+
+    def __post_init__(self) -> None:
+        if self.permission_mode not in MODE_PERMISSIONS:
+            raise ValueError(
+                f"未知的工具权限模式：{self.permission_mode}；"
+                f"可用模式：{', '.join(MODE_PERMISSIONS)}")
+        if self.allowed_names is not None:
+            names = frozenset(self.allowed_names)
+            if any(not isinstance(name, str) for name in names):
+                raise TypeError("ToolScope.allowed_names 只能包含字符串")
+            object.__setattr__(self, "allowed_names", names)
+
+    @classmethod
+    def from_policy(cls, policy: Policy, *,
+                    allowed_names: frozenset[str] | None = None) -> "ToolScope":
+        return cls(permission_mode=policy.mode, allowed_names=allowed_names)
+
+    def permits_name(self, name: str) -> bool:
+        """工具名是否在固定白名单内；None 表示不按名称额外限制。"""
+        return self.allowed_names is None or name in self.allowed_names
+
+    def allows(self, name: str, permission: str, *,
+               mode: Mode | None = None) -> bool:
+        """名称与权限档都允许才返回 True。"""
+        if not self.permits_name(name):
+            return False
+        return permission in MODE_PERMISSIONS[mode or self.permission_mode]
+
 
 @dataclass(frozen=True)
 class Tool:
@@ -110,7 +153,8 @@ TOOL_REGISTRY: dict[str, Tool] = {tool.name: tool for tool in (
     _register_tool(ReadOnlyTool, "grep", "read", grep),
     _register_tool(Tool, "write_file", "write", write_file),
     _register_tool(Tool, "edit_file", "write", edit_file),
-    _register_tool(Tool, "run_shell", "exec", run_shell),
+    _register_tool(Tool, "run_shell", "exec", run_shell,
+                   dependencies=("shell_jobs",)),
     _register_tool(ReadOnlyTool, "web_search", "net", web_search),
     _register_tool(ReadOnlyTool, "web_fetch", "net", web_fetch),
     _register_tool(Tool, "memory_add", "write", memory_add),
@@ -155,7 +199,19 @@ def specs_for_granted(granted: frozenset[str]) -> list[dict]:
     return [s for s in TOOL_SPECS if TOOL_PERMISSIONS[s["function"]["name"]] in granted]
 
 
+def specs_for_scope(scope: ToolScope) -> list[dict]:
+    """按一个 agent 的 ToolScope 过滤暴露给模型的工具 schema（保持注册顺序）。"""
+    specs: list[dict] = []
+    for spec in TOOL_SPECS:
+        name = spec["function"]["name"]
+        permission = TOOL_PERMISSIONS.get(name)
+        if permission is not None and scope.allows(name, permission):
+            specs.append(spec)
+    return specs
+
+
 __all__ = [
-    "Tool", "ReadOnlyTool", "TOOL_REGISTRY", "TOOL_SPECS", "TOOL_PERMISSIONS",
-    "register_tool", "unregister_tool", "specs_for_granted",
+    "Tool", "ReadOnlyTool", "ToolScope", "TOOL_REGISTRY", "TOOL_SPECS",
+    "TOOL_PERMISSIONS", "register_tool", "unregister_tool",
+    "specs_for_granted", "specs_for_scope",
 ]

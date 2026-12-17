@@ -132,14 +132,26 @@ class McpRuntime:
     def bind_session(self, session) -> None:
         self.session = session
 
-    def catalog_text(self, policy) -> str:
+    def catalog_text(self, policy, scope=None) -> str:
         """系统提示词末尾的目录；没配置、全挂、或策略不放行时返回空串。"""
         if not self._clients or "mcp" not in policy.permissions():
             return ""
-        listing = {name: list(tools.values()) for name, tools in self._catalog.items()}
+        if scope is not None and not scope.allows(LOADER_TOOL, "mcp"):
+            return ""
+        listing: dict[str, list[dict]] = {}
+        for name, tools in self._catalog.items():
+            items = list(tools.values())
+            if scope is not None:
+                items = [
+                    tool for tool in items
+                    if scope.allows(namespaced(name, str(tool.get("name") or "")), "mcp")
+                ]
+            if items:
+                listing[name] = items
         return render_catalog(listing, self._loaded)
 
-    def load(self, server: str, names: list[str], *, source: str = "model") -> str:
+    def load(self, server: str, names: list[str], *, source: str = "model",
+             scope=None) -> str:
         """把一个服务器上的若干工具注册进工具表；重复加载是幂等的。"""
         if server not in self.servers:
             return f"错误：没有这个 MCP 服务器：{server}。可用：{', '.join(sorted(self.servers))}"
@@ -151,6 +163,14 @@ class McpRuntime:
         if unknown:
             return (f"错误：{server} 没有这些工具：{', '.join(unknown)}。"
                     f"可用工具：{', '.join(sorted(known))}")
+        if scope is not None:
+            denied = [
+                name for name in dict.fromkeys(names)
+                if not scope.allows(namespaced(server, name), "mcp")
+            ]
+            if denied:
+                full = ", ".join(namespaced(server, name) for name in denied)
+                return f"错误：这些 MCP 工具不在当前 agent 的工具范围内：{full}"
         fresh = [name for name in dict.fromkeys(names) if namespaced(server, name) not in self._loaded]
         if not fresh:
             return f"这些工具已经加载过了：{', '.join(names)}。可以直接调用，不用再加载。"
@@ -211,12 +231,14 @@ class McpRuntime:
         tool_registry.register_tool(tool_registry.Tool(
             name=LOADER_TOOL, permission="mcp", impl=self._load_from_model,
             spec=loader_spec(sorted(self._clients)),
+            dependencies=("scope",),
         ))
         self._registered.add(LOADER_TOOL)
 
-    def _load_from_model(self, _policy, server: str, tools: list[str]) -> str:
+    def _load_from_model(self, _policy, *, server: str, tools: list[str],
+                         scope=None) -> str:
         """loader 的实现：模型传的是原始工具名列表。"""
-        return self.load(server, list(tools))
+        return self.load(server, list(tools), scope=scope)
 
     def _register_tool(self, server: str, raw_name: str, raw: dict) -> None:
         full = namespaced(server, raw_name)
@@ -239,5 +261,4 @@ class McpRuntime:
     def _emit(self, kind: str, **fields) -> None:
         if self.session is not None:
             self.session.event(kind, **fields)
-
 

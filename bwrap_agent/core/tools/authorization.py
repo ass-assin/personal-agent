@@ -8,10 +8,11 @@ from typing import Callable
 from .. import escalation
 from ..policy import Denial, Policy
 from .paths import _target_path_of_call
-from .registry import TOOL_PERMISSIONS, TOOL_REGISTRY
+from .registry import TOOL_PERMISSIONS, TOOL_REGISTRY, ToolScope
 from .validation import _schema_error_text
 
-def may_run_concurrently(name: str, args: dict, policy: Policy) -> bool:
+def may_run_concurrently(name: str, args: dict, policy: Policy,
+                         scope: ToolScope | None = None) -> bool:
     """这个调用能否和相邻调用并发执行。
 
     四关：参数本身合法、工具自己声明可以（默认不可以）、模型没申请升权、
@@ -23,6 +24,8 @@ def may_run_concurrently(name: str, args: dict, policy: Policy) -> bool:
     """
     tool = TOOL_REGISTRY.get(name)
     if tool is None or args.get("sandbox_permissions") is not None:
+        return False
+    if scope is not None and not scope.permits_name(name):
         return False
     try:
         if _schema_error_text(tool, args) is not None:
@@ -44,7 +47,7 @@ class _Decision:
 
 
 def _authorize_tool_call(name: str, args: dict, policy: Policy, requested, justification,
-          approve: Callable) -> _Decision:
+          approve: Callable, scope: ToolScope | None = None) -> _Decision:
     """判定层：fence →（可选）升权 → 决定用哪个策略执行。
 
     三种「被拒」和一种「主动要求」都在这里分流：
@@ -55,6 +58,12 @@ def _authorize_tool_call(name: str, args: dict, policy: Policy, requested, justi
     
       我们无从先验判断，只能由模型带着请求重试）；其余工具明说「没生效」。
     """
+    if scope is not None and not scope.permits_name(name):
+        return _Decision(None, (
+            f"[sandbox: tool not granted] 工具 {name} 不在当前 agent 的 "
+            "ToolScope 授权范围内。\n"
+            "这是固定的工具边界，单次升权不能增加工具名；请改用已授权工具，"
+            "或向用户说明需要做什么。"))
     denial = _path_denial_of_call(name, args, policy)
     if denial is None:
         return _no_denial_decision(name, args, policy, requested, justification, approve)

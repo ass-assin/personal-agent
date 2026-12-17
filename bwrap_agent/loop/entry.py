@@ -17,6 +17,7 @@ from ..memory.instructions import InstructionChain
 from ..memory.store import MemoryStore
 from ..core.policy import PROJECT_ROOT, Policy, build_policy
 from ..skills import SkillRegistry, render_catalog, render_skill_content
+from ..settings import ModelSettings, RunConfig
 from ..session import compaction, runlog, session
 from ..ui import console
 from ..ui.color import CYAN, MAGENTA, RED, YELLOW
@@ -39,7 +40,13 @@ def run_turn(
     max_steps: int | None = None,
     max_seconds: float | None = None,
     mcp=None,
+    steering: Callable[[], list[str]] | None = None,
+    jobs: JobRegistry | None = None,
+    tool_scope: tools.ToolScope | None = None,
     tool_pipeline: tools.ToolPipeline | None = None,
+    run_config: RunConfig | None = None,
+    model_settings: ModelSettings | None = None,
+    prompt_spec: prompts.PromptSpec | None = None,
 ) -> str:
     """跑一个任务，返回模型最终回答（放弃时返回空串）。
 
@@ -49,7 +56,9 @@ def run_turn(
     """
     policy = policy or build_policy("workspace-write")
     sess = turn_session or session.Session(log=log)
-    max_steps = config.MAX_STEPS if max_steps is None else max_steps
+    if max_steps is None:
+        max_steps = (run_config.max_steps if run_config is not None
+                     else config.MAX_STEPS)
     if messages is None:
         if not task:
             raise ValueError("run_turn() 需要 task 或 messages 之一")
@@ -69,5 +78,9 @@ def run_turn(
                    from_turn=resumed_from)
     runner = TurnRunner(sess, policy, mcp=mcp, verbose=verbose, approve=approve,
                         ask_handler=ask_handler, max_steps=max_steps,
-                        max_seconds=max_seconds, tool_pipeline=tool_pipeline)
+                        max_seconds=max_seconds, steering=steering,
+                        jobs=jobs,
+                        tool_scope=tool_scope,
+                        tool_pipeline=tool_pipeline, run_config=run_config,
+                        model_settings=model_settings, prompt_spec=prompt_spec)
     return runner.run(history, task=task or "", resumed=resumed_from is not None)

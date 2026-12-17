@@ -12,7 +12,7 @@ from ..policy import Policy
 
 if TYPE_CHECKING:
     # registry 依赖本模块的 TOOL_DEPENDENCIES，运行时导入会成环
-    from .registry import Tool
+    from .registry import Tool, ToolScope
 
 
 @dataclass(frozen=True)
@@ -27,6 +27,7 @@ class ToolRuntime:
     state: dict | None = None
     jobs: jobs_mod.JobRegistry | None = None
     skills: skills_mod.SkillRegistry | None = None
+    scope: "ToolScope | None" = None
     ask_handler: AskUserHandler | None = prompt_user
 
 
@@ -49,6 +50,12 @@ def _resolve_jobs_dependency(runtime: ToolRuntime,
     return runtime.jobs, ""
 
 
+def _resolve_shell_jobs_dependency(runtime: ToolRuntime,
+                                   policy: Policy) -> tuple[object, str]:
+    """run_shell 的可选任务表：没有任务表时退回同步超时行为。"""
+    return runtime.jobs, ""
+
+
 def _resolve_skills_dependency(runtime: ToolRuntime,
                                policy: Policy) -> tuple[object, str]:
     return (runtime.skills if runtime.skills is not None
@@ -59,6 +66,12 @@ def _resolve_ask_handler_dependency(runtime: ToolRuntime,
                                     policy: Policy) -> tuple[object, str]:
     # None 是显式禁用（由 ask_user 实现转成 unavailable），不再回退到终端。
     return runtime.ask_handler, ""
+
+
+def _resolve_scope_dependency(runtime: ToolRuntime,
+                             policy: Policy) -> tuple[object, str]:
+    """当前 agent 的 ToolScope；None 表示未启用名称级过滤。"""
+    return runtime.scope, ""
 
 
 # 依赖名 → 解析器。工具在 Tool.dependencies 里声明名字，执行时按声明顺序
@@ -76,8 +89,10 @@ _DEPENDENCY_RESOLVERS: dict[
 ] = {
     "state": _resolve_state_dependency,
     "jobs": _resolve_jobs_dependency,
+    "shell_jobs": _resolve_shell_jobs_dependency,
     "skills": _resolve_skills_dependency,
     "ask_handler": _resolve_ask_handler_dependency,
+    "scope": _resolve_scope_dependency,
 }
 
 # 工具实现可声明的运行时依赖（值名即注入时的关键字参数名）
