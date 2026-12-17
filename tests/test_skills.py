@@ -12,10 +12,12 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from bwrap_agent import llm, loop, prompts, skill_cli
-from bwrap_agent.chat import Chat
+from bwrap_agent import llm, loop
+from bwrap_agent.llm import prompts
+from bwrap_agent.commands import skill
+from bwrap_agent.app.chat import Chat
 from bwrap_agent.core import tools
-from bwrap_agent.core.policy import Policy, canonical_path
+from bwrap_agent.core.isolation.policy import Policy, canonical_path
 from bwrap_agent.session import compaction as comp
 from bwrap_agent.session.runlog import RunLog
 from bwrap_agent.session.session import Session
@@ -608,24 +610,24 @@ class TestSkillProvidersAndDiagnostics(unittest.TestCase):
             policy = policy_for(root)
             out = io.StringIO()
             with redirect_stdout(out):
-                code = skill_cli.main(["list", "--json"], policy=policy)
+                code = skill.main(["list", "--json"], policy=policy)
             self.assertEqual(code, 0)
             payload = json.loads(out.getvalue())
             self.assertEqual(payload["kind"], "skill-catalog")
             self.assertEqual(payload["skills"][0]["name"], "alpha")
             out = io.StringIO()
             with redirect_stdout(out):
-                code = skill_cli.main(["validate", "--json"], policy=policy)
+                code = skill.main(["validate", "--json"], policy=policy)
             self.assertEqual(code, 1)
             self.assertFalse(json.loads(out.getvalue())["ok"])
             out = io.StringIO()
             with redirect_stdout(out):
-                code = skill_cli.main(["show", "alpha"], policy=policy)
+                code = skill.main(["show", "alpha"], policy=policy)
             self.assertEqual(code, 0)
             self.assertIn("正文", out.getvalue())
             out = io.StringIO()
             with redirect_stdout(out):
-                code = skill_cli.main(["show", "missing"], policy=policy)
+                code = skill.main(["show", "missing"], policy=policy)
             self.assertEqual(code, 1)
             self.assertIn("找不到", out.getvalue())
 
@@ -736,7 +738,7 @@ class TestSkillProvidersAndDiagnostics(unittest.TestCase):
 
             out = io.StringIO()
             with redirect_stdout(out):
-                code = skill_cli.main(["list"], policy=policy)
+                code = skill.main(["list"], policy=policy)
             self.assertEqual(code, 0)
             text = out.getvalue()
             self.assertIn("skills: 2", text)
@@ -745,7 +747,7 @@ class TestSkillProvidersAndDiagnostics(unittest.TestCase):
 
             out = io.StringIO()
             with redirect_stdout(out):
-                code = skill_cli.main(["sources"], policy=policy)
+                code = skill.main(["sources"], policy=policy)
             self.assertEqual(code, 0)
             text = out.getvalue()
             self.assertIn("project-dsh", text)
@@ -754,7 +756,7 @@ class TestSkillProvidersAndDiagnostics(unittest.TestCase):
 
             out = io.StringIO()
             with redirect_stdout(out):
-                code = skill_cli.main(["sources", "--json"], policy=policy)
+                code = skill.main(["sources", "--json"], policy=policy)
             self.assertEqual(code, 0)
             payload = json.loads(out.getvalue())
             self.assertIn("providers", payload)
@@ -762,13 +764,13 @@ class TestSkillProvidersAndDiagnostics(unittest.TestCase):
 
             out = io.StringIO()
             with redirect_stdout(out):
-                code = skill_cli.main(["catalog"], policy=policy)
+                code = skill.main(["catalog"], policy=policy)
             self.assertEqual(code, 0)
             self.assertEqual(json.loads(out.getvalue())["kind"], "skill-catalog")
 
             out = io.StringIO()
             with redirect_stdout(out):
-                code = skill_cli.main(["show", "alpha", "--json"], policy=policy)
+                code = skill.main(["show", "alpha", "--json"], policy=policy)
             self.assertEqual(code, 0)
             payload = json.loads(out.getvalue())
             self.assertTrue(payload["ok"])
@@ -776,8 +778,8 @@ class TestSkillProvidersAndDiagnostics(unittest.TestCase):
 
             out = io.StringIO()
             with redirect_stdout(out), mock.patch.object(
-                    skill_cli, "_policy_from_args", side_effect=ValueError("bad")):
-                code = skill_cli.main(["list"])
+                    skill, "_policy_from_args", side_effect=ValueError("bad")):
+                code = skill.main(["list"])
             self.assertEqual(code, 2)
             self.assertIn("策略构造失败", out.getvalue())
 

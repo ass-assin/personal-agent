@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from ...core.policy import Policy, canonical_path, is_under
+from ...core.isolation.policy import Policy, canonical_path, is_under
 from ..constants import MAX_SKILL_BYTES
 from ..models import Skill, SkillRoot
 from ..roots import is_skill_name

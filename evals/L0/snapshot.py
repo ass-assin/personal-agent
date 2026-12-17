@@ -25,10 +25,11 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from bwrap_agent.core import policy, tools
+from bwrap_agent.core.isolation import policy
+from bwrap_agent.core import tools
 from bwrap_agent.llm import _build_payload
 from bwrap_agent.mcp.catalog import render_catalog
-from bwrap_agent.prompts import system_message, time_line
+from bwrap_agent.llm.prompts import system_message, time_line
 from bwrap_agent.session import session as session_mod
 
 ROOT = Path(__file__).resolve().parents[2]

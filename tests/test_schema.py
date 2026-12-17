@@ -16,8 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bwrap_agent.core import schema, tools  # noqa: E402
-from bwrap_agent.core.policy import build_policy  # noqa: E402
+from bwrap_agent.core.runtime import schema  # noqa: E402
+from bwrap_agent.core import tools
+from bwrap_agent.core.isolation.policy import build_policy  # noqa: E402
 
 
 class Base(unittest.TestCase):
@@ -131,7 +132,7 @@ class TestBounds(Base):
         self.assertIn('"options" 最多 6 项', out)
 
     def test_ask_user_option_bounds_share_definition(self):
-        from bwrap_agent.core import ask_user as ask_user_mod
+        from bwrap_agent.core.interaction import ask_user as ask_user_mod
 
         options = (tools.TOOL_REGISTRY["ask_user"].spec["function"]["parameters"]
                    ["properties"]["options"])

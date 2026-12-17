@@ -8,16 +8,20 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from typing import Callable
 
-from .. import config, llm, prompts
-from ..core import escalation, tools, write_intent
-from ..core.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
-from ..core.jobs import JobRegistry
-from ..core.budget import TimeBudget
+from .. import config, llm
+from ..llm import prompts
+from ..core import tools
+from ..core.isolation import escalation
+from ..core.runtime import write_intent
+from ..core.interaction.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
+from ..core.interaction.inbox import AgentInbox, InboxMessage
+from ..core.runtime.jobs import JobRegistry
+from ..core.runtime.budget import TimeBudget
 from ..memory.instructions import InstructionChain
 from ..memory.store import MemoryStore
-from ..core.policy import PROJECT_ROOT, Policy, build_policy
+from ..core.isolation.policy import PROJECT_ROOT, Policy, build_policy
 from ..skills import SkillRegistry, render_catalog, render_skill_content
-from ..settings import ModelSettings, RunConfig
+from ..config.settings import ModelSettings, RunConfig
 from ..session import compaction, runlog, session
 from ..ui import console
 from ..ui.color import CYAN, MAGENTA, RED, YELLOW
@@ -40,7 +44,8 @@ def run_turn(
     max_steps: int | None = None,
     max_seconds: float | None = None,
     mcp=None,
-    steering: Callable[[], list[str]] | None = None,
+    steering: Callable[[], list[str | InboxMessage]] | None = None,
+    inbox: AgentInbox | None = None,
     jobs: JobRegistry | None = None,
     tool_scope: tools.ToolScope | None = None,
     tool_pipeline: tools.ToolPipeline | None = None,
@@ -79,6 +84,7 @@ def run_turn(
     runner = TurnRunner(sess, policy, mcp=mcp, verbose=verbose, approve=approve,
                         ask_handler=ask_handler, max_steps=max_steps,
                         max_seconds=max_seconds, steering=steering,
+                        inbox=inbox,
                         jobs=jobs,
                         tool_scope=tool_scope,
                         tool_pipeline=tool_pipeline, run_config=run_config,

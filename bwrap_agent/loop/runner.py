@@ -8,16 +8,20 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from typing import Callable
 
-from .. import config, llm, prompts
-from ..core import escalation, tools, write_intent
-from ..core.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
-from ..core.jobs import JobRegistry
-from ..core.budget import TimeBudget
+from .. import config, llm
+from ..llm import prompts
+from ..core import tools
+from ..core.isolation import escalation
+from ..core.runtime import write_intent
+from ..core.interaction.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
+from ..core.interaction.inbox import AgentInbox, InboxMessage
+from ..core.runtime.jobs import JobRegistry
+from ..core.runtime.budget import TimeBudget
 from ..memory.instructions import InstructionChain
 from ..memory.store import MemoryStore
-from ..core.policy import PROJECT_ROOT, Policy, build_policy
+from ..core.isolation.policy import PROJECT_ROOT, Policy, build_policy
 from ..skills import SkillRegistry, render_catalog, render_skill_content
-from ..settings import ModelSettings, RunConfig
+from ..config.settings import ModelSettings, RunConfig
 from ..session import compaction, runlog, session
 from ..ui import console
 from ..ui.color import CYAN, MAGENTA, RED, YELLOW
@@ -45,7 +49,8 @@ class TurnRunner(ExecutionMixin, ContextMixin):
                  max_seconds: float | None = None,
                  instructions: InstructionChain | None = None,
                  skills: SkillRegistry | None = None,
-                 steering: Callable[[], list[str]] | None = None,
+                 steering: Callable[[], list[str | InboxMessage]] | None = None,
+                 inbox: AgentInbox | None = None,
                  jobs: JobRegistry | None = None,
                  tool_scope: tools.ToolScope | None = None,
                  tool_pipeline: tools.ToolPipeline | None = None,
@@ -87,7 +92,8 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         self.approve = approve
         self.ask_handler = ask_handler
         self.steering = steering
-        self._pending_steering: list[str] = []
+        self.inbox = inbox
+        self._pending_steering: list[InboxMessage] = []
         self.tool_pipeline = tool_pipeline
         # 0 = 不限制（只靠时间/上下文/无进展检测兜底），None = 用默认预算
         default_max_steps = (
@@ -243,14 +249,14 @@ class TurnRunner(ExecutionMixin, ContextMixin):
                 # DSH 语义：最终回答之后若用户已经插话，插话属于同一 turn 的
                 # 下一个 step，不先收口；预算也已用尽时仍按本轮收口，剩余插话
                 # 由交互层留到下一轮。
-                if (self.steering is not None
+                if ((self.steering is not None or self.inbox is not None)
                         and (not self.max_steps or step < self.max_steps)
                         and not self.time_budget.expired()):
-                    texts = self._claim_steering()
-                    if texts:
+                    messages = self._claim_steering()
+                    if messages:
                         # 留到下一步的 _inject_steering 统一注入，保持
                         # budget/time 提醒与插话的原有消息顺序。
-                        self._pending_steering.extend(texts)
+                        self._pending_steering.extend(messages)
                         step += 1
                         continue
                 return self._close_turn_completed(answer, step)

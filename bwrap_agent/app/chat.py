@@ -13,17 +13,19 @@ import queue
 import threading
 from collections import deque
 
-from . import config, loop
-from .core import escalation, tools
-from .core.jobs import format_notification
-from .core.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
-from .core.policy import MODES, Policy
-from .prompts import PromptSpec
-from .skills import SkillRegistry, is_skill_name
-from .settings import ModelSettings, RunConfig
-from .session import session as session_mod
-from .ui import console
-from .ui.color import CYAN, DIM, GREEN, YELLOW
+from .. import config, loop
+from ..core import tools
+from ..core.isolation import escalation
+from ..core.interaction.inbox import AgentInbox, InboxMessage
+from ..core.runtime.jobs import format_notification
+from ..core.interaction.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
+from ..core.isolation.policy import MODES, Policy
+from ..llm.prompts import PromptSpec
+from ..skills import SkillRegistry, is_skill_name
+from ..config.settings import ModelSettings, RunConfig
+from ..session import session as session_mod
+from ..ui import console
+from ..ui.color import CYAN, DIM, GREEN, YELLOW
 
 COMMANDS = {
     "/help": "列出所有命令",
@@ -81,7 +83,8 @@ class Chat:
                  tool_pipeline: tools.ToolPipeline | None = None,
                  run_config: RunConfig | None = None,
                  model_settings: ModelSettings | None = None,
-                 prompt_spec: PromptSpec | None = None):
+                 prompt_spec: PromptSpec | None = None,
+                 inbox: AgentInbox | None = None):
         self.sess = sess
         self.policy = policy
         self.mcp = mcp
@@ -102,8 +105,7 @@ class Chat:
         self._running = True
         self._background_input = bool(getattr(self.reader, "supports_background", False))
         self._input_cond = threading.Condition()
-        self._idle_lines: deque[str] = deque()
-        self._steering: deque[str] = deque()
+        self.inbox = inbox if inbox is not None else AgentInbox()
         self._prompt_waiters: deque[queue.Queue[str | None]] = deque()
         self._eof = False
         self._turn_running = False
@@ -194,7 +196,7 @@ class Chat:
                                      approve=self._ask_owner_to_approve,
                                      ask_handler=self._ask_user,
                                      max_steps=self.max_steps,
-                                     steering=self._take_steering,
+                                     inbox=self.inbox,
                                      tool_scope=self.tool_scope,
                                      tool_pipeline=self.tool_pipeline,
                                      run_config=self.run_config,
@@ -265,10 +267,16 @@ class Chat:
                 if text.startswith("/"):
                     notice = f"[chat] 运行中只支持普通文本排队，命令请在轮次结束后输入：{text}"
                 else:
-                    self._steering.append(text)
+                    self.inbox.put(InboxMessage(
+                        text=text, kind="steer", sender="user",
+                        source_type="chat"))
                     notice = "[chat] 已排队，将在下一步开始前注入"
             else:
-                self._idle_lines.append(raw)
+                if not text:
+                    return
+                self.inbox.put(InboxMessage(
+                    text=raw, kind="user", sender="user",
+                    source_type="chat"))
                 self._input_cond.notify_all()
                 return
         if notice:
@@ -276,11 +284,15 @@ class Chat:
 
     def _read_idle_line(self, prompt: str) -> str | object | None:
         if not self._background_input:
+            queued = self.inbox.pop_queued()
+            if queued is not None:
+                return queued.text
             return self.reader.read_line(prompt)
         # 用户已排队的输入优先于后台任务通知；真正空闲时才自动唤醒通知 turn。
         with self._input_cond:
-            if self._idle_lines:
-                return self._idle_lines.popleft()
+            queued = self.inbox.pop_queued()
+            if queued is not None:
+                return queued.text
             if self._eof:
                 return None
         notes = self._drain_job_notifications()
@@ -290,8 +302,9 @@ class Chat:
         print(prompt, end="", flush=True)
         while True:
             with self._input_cond:
-                if self._idle_lines:
-                    return self._idle_lines.popleft()
+                queued = self.inbox.pop_queued()
+                if queued is not None:
+                    return queued.text
                 if self._eof:
                     return None
             notes = self._drain_job_notifications()
@@ -299,7 +312,7 @@ class Chat:
                 self._pending_job_notes.extend(notes)
                 return _JOB_WAKE
             with self._input_cond:
-                if self._idle_lines or self._eof:
+                if self.inbox.has_queued or self._eof:
                     continue
                 self._input_cond.wait(timeout=0.1)
 
@@ -331,18 +344,19 @@ class Chat:
             self._turn_running = False
             # 本轮已经结束时还没注入的补充，不能丢，也不能塞进已收口的历史；
             # 留作下一条输入，保证每条输入最终都能被读到。
-            if self._steering:
-                self._idle_lines.extend(self._steering)
-                self._steering.clear()
+            self.inbox.requeue_steering()
             self._input_cond.notify_all()
 
+    @property
+    def _steering(self) -> list[InboxMessage]:
+        """兼容旧测试/调用方：暴露尚未注入的 steer 消息。"""
+        return self.inbox.peek_steering()
+
     def _take_steering(self) -> list[str]:
+        """兼容旧的字符串回调接口。"""
         if not self._background_input:
             return []
-        with self._input_cond:
-            texts = list(self._steering)
-            self._steering.clear()
-        return texts
+        return [message.text for message in self.inbox.take_steering()]
 
     def _close_turn_aborted(self) -> None:
         print()
@@ -397,7 +411,7 @@ class Chat:
             print(f"  {word:<18} {desc}")
 
     def _start_new_session(self) -> None:
-        from .session import runlog
+        from ..session import runlog
 
         try:
             log = runlog.RunLog.create(config.LOG_DIR)
@@ -410,7 +424,7 @@ class Chat:
         print(console.paint(f"[chat] 已切换到新会话：{log.path}", DIM))
 
     def _remember(self, text: str) -> None:
-        from .core.tools import memory_add
+        from ..core.tools import memory_add
 
         if not text:
             print("用法：/remember 用一句话写下要长期记住的结论")

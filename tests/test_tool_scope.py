@@ -16,7 +16,7 @@ from unittest import mock
 
 from bwrap_agent import loop
 from bwrap_agent.core import tools
-from bwrap_agent.core.policy import MODE_PERMISSIONS, build_policy
+from bwrap_agent.core.isolation.policy import MODE_PERMISSIONS, build_policy
 from bwrap_agent.session.session import Session
 
 ROOT = Path(__file__).resolve().parents[1]

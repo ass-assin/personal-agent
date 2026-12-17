@@ -29,7 +29,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 
-from .. import config
+from ... import config
 
 # ---------------------------------------------------------------------------
 # 上限

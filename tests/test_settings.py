@@ -8,11 +8,12 @@ import urllib.error
 
 import pytest
 
-from bwrap_agent import config, llm, loop, prompts
-from bwrap_agent.core.policy import build_policy
+from bwrap_agent import config, llm, loop
+from bwrap_agent.llm import prompts
+from bwrap_agent.core.isolation.policy import build_policy
 from bwrap_agent.session import compaction
 from bwrap_agent.session.session import Session
-from bwrap_agent.settings import ModelSettings, RunConfig
+from bwrap_agent.config.settings import ModelSettings, RunConfig
 
 
 def _json_response(item: dict):

@@ -213,7 +213,7 @@ class McpRuntime:
                                               timeout=mcp_config.CALL_TIMEOUT)
         except McpError as exc:
             return f"错误：{exc}" + _server_error_guidance(server, str(exc))
-        # 不再自己截断：超长结果由 core/spill.py 落盘，模型按指针分页读全文
+        # 不再自己截断：超长结果由 core/runtime/spill.py 落盘，模型按指针分页读全文
         if is_error:
             payload = text or "服务器返回失败，没有附带信息"
             return "错误：" + payload + _server_error_guidance(server, payload)

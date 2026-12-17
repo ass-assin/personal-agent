@@ -22,7 +22,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from .. import config
+from ... import config
 from .atomic import write_bytes_atomically
 
 HEAD_CHARS = 3600

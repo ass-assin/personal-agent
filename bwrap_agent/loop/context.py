@@ -8,16 +8,19 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from typing import Callable
 
-from .. import config, llm, prompts
-from ..core import escalation, tools, write_intent
-from ..core.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
-from ..core.jobs import JobRegistry
-from ..core.budget import TimeBudget
+from .. import config, llm
+from ..llm import prompts
+from ..core import tools
+from ..core.isolation import escalation
+from ..core.runtime import write_intent
+from ..core.interaction.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
+from ..core.runtime.jobs import JobRegistry
+from ..core.runtime.budget import TimeBudget
 from ..memory.instructions import InstructionChain
 from ..memory.store import MemoryStore
-from ..core.policy import PROJECT_ROOT, Policy, build_policy
+from ..core.isolation.policy import PROJECT_ROOT, Policy, build_policy
 from ..skills import SkillRegistry, render_catalog, render_skill_content
-from ..settings import ModelSettings
+from ..config.settings import ModelSettings
 from ..session import compaction, runlog, session
 from ..ui import console
 from ..ui.color import CYAN, MAGENTA, RED, YELLOW

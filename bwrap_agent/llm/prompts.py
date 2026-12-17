@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from datetime import datetime
 
 DEMO_TASK = (
-    "用 glob 看看当前目录有哪些 .py 文件，再 read_file 读 bwrap_agent/core/policy.py 的前 20 行，"
+    "用 glob 看看当前目录有哪些 .py 文件，再 read_file 读 bwrap_agent/core/isolation/policy.py 的前 20 行，"
     "然后用三句话总结这个沙箱的策略。不要写任何文件。"
 )
 

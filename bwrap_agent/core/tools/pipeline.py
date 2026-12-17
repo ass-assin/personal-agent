@@ -5,9 +5,10 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Callable
 
-from .. import escalation, spill
-from ..policy import Policy
-from ..tool_pipeline import ToolCall, ToolPipeline, ToolResult
+from ..isolation import escalation
+from ..runtime import spill
+from ..isolation.policy import Policy
+from ..runtime.tool_pipeline import ToolCall, ToolPipeline, ToolResult
 from .authorization import _authorize_tool_call
 from .registry import TOOL_REGISTRY
 from .runtime import ToolRuntime, _resolve_tool_dependencies

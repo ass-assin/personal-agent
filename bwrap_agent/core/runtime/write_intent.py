@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-from .policy import Policy
+from ..isolation.policy import Policy
 
 # 只有自己动文件的工具才能核对：run_shell 与 MCP 的副作用在进程外。
 WRITE_INTENT_TOOLS = frozenset({"write_file", "edit_file"})

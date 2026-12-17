@@ -6,9 +6,9 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Callable
 
 from ... import skills as skills_mod
-from .. import jobs as jobs_mod
-from ..ask_user import AskUserHandler, prompt_user
-from ..policy import Policy
+from ..runtime import jobs as jobs_mod
+from ..interaction.ask_user import AskUserHandler, prompt_user
+from ..isolation.policy import Policy
 
 if TYPE_CHECKING:
     # registry 依赖本模块的 TOOL_DEPENDENCIES，运行时导入会成环

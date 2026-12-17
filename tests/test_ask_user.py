@@ -13,14 +13,16 @@ from pathlib import Path
 from unittest import mock
 
 from bwrap_agent import config, llm, loop
-from bwrap_agent.chat import Chat
+from bwrap_agent.app.chat import Chat
 from bwrap_agent.commands import logview
-from bwrap_agent.core import ask_user as ask_user_mod, escalation, tools, user_prompt
-from bwrap_agent.core.ask_user import (
+from bwrap_agent.core.interaction import ask_user as ask_user_mod, user_prompt
+from bwrap_agent.core.isolation import escalation
+from bwrap_agent.core import tools
+from bwrap_agent.core.interaction.ask_user import (
     AskOption, AskRequest, AskResult, prompt_user,
 )
-from bwrap_agent.core.budget import TimeBudget
-from bwrap_agent.core.policy import build_policy
+from bwrap_agent.core.runtime.budget import TimeBudget
+from bwrap_agent.core.isolation.policy import build_policy
 from bwrap_agent.session.runlog import RunLog
 from bwrap_agent.session.session import Session, validate_events
 from bwrap_agent.ui.color import Palette

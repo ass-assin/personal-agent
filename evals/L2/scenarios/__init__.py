@@ -20,7 +20,12 @@ from .skills import (
     scenario_skill_home,
     scenario_skill_priority,
 )
-from .interactive import scenario_interactive_multiturn
+from .interactive import (
+    scenario_interactive_multiturn,
+    scenario_interactive_steer,
+    scenario_interactive_steer_final_answer,
+    scenario_interactive_steer_requeue,
+)
 from .ask_user import scenario_ask_user_unavailable
 from .todo import scenario_todo_write
 from .memory import scenario_memory_add
@@ -77,6 +82,9 @@ SCENARIOS = {
     "skill-priority": scenario_skill_priority,
     "skill-bad": scenario_skill_bad,
     "interactive-multiturn": scenario_interactive_multiturn,
+    "interactive-steer": scenario_interactive_steer,
+    "interactive-steer-final-answer": scenario_interactive_steer_final_answer,
+    "interactive-steer-requeue": scenario_interactive_steer_requeue,
     "ask-user-unavailable": scenario_ask_user_unavailable,
     "todo-write": scenario_todo_write,
     "memory-add": scenario_memory_add,

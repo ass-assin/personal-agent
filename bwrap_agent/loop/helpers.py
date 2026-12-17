@@ -6,7 +6,7 @@ import json
 from dataclasses import dataclass
 from typing import Callable
 
-from ..core import escalation
+from ..core.isolation import escalation
 
 
 Approve = Callable[[escalation.EscalationRequest], bool]

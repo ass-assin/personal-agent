@@ -34,7 +34,7 @@ import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from ..core.policy import PROJECT_ROOT
+from ..core.isolation.policy import PROJECT_ROOT
 
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "mcp.json"
 

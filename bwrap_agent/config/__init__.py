@@ -1,6 +1,6 @@
 """集中配置：默认常量与 `.env` 加载。
 
-只放「运行参数」，不放行为：想改循环去 loop/，想改提示词去 prompts.py。
+只放「运行参数」，不放行为：想改循环去 loop/，想改提示词去 llm/prompts.py。
 测试里可以直接改本模块的属性（例如把 LLM_BACKOFF 调成 0）。
 """
 
@@ -9,7 +9,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from .core.policy import DEFAULT_MEMORY_DIR, DEFAULT_WORKDIR, PROJECT_ROOT, SOURCE_ROOT
+from ..core.isolation.policy import DEFAULT_MEMORY_DIR, DEFAULT_WORKDIR, PROJECT_ROOT, SOURCE_ROOT
 
 
 def _read_env_int(name: str, default: int) -> int:
@@ -28,7 +28,7 @@ TEMPERATURE = 0.0
 REQUEST_TIMEOUT = 120
 MAX_STEPS = 40            # 步数预算：0 表示不限制（见 loop.TurnRunner）
 # 墙钟预算（秒）：默认 5 分钟；0 表示不限制。步数管「做几步」，它管「最多多久」
-# （core/budget.py）。默认非零，避免长安装/轮询把一步任务拖成无限等待。
+# （core/runtime/budget.py）。默认非零，避免长安装/轮询把一步任务拖成无限等待。
 MAX_SECONDS = _read_env_int("AGENT_MAX_SECONDS", 300)
 MAX_DENIALS = 3
 # 单次响应的输出上限。reasoning 模型的 reasoning_content 也计入
@@ -46,7 +46,7 @@ INVALID_WARN = 3          # 连续 N 次工具参数不是合法 JSON → 提醒
 INVALID_STOP = 5          # 连续 N 次仍是坏参数 → 结束本轮
 MAX_PARALLEL_CALLS = 4    # 一步内最多同时跑几个只读工具
 # 流式响应是否请求服务端在最后一个分片附带 usage（便于上下文预算校准）。
-# 个别 OpenAI 兼容网关不接受 stream_options，llm.py 会在 400 时自动回退。
+# 个别 OpenAI 兼容网关不接受 stream_options，llm/__init__.py 会在 400 时自动回退。
 STREAM_INCLUDE_USAGE = True
 # 待办清单是否允许多项同时 in_progress。默认只允许一项（进度没有歧义）；
 # 后台任务/子任务并行时可以用 AGENT_TODO_PARALLEL=1 放开
@@ -54,7 +54,7 @@ TODO_ALLOW_PARALLEL = os.environ.get("AGENT_TODO_PARALLEL", "").lower() in ("1",
 # 工作区指令（AGENTS.md 链）的注入预算；超了先丢最宽泛的文件，再截断最具体的
 INSTRUCTIONS_MAX_BYTES = _read_env_int("AGENT_INSTRUCTIONS_MAX_BYTES", 8192)
 MEMORY_BUDGET_BYTES = _read_env_int("AGENT_MEMORY_BUDGET_BYTES", 4096)
-# 工具结果超过这个长度就落盘（core/spill.py），返回「头 + 指针 + 尾」
+# 工具结果超过这个长度就落盘（core/runtime/spill.py），返回「头 + 指针 + 尾」
 SPILL_INLINE_CHARS = _read_env_int("AGENT_SPILL_INLINE_CHARS", 6000)
 # 后台任务记录/运行中进程的 TTL（秒）：到点自动终止并清理，避免长期占用资源。
 JOB_TTL_SECONDS = _read_env_int("AGENT_JOB_TTL_SECONDS", 3600)

@@ -1,6 +1,6 @@
 """命令行入口：解析参数、选择运行方式（一次性 / 交互 / 恢复）、把异常变成退出码。
 
-这里只做「接线」，不含循环逻辑：想改行为去 loop/ / chat.py。
+这里只做「接线」，不含循环逻辑：想改行为去 loop/ / app/chat.py。
 """
 
 from __future__ import annotations
@@ -10,13 +10,16 @@ import os
 import sys
 from pathlib import Path
 
-from . import chat, config, loop, mcp, prompts, skill_cli
-from .core.write_intent import check_write_outcome, fingerprints_by_call
-from .core.user_prompt import ensure_line_buffered
-from .core.policy import Policy, build_policy
-from .session import runlog, session
-from .ui import console
-from .ui.color import RED, YELLOW
+from . import chat
+from .. import config, loop, mcp
+from ..commands import skill
+from ..llm import prompts
+from ..core.runtime.write_intent import check_write_outcome, fingerprints_by_call
+from ..core.interaction.user_prompt import ensure_line_buffered
+from ..core.isolation.policy import Policy, build_policy
+from ..session import runlog, session
+from ..ui import console
+from ..ui.color import RED, YELLOW
 
 MODES = ["read-only", "workspace-write", "danger-full-access"]
 
@@ -71,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     config.load_env()
     raw_argv = list(sys.argv[1:] if argv is None else argv)
     if raw_argv and raw_argv[0] == "skills":
-        return skill_cli.main(raw_argv[1:])
+        return skill.main(raw_argv[1:])
     options = _parse_args(argv)
     if options.resume:
         return _resume(options)
@@ -96,7 +99,7 @@ def _dispatch(options: argparse.Namespace) -> int:
         return _run_once(options, prompts.DEMO_TASK)
     if not sys.stdin.isatty():
         print("没有给任务，且标准输入不是终端（无法交互）。", file=sys.stderr)
-        print('  · 一次性任务：python3 agent.py "总结一下 core/policy.py"', file=sys.stderr)
+        print('  · 一次性任务：python3 agent.py "总结一下 core/isolation/policy.py"', file=sys.stderr)
         print("  · 跑内置演示：python3 agent.py --once", file=sys.stderr)
         return 2
     return _run_repl(options)

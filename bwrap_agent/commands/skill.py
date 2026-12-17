@@ -11,8 +11,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from .core.policy import Policy, build_policy
-from .skills import SkillRegistry, render_skill_content
+from ..core.isolation.policy import Policy, build_policy
+from ..skills import SkillRegistry, render_skill_content
 
 MODES = ["read-only", "workspace-write", "danger-full-access"]
 

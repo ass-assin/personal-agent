@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from .. import jobs as jobs_mod
-from ..policy import Policy
+from ..runtime import jobs as jobs_mod
+from ..isolation.policy import Policy
 
 def job_start(policy: Policy, jobs: jobs_mod.JobRegistry, command: str) -> str:
     try:

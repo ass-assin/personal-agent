@@ -8,16 +8,20 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, replace
 from typing import Callable
 
-from .. import config, llm, prompts
-from ..core import escalation, tools, write_intent
-from ..core.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
-from ..core.jobs import JobRegistry, format_notification
-from ..core.budget import TimeBudget
+from .. import config, llm
+from ..llm import prompts
+from ..core import tools
+from ..core.isolation import escalation
+from ..core.runtime import write_intent
+from ..core.interaction.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
+from ..core.interaction.inbox import AgentInbox, InboxMessage, render_inbox_content
+from ..core.runtime.jobs import JobRegistry, format_notification
+from ..core.runtime.budget import TimeBudget
 from ..memory.instructions import InstructionChain
 from ..memory.store import MemoryStore
-from ..core.policy import PROJECT_ROOT, Policy, build_policy
+from ..core.isolation.policy import PROJECT_ROOT, Policy, build_policy
 from ..skills import SkillRegistry, render_catalog, render_skill_content
-from ..settings import ModelSettings
+from ..config.settings import ModelSettings
 from ..session import compaction, runlog, session
 from ..ui import console
 from ..ui.color import CYAN, MAGENTA, RED, YELLOW
@@ -42,7 +46,8 @@ class ExecutionMixin:
     todos_digest: str
     approve: Approve
     ask_handler: AskUserHandler
-    steering: Callable[[], list[str]] | None
+    steering: Callable[[], list[str | InboxMessage]] | None
+    inbox: AgentInbox | None
     tool_pipeline: tools.ToolPipeline | None
     step: int
     finish_reason: str | None
@@ -121,24 +126,42 @@ class ExecutionMixin:
                     f"[job] 第 {step} 步注入后台任务完成通知：{note.get('job_id')}"
                 )
 
-    def _claim_steering(self) -> list[str]:
-        """取走当前排队的普通文本插话，过滤空内容。"""
-        texts = list(self._pending_steering)
+    def _claim_steering(self) -> list[InboxMessage]:
+        """取走当前排队的插话；兼容旧字符串回调和新的 InboxMessage。"""
+        messages = list(self._pending_steering)
         self._pending_steering.clear()
+        if self.inbox is not None:
+            messages.extend(self.inbox.take_steering())
         if self.steering is not None:
-            for text in self.steering():
-                content = str(text).strip()
+            for item in self.steering():
+                if isinstance(item, InboxMessage):
+                    messages.append(item)
+                    continue
+                content = str(item).strip()
                 if content:
-                    texts.append(content)
-        return texts
+                    messages.append(InboxMessage(
+                        text=content, kind="steer", sender="user"))
+        return messages
 
-    def _append_steering(self, step: int, texts: list[str]) -> None:
-        """把已经取出的插话作为 user 消息追加到下一步上下文。"""
-        for content in texts:
+    def _append_steering(self, step: int, messages: list[InboxMessage]) -> None:
+        """把取出的插话作为 user 消息追加到下一步上下文。"""
+        for message in messages:
+            content = render_inbox_content(message)
             self.messages.append({"role": "user", "content": content})
-            self.sess.user_inject(content, step=step)
+            self.sess.user_inject(
+                content, step=step,
+                sender=message.sender,
+                message_kind=message.kind,
+                source_type=message.source_type,
+                message_id=message.message_id,
+                raw_content=message.text,
+            )
             if self.verbose:
-                console.heartbeat(f"[steering] 第 {step} 步注入用户补充：{content[:80]}")
+                if message.sender == "user" and message.kind in ("user", "steer"):
+                    label = "用户补充"
+                else:
+                    label = f"{message.kind} 消息（{message.sender}）"
+                console.heartbeat(f"[steering] 第 {step} 步注入{label}：{content[:80]}")
 
     def _run_step(self, step: int) -> tuple[bool, str]:
         """跑一步；返回 (是否已给出最终回答, 回答内容)。"""

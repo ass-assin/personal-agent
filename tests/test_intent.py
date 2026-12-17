@@ -24,8 +24,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bwrap_agent.core import sandbox, tools, write_intent
-from bwrap_agent.core.policy import DEFAULT_WORKDIR, build_policy
+from bwrap_agent.core.isolation import sandbox
+from bwrap_agent.core import tools
+from bwrap_agent.core.runtime import write_intent
+from bwrap_agent.core.isolation.policy import DEFAULT_WORKDIR, build_policy
 from bwrap_agent.session import session
 
 FAILED: list[str] = []
@@ -133,7 +135,7 @@ def main() -> int:
           write_intent.fingerprints_by_call(events)["c1"]["after_sha256"] == d["after_sha256"])
 
     print("\n[5] cli 接线：恢复时自动核对并落盘")
-    from bwrap_agent import cli
+    from bwrap_agent.app import cli
     from bwrap_agent.session import runlog
 
     final_intent = write_intent.fingerprint_write("write_file", {"path": rel, "content": "final"}, policy)

@@ -6,15 +6,16 @@
 
 from __future__ import annotations
 
-from .. import escalation, jobs as jobs_mod, sandbox, schema, spill, web
-from ..atomic import write_bytes_atomically
-from ..ask_user import (
+from ..isolation import escalation, sandbox
+from ..runtime import jobs as jobs_mod, schema, spill, web
+from ..runtime.atomic import write_bytes_atomically
+from ..interaction.ask_user import (
     AskOption, AskRequest, AskResult, AskUserHandler, prompt_user,
     MAX_DESCRIPTION_CHARS, MAX_LABEL_CHARS, MAX_OPTIONS, MAX_QUESTION_CHARS,
     MIN_OPTIONS,
 )
-from ..policy import Denial, Policy
-from ..tool_pipeline import ToolCall, ToolPipeline, ToolResult
+from ..isolation.policy import Denial, Policy
+from ..runtime.tool_pipeline import ToolCall, ToolPipeline, ToolResult
 from ... import config, skills as skills_mod
 from ...memory.store import MemoryStore
 

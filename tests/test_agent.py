@@ -27,7 +27,7 @@ if str(ROOT) not in sys.path:
 
 from bwrap_agent import config, llm, loop
 from bwrap_agent.core import tools
-from bwrap_agent.core.policy import build_policy
+from bwrap_agent.core.isolation.policy import build_policy
 from bwrap_agent.session.runlog import RunLog
 from bwrap_agent.session.session import Session
 

@@ -10,8 +10,9 @@ import unittest
 from pathlib import Path
 
 from bwrap_agent import config
-from bwrap_agent.core import policy as policy_mod
-from bwrap_agent.core import spill, tools
+from bwrap_agent.core.isolation import policy as policy_mod
+from bwrap_agent.core.runtime import spill
+from bwrap_agent.core import tools
 
 
 def _spill_files(root: Path) -> list[Path]:

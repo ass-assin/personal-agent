@@ -14,7 +14,7 @@ os.environ.setdefault("COMPLETION_API_KEY", "sk-offline")
 os.environ.setdefault("COMPLETION_MODEL", "offline-model")
 
 from bwrap_agent import config, llm, loop  # noqa: E402
-from bwrap_agent.core.policy import build_policy  # noqa: E402
+from bwrap_agent.core.isolation.policy import build_policy  # noqa: E402
 from bwrap_agent.session.runlog import RunLog  # noqa: E402
 from bwrap_agent.session.session import Session  # noqa: E402
 

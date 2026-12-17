@@ -21,7 +21,7 @@ import hashlib
 from dataclasses import dataclass
 from pathlib import Path
 
-from ..core.policy import Policy, canonical_path, is_under
+from ..core.isolation.policy import Policy, canonical_path, is_under
 
 CANDIDATES = ("AGENTS.md", "CLAUDE.md")
 DEFAULT_MAX_BYTES = 8192

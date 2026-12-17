@@ -38,8 +38,8 @@ Mode = Literal["read-only", "workspace-write", "danger-full-access"]
 
 MODES: tuple[Mode, ...] = ("read-only", "workspace-write", "danger-full-access")
 
-# 源码所在目录：bwrap_agent/core/policy.py → 上两级（固定不变）
-SOURCE_ROOT = Path(__file__).resolve().parents[2]
+# 源码所在目录：bwrap_agent/core/isolation/policy.py → 上三级（固定不变）
+SOURCE_ROOT = Path(__file__).resolve().parents[3]
 
 
 def _env_path(name: str, default: Path) -> Path:
@@ -354,14 +354,14 @@ def build_policy(
 
 
 if __name__ == "__main__":
-    root = Path(__file__).resolve().parents[2]
+    root = Path(__file__).resolve().parents[3]
     p = build_policy("workspace-write", ro=(str(root),))
     print(p.describe())
     print("bwrap:", " ".join(p.bwrap_mount_args()))
     probes = [
         (DEFAULT_WORKDIR / "a.txt", "write"),
-        (PROJECT_ROOT / "bwrap_agent/core/sandbox.py", "write"),
-        (PROJECT_ROOT / "bwrap_agent/core/sandbox.py", "read"),
+        (PROJECT_ROOT / "bwrap_agent/core/isolation/sandbox.py", "write"),
+        (PROJECT_ROOT / "bwrap_agent/core/isolation/sandbox.py", "read"),
         (Path.home() / ".ssh/id_rsa", "read"),
         (Path("/etc/passwd"), "read"),
     ]

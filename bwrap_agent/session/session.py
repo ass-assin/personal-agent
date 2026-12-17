@@ -129,7 +129,7 @@ class Session:
     def jobs(self):
         """惰性创建本会话的 JobRegistry；同一 session 的所有 turn 共用。"""
         if self._jobs is None:
-            from ..core.jobs import JobRegistry
+            from ..core.runtime.jobs import JobRegistry
 
             self._jobs = JobRegistry(session_id=self._session_id)
         return self._jobs
@@ -191,9 +191,30 @@ class Session:
         """这一轮用户说的话；必须在任何 step/start 之前。"""
         self._emit("user", step=step, content=content)
 
-    def user_inject(self, content: str, *, step: int | None = None):
-        """运行中用户补充的普通文本，在 step 边界注入（不占原有 user 事件）。"""
-        self._emit("user/inject", step=step, content=content)
+    def user_inject(self, content: str, *, step: int | None = None,
+                    sender: str | None = None,
+                    message_kind: str | None = None,
+                    source_type: str = "",
+                    message_id: str | None = None,
+                    raw_content: str | None = None):
+        """运行中注入的消息，在 step 边界进入上下文（不占原有 user 事件）。
+
+        默认的旧调用形式只写 content/step；新调用可附加来源信封字段。
+        `content` 是模型实际看到的内容（可能带来源前缀），`raw_content` 保存
+        原始文本，`message_kind` 避免与事件自身的 `kind` 字段冲突。
+        """
+        fields: dict = {"step": step, "content": content}
+        if sender is not None:
+            fields["sender"] = sender
+        if message_kind is not None:
+            fields["message_kind"] = message_kind
+        if source_type:
+            fields["source_type"] = source_type
+        if message_id is not None:
+            fields["message_id"] = message_id
+        if raw_content is not None and raw_content != content:
+            fields["raw_content"] = raw_content
+        self._emit("user/inject", **fields)
 
     def job_notify(self, content: str, *, job_id: str | None = None,
                    step: int | None = None):
@@ -262,7 +283,7 @@ class Session:
 
     def tool_intent(self, tool_call_id: str, name: str, intent: dict, *,
                     step: int | None = None):
-        """执行**之前**记下「准备把文件改成什么样」（见 `core/write_intent.py`）。
+        """执行**之前**记下「准备把文件改成什么样」（见 `core/runtime/write_intent.py`）。
 
         中断后 `tool/result` 可能永远不出现，只看日志无法判断写入是否落盘；
         有了这份指纹，resume 时对一眼现场就能给出结论，而不是让模型去猜。
@@ -488,7 +509,7 @@ def repair_open_turn(events: list[dict], *, cause: str = "recovered",
       - 未闭合的 step 补 step/end（outcome=aborted）；
       - 没有 turn/end 的 turn 补 turn/end（reason=aborted）。
 
-    `verdicts`（call_id → (verdict, 文案)）来自 `core/write_intent.py`：能核对现场时，
+    `verdicts`（call_id → (verdict, 文案)）来自 `core/runtime/write_intent.py`：能核对现场时，
     占位文案换成「已生效 / 没有生效 / 无法判定」，并带上 `verdict` 字段。
 
     注意：如果 turn/end 已经写过（例如 KeyboardInterrupt 时 turn_end 兜底），
@@ -779,7 +800,16 @@ def export_markdown(events: list[dict], *, title: str = "") -> str:
             if kind in ("user", "user/inject"):
                 content = str(event.get("content") or "").strip()
                 if content:
-                    heading = "### 用户补充" if kind == "user/inject" else "### 用户"
+                    sender = str(event.get("sender") or "user")
+                    message_kind = str(event.get("message_kind") or "")
+                    if sender != "user" or (
+                            kind == "user/inject" and message_kind not in ("", "steer", "user")):
+                        heading = f"### 消息（{message_kind or 'user'} · {sender}）"
+                        raw = event.get("raw_content")
+                        if isinstance(raw, str) and raw:
+                            content = raw.strip()
+                    else:
+                        heading = "### 用户补充" if kind == "user/inject" else "### 用户"
                     lines += [heading, "", content, ""]
             elif kind == "job/notify":
                 content = str(event.get("content") or "").strip()
@@ -935,11 +965,17 @@ def _check_user(issues: _IssueCollector, turn: dict) -> None:
 
 
 def _check_injections(issues: _IssueCollector, turn: dict) -> None:
-    """user/inject 只能出现在 step 边界（不能在未闭合的 step 内或 turn/end 后）。"""
+    """user/inject 只能出现在 step 边界（不能在未闭合的 step 内或 turn/end 后）。
+
+    插话只有进过上下文才算数：`user/inject` 是 messages 的一条 user 消息，必须
+    有一条 `step/start` 排在它之后，否则日志回放会重建出一个模型从未见过的
+    turn（比如 max_steps=1 时排队、收口后才落库的补充）。这类事件宁可丢弃，
+    也不能写进日志。
+    """
     tid = turn["turn_id"]
     open_steps = 0
     ended = False
-    for event in turn["events"]:
+    for index, event in enumerate(turn["events"]):
         kind = event.get("kind")
         if kind == "step/start":
             open_steps += 1
@@ -952,6 +988,10 @@ def _check_injections(issues: _IssueCollector, turn: dict) -> None:
                 issues.add_issue("error", tid, "user/inject 事件位于未闭合的 step 内")
             if ended:
                 issues.add_issue("error", tid, "user/inject 事件排在 turn/end 之后")
+            if not any(e.get("kind") == "step/start"
+                       for e in turn["events"][index + 1:]):
+                issues.add_issue("error", tid,
+                                 "user/inject 事件之后没有 step/start（消息从未进入上下文）")
 
 
 def _check_calls(issues: _IssueCollector, turn: dict, state: dict) -> None:

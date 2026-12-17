@@ -14,10 +14,10 @@ import urllib.error
 import urllib.request
 from typing import Callable
 
-from . import config
-from .settings import ModelSettings
-from .session.compaction import ContextOverflowError, is_context_overflow
-from .session.runlog import RunLog
+from .. import config
+from ..config.settings import ModelSettings
+from ..session.compaction import ContextOverflowError, is_context_overflow
+from ..session.runlog import RunLog
 
 RETRYABLE_ERRORS = (
     urllib.error.URLError,

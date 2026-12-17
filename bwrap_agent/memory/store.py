@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-from ..core.atomic import write_bytes_atomically
+from ..core.runtime.atomic import write_bytes_atomically
 
 MEMORY_RELATIVE = Path("memory") / "MEMORY.md"
 MAX_ENTRY_CHARS = 2000

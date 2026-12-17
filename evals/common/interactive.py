@@ -9,15 +9,24 @@ import signal
 import subprocess
 import time
 from pathlib import Path
+from typing import Callable
 
 
 def run_interactive(cmd: list[str], *, cwd: Path, env: dict[str, str],
                     lines: list[str], out_path: Path,
-                    timeout: float = 120.0) -> tuple[int | None, bool]:
-    """在伪终端里驱动 `--chat` 交互模式，按提示符逐个喂输入行。"""
+                    timeout: float = 120.0,
+                    extra_inputs: list[tuple[Callable[[], bool], str]] | None = None,
+                    ) -> tuple[int | None, bool]:
+    """在伪终端里驱动 `--chat` 交互模式，按提示符逐个喂输入行。
+
+    ``extra_inputs`` 是 (就绪判断, 输入行) 列表：每轮检查一次，判断为真时
+    立即写入一行，不消耗 ``lines`` 的提示符计数。用于在 turn 运行中注入输入
+    （例如 steer），或由假模型请求到达后同步触发。
+    """
     master, slave = pty.openpty()
     timed_out = False
     raw = bytearray()
+    pending_extra = list(extra_inputs or [])
     out_fh = out_path.open("wb")
     proc = subprocess.Popen(
         cmd, cwd=cwd, env=env, stdin=slave, stdout=slave, stderr=slave,
@@ -42,6 +51,14 @@ def run_interactive(cmd: list[str], *, cwd: Path, env: dict[str, str],
             while sent < len(lines) and raw.count(prompt) > sent:
                 os.write(master, (lines[sent] + "\n").encode("utf-8"))
                 sent += 1
+            if pending_extra:
+                remaining = []
+                for ready, line in pending_extra:
+                    if ready():
+                        os.write(master, (line + "\n").encode("utf-8"))
+                    else:
+                        remaining.append((ready, line))
+                pending_extra = remaining
         if proc.poll() is None:
             timed_out = True
             try:

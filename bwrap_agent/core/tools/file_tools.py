@@ -6,9 +6,9 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from .. import spill
-from ..atomic import write_bytes_atomically
-from ..policy import Policy
+from ..runtime import spill
+from ..runtime.atomic import write_bytes_atomically
+from ..isolation.policy import Policy
 from .constants import (
     GLOB_INLINE_CHARS, GLOB_LIMIT, GREP_COLLECT, GREP_FILE_LIMIT,
     GREP_INLINE_CHARS, GREP_LIMIT, READ_LIMIT_DEFAULT, READ_LIMIT_MAX,

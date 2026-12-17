@@ -7,7 +7,8 @@ import os
 import unittest
 from unittest import mock
 
-from bwrap_agent import llm, loop, prompts
+from bwrap_agent import llm, loop
+from bwrap_agent.llm import prompts
 from bwrap_agent.core import tools
 from bwrap_agent.session import compaction as comp
 from bwrap_agent.session import session

@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from ... import config, skills as skills_mod
 from ...memory.store import MemoryStore
-from ..ask_user import (
+from ..interaction.ask_user import (
     AskOption, AskRequest, AskResult, AskUserHandler,
     MAX_DESCRIPTION_CHARS, MAX_LABEL_CHARS, MAX_OPTIONS, MAX_QUESTION_CHARS,
     MIN_OPTIONS,
 )
-from ..policy import Policy
+from ..isolation.policy import Policy
 from .constants import TODO_MAX_CHARS, TODO_MAX_ITEMS, TODO_STATUSES
 from .paths import _denial_text_for_path
 

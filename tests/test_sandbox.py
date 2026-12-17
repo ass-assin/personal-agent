@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bwrap_agent.core import sandbox
-from bwrap_agent.core.policy import DEFAULT_WORKDIR, PROJECT_ROOT, build_policy
+from bwrap_agent.core.isolation import sandbox
+from bwrap_agent.core.isolation.policy import DEFAULT_WORKDIR, PROJECT_ROOT, build_policy
 
 FAILED: list[str] = []
 TOTAL = 0
@@ -49,9 +49,9 @@ def main() -> int:
     check("文件确实落在宿主机 work/", (DEFAULT_WORKDIR / "probe.txt").is_file())
 
     print("\n[4] 项目源码只读可见（能读、不能改）")
-    r = sandbox.run_command("head -1 bwrap_agent/core/sandbox.py", policy=policy)
+    r = sandbox.run_command("head -1 bwrap_agent/core/isolation/sandbox.py", policy=policy)
     check("项目源码可读", "bubblewrap" in r.output, r.as_text())
-    r = sandbox.run_command("echo x >> bwrap_agent/core/sandbox.py 2>&1 || echo read-only", policy=policy)
+    r = sandbox.run_command("echo x >> bwrap_agent/core/isolation/sandbox.py 2>&1 || echo read-only", policy=policy)
     check("项目源码不可写", "read-only" in r.output or "只读" in r.output, r.output.strip())
 
     print("\n[5] 家目录只读可见")

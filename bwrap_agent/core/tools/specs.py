@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ..ask_user import (
+from ..interaction.ask_user import (
     MAX_DESCRIPTION_CHARS, MAX_LABEL_CHARS, MAX_OPTIONS, MAX_QUESTION_CHARS,
     MIN_OPTIONS,
 )

@@ -6,8 +6,8 @@
 import unittest
 from datetime import datetime, timezone, timedelta
 
-from bwrap_agent import prompts
-from bwrap_agent.core.policy import build_policy
+from bwrap_agent.llm import prompts
+from bwrap_agent.core.isolation.policy import build_policy
 
 ROOT_STUB = None
 

@@ -7,8 +7,8 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-from .. import escalation
-from ..policy import Denial, Policy
+from ..isolation import escalation
+from ..isolation.policy import Denial, Policy
 from .constants import SKIP_DIRS
 
 def _denial_text_for_path(policy: Policy, path: Path | str, action: str) -> str | None:

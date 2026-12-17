@@ -9,8 +9,8 @@ from pathlib import Path
 
 from bwrap_agent import loop
 from bwrap_agent.core import tools
-from bwrap_agent.core.policy import build_policy
-from bwrap_agent.core.tool_pipeline import (
+from bwrap_agent.core.isolation.policy import build_policy
+from bwrap_agent.core.runtime.tool_pipeline import (
     ToolCall,
     ToolPipeline,
     ToolResult,

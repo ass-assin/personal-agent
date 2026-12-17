@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from ..core.policy import canonical_path
+from ..core.isolation.policy import canonical_path
 
 
 @dataclass(frozen=True)

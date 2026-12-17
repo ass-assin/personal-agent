@@ -8,7 +8,7 @@ from typing import Callable
 
 from .file_tools import edit_file, glob, grep, read_file, write_file
 from .job_tools import job_kill, job_poll, job_start
-from ..policy import MODE_PERMISSIONS, Mode, Policy
+from ..isolation.policy import MODE_PERMISSIONS, Mode, Policy
 from .runtime import TOOL_DEPENDENCIES
 from .session_tools import ask_user, memory_add, skill_load, todo_write
 from .shell_tools import run_shell

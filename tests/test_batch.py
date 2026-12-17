@@ -19,7 +19,7 @@ from unittest import mock
 
 from bwrap_agent import config, loop
 from bwrap_agent.core import tools
-from bwrap_agent.core.policy import build_policy
+from bwrap_agent.core.isolation.policy import build_policy
 from bwrap_agent.session import session as session_mod
 from bwrap_agent.session.session import Session
 

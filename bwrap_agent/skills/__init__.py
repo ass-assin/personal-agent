@@ -12,7 +12,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Iterable
 
-from ..core.policy import Policy, canonical_path
+from ..core.isolation.policy import Policy, canonical_path
 from .catalog import (
     _catalog_digest, _skill_metadata, _structured_catalog,
     _unknown_skill_message, catalog_description, render_catalog,

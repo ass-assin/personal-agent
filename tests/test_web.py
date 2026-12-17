@@ -12,8 +12,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 os.environ["AGENT_WEB_ALLOW_PRIVATE"] = "1"
 
-from bwrap_agent.core import policy as policy_mod  # noqa: E402
-from bwrap_agent.core import tools, web  # noqa: E402
+from bwrap_agent.core.isolation import policy as policy_mod  # noqa: E402
+from bwrap_agent.core import tools  # noqa: E402
+from bwrap_agent.core.runtime import web
 
 RSS = """<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0"><channel>

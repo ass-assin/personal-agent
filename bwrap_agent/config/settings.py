@@ -3,7 +3,7 @@
 把原先散落在进程级 env / ``config`` 模块里的读取收进可显式传入的对象：
 
 - ``ModelSettings``：endpoint、生成参数、超时、重试与流式开关；
-- ``PromptSpec``（定义在 prompts.py）：系统提示词正文与后缀；
+- ``PromptSpec``（定义在 llm/prompts.py）：系统提示词正文与后缀；
 - ``CompactionSettings`` 定义在 session/compaction.py；
 - ``RunConfig``：一次运行（turn）用到的全部配置。
 
@@ -16,9 +16,9 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 
-from . import config
-from .prompts import PromptSpec
-from .session.compaction import CompactionSettings
+from .. import config
+from ..llm.prompts import PromptSpec
+from ..session.compaction import CompactionSettings
 
 
 @dataclass

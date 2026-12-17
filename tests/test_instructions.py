@@ -24,8 +24,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bwrap_agent import llm, loop, prompts
-from bwrap_agent.core.policy import Policy, canonical_path
+from bwrap_agent import llm, loop
+from bwrap_agent.llm import prompts
+from bwrap_agent.core.isolation.policy import Policy, canonical_path
 from bwrap_agent.memory.instructions import (InstructionChain, _escape, render)
 from bwrap_agent.session.runlog import RunLog
 from bwrap_agent.session.session import Session

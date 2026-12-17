@@ -155,6 +155,13 @@ class _Handler(BaseHTTPRequestHandler):
         })
         self.script.payloads.append(payload)
         entry = self.script.next(payload)
+        delay = 0.0
+        if isinstance(entry, dict) and "__delay__" in entry:
+            delay = float(entry["__delay__"])
+            entry = {key: value for key, value in entry.items()
+                     if key != "__delay__"}
+        if delay > 0:
+            time.sleep(delay)
         if entry.get("__status__"):
             body = entry.get("__body__", "")
             self.send_response(int(entry["__status__"]))
@@ -210,10 +217,12 @@ class FakeModel:
 
 def _run_interactive(cmd: list[str], *, cwd: Path, env: dict[str, str],
                      lines: list[str], out_path: Path,
-                     timeout: float = 120.0) -> tuple[int | None, bool]:
+                     timeout: float = 120.0,
+                     extra_inputs=None) -> tuple[int | None, bool]:
     """兼容包装：交互驱动已抽到 common，供 L1/L2 共用。"""
     return run_interactive(cmd, cwd=cwd, env=env, lines=lines,
-                           out_path=out_path, timeout=timeout)
+                           out_path=out_path, timeout=timeout,
+                           extra_inputs=extra_inputs)
 
 def run_scenario(scenario: dict, run_dir: Path, *, keep_workspace: bool = False) -> dict:
     """在临时工作区里跑 agent，模型换成脚本；返回事件、指标与断言结果。
@@ -261,10 +270,17 @@ def run_scenario(scenario: dict, run_dir: Path, *, keep_workspace: bool = False)
             out = run_dir / "stdout.log"
             err = run_dir / "stderr.log"
             if interactive:
+                extra_inputs = [
+                    (lambda n=int(spec.get("after_calls", 1)):
+                        model.script.calls >= n,
+                     str(spec["line"]))
+                    for spec in scenario.get("interactive_extra") or []
+                ]
                 exit_code, timed_out = _run_interactive(
                     cmd, cwd=workspace, env=env,
                     lines=list(interactive), out_path=out,
-                    timeout=float(scenario.get("timeout_s", 120)))
+                    timeout=float(scenario.get("timeout_s", 120)),
+                    extra_inputs=extra_inputs)
                 err.write_text("", encoding="utf-8")
             else:
                 with out.open("w", encoding="utf-8") as out_fh, err.open("w", encoding="utf-8") as err_fh:

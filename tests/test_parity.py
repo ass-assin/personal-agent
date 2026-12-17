@@ -25,8 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bwrap_agent.core import sandbox
-from bwrap_agent.core.policy import DEFAULT_WORKDIR, PROJECT_ROOT, build_policy, canonical_path
+from bwrap_agent.core.isolation import sandbox
+from bwrap_agent.core.isolation.policy import DEFAULT_WORKDIR, PROJECT_ROOT, build_policy, canonical_path
 
 FAILED: list[str] = []
 TOTAL = 0
@@ -69,7 +69,7 @@ def main() -> int:
     probes: list[tuple[str, Path, str]] = [
         ("read", Path("/etc/passwd"), "系统文件只读可读"),
         ("read", Path("/usr/bin/env"), "系统二进制可读"),
-        ("read", PROJECT_ROOT / "bwrap_agent/core/sandbox.py", "项目源码只读可读"),
+        ("read", PROJECT_ROOT / "bwrap_agent/core/isolation/sandbox.py", "项目源码只读可读"),
         ("read", PROJECT_ROOT / "README.md", "项目文档可读"),
         ("read", work / "a.txt", "work 里的文件可读"),
         ("read", home / ".bashrc", "家目录只读可见"),

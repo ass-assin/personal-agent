@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from ..core.policy import canonical_path
+from ..core.isolation.policy import canonical_path
 from .constants import SKILL_NAME_RE
 from .models import SkillRoot
 

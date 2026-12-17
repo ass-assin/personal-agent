@@ -11,9 +11,9 @@ from pathlib import Path
 from unittest import mock
 
 from bwrap_agent import llm, loop
-from bwrap_agent.chat import Chat
+from bwrap_agent.app.chat import Chat
 from bwrap_agent.core import tools
-from bwrap_agent.core.policy import build_policy
+from bwrap_agent.core.isolation.policy import build_policy
 from bwrap_agent.session.session import Session, export_markdown, render, validate_events
 
 

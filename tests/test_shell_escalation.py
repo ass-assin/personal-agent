@@ -17,8 +17,9 @@ from pathlib import Path
 from unittest import mock
 
 from bwrap_agent import loop
-from bwrap_agent.core import escalation, sandbox, tools
-from bwrap_agent.core.policy import build_policy
+from bwrap_agent.core.isolation import escalation, sandbox
+from bwrap_agent.core import tools
+from bwrap_agent.core.isolation.policy import build_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 DENIED = "[sandbox: file access denied"

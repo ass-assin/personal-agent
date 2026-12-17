@@ -9,9 +9,10 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from bwrap_agent import config, loop, prompts
+from bwrap_agent import config, loop
+from bwrap_agent.llm import prompts
 from bwrap_agent.core import tools
-from bwrap_agent.core.policy import build_policy
+from bwrap_agent.core.isolation.policy import build_policy
 from bwrap_agent.session.session import Session
 
 ROOT = Path(__file__).resolve().parents[1]

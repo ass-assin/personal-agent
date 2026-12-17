@@ -321,7 +321,7 @@ def t_turn_end_closes_step():
 
 
 def t_approval_events_not_rendered():
-    from bwrap_agent.core.escalation import EscalationRequest
+    from bwrap_agent.core.isolation.escalation import EscalationRequest
 
     req = EscalationRequest("write_file", "work/a.txt", "read-only",
                             "workspace-write", "需要写测试结果")

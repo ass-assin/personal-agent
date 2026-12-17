@@ -14,8 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bwrap_agent.core import escalation, tools
-from bwrap_agent.core.policy import DEFAULT_WORKDIR, PROJECT_ROOT, build_policy, canonical_path
+from bwrap_agent.core.isolation import escalation
+from bwrap_agent.core import tools
+from bwrap_agent.core.isolation.policy import DEFAULT_WORKDIR, PROJECT_ROOT, build_policy, canonical_path
 
 FAILED: list[str] = []
 TOTAL = 0
@@ -56,11 +57,11 @@ def main() -> int:
 
     print("\n[3] 写入判定")
     check("work/ 内可写", policy.check_path(work / "ok.txt", "write") is None)
-    check("项目源码不可写", policy.check_path(PROJECT_ROOT / "bwrap_agent/core/sandbox.py", "write") is not None)
+    check("项目源码不可写", policy.check_path(PROJECT_ROOT / "bwrap_agent/core/isolation/sandbox.py", "write") is not None)
     check("/etc 不可写", policy.check_path("/etc/passwd", "write") is not None)
 
     print("\n[4] 读取判定")
-    check("项目源码可读", policy.check_path(PROJECT_ROOT / "bwrap_agent/core/sandbox.py", "read") is None)
+    check("项目源码可读", policy.check_path(PROJECT_ROOT / "bwrap_agent/core/isolation/sandbox.py", "read") is None)
     check("~/.bashrc 只读可见", policy.check_path(home / ".bashrc", "read") is None)
     d = policy.check_path(home / ".ssh/id_rsa", "read")
     check("~/.ssh 命中敏感文件规则", d is not None and d.reason == "sensitive-file",
@@ -80,7 +81,7 @@ def main() -> int:
     d = ro.check_path(work / "x.txt", "write")
     check("write 被拒且原因是 read-only", d is not None and d.reason == "read-only-mode",
           d.reason if d else "允许")
-    check("read 仍放行", ro.check_path(PROJECT_ROOT / "bwrap_agent/core/policy.py", "read") is None)
+    check("read 仍放行", ro.check_path(PROJECT_ROOT / "bwrap_agent/core/isolation/policy.py", "read") is None)
 
     print("\n[7] danger-full-access 不判定、无挂载参数")
     full = build_policy("danger-full-access")

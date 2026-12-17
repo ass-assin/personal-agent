@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import inspect
 
-from .. import schema
+from ..runtime import schema
 
 def _schema_error_text(tool: Tool, args: dict) -> str | None:
     """参数校验：先按 schema 判类型与取值，再按实现签名兜一层。

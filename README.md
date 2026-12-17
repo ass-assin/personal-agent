@@ -12,7 +12,12 @@
 ```
 bwrap-agent/
 ├── bwrap_agent/                 # 源码包
-│   ├── cli.py                   # 命令行接线：一次性 / 交互 / --resume，只解析参数与收退出码
+│   ├── __init__.py              # 包版本
+│   ├── __main__.py              # python3 -m bwrap_agent 入口
+│   ├── app/                     # 入口层
+│   │   ├── __init__.py
+│   │   ├── cli.py               # 命令行接线：一次性 / 交互 / --resume
+│   │   └── chat.py              # 交互模式：REPL、命令、Ctrl+C 只打断当前轮
 │   ├── loop/                    # 一个 turn 的 step 循环
 │   │   ├── __init__.py          # 兼容导出：TurnRunner / run_turn / 异常与辅助函数
 │   │   ├── runner.py            # TurnRunner 生命周期与入口
@@ -20,10 +25,12 @@ bwrap-agent/
 │   │   ├── context.py           # 指令 / 记忆 / 技能 / 待办 / 压缩
 │   │   ├── helpers.py           # 异常、类型别名与纯函数
 │   │   └── entry.py             # run_turn 入口
-│   ├── llm.py                   # 一次模型调用：重试、心跳、上下文溢出识别
-│   ├── chat.py                  # 交互模式：REPL、命令、Ctrl+C 只打断当前轮
-│   ├── config.py                # 常量与 env（模型地址、上限、日志目录）
-│   ├── prompts.py               # system prompt 与给模型看的提示语
+│   ├── llm/                     # 模型调用与提示词
+│   │   ├── __init__.py          # 一次模型调用：重试、心跳、上下文溢出识别
+│   │   └── prompts.py           # system prompt 与给模型看的提示语
+│   ├── config/                  # 配置
+│   │   ├── __init__.py          # 常量与 env（模型地址、上限、日志目录）
+│   │   └── settings.py          # ModelSettings / RunConfig 配置对象
 │   ├── skills/                  # skill 发现 / 目录与正文渲染
 │   │   ├── __init__.py          # SkillProvider / LocalSkillProvider / SkillRegistry
 │   │   ├── catalog.py           # skill 目录摘要与结构化 catalog
@@ -35,46 +42,65 @@ bwrap-agent/
 │   │       ├── frontmatter.py   # frontmatter 与 skill 文档解析
 │   │       └── loader.py        # skill 正文加载
 │   ├── core/                    # 权限与执行面
-│   │   ├── policy.py            # 唯一真相源：模式 / 可写根 / 可见根 / 隐藏前缀
-│   │   │                        #   ├── check(path, action)  → 进程内 fence
-│   │   │                        #   └── bwrap_args()         → bash 子进程（内核强制）
-│   │   ├── tools/               # 工具实现按功能拆分，由 __init__.py 统一导出
-│   │   │   ├── specs.py         # 给模型的工具 schema
-│   │   │   ├── file_tools.py    # read_file / glob / grep / write_file / edit_file
-│   │   │   ├── job_tools.py     # job_start / job_poll / job_kill
-│   │   │   ├── session_tools.py # todo_write / memory_add / ask_user / skill
-│   │   │   ├── shell_tools.py   # run_shell
-│   │   │   ├── web_tools.py     # web_search / web_fetch
-│   │   │   ├── paths.py         # 路径 fence / glob 编译 / 文件遍历
-│   │   │   ├── registry.py      # Tool / ReadOnlyTool / 工具注册表
-│   │   │   ├── runtime.py       # ToolRuntime 与依赖解析
-│   │   │   ├── validation.py    # schema 与签名校验
-│   │   │   ├── authorization.py # 权限 / 升权 / 并发判定
-│   │   │   └── pipeline.py      # 洋葱中间件与 run_tool 入口
-│   │   ├── spill.py             # 大输出落盘：头尾内联 + 指针 + 读回提示，全文进 logs/spill/
-│   │   ├── budget.py            # 墙钟预算：剩余时间、到期判定、提醒阈值
-│   │   ├── write_intent.py      # 写操作指纹：调用前后 sha256，恢复时核对现场
-│   │   ├── web.py               # 联网能力：Bing RSS 搜索 + HTML→文本抓取（卫生规则与 SSRF 防护）
-│   │   ├── sandbox.py           # bwrap 封装：namespace、超时 killpg、环境白名单、输出截断
-│   │   ├── escalation.py        # 升权：被拒 → 带 sandbox_permissions 重试 → input() 问人
-│   │   └── jobs.py              # 会话级后台任务（进程组 / 日志 / 完成通知 / manifest 恢复）
+│   │   ├── __init__.py          # core 子包
+│   │   ├── isolation/           # 隔离与策略
+│   │   │   ├── policy.py        # 唯一真相源：模式 / 可写根 / 可见根 / 隐藏前缀
+│   │   │   ├── sandbox.py       # bwrap 封装：namespace、超时 killpg、环境白名单、输出截断
+│   │   │   └── escalation.py    # 升权：被拒 → 带 sandbox_permissions 重试 → input() 问人
+│   │   ├── runtime/             # 运行设施
+│   │   │   ├── atomic.py        # 原子写：临时文件 + rename
+│   │   │   ├── budget.py        # 墙钟预算：剩余时间、到期判定、提醒阈值
+│   │   │   ├── jobs.py          # 会话级后台任务（进程组 / 日志 / 完成通知 / manifest 恢复）
+│   │   │   ├── schema.py        # 参数校验（类型 / 必填 / 未知键 / 取值 / 非空）
+│   │   │   ├── spill.py         # 大输出落盘：头尾内联 + 指针 + 读回提示，全文进 logs/spill/
+│   │   │   ├── tool_pipeline.py # 工具调用洋葱中间件
+│   │   │   ├── web.py           # 联网能力：Bing RSS 搜索 + HTML→文本抓取（SSRF 防护）
+│   │   │   └── write_intent.py  # 写操作指纹：调用前后 sha256，恢复时核对现场
+│   │   ├── interaction/         # 交互消息与用户输入
+│   │   │   ├── inbox.py         # AgentInbox：运行中排队消息 / steering
+│   │   │   ├── ask_user.py      # ask_user 工具与问答交互
+│   │   │   └── user_prompt.py   # 用户输入读取
+│   │   └── tools/               # 工具实现按功能拆分，由 __init__.py 统一导出
+│   │       ├── specs.py         # 给模型的工具 schema
+│   │       ├── file_tools.py    # read_file / glob / grep / write_file / edit_file
+│   │       ├── job_tools.py     # job_start / job_poll / job_kill
+│   │       ├── session_tools.py # todo_write / memory_add / ask_user / skill
+│   │       ├── shell_tools.py   # run_shell
+│   │       ├── web_tools.py     # web_search / web_fetch
+│   │       ├── paths.py         # 路径 fence / glob 编译 / 文件遍历
+│   │       ├── registry.py      # Tool / ReadOnlyTool / 工具注册表
+│   │       ├── runtime.py       # ToolRuntime 与依赖解析
+│   │       ├── validation.py    # schema 与签名校验
+│   │       ├── authorization.py # 权限 / 升权 / 并发判定
+│   │       └── pipeline.py      # 洋葱中间件与 run_tool 入口
 │   ├── session/                 # 事件日志、恢复与上下文压缩
 │   │   ├── runlog.py            # 会话文件：原子 header + fsync + 单写者锁 + latest 软链
 │   │   ├── session.py           # 事件日志：JSONL → messages 渲染、--resume 断点续跑
 │   │   └── compaction.py        # 上下文预算与折叠（纯函数）
+│   ├── mcp/                     # MCP 服务器接入
+│   │   ├── config.py            # mcp.json → ServerConfig（含子进程环境清洗）
+│   │   ├── client.py            # stdio JSON-RPC（initialize / tools/list / tools/call）
+│   │   ├── catalog.py           # mcp__<server>__<tool> 命名、schema 转换、目录文本
+│   │   └── runtime.py           # 启动服务器、注册 loader、按需加载、转发调用
+│   ├── memory/                  # 工作区指令与长期记忆
+│   │   ├── instructions.py      # AGENTS.md 链 / 预算 / digest / 刷新
+│   │   └── store.py             # MEMORY.md 追加 / 预算 / 注入文本
 │   ├── commands/                # 面向人的查看/统计/清理/归档命令
 │   │   ├── logview/             # 彩色查看器：把 JSONL 渲染成一行一条、带颜色的日志
 │   │   │   ├── __init__.py      # 兼容导出：main / render_event / highlight_json 等
+│   │   │   ├── __main__.py      # python3 -m bwrap_agent.commands.logview 入口
 │   │   │   ├── cli.py           # 命令行入口、会话选择、搜索与导出
 │   │   │   ├── render.py        # 事件详情渲染与事件行格式化
 │   │   │   ├── highlight.py     # JSON 高亮与配色模式检测
 │   │   │   ├── stream.py        # 事件流读取、过滤与跟随
 │   │   │   └── constants.py     # 渲染常量
+│   │   ├── skill.py             # skill 命令行入口
 │   │   ├── stats.py             # 只读统计：会话列表 + 每轮步数/工具/耗时
 │   │   ├── usage.py             # 用量与成本：按天/会话汇总，单价走环境变量
-│   │   ├── retention.py         # 按天清理旧会话（默认干跑，--delete 才删）
-│   └── ui/                      # color.py ANSI 配色（tty / NO_COLOR / --color 三态）
-│                                # console.py 统一输出与心跳
+│   │   └── retention.py         # 按天清理旧会话（默认干跑，--delete 才删）
+│   └── ui/                      # 终端输出
+│       ├── color.py             # ANSI 配色（tty / NO_COLOR / --color 三态）
+│       └── console.py           # 统一输出与心跳
 ├── tests/                       # 离线回归测试（python3 -m pytest 全量运行）
 ├── docs/ARCHITECTURE.md         # 架构演进
 ├── docs/PERMISSIONS.md          # 权限与升权：谁能做什么、被拒之后怎么办、怎么留痕
@@ -103,8 +129,8 @@ bwrap-agent/
 **下文所有命令都在 `bwrap-agent/` 目录下执行**（模块方式依赖 cwd 在项目根，
 或设置了 `PYTHONPATH=bwrap-agent`）；从别处跑请用绝对路径，例如
 `python3 /path/to/bwrap-agent/agent.py …`。
-`bwrap_agent/` 内的每个文件都只负责一件事：`cli.py` 只接线、`loop/` 只跑一轮、
-`llm.py` 只管一次请求、`chat.py` 只管交互；单文件里的函数都不超过 50 行。
+`bwrap_agent/` 内的每个文件都只负责一件事：`app/cli.py` 只接线、`loop/` 只跑一轮、
+`llm/__init__.py` 只管一次请求、`app/chat.py` 只管交互；单文件里的函数都不超过 50 行。
 
 ## 为什么这样切
 
@@ -131,7 +157,7 @@ fence 放行 bash 看不见的路径（安全打穿），或 bash 能读而 fenc
 | `danger-full-access` | 全部 | read/write/exec/net | 显式裸跑：不走 bwrap、不判定路径 |
 
 ```bash
-python3 agent.py "读一下 bwrap_agent/core/policy.py，用三句话解释它做了什么"
+python3 agent.py "读一下 bwrap_agent/core/isolation/policy.py，用三句话解释它做了什么"
 python3 agent.py --mode read-only "把结论写到 work/notes.md"   # 会被拒，可升权
 python3 agent.py --ro ~/data "看看 data 目录里有什么"          # 额外只读挂载
 ```
@@ -207,7 +233,7 @@ python3 agent.py "glob 看看 work 下所有文件（含子目录），再挑最
 
 DSH 那边是两层：`dsh-tool-web`（schema + 格式化）→ `ctx.web` 能力缝 →
 provider（`dsh-web-search-deepseek` / `dsh-web-fetch-http`）。这里压成一层：
-`core/web.py` 负责传输与合规判定，`core/tools/specs.py` 和
+`core/runtime/web.py` 负责传输与合规判定，`core/tools/specs.py` 和
 `core/tools/web_tools.py` 负责 schema 与给模型的文案。
 
 ```bash
@@ -447,7 +473,7 @@ agent 自己往 `memory/MEMORY.md` 里写「值得跨会话记住的结论」，
 1. **工具级授予集**（`policy.permissions()`）：只把已授予的工具 schema 给模型；
 2. **路径级 fence**（`policy.check()`）：canonical 跟软链 → 敏感文件名 → 可写根 → 隐藏区（默认无）；
    `web_*` 没有路径目标，改为 `web.check_host()` 判主机（默认拒私网/回环）；
-3. **单次升权**（`core/escalation.py`）：只能往宽里走、理由 ≥10 字、默认拒绝、
+3. **单次升权**（`core/isolation/escalation.py`）：只能往宽里走、理由 ≥10 字、默认拒绝、
    只对本次调用生效（`policy.mode` 不变）。
 
 这三层怎么协作、拒绝分几类、一次升权从「被内核拒」到「真的写成功」走的是哪条
@@ -732,7 +758,7 @@ python3 agent.py "后台跑 seq 1 2000000，用 job_poll 看两次进度，再 j
 ## 参数校验
 
 模型给的 `arguments` 是自由 JSON，`{"content": 42}`、`{"path": ""}`、`{"limit": "abc"}`
-都能过 `json.loads`。所以每个调用进工具之前先按 schema 核一遍（`core/schema.py`），
+都能过 `json.loads`。所以每个调用进工具之前先按 schema 核一遍（`core/runtime/schema.py`），
 schema 就是给模型看的那份合同，没有第二份声明：
 
 ```
@@ -777,7 +803,7 @@ schema 就是给模型看的那份合同，没有第二份声明：
 
 三条不写在表里的硬规则：**不用缩写**（`ev`/`pal`/`tur`/`ns`/`_d_` 都已展开）、
 **动词要能回答「对什么」**（`collect_session_rows` 而不是 `collect`）、
-**不同东西不共用一个词**（`llm.complete` 与 `chat.py`、`TOOL_REGISTRY` 与 `TOOL_SPECS`）。
+**不同东西不共用一个词**（`llm.complete` 与 `app/chat.py`、`TOOL_REGISTRY` 与 `TOOL_SPECS`）。
 
 完整的改名对照见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) 第二十章（v3.5，执行层）
 与第二十一章（v3.6，全项目）。
@@ -865,24 +891,24 @@ Prompt 变体套件位于 `evals/L1/prompts/`：按内容类型作为 L1 的子�
 
 | 本 demo | DSH（`~/.npm/_npx/.../@deepseek-ai/`） |
 |---------|------------------------------------------|
-| `core/policy.py` | `dsh-sandbox/src/index.ts` + `roots.ts` |
+| `core/isolation/policy.py` | `dsh-sandbox/src/index.ts` + `roots.ts` |
 | `bwrap_args()` | `dsh-sandbox-local/src/profiles.ts` |
 | `check()` | `dsh-fs-sandbox/src/containment.ts`（`isPathUnder`） |
-| `core/escalation.py` | `dsh-sandbox/src/escalation.ts`（`WIDER_MODES`） |
+| `core/isolation/escalation.py` | `dsh-sandbox/src/escalation.ts`（`WIDER_MODES`） |
 | `core/tools/` 的文件/命令工具 | 内置文件工具 + bash 工具 |
-| `core/web.py` + `web_search`/`web_fetch` | `dsh-tool-web/src/{search,fetch,trust}.ts` + `dsh-web-fetch-http/src/policy.ts` + `dsh-web-search-deepseek` |
+| `core/runtime/web.py` + `web_search`/`web_fetch` | `dsh-tool-web/src/{search,fetch,trust}.ts` + `dsh-web-fetch-http/src/policy.ts` + `dsh-web-search-deepseek` |
 | `loop/runner.py` 的 `TurnRunner` | `dsh-agent-loop/src/agent.ts`（`turn()` → `step()`） |
 | `loop/execution.py` 的 `_batches` / `_run_batch` | `dsh-tools/src/batch.ts`（`maxParallelToolCalls`、独占调用作屏障、按调用序回填） |
-| `chat.py` 的 REPL | DSH 的 turn + inbox（普通文本运行中排队，在下一个 step 前注入；命令/多行编辑未做） |
+| `app/chat.py` 的 REPL | DSH 的 turn + inbox（普通文本运行中排队，在下一个 step 前注入；命令/多行编辑未做） |
 | `session/compaction.py` | `dsh-compaction/src/index.ts`（`CompactionTrigger`） |
 | `mcp/runtime.py` + `mcp/catalog.py` | `dsh-mcp-client/src/{tool-loading,registry}.ts`（目录 + loader + 命名空间） |
 | `mcp/client.py` | `dsh-mcp-client/src/transport.ts`（stdio JSON-RPC） |
-| `core/spill.py`（大输出落盘） | 无直接对应物；DSH 用 `read_file` 的 offset 分段读，这里补一层「先落盘再分段」 |
-| `core/budget.py`（墙钟预算） | `dsh-agent-loop` 无墙钟闸门（只有 max-tokens 与工具中止） |
+| `core/runtime/spill.py`（大输出落盘） | 无直接对应物；DSH 用 `read_file` 的 offset 分段读，这里补一层「先落盘再分段」 |
+| `core/runtime/budget.py`（墙钟预算） | `dsh-agent-loop` 无墙钟闸门（只有 max-tokens 与工具中止） |
 | `todo_write` | DSH 的同名工具（`dsh-tool-todo`），这里只做内存版、注入方式相同 |
 | `ask_user` | DSH 的 `dsh-tool-ask-user`（问题 + 选项 + 多选）；非交互环境返回 `unavailable` |
 | `commands/usage.py` | DSH 的用量面板（按会话/模型聚合；这里只按天/会话，单价靠环境变量） |
-| `core/jobs.py` + `job_start`/`job_poll`/`job_kill` | `dsh-tool-background`（`JobRegistry`/`start`/`poll`/`kill`）+ `dsh-tool-bash` 的后台分支 |
+| `core/runtime/jobs.py` + `job_start`/`job_poll`/`job_kill` | `dsh-tool-background`（`JobRegistry`/`start`/`poll`/`kill`）+ `dsh-tool-bash` 的后台分支 |
 | `prompts.time_line()` | DSH 每轮采样的 `Time sampled while preparing turn` |
 | `tests/test_parity.py` | 无对应物（这里补上） |
 
@@ -926,7 +952,7 @@ DSH 的围栏**只覆盖变更**（write/edit/patch/delete/move），读取不�
 提示符能看到；**批准之后**的 `[sandbox: escalation granted]` 和工具结果全在
 缓冲区里，要等缓冲区满或进程退出才吐出来 —— 看起来就像 y 没生效。
 
-修复：`bwrap_agent/cli.py` / `bwrap_agent/chat.py` 启动时
+修复：`bwrap_agent/app/cli.py` / `bwrap_agent/app/chat.py` 启动时
 `reconfigure(line_buffering=True)`，`core/tools/` 的 granted 行和大段输出也显式 flush。
 
 ### 排错：整轮任务没有任何输出就「结束」
@@ -1082,7 +1108,7 @@ crash / 超时 / Ctrl+C 之后不用重来——`render()` 会把日志折回 me
 `tool/call` 区分占位），step 在新 turn 内从 1 数：
 
 ```bash
-python3 agent.py "glob 看看有哪些 .py，再读 bwrap_agent/core/policy.py 和 bwrap_agent/core/tools/file_tools.py，最后写 work/x.md 总结"
+python3 agent.py "glob 看看有哪些 .py，再读 bwrap_agent/core/isolation/policy.py 和 bwrap_agent/core/tools/file_tools.py，最后写 work/x.md 总结"
 # 跑到一半 Ctrl+C（日志里留下 turn/end reason=aborted）
 python3 agent.py --resume            # 等价 --resume 1：恢复最近一个会话
 python3 agent.py --resume 2          # 第 2 近的会话
@@ -1239,7 +1265,12 @@ python3 -c "from bwrap_agent.session import session; print([m['role'] for m in s
 
 ```
 bwrap_agent/
-├── cli.py                   # 命令行接线：一次性 / 交互 / --resume
+├── __init__.py              # 包版本
+├── __main__.py              # python3 -m bwrap_agent 入口
+├── app/                     # 入口层
+│   ├── __init__.py
+│   ├── cli.py               # 命令行接线：一次性 / 交互 / --resume
+│   └── chat.py              # 交互模式（REPL / 命令 / Ctrl+C）
 ├── loop/                    # 一个 turn 的 step 循环（ReAct）
 │   ├── __init__.py          # 兼容导出
 │   ├── runner.py            # TurnRunner 生命周期
@@ -1247,49 +1278,90 @@ bwrap_agent/
 │   ├── context.py           # 指令 / 记忆 / 技能 / 压缩
 │   ├── helpers.py           # 异常与辅助函数
 │   └── entry.py             # run_turn
-├── llm.py                   # 一次模型调用（重试 / 心跳 / 溢出识别）
-├── chat.py                  # 交互模式（REPL / 命令 / Ctrl+C）
-├── config.py                # 常量与 env
-├── prompts.py               # system prompt 与提示语
+├── llm/                     # 模型调用与提示词
+│   ├── __init__.py          # 一次模型调用（重试 / 心跳 / 溢出识别）
+│   └── prompts.py           # system prompt 与提示语
+├── config/                  # 配置
+│   ├── __init__.py          # 常量与 env
+│   └── settings.py          # ModelSettings / RunConfig 配置对象
 ├── skills/                  # skill 包：document/ 解析子目录
-├── core/
-│   ├── policy.py            # 唯一真相源：判定顺序、可写/可见/隐藏根
-│   ├── tools/               # 工具包：schema / 实现 / 依赖 / 权限 / 流水线按功能拆分
-│   ├── schema.py            # 参数校验（类型 / 必填 / 未知键 / 取值 / 非空）
-│   ├── web.py               # 联网：Bing RSS 搜索 + HTML→文本（同源重定向 / 私网拦截）
-│   ├── sandbox.py           # bwrap 执行器（namespace / 超时 / 输出截断）
-│   ├── spill.py             # 大输出落盘（头尾内联 + 指针）
-│   ├── jobs.py              # 后台任务（进程组 / 日志文件 / 增量 poll）
-│   ├── budget.py            # 墙钟预算（剩余时间 / 到期判定 / 提醒阈值）
-│   └── escalation.py        # 单次升权 + 人工审批
-├── session/
+│   ├── __init__.py
+│   ├── catalog.py           # skill 目录与结构化 catalog
+│   ├── roots.py             # skill 根目录与发现
+│   ├── models.py            # Skill / SkillSnapshot 数据模型
+│   ├── watcher.py           # skill 目录变更检测
+│   ├── constants.py         # 规则与渲染常量
+│   └── document/            # Markdown 文档解析
+│       ├── frontmatter.py
+│       └── loader.py
+├── core/                    # 权限与执行面
+│   ├── __init__.py
+│   ├── isolation/           # 隔离与策略
+│   │   ├── policy.py        # 唯一真相源：判定顺序、可写/可见/隐藏根
+│   │   ├── sandbox.py       # bwrap 执行器（namespace / 超时 / 输出截断）
+│   │   └── escalation.py    # 单次升权 + 人工审批
+│   ├── runtime/             # 运行设施
+│   │   ├── atomic.py        # 原子写（临时文件 + rename）
+│   │   ├── budget.py        # 墙钟预算（剩余时间 / 到期判定 / 提醒阈值）
+│   │   ├── jobs.py          # 后台任务（进程组 / 日志文件 / 增量 poll）
+│   │   ├── schema.py        # 参数校验（类型 / 必填 / 未知键 / 取值 / 非空）
+│   │   ├── spill.py         # 大输出落盘（头尾内联 + 指针）
+│   │   ├── tool_pipeline.py # 工具调用洋葱中间件
+│   │   ├── web.py           # 联网（Bing RSS 搜索 + HTML→文本 / 私网拦截）
+│   │   └── write_intent.py  # 写操作指纹（调用前后 sha256）
+│   ├── interaction/         # 交互消息与用户输入
+│   │   ├── inbox.py         # AgentInbox（运行中排队 / steering）
+│   │   ├── ask_user.py      # ask_user 工具与问答交互
+│   │   └── user_prompt.py   # 用户输入读取
+│   └── tools/               # 工具包：schema / 实现 / 依赖 / 权限 / 流水线按功能拆分
+│       ├── specs.py
+│       ├── file_tools.py
+│       ├── job_tools.py
+│       ├── session_tools.py
+│       ├── shell_tools.py
+│       ├── web_tools.py
+│       ├── paths.py
+│       ├── registry.py
+│       ├── runtime.py
+│       ├── validation.py
+│       ├── authorization.py
+│       └── pipeline.py
+├── session/                 # 事件日志、恢复与上下文压缩
+│   ├── __init__.py
 │   ├── runlog.py            # 会话文件写入（header / fsync / flock / 按天目录 / latest 软链）
 │   ├── session.py           # 事件模型、render、turn 链、validate、--resume
 │   └── compaction.py        # 上下文预算 / 折叠边界 / 摘要消息
-├── mcp/
+├── mcp/                     # MCP 服务器接入
+│   ├── __init__.py
 │   ├── config.py            # mcp.json → ServerConfig（含子进程环境清洗）
 │   ├── client.py            # stdio JSON-RPC（initialize / tools/list / tools/call）
 │   ├── catalog.py           # mcp__<server>__<tool> 命名、schema 转换、目录文本
 │   └── runtime.py           # 启动服务器、注册 loader、按需加载、转发调用
-├── commands/
-│   ├── logview/             # 彩色查看器（过滤 / 跟随切换 / 会话文件）
+├── memory/                  # 工作区指令与长期记忆
+│   ├── __init__.py
+│   ├── instructions.py      # 工作区指令（AGENTS.md 链 / 预算 / digest / 刷新）
+│   └── store.py             # 长期记忆（MEMORY.md 追加 / 预算 / 注入文本）
+├── commands/                # 面向人的查看/统计/清理/归档命令
+│   ├── __init__.py
+│   ├── logview/             # 彩色查看器
 │   │   ├── __init__.py      # 兼容导出
+│   │   ├── __main__.py      # python3 -m bwrap_agent.commands.logview 入口
 │   │   ├── cli.py           # 命令行入口与搜索 / 导出
 │   │   ├── render.py        # 事件详情渲染
 │   │   ├── highlight.py     # JSON 高亮
-│   │   └── stream.py        # 事件流读取与跟随
+│   │   ├── stream.py        # 事件流读取与跟随
+│   │   └── constants.py     # 渲染常量
+│   ├── skill.py             # skill 命令行入口
 │   ├── stats.py             # 只读统计（会话列表 / 每轮明细 / --json）
 │   ├── usage.py             # 用量与成本（按天/会话汇总，单价走环境变量）
 │   └── retention.py         # 按天清理（干跑 / --delete）
-├── memory/
-│   ├── instructions.py      # 工作区指令（AGENTS.md 链 / 预算 / digest / 刷新）
-│   └── store.py             # 长期记忆（MEMORY.md 追加 / 预算 / 注入文本）
-└── ui/
+└── ui/                      # 终端输出
+    ├── __init__.py
     ├── color.py             # ANSI 配色（tty / NO_COLOR / --color 三态）
     └── console.py           # 统一输出（心跳 / 标题 / 分隔线）
 
-tests/                       # 26 个回归测试（python3 -m tests.test_xxx）
-evals/                       # 效果评测：L0 快照 / L1 任务 / L2 回放分目录，runs 与 history 共享
+tests/                       # 离线回归测试（python3 -m pytest）
+evals/                       # 效果评测：L0 快照 / L1 任务 / L2 回放分目录
 mcp.json                     # MCP 服务器配置（mcp.json.example 是模板）
 docs/ARCHITECTURE.md         # 架构演进：v1 日志 → v2 事件日志
 docs/PERMISSIONS.md          # 权限与升权（三层权限 / 三类拒绝 / 升权走查）

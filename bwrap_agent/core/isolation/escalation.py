@@ -23,7 +23,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-from . import user_prompt
+from ..interaction import user_prompt
 
 # 从某个模式可以升到哪些更宽的模式（顺序即提示顺序）
 WIDER_MODES: dict[str, tuple[str, ...]] = {

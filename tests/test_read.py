@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 from bwrap_agent.core import tools
-from bwrap_agent.core.policy import build_policy
+from bwrap_agent.core.isolation.policy import build_policy
 
 
 class ReadWindowTest(unittest.TestCase):

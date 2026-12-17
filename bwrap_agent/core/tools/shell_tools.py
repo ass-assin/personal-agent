@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .. import escalation, jobs as jobs_mod, sandbox, spill
-from ..policy import Policy
+from ..isolation import escalation, sandbox
+from ..runtime import jobs as jobs_mod, spill
+from ..isolation.policy import Policy
 
 
 def run_shell(policy: Policy, command: str, *,

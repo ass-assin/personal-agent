@@ -20,10 +20,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bwrap_agent import config, loop, prompts
-from bwrap_agent.core import sandbox, tools
-from bwrap_agent.core.budget import TimeBudget
-from bwrap_agent.core.policy import Policy, build_policy
+from bwrap_agent import config, loop
+from bwrap_agent.llm import prompts
+from bwrap_agent.core.isolation import sandbox
+from bwrap_agent.core import tools
+from bwrap_agent.core.runtime.budget import TimeBudget
+from bwrap_agent.core.isolation.policy import Policy, build_policy
 from bwrap_agent.session import session
 
 

@@ -35,9 +35,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .. import config
-from . import sandbox
-from .policy import Policy
+from ... import config
+from ..isolation import sandbox
+from ..isolation.policy import Policy
 
 POLL_MAX_CHARS = 6000          # 一次 poll / 通知最多交给模型多少字符
 KILL_GRACE_SECONDS = 3.0       # SIGTERM 之后等这么久再 SIGKILL

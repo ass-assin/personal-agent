@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from .. import web
-from ..policy import Policy
+from ..runtime import web
+from ..isolation.policy import Policy
 
 def web_search(policy: Policy, queries: list[str] | str, max_results: int = 8) -> str:
     try:

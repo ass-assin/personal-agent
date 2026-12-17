@@ -22,8 +22,10 @@ from pathlib import Path
 from unittest import mock
 
 from bwrap_agent import config
-from bwrap_agent.core import jobs, sandbox, tools
-from bwrap_agent.core.policy import build_policy
+from bwrap_agent.core.runtime import jobs
+from bwrap_agent.core.isolation import sandbox
+from bwrap_agent.core import tools
+from bwrap_agent.core.isolation.policy import build_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -412,7 +414,7 @@ class TestShellTimeoutPromotion(Base):
 
 class TestChatJobs(unittest.TestCase):
     def test_chat_jobs_and_kill_commands(self):
-        from bwrap_agent.chat import Chat
+        from bwrap_agent.app.chat import Chat
         from bwrap_agent.session.session import Session
 
         class Reader:
@@ -449,7 +451,7 @@ class TestChatJobs(unittest.TestCase):
                 sess.close()
 
     def test_chat_consumes_finished_job_notification(self):
-        from bwrap_agent.chat import Chat
+        from bwrap_agent.app.chat import Chat
         from bwrap_agent.session.session import Session
 
         class BackgroundReader:
@@ -486,7 +488,7 @@ class TestChatJobs(unittest.TestCase):
 
     def test_chat_job_wake_not_recorded_as_user_and_user_input_has_priority(self):
         from bwrap_agent import llm
-        from bwrap_agent.chat import Chat
+        from bwrap_agent.app.chat import Chat
         from bwrap_agent.session.session import (
             JOB_NOTIFY_HEADER, Session, render,
         )

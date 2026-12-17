@@ -12,9 +12,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from bwrap_agent import cli, config, llm, loop
-from bwrap_agent.chat import Chat
-from bwrap_agent.core.policy import build_policy
+from bwrap_agent.app import cli
+from bwrap_agent import config, llm, loop
+from bwrap_agent.app.chat import Chat
+from bwrap_agent.core.isolation.policy import build_policy
 from bwrap_agent.session.runlog import RunLog
 from bwrap_agent.session.session import Session, group_turns, render, validate_events
 
@@ -261,7 +262,7 @@ class TestApprovalRouting(unittest.TestCase):
 
     def test_real_approve_through_reader(self):
         """escalation.ask_for_approval 拿到 read_line 时不再查 tty，直接问注入的输入流。"""
-        from bwrap_agent.core import escalation
+        from bwrap_agent.core.isolation import escalation
 
         req = escalation.EscalationRequest(
             "write_file", "x", "read-only", "workspace-write", "理由足够长的一段话")

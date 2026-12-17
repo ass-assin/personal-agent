@@ -19,7 +19,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from bwrap_agent.core import policy as policy_mod
+from bwrap_agent.core.isolation import policy as policy_mod
 from bwrap_agent.core import tools
 
 RG_CANDIDATES = tuple(filter(None, (

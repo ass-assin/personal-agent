@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from ..core.policy import Policy
+from ..core.isolation.policy import Policy
 from .constants import SKILL_FILE
 from .models import SkillRoot
 

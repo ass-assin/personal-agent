@@ -384,7 +384,7 @@ class TestTrends(unittest.TestCase):
 
 class TestPromptVariantSuite(unittest.TestCase):
     def test_system_prompt_env_overrides_are_opt_in(self):
-        from bwrap_agent import prompts
+        from bwrap_agent.llm import prompts
 
         class Policy:
             def describe(self):

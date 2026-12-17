@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable
 
-from .. import escalation
-from ..policy import Denial, Policy
+from ..isolation import escalation
+from ..isolation.policy import Denial, Policy
 from .paths import _target_path_of_call
 from .registry import TOOL_PERMISSIONS, TOOL_REGISTRY, ToolScope
 from .validation import _schema_error_text

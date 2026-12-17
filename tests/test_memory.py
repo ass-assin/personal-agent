@@ -27,7 +27,7 @@ if str(ROOT) not in sys.path:
 
 from bwrap_agent import llm, loop
 from bwrap_agent.core import tools
-from bwrap_agent.core.policy import Policy, canonical_path
+from bwrap_agent.core.isolation.policy import Policy, canonical_path
 from bwrap_agent.memory.store import MemoryStore
 from bwrap_agent.skills import SkillRegistry
 from bwrap_agent.session.runlog import RunLog
@@ -224,7 +224,7 @@ class TestWiring(unittest.TestCase):
                     [{"role": "user", "content": "删掉记忆文件"}])
             finally:
                 llm.complete = old
-            from bwrap_agent import prompts
+            from bwrap_agent.llm import prompts
             self.assertTrue(any(prompts.MEMORY_REMOVED in str(m.get("content"))
                                 for m in seen[1]))
             refresh = [e for e in sess.events if e["kind"] == "memory_refresh"]
@@ -233,7 +233,7 @@ class TestWiring(unittest.TestCase):
 
 class TestChatCommand(unittest.TestCase):
     def test_remember_command_writes_file(self):
-        from bwrap_agent.chat import Chat
+        from bwrap_agent.app.chat import Chat
 
         class Reader:
             def read_line(self, prompt=""):
