@@ -184,7 +184,8 @@ def _run_once(options: argparse.Namespace, task: str) -> int:
         with root.active():
             loop.run_turn(task, policy=policy, verbose=not options.quiet, turn_session=sess,
                           max_steps=options.max_steps, mcp=runtime,
-                          agents=agents, agent_id=root.agent_id)
+                          agents=agents, agent_id=root.agent_id,
+                          inbox=root.inbox)
     except TurnCancelled:
         print(console.ERR.paint("\n已中断（agent 请求中断）", YELLOW), file=sys.stderr)
         return 130
@@ -260,7 +261,7 @@ def _resume_into(log, path: Path, options: argparse.Namespace) -> int:
     tip = session.group_turns(events)[-1]
     messages = session.render(events)
     task = _resume_task(events, tip, messages)
-    mode = options.mode or tip["events"][0].get("mode") or "workspace-write"
+    mode = options.mode or session.effective_mode(events)
     _print_resume_summary(path, events, tip, mode, task)
     if session.is_turn_closed(messages):
         return _report_already_complete(messages, session.last_turn_end(events))
@@ -270,6 +271,8 @@ def _resume_into(log, path: Path, options: argparse.Namespace) -> int:
         return 2
     sess = session.Session(log=log, start_turn=tip.get("turn") or 0)
     sess.seed_history(events)   # 锚点恢复、校验都要看到前几个 turn 的事件
+    if options.mode:
+        sess.record_mode(options.mode, source="cli")
     runtime = _open_mcp(options, sess)
     agents = AgentRuntime()
     root = agents.create_root(session=sess)
@@ -286,7 +289,8 @@ def _resume_into(log, path: Path, options: argparse.Namespace) -> int:
             loop.run_turn(messages=messages, task=task, resumed_from=tip["turn_id"],
                           policy=policy, verbose=not options.quiet, turn_session=sess,
                           max_steps=options.max_steps, mcp=runtime,
-                          agents=agents, agent_id=root.agent_id)
+                          agents=agents, agent_id=root.agent_id,
+                          inbox=root.inbox)
     except TurnCancelled:
         print(console.ERR.paint("\n已中断（agent 请求中断）", YELLOW), file=sys.stderr)
         return 130

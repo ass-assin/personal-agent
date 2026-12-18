@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable
 
 # 预算默认值（用户定稿：W=200k，触发 70%，每 turn 最多 2 次）
@@ -44,6 +44,13 @@ SUMMARY_MSG_CHARS = 12_000
 
 # 生成回答的预留（不用于估算，留出来给目标水位做参考）
 RESERVE_OUT = 4096
+
+# 确定性工具结果裁剪（对齐 DSH 的 tool-result-pruner）：超过阈值才裁，
+# 保留头尾，中间换成固定标记。纯字符计算，不依赖模型，可确定性地重放。
+PRUNE_MARKER = "\n\n[... tool result middle pruned ...]\n\n"
+PRUNE_THRESHOLD_CHARS = 8192
+PRUNE_HEAD_CHARS = 4096
+PRUNE_TAIL_CHARS = 1024
 
 _ENC = None
 
@@ -104,6 +111,140 @@ def _env_gate() -> int | None:
 
 
 @dataclass(frozen=True)
+class ToolResultPruneConfig:
+    """确定性裁剪配置：内容长度超过 threshold 才裁，保留 head 与 tail。"""
+
+    threshold_chars: int = PRUNE_THRESHOLD_CHARS
+    head_chars: int = PRUNE_HEAD_CHARS
+    tail_chars: int = PRUNE_TAIL_CHARS
+
+    def __post_init__(self) -> None:
+        if self.threshold_chars <= 0:
+            raise ValueError("ToolResultPruneConfig: threshold_chars 必须为正数")
+        if self.head_chars < 0 or self.tail_chars < 0:
+            raise ValueError("ToolResultPruneConfig: head_chars/tail_chars 不能为负数")
+        if self.head_chars + len(PRUNE_MARKER) + self.tail_chars > self.threshold_chars:
+            raise ValueError(
+                "ToolResultPruneConfig: head_chars + marker + tail_chars 不能超过 "
+                "threshold_chars")
+
+    @classmethod
+    def from_env(cls) -> "ToolResultPruneConfig":
+        defaults = {
+            "threshold_chars": PRUNE_THRESHOLD_CHARS,
+            "head_chars": PRUNE_HEAD_CHARS,
+            "tail_chars": PRUNE_TAIL_CHARS,
+        }
+        for env_name, attr in (
+            ("AGENT_PRUNE_THRESHOLD_CHARS", "threshold_chars"),
+            ("AGENT_PRUNE_HEAD_CHARS", "head_chars"),
+            ("AGENT_PRUNE_TAIL_CHARS", "tail_chars"),
+        ):
+            raw = os.environ.get(env_name)
+            if not raw:
+                continue
+            try:
+                defaults[attr] = int(raw)
+            except ValueError:
+                pass
+        try:
+            return cls(**defaults)
+        except ValueError:
+            return cls()
+
+
+def prune_tool_content(content: str,
+                       config: ToolResultPruneConfig | None = None) -> str | None:
+    """裁剪过长的工具结果；未超过阈值时返回 None（无需改动）。"""
+    if not isinstance(content, str):
+        return None
+    if config is None:
+        config = ToolResultPruneConfig()
+    if len(content) <= config.threshold_chars:
+        return None
+    head = content[:config.head_chars] if config.head_chars else ""
+    tail = content[-config.tail_chars:] if config.tail_chars else ""
+    return head + PRUNE_MARKER + tail
+
+
+class EphemeralMessage(dict):
+    """只存在于本轮 live messages、不会被 session.render 重放的消息。
+
+    比如 system 提示、时间提示、每轮重新注入的基线、todo 清单、实时刷新提示。
+    它们不写进对话历史事件，因此压缩事件里的下标必须按「render 视图」（表面）
+    计算，而不是按 live messages 的下标。
+    """
+
+    ephemeral = True
+
+
+def ephemeral_message(message: dict) -> dict:
+    """把一条消息标记为 live-only（不进入 render 表面）。"""
+    return EphemeralMessage(message)
+
+
+def ephemeral_user(content: str) -> dict:
+    return EphemeralMessage({"role": "user", "content": content})
+
+
+def is_ephemeral(message: dict) -> bool:
+    return isinstance(message, EphemeralMessage) or bool(
+        getattr(message, "ephemeral", False))
+
+
+def _is_surface_message(message: dict) -> bool:
+    return message.get("role") != "system" and not is_ephemeral(message)
+
+
+def surface_index(messages: list[dict], live_index: int) -> int:
+    """live messages 下标 → render 视图（非 system、非 ephemeral）下标。"""
+    if live_index < 0:
+        raise ValueError(f"surface_index: live_index 不能为负数：{live_index}")
+    if live_index > len(messages):
+        raise ValueError(
+            f"surface_index: live_index 越界：{live_index} > {len(messages)}")
+    return sum(1 for m in messages[:live_index] if _is_surface_message(m))
+
+
+def surface_count(messages: list[dict]) -> int:
+    return sum(1 for m in messages if _is_surface_message(m))
+
+
+def _tool_pair_delta(message: dict) -> int:
+    role = message.get("role")
+    if role == "assistant":
+        return len(message.get("tool_calls") or [])
+    if role == "tool":
+        return -1
+    return 0
+
+
+def tool_pairing_balance(messages: list[dict]) -> int:
+    """扫描表面消息：assistant tool_call +1，tool result -1；不允许负余额。"""
+    balance = 0
+    for i, message in enumerate(messages):
+        balance += _tool_pair_delta(message)
+        if balance < 0:
+            raise ValueError(
+                f"tool-pairing balance: tool/result at surface seq {i} "
+                "has no matching tool-call (corrupt surface)")
+    return balance
+
+
+def require_tool_pairing_at(messages: list[dict], cut: int, *,
+                            label: str = "compaction") -> None:
+    """要求前缀 messages[:cut] 结束处 tool_calls/tool_result 完全配对。"""
+    if cut < 0 or cut > len(messages):
+        raise ValueError(
+            f"{label} cut at {cut} is out of range (surface length {len(messages)})")
+    balance = tool_pairing_balance(messages[:cut])
+    if balance != 0:
+        raise ValueError(
+            f"{label} cut at {cut} is not tool-pairing balanced "
+            f"(balance={balance})")
+
+
+@dataclass(frozen=True)
 class CompactionSettings:
     """压缩预算配置；每次 ``make_budget()`` 生成独立、带校准状态的 Budget。"""
 
@@ -112,6 +253,7 @@ class CompactionSettings:
     target_ratio: float = TARGET_RATIO
     reserve: int = RESERVE_OUT
     gate: int | None = None
+    prune: ToolResultPruneConfig = field(default_factory=ToolResultPruneConfig)
 
     @classmethod
     def from_env(cls) -> "CompactionSettings":
@@ -119,7 +261,8 @@ class CompactionSettings:
             window = int(os.environ.get("AGENT_CONTEXT_WINDOW") or DEFAULT_WINDOW)
         except ValueError:
             window = DEFAULT_WINDOW
-        return cls(window=window, gate=_env_gate())
+        return cls(window=window, gate=_env_gate(),
+                   prune=ToolResultPruneConfig.from_env())
 
     def make_budget(self) -> "Budget":
         return Budget(
@@ -376,6 +519,8 @@ def plan_compaction(
     fold_from = starts[0]
     if fold_to <= fold_from:
         return None
+    require_tool_pairing_at(messages, fold_from)
+    require_tool_pairing_at(messages, fold_to)
     prefix = messages[fold_from:fold_to]
     if not prefix:
         return None

@@ -14,6 +14,7 @@ if TYPE_CHECKING:
 
 def _agent_context(agents: "AgentRuntime | None", agent_id: object
                    ) -> tuple["AgentHandle | None", str]:
+    # 拿到agent_id对应的handle
     if agents is None:
         return None, "错误：子 agent 工具只在 AgentRuntime 运行时中可用（这里没有 agent 运行时）"
     if not isinstance(agent_id, str) or not agent_id.strip():
@@ -26,6 +27,7 @@ def _agent_context(agents: "AgentRuntime | None", agent_id: object
 
 def _resolve_target(agents: "AgentRuntime", current: "AgentHandle",
                     target: object) -> tuple["AgentHandle | None", str]:
+    # 找到target agent的handle
     text = str(target or "").strip()
     if not text:
         return None, "错误：target 必须是非空的 agent_id 或 name"
@@ -138,7 +140,18 @@ def wait_agent(policy: Policy, agents: "AgentRuntime", agent_id: str,
             f"等待超时（{timeout:g}s）：agent {handle.name}（{handle.agent_id}）"
             "仍在运行，可稍后再次 wait_agent。"
         )
-    except Exception as exc:
+    except BaseException as exc:
+        from ...loop.helpers import TurnCancelled
+
+        # 子 agent 的协作式取消继承 KeyboardInterrupt，不能在父 agent 的
+        # 工具调用里继续向上抛，否则会把父 turn 也中断。
+        
+        # 父的KeyboardInterrupt，SystemExit，继续往上返回
+        # GeneratorExit、其他自定义 BaseException 子类——未知的、
+        # 不属于“子 agent 失败”语义的控制流信号，一律不擅自处理
+        if not isinstance(exc, (Exception, TurnCancelled)):
+            raise
+        # 子被中断，或者子自己的异常，即子agent失败了，返回错误
         return (
             f"错误：agent {handle.name}（{handle.agent_id}）执行失败："
             f"{type(exc).__name__}: {exc}"

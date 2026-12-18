@@ -21,7 +21,8 @@ from bwrap_agent.core.tools import agent_tools
 from bwrap_agent.core.tools.runtime import ToolRuntime
 from bwrap_agent.loop import entry as loop_entry
 from bwrap_agent.loop.helpers import TurnCancelled
-from bwrap_agent.session.session import Session
+from bwrap_agent.session.runlog import RunLog
+from bwrap_agent.session.session import Session, effective_mode
 
 
 AGENT_TOOL_NAMES = {
@@ -278,3 +279,50 @@ def test_cli_run_once_and_resume_wire_agent_runtime(tmp_path: Path) -> None:
             mock.patch.object(cli_mod.loop, "run_turn", side_effect=fake_run_turn):
         assert cli_mod._run_once(options, "任务") == 0
     assert isinstance(seen["agents"], AgentRuntime)
+
+
+def test_cli_resume_explicit_mode_is_recorded_as_cli_change(tmp_path: Path) -> None:
+    log = RunLog.create(tmp_path / "logs")
+    sess = Session(log=log)
+    sess.turn_start("恢复任务", mode="workspace-write")
+    sess.assistant({
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [{
+            "id": "call-open", "type": "function",
+            "function": {"name": "read_file", "arguments": '{"path": "/a"}'},
+        }],
+    }, step=1)
+    path = log.path
+    sess.close()
+
+    options = cli_mod._parse_args([
+        "--resume", str(path), "--mode", "read-only", "--quiet",
+        "--max-steps", "1", "--no-mcp",
+    ])
+    seen: dict = {}
+
+    def fake_run_turn(task, **kwargs):
+        seen["agents"] = kwargs.get("agents")
+        seen["agent_id"] = kwargs.get("agent_id")
+        seen["turn_session"] = kwargs.get("turn_session")
+        handle = seen["agents"].require(seen["agent_id"])
+        assert handle.is_running
+        assert handle.session is seen["turn_session"]
+        return "完成"
+
+    mcp = mock.Mock()
+    mcp.restore.return_value = 0
+    with mock.patch.object(cli_mod, "_build_policy_for_mode",
+                           return_value=_policy(tmp_path)), \
+            mock.patch.object(cli_mod, "_open_mcp", return_value=mcp), \
+            mock.patch.object(cli_mod.loop, "run_turn", side_effect=fake_run_turn):
+        with mock.patch.object(cli_mod, "_resolve_resume_path", return_value=path):
+            assert cli_mod._resume(options) == 0
+
+    events = seen["turn_session"].events
+    assert effective_mode(events) == "read-only"
+    last = [e for e in events if e["kind"] == "sandbox/mode"][-1]
+    assert last["mode"] == "read-only"
+    assert last["from_mode"] == "workspace-write"
+    assert last["source"] == "cli"

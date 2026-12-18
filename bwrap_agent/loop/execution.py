@@ -35,6 +35,7 @@ _error_signature, _denial_kind, _escalation_of, _parse_tool_arguments,
 _abbreviate_arguments, _subject_of_tool_call, _step_outcome_for,
 _take_finished_result, _first_user_text,
 )
+from .context import ContextMixin
 
 if TYPE_CHECKING:
     from ..core.runtime.runtime import AgentRuntime
@@ -177,10 +178,11 @@ class ExecutionMixin:
             raise TurnCancelled("agent 已请求中断")
         self._inject_steering(step)
         self._inject_job_notifications(step)
-        self._maybe_compact_context(step)
-        self._refresh_instructions(step)
-        self._refresh_memory(step)
-        self._refresh_skills(step)
+        ContextMixin._maybe_prune_tool_results(self, step)
+        ContextMixin._maybe_compact_context(self, step)
+        ContextMixin._refresh_instructions(self, step)
+        ContextMixin._refresh_memory(self, step)
+        ContextMixin._refresh_skills(self, step)
         if self.verbose:
             console.heartbeat(f"[llm] 第 {step} 步：请求模型 …")
         started = time.monotonic()
@@ -252,7 +254,7 @@ class ExecutionMixin:
                     "compaction_forced", step=step, error=str(exc)[:300],
                     attempt=self.forced_compactions + 1,
                     limit=compaction.MAX_FORCED_PER_TURN)
-                if not self._maybe_compact_context(step, force=True):
+                if not ContextMixin._maybe_compact_context(self, step, force=True):
                     # 强折额度用完（或折不出净收益）：不要再撞同一个必然失败的
                     # 请求，把原因讲清楚抛给上层（cli 会记 turn/end error）。
                     if self.forced_compactions >= compaction.MAX_FORCED_PER_TURN:
@@ -307,8 +309,8 @@ class ExecutionMixin:
             return
         self.todos_digest = digest
         rendered = tools.render_todos(items)
-        self.messages.append({"role": "user",
-                              "content": f"{prompts.TODO_HEADER}\n{rendered}"})
+        self.messages.append(compaction.ephemeral_user(
+            f"{prompts.TODO_HEADER}\n{rendered}"))
         self.sess.event("todo", step=step, items=items, rendered=rendered,
                         **({"reason": reason} if reason else {}))
 

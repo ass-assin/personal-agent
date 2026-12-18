@@ -107,6 +107,7 @@ class Script:
         self.entries = entries
         self.summary = summary
         self.summary_error = summary_error
+        self._lock = threading.RLock()
         self.calls = 0
         self.summary_calls = 0
         self.overflow_calls = 0
@@ -121,20 +122,60 @@ class Script:
         return SUMMARY_MARK in str(last.get("content") or "")
 
     def next(self, payload: dict) -> dict:
-        if self.is_summary_request(payload):
-            self.summary_calls += 1
-            if self.summary_error:
-                # 合法但为空的回答：summarize_prefix 将判定摘要不可用，
-                # 生产代码应记 compaction_failed 且不得提交折叠。
-                return msg("")
-            return msg(self.summary or "")
-        if self.calls >= len(self.entries):
-            self.overflow_calls += 1
-            index = len(self.entries) - 1
-        else:
-            index = self.calls
-        self.calls += 1
-        return _with_usage(self.entries[index], payload)
+        with self._lock:
+            if self.is_summary_request(payload):
+                self.summary_calls += 1
+                if self.summary_error:
+                    # 合法但为空的回答：summarize_prefix 将判定摘要不可用，
+                    # 生产代码应记 compaction_failed 且不得提交折叠。
+                    return msg("")
+                return msg(self.summary or "")
+            if self.calls >= len(self.entries):
+                self.overflow_calls += 1
+                index = len(self.entries) - 1
+            else:
+                index = self.calls
+            self.calls += 1
+            entry = self.entries[index]
+            if callable(entry):
+                entry = entry(payload)
+            return _with_usage(entry, payload)
+
+
+class RoutedScript:
+    """按请求内容把假模型请求分到不同 Script；每个路由独立消费脚本。
+
+    subagent 会并发向同一个假模型端点发请求，单条顺序脚本会因到达顺序
+    产生竞态。这里用 route(payload) 返回路由名，每个路由维护自己的调用
+    次数、payload 与请求记录。
+    """
+
+    def __init__(self, route, scripts: dict[str, Script]):
+        self.route = route
+        self.scripts = scripts
+        self.requests: list[dict] = []
+        self.payloads: list[dict] = []
+        self._lock = threading.RLock()
+
+    def next(self, payload: dict) -> dict:
+        with self._lock:
+            key = self.route(payload)
+            script = self.scripts.get(key)
+            if script is None:
+                raise KeyError(f"未配置模型脚本路由：{key!r}")
+            return script.next(payload)
+
+    @property
+    def calls(self) -> int:
+        return sum(script.calls for script in self.scripts.values())
+
+    @property
+    def summary_calls(self) -> int:
+        return sum(script.summary_calls for script in self.scripts.values())
+
+    @property
+    def overflow_calls(self) -> int:
+        return sum(script.overflow_calls for script in self.scripts.values())
 
 
 class _Handler(BaseHTTPRequestHandler):
@@ -193,9 +234,13 @@ class _Handler(BaseHTTPRequestHandler):
 class FakeModel:
     """本地假端点；with 语句保证端口在场景结束后关掉。"""
 
-    def __init__(self, entries: list[dict], summary: str | None = None, *,
+    def __init__(self, entries: list[dict] | Script | RoutedScript,
+                 summary: str | None = None, *,
                  summary_error: bool = False):
-        self.script = Script(entries, summary, summary_error=summary_error)
+        if hasattr(entries, "next"):
+            self.script = entries
+        else:
+            self.script = Script(entries, summary, summary_error=summary_error)
         handler = type("Handler", (_Handler,), {"script": self.script})
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)

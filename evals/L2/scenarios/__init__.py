@@ -49,6 +49,10 @@ from .performance import (
     scenario_perf_single,
 )
 from .agents import (
+    scenario_agent_tool_interrupt,
+    scenario_agent_tool_send_idle,
+    scenario_agent_tool_send_running,
+    scenario_agent_tool_spawn_wait,
     scenario_agent_turn_basic,
     scenario_agent_turn_failure,
     scenario_agent_turn_notify_false,
@@ -113,4 +117,8 @@ SCENARIOS = {
     "agent-turn-notify-false": scenario_agent_turn_notify_false,
     "agent-turn-two-children": scenario_agent_turn_two_children,
     "agent-turn-running-parent": scenario_agent_turn_running_parent,
+    "agent-tool-spawn-wait": scenario_agent_tool_spawn_wait,
+    "agent-tool-send-idle": scenario_agent_tool_send_idle,
+    "agent-tool-send-running": scenario_agent_tool_send_running,
+    "agent-tool-interrupt": scenario_agent_tool_interrupt,
 }

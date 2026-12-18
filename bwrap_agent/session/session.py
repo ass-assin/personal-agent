@@ -30,6 +30,10 @@ final_answer … 够 jq 复盘，但重建不出发给模型的 messages。v2 �
         approval/asked   {"tool": "write_file", "subject": "...", "from_mode": ...}
         approval/decided {"decision": "granted|denied|error", ...}
 
+    模式事件（只记录模式变更，不进入 messages）
+        sandbox/mode     {"mode": "read-only", "from_mode": "workspace-write",
+                          "source": "user|cli|turn-start"}
+
     诊断事件（只给人看，可以截断，不强制带 turn_id）
         run_start / llm_response / llm_retry / tool_args_invalid /
         breaker / step_budget_exhausted / final_answer / resume / fatal …
@@ -69,7 +73,9 @@ import os
 import time
 from pathlib import Path
 
+from ..core.isolation.policy import MODES, Mode
 from ..core.runtime.agent import AgentDescriptor, new_agent_id
+from . import compaction as _compaction
 from .runlog import SCHEMA_VERSION, RunLog
 
 STRUCTURAL_EVENTS = (
@@ -105,6 +111,24 @@ JOB_NOTIFY_HEADER = "[系统注入的后台任务通知，不是用户输入]"
 def new_turn_id() -> str:
     """turn_id：时间戳 + 随机后缀。人类可读，又不依赖进程内计数。"""
     return time.strftime("%Y%m%dT%H%M%S-") + os.urandom(2).hex()
+
+
+def new_compaction_id() -> str:
+    """compaction 生命周期 id：关联 start / compaction / end 与 checkpoint。"""
+    return "cmp-" + time.strftime("%Y%m%dT%H%M%S-") + os.urandom(3).hex()
+
+
+def effective_mode(events: list[dict],
+                   default: Mode = "workspace-write") -> Mode:
+    """按事件日志恢复生效模式：最后一条 sandbox/mode 生效。"""
+    mode: Mode = default
+    for event in events:
+        if event.get("kind") != "sandbox/mode":
+            continue
+        value = event.get("mode")
+        if value in MODES:
+            mode = value  # type: ignore[assignment]
+    return mode
 
 
 def _agent_from_header(header: dict | None,
@@ -304,6 +328,18 @@ class Session:
         self.log.event(kind, **fields)
 
     # -- 结构事件 ----------------------------------------------------------
+    def record_mode(self, mode: str, *, source: str = "user") -> Mode:
+        """记录一次模式变更，立即落盘，返回生效模式。"""
+        if mode not in MODES:
+            raise ValueError(f"未知模式：{mode}")
+        current = effective_mode(self.events)
+        has_record = any(event.get("kind") == "sandbox/mode"
+                         for event in self.events)
+        if has_record and current == mode:
+            return current
+        self._emit("sandbox/mode", mode=mode, from_mode=current, source=source)
+        return mode  # type: ignore[return-value]
+
     def _emit(self, kind: str, **fields):
         """结构事件带 turn 序号与 turn_id；字段顺序固定为二者在前。"""
         payload = {**fields, "agent_id": self.agent.agent_id}
@@ -336,6 +372,8 @@ class Session:
                        turn_id=self.turn_id, resumed_from=resumed_from,
                        task=task, mode=mode, max_steps=max_steps,
                        agent_id=self.agent.agent_id)
+        if mode:
+            self.record_mode(mode, source="turn-start")
         if record_input is None:
             record_input = resumed_from is None
         if record_input:
@@ -477,7 +515,8 @@ class Session:
                    start_index: int, end_index: int,
                    keep_steps: int | None = None,
                    forced: bool = False,
-                   summary_tokens: int = 0):
+                   summary_tokens: int = 0,
+                   compaction_id: str | None = None):
         """上下文折叠：把较早的一段消息换成一段摘要（render 时同样回放）。
 
         start_index / end_index（闭区间、0 基）是被折段在「render 视图」（首条
@@ -494,6 +533,7 @@ class Session:
                 f"compaction 区间与 dropped 不自洽："
                 f"[{start_index}, {end_index}] 是 {end_index - start_index + 1} 条，"
                 f"dropped={dropped}")
+        compaction_id = compaction_id or new_compaction_id()
         self._emit(
             "compaction", step=at_step, at_step=at_step, dropped=dropped,
             summary=summary, before_tokens=before_tokens,
@@ -501,6 +541,41 @@ class Session:
             keep_steps=keep_steps, start_index=start_index,
             end_index=end_index,
             forced=forced, summary_tokens=summary_tokens,
+            compaction_id=compaction_id,
+            checkpoint={"kind": "compact-checkpoint",
+                        "compaction_id": compaction_id},
+        )
+
+    def compaction_start(self, *, compaction_id: str, at_step: int,
+                         dropped: int | None = None, forced: bool = False,
+                         **extra):
+        """一次压缩尝试开始（模型调用摘要之前落盘，崩溃后可见卡在哪）。"""
+        fields = dict(compaction_id=compaction_id, step=at_step,
+                      at_step=at_step, forced=forced, **extra)
+        if dropped is not None:
+            fields["dropped"] = dropped
+        self._emit("compaction/start", **fields)
+
+    def compaction_end(self, *, compaction_id: str, at_step: int,
+                       error: str | None = None, **extra):
+        """一次压缩尝试结束；error 非空表示未提交（摘要失败/无净收益等）。"""
+        self._emit("compaction/end", compaction_id=compaction_id,
+                   step=at_step, at_step=at_step, error=error, **extra)
+
+    def compaction_prune(self, *, at_step: int, tool_call_id: str,
+                         content: str, chars_before: int, chars_after: int,
+                         start_index: int, end_index: int,
+                         shadowed_tokens: int = 0):
+        """确定性裁剪单条 tool/result：记录被替换后的完整内容，render 可重放。
+
+        索引与 compaction 一样是 render 视图下标；start_index == end_index。
+        """
+        self._emit(
+            "compaction/prune", step=at_step, at_step=at_step,
+            tool_call_id=tool_call_id, content=content,
+            chars_before=chars_before, chars_after=chars_after,
+            start_index=start_index, end_index=end_index,
+            shadowed_tokens=shadowed_tokens,
         )
 
     def compaction_skipped(self, *, at_step: int, dropped: int,
@@ -849,21 +924,54 @@ def render(events: list[dict], turn_id: str | None = None) -> list[dict]:
     if not chain_turns:
         return []
     messages: list[dict] = []
-    folds: list[dict] = []
+    replayed: list[dict] = []
     for turn in chain_turns:
         messages.extend(_fold_turn(turn))
-        folds.extend(event for event in turn["events"]
-                     if event.get("kind") == "compaction")
-    # 按事件顺序回放折叠：每次替换「[start_index, end_index]」这段，与 agent
-    # 当时的 messages 状态一致。区间是必填字段（旧日志已不再兼容）：缺失就报错，
+        replayed.extend(event for event in turn["events"]
+                        if event.get("kind") in ("compaction",
+                                                 "compaction/prune"))
+    # 按事件顺序回放折叠与裁剪：每次替换「[start_index, end_index]」这段，与 agent
+    # 当时的 messages 状态一致。区间是必填字段（旧日志已不再支持）：缺失就报错，
     # 避免静默折错位置。
-    for event in folds:
+    for event in replayed:
+        kind = event.get("kind")
         start = event.get("start_index")
         end = event.get("end_index")
         if not isinstance(start, int) or not isinstance(end, int):
             raise ValueError(
-                f"compaction 事件缺少 start_index/end_index（v2.5 起必填）："
+                f"{kind} 事件缺少 start_index/end_index（v2.5 起必填）："
                 f"at_step={event.get('at_step')}")
+        if kind == "compaction/prune":
+            if start != end:
+                raise ValueError(
+                    f"compaction/prune 区间非法：[{start}, {end}]，裁剪只能改一条"
+                    f"tool 消息（at_step={event.get('at_step')}）")
+            if start < 0:
+                raise ValueError(
+                    f"compaction/prune 区间非法：[{start}, {end}]"
+                    f"（at_step={event.get('at_step')}）")
+            if end >= len(messages):
+                raise ValueError(
+                    f"compaction/prune 区间越界：[{start}, {end}]，当前只有 "
+                    f"{len(messages)} 条（at_step={event.get('at_step')}）")
+            target = messages[start]
+            if target.get("role") != "tool":
+                raise ValueError(
+                    f"compaction/prune 目标不是 tool 消息：index={start} "
+                    f"role={target.get('role')!r}（at_step={event.get('at_step')}）")
+            event_call_id = event.get("tool_call_id") or ""
+            target_call_id = target.get("tool_call_id") or ""
+            if event_call_id and target_call_id and event_call_id != target_call_id:
+                raise ValueError(
+                    f"compaction/prune tool_call_id 不匹配：index={start} "
+                    f"事件={event_call_id!r} 目标={target_call_id!r}"
+                    f"（at_step={event.get('at_step')}）")
+            replacement = dict(target)
+            replacement["content"] = event.get("content") or ""
+            if event_call_id:
+                replacement["tool_call_id"] = event_call_id
+            messages[start] = replacement
+            continue
         if start < 0 or end < start:
             raise ValueError(
                 f"compaction 区间非法：[{start}, {end}]（at_step={event.get('at_step')}）")
@@ -871,8 +979,14 @@ def render(events: list[dict], turn_id: str | None = None) -> list[dict]:
             raise ValueError(
                 f"compaction 区间越界：[{start}, {end}]，当前只有 {len(messages)} 条"
                 f"（at_step={event.get('at_step')}）")
+        _compaction.require_tool_pairing_at(messages, start)
+        _compaction.require_tool_pairing_at(messages, end + 1)
         summary_msg = {"role": "user", "content": event.get("summary") or ""}
         messages = messages[:start] + [summary_msg] + messages[end + 1:]
+    if _compaction.tool_pairing_balance(messages) != 0:
+        raise ValueError(
+            "render surface is not tool-pairing balanced (pending tool call "
+            "without result)")
     return messages
 
 
@@ -1040,10 +1154,23 @@ def validate_events(events: list[dict]) -> list[dict]:
     """
     all_turns = group_turns(events)
     if not all_turns:
+        if events:
+            # 会话可能只有 header / sandbox/mode 等会话级事件，还没有任何 turn。
+            issues = _IssueCollector()
+            _check_agents(issues, events)
+            _check_modes(issues, events)
+            _check_compaction_lifecycle(issues, events)
+            try:
+                render(events)
+            except ValueError as exc:
+                issues.add_issue("error", "", f"render 校验失败：{exc}")
+            return issues.items
         return [{"severity": "error", "turn_id": "",
                  "msg": "没有任何 turn/start，无法校验"}]
     issues = _IssueCollector()
     _check_agents(issues, events)
+    _check_modes(issues, events)
+    _check_compaction_lifecycle(issues, events)
     index = {turn["turn_id"]: i for i, turn in enumerate(all_turns)}
     seen: set[str] = set()
     for i, turn in enumerate(all_turns):
@@ -1057,7 +1184,54 @@ def validate_events(events: list[dict]) -> list[dict]:
         _check_calls(issues, turn, state)
         _check_end(issues, turn, state)
         _check_resumed(issues, turn, i, index)
+    try:
+        render(events)
+    except ValueError as exc:
+        issues.add_issue("error", "", f"render 校验失败：{exc}")
     return issues.items
+
+
+def _check_compaction_lifecycle(issues: _IssueCollector, events: list[dict]) -> None:
+    """校验 compaction/start ↔ compaction/end 成对；旧式单独 compaction 仍允许。"""
+    open_ids: set[str] = set()
+    for event in events:
+        kind = event.get("kind")
+        if kind not in ("compaction/start", "compaction/end"):
+            continue
+        compaction_id = event.get("compaction_id")
+        turn_id = event.get("turn_id") or ""
+        if not isinstance(compaction_id, str) or not compaction_id:
+            issues.add_issue("error", turn_id,
+                             f"{kind} 缺少 compaction_id")
+            continue
+        if kind == "compaction/start":
+            if compaction_id in open_ids:
+                issues.add_issue("error", turn_id,
+                                 f"compaction/start 重复或嵌套：{compaction_id}")
+                continue
+            open_ids.add(compaction_id)
+        else:
+            if compaction_id not in open_ids:
+                issues.add_issue("error", turn_id,
+                                 f"compaction/end 没有对应的 start：{compaction_id}")
+                continue
+            open_ids.discard(compaction_id)
+    for compaction_id in sorted(open_ids):
+        issues.add_issue("error", "", f"compaction/start 未闭合：{compaction_id}")
+
+
+def _check_modes(issues: _IssueCollector, events: list[dict]) -> None:
+    """校验 sandbox/mode 事件：模式必须合法，from_mode 可缺省。"""
+    for event in events:
+        if event.get("kind") != "sandbox/mode":
+            continue
+        if event.get("mode") not in MODES:
+            issues.add_issue("error", event.get("turn_id") or "",
+                             f"sandbox/mode 模式非法：{event.get('mode')!r}")
+        from_mode = event.get("from_mode")
+        if from_mode is not None and from_mode not in MODES:
+            issues.add_issue("error", event.get("turn_id") or "",
+                             f"sandbox/mode from_mode 非法：{from_mode!r}")
 
 
 def _check_agents(issues: _IssueCollector, events: list[dict]) -> None:

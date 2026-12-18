@@ -274,10 +274,12 @@ class Chat:
         text = raw.strip()
         notice = ""
         with self._input_cond:
+            # 有人在等升权，ask_user
             if self._prompt_waiters:
                 self._prompt_waiters.popleft().put(raw)
                 return
             if self._turn_running:
+                # steering，转向消息
                 if not text:
                     return
                 if text.startswith("/"):
@@ -290,6 +292,7 @@ class Chat:
             else:
                 if not text:
                     return
+                # 空闲状态，下一轮
                 self.inbox.put(InboxMessage(
                     text=raw, kind="user", sender="user",
                     source_type="chat"))
@@ -538,6 +541,7 @@ class Chat:
         if name not in MODES:
             print(f"没有这个模式：{name}（可选 {', '.join(MODES)}）")
             return
+        self.sess.record_mode(name, source="user")
         self.policy = self.policy.with_mode(name)  # type: ignore[arg-type]
         print(console.paint(f"[chat] 模式已切换为 {name}（下一轮生效）", CYAN))
 

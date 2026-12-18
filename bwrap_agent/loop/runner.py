@@ -122,10 +122,12 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         self.skills_published = False
         self.skills_names: set[str] = set()
         self.user_skills = []
-        self.budget = (
-            run_config.compaction.make_budget() if run_config is not None
-            else compaction.Budget.from_env()
+        self.compaction_settings = (
+            run_config.compaction if run_config is not None
+            else compaction.CompactionSettings.from_env()
         )
+        self.budget = self.compaction_settings.make_budget()
+        self.prune_config = self.compaction_settings.prune
         self.budget.restore_anchor(sess.events)   # --resume：把上一条 budget/observed 的锚点取回来
         self.messages: list[dict] = []
         self.finish_reason: str | None = None   # 最近一次响应的 finish_reason
@@ -217,14 +219,16 @@ class TurnRunner(ExecutionMixin, ContextMixin):
     def run(self, history: list[dict], *, task: str = "",
             resumed: bool = False) -> str:
         self.messages = [
-            prompts.system_message(self.policy, self.catalog, spec=self._prompt_spec),
+            compaction.ephemeral_message(
+                prompts.system_message(self.policy, self.catalog,
+                                       spec=self._prompt_spec)),
             *history,
         ]
         self._inject_instructions()
         self._inject_memory()
         self._inject_skills(task=task, history_len=len(history))
         # 时间放在本轮消息末尾：system 前缀跨轮保持不变，KV cache 才能命中。
-        self.messages.append(prompts.time_message())
+        self.messages.append(compaction.ephemeral_message(prompts.time_message()))
         self._announce_run(history, task, resumed)
         try:
             return self._run_steps()

@@ -61,6 +61,7 @@ class ContextMixin:
     compactions: int
     forced_compactions: int
     last_compact_step: int
+    prune_config: compaction.ToolResultPruneConfig
 
     specs: list[dict]
 
@@ -70,7 +71,7 @@ class ContextMixin:
         self._remember_instructions(snap)   # 空链也要记，否则下一步会误判「指令被删了」
         if not snap.text:
             return
-        self.messages.insert(1, {"role": "user", "content": snap.text})
+        self.messages.insert(1, compaction.ephemeral_user(snap.text))
         self.sess.event("instructions_baseline", files=sorted(snap.files),
                         bytes=snap.bytes, digest=snap.digest,
                         dropped=snap.dropped, truncated=snap.truncated)
@@ -86,7 +87,7 @@ class ContextMixin:
         index = 2 if any("system-reminder" in str(m.get("content", ""))
                          and "Instructions from:" in str(m.get("content", ""))
                          for m in self.messages[:2]) else 1
-        self.messages.insert(index, {"role": "user", "content": snap.text})
+        self.messages.insert(index, compaction.ephemeral_user(snap.text))
         self.sess.event("memory_baseline", entries=snap.entries, bytes=snap.bytes,
                         digest=snap.digest, dropped=snap.dropped)
         if self.verbose:
@@ -99,11 +100,11 @@ class ContextMixin:
             return
         self.memory_digest = snap.digest
         if snap.entries:
-            self.messages.append({"role": "user", "content": snap.text})
+            self.messages.append(compaction.ephemeral_user(snap.text))
         else:
             # 文件被删/清空：必须告诉模型「别再引用刚才那份笔记」，否则旧基线还留在
             # 上下文里，它会当成还有效。
-            self.messages.append({"role": "user", "content": prompts.MEMORY_REMOVED})
+            self.messages.append(compaction.ephemeral_user(prompts.MEMORY_REMOVED))
         self.sess.event("memory_refresh", step=step, entries=snap.entries,
                         bytes=snap.bytes, digest=snap.digest, dropped=snap.dropped)
         if self.verbose:
@@ -115,8 +116,8 @@ class ContextMixin:
         if snap.digest == self.instructions_digest:
             return
         changed = snap.delta(self.instructions_files)
-        self.messages.append({"role": "user",
-                              "content": snap.text or prompts.INSTRUCTIONS_REMOVED})
+        self.messages.append(compaction.ephemeral_user(
+            snap.text or prompts.INSTRUCTIONS_REMOVED))
         self._remember_instructions(snap)
         self.sess.event("instructions_refresh", step=step, changed=changed,
                         files=sorted(snap.files), bytes=snap.bytes,
@@ -136,7 +137,7 @@ class ContextMixin:
         self.skills_names = {name for name, _ in snap.entries}
         if snap.text:
             index = max(1, len(self.messages) - history_len)
-            self.messages.insert(index, {"role": "user", "content": snap.text})
+            self.messages.insert(index, compaction.ephemeral_user(snap.text))
             self.skills_published = True
             self.sess.event(
                 "skills_baseline", count=len(snap.entries), digest=snap.digest,
@@ -177,7 +178,7 @@ class ContextMixin:
                               update=self.skills_published)
         if not text:
             return
-        self.messages.append({"role": "user", "content": text})
+        self.messages.append(compaction.ephemeral_user(text))
         self.skills_published = True
         fields = dict(
             step=step, count=len(snap.entries),
@@ -207,6 +208,45 @@ class ContextMixin:
             return False
         return self.budget.estimate_context(self.messages, self.specs) >= self.budget.high
 
+    def _maybe_prune_tool_results(self, step: int) -> int:
+        """确定性裁剪过长的 tool 结果；返回裁剪条数（0 表示没动）。"""
+        config = self.prune_config
+        touched = 0
+        for live_index, message in enumerate(self.messages):
+            if message.get("role") != "tool" or compaction.is_ephemeral(message):
+                continue
+            content = message.get("content")
+            if not isinstance(content, str):
+                continue
+            pruned = compaction.prune_tool_content(content, config)
+            if pruned is None:
+                continue
+            surface = compaction.surface_index(self.messages, live_index)
+            replacement = dict(message)
+            replacement["content"] = pruned
+            self.messages[live_index] = replacement
+            self.sess.compaction_prune(
+                at_step=step,
+                tool_call_id=str(message.get("tool_call_id") or ""),
+                content=pruned,
+                chars_before=len(content),
+                chars_after=len(pruned),
+                start_index=surface,
+                end_index=surface,
+                shadowed_tokens=max(
+                    0,
+                    compaction.estimate_text(content)
+                    - compaction.estimate_text(pruned)),
+            )
+            touched += 1
+        if touched:
+            # 原地缩短了已有消息，旧 usage 锚点的「前缀未变」前提失效。
+            self.budget.clear_anchor()
+            if self.verbose:
+                console.heartbeat(
+                    f"[prune] 第 {step} 步：裁剪 {touched} 条过长工具结果")
+        return touched
+
     def _maybe_compact_context(self, step: int, *, force: bool = False) -> bool:
         """按预算折叠较早消息；返回是否真的折了。
 
@@ -222,6 +262,10 @@ class ContextMixin:
         plan = self._pick_fold(force)
         if plan is None:
             return False
+        compaction_id = session.new_compaction_id()
+        self.sess.compaction_start(
+            compaction_id=compaction_id, at_step=step,
+            dropped=plan["dropped"], forced=force)
         # before/after 都用「不带锚点」的算法：折叠会重排消息，锚点只对整段上下文
         # 成立，用它给子区间定价会得出不可比的净收益。
         before = self.budget.estimate_subrange(self.messages, self.specs)
@@ -231,8 +275,12 @@ class ContextMixin:
                 f"（约 {before} tokens，触发水位 {self.budget.high}）")
         result = self._ask_for_summary(plan, step, force)
         if result is None:
+            self.sess.compaction_end(
+                compaction_id=compaction_id, at_step=step,
+                error="summary-unavailable")
             return False
-        return self._commit_fold(step, plan, result, before, force)
+        return self._commit_fold(
+            step, plan, result, before, force, compaction_id=compaction_id)
 
     def _pick_fold(self, force: bool) -> dict | None:
         """挑折叠边界；force 时折到只剩 1 个 step，且不设最小回收。"""
@@ -268,7 +316,7 @@ class ContextMixin:
         return None
 
     def _commit_fold(self, step: int, plan: dict, result: "compaction.SummaryResult",
-                     before: int, force: bool) -> bool:
+                     before: int, force: bool, *, compaction_id: str) -> bool:
         """按实际净收益复判后提交折叠，并记账（含摘要自己花掉的 token）。"""
         summary_text = compaction.summary_as_message(result.text)["content"]
         # 被折的区间里可能正好有注入的 todo 清单：折掉之后 digest 没变，
@@ -296,7 +344,13 @@ class ContextMixin:
             reason = "no-gain" if gain <= 0 else "net-gain-below-minimum"
             self._record_fold_skipped(step, plan, before, after, gain,
                                       summary_text, reason)
+            self.sess.compaction_end(
+                compaction_id=compaction_id, at_step=step, error=reason)
             return False
+        start_index = compaction.surface_index(self.messages, plan["fold_from"])
+        end_index = compaction.surface_index(
+            self.messages, plan["fold_to"]) - 1
+        dropped_surface = end_index - start_index + 1
         self.messages = folded
         self.budget.clear_anchor()   # 折叠真的提交了，旧锚点的「前缀」假设失效
         self.compactions += 1
@@ -304,15 +358,16 @@ class ContextMixin:
             self.forced_compactions += 1
         self.last_compact_step = step
         self.sess.compaction(
-            at_step=step, dropped=plan["dropped"], summary=summary_text,
+            at_step=step, dropped=dropped_surface, summary=summary_text,
             before_tokens=before, after_tokens=after,
             source="usage" if self.budget.observed else "estimate",
             keep_steps=plan["keep_steps"],      # 记实际用的下限，不是全局常量
             forced=force,
             summary_tokens=result.prompt_tokens + result.completion_tokens,
-            start_index=plan["fold_from"] - plan["history_offset"],
-            end_index=plan["fold_to"] - 1 - plan["history_offset"],
+            start_index=start_index, end_index=end_index,
+            compaction_id=compaction_id,
         )
+        self.sess.compaction_end(compaction_id=compaction_id, at_step=step)
         if swallowed_todo:
             # 摘要只降低了成本，没保住「模型还能读到清单」；补一条当前清单。
             # 放在 compaction 事件之后：日志顺序与「先折、再补」一致。

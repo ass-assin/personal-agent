@@ -9,9 +9,11 @@ from ..checks import (
     check_exit_zero,
     check_final_contains,
     check_payload_contains,
+    check_tool_named,
+    check_tool_result_contains,
     check_turn_end,
 )
-from ..harness import http_error, msg
+from ..harness import Script, RoutedScript, calls, http_error, msg
 
 
 def _load_result(ctx: dict) -> dict | None:
@@ -185,5 +187,168 @@ def scenario_agent_turn_running_parent() -> dict:
                 and r.get("child_answer") == "子任务结果"
                 and r.get("queued") == 0,
             ),
+        ],
+    }
+
+
+_CHILD_MARKER = "L2_CHILD_TASK"
+_FOLLOWUP_MARKER = "L2_FOLLOWUP"
+
+
+def _user_text(payload: dict) -> str:
+    return "\n".join(
+        str(message.get("content") or "")
+        for message in payload.get("messages") or []
+        if isinstance(message, dict) and message.get("role") == "user"
+    )
+
+
+def _route_child(payload: dict) -> str:
+    # 只检查 user 消息：root 的后续请求历史里会携带包含子任务 prompt 的
+    # assistant tool_calls，不能据此把 root 误判为 child。
+    text = _user_text(payload)
+    return "child" if (_CHILD_MARKER in text or _FOLLOWUP_MARKER in text) else "root"
+
+
+def _child_second_reply(payload: dict) -> dict:
+    if _FOLLOWUP_MARKER in _user_text(payload):
+        return msg("子结果：已收到跟进")
+    return msg("子结果：缺少跟进")
+
+
+def scenario_agent_tool_spawn_wait() -> dict:
+    root = Script([
+        calls(("spawn_agent", {
+            "prompt": f"{_CHILD_MARKER}: 子任务",
+            "name": "worker",
+        })),
+        calls(("list_agents", {})),
+        calls(("wait_agent", {"target": "worker", "timeout_seconds": 10})),
+        msg("主完成：子结果"),
+    ])
+    child = Script([msg("子结果")])
+    return {
+        "id": "agent-tool-spawn-wait",
+        "prompt": "L2_ROOT_TASK：主任务",
+        "script": RoutedScript(_route_child, {"root": root, "child": child}),
+        "expected_requests": 5,
+        "checks": [
+            check_exit_zero,
+            check_event_min("turn/start", 1),
+            check_turn_end("completed"),
+            check_final_contains("主完成：子结果"),
+            check_tool_named("spawn_agent"),
+            check_tool_named("list_agents"),
+            check_tool_named("wait_agent"),
+            check_tool_result_contains("spawn_agent", "已启动子 agent worker"),
+            check_tool_result_contains("list_agents", "worker"),
+            check_tool_result_contains("wait_agent", "子结果"),
+            _event_fields("user/inject", contains="子结果",
+                          source_type="agent", sender="worker",
+                          message_kind="steer"),
+        ],
+    }
+
+
+def scenario_agent_tool_send_idle() -> dict:
+    root = Script([
+        calls(("spawn_agent", {
+            "prompt": f"{_CHILD_MARKER}: 第一轮",
+            "name": "worker",
+        })),
+        calls(("wait_agent", {"target": "worker", "timeout_seconds": 10})),
+        calls(("send_message", {
+            "target": "worker",
+            "message": f"{_FOLLOWUP_MARKER}: 补充要求",
+        })),
+        calls(("wait_agent", {"target": "worker", "timeout_seconds": 10})),
+        msg("主完成两轮"),
+    ])
+    child = Script([msg("子结果一"), msg("子结果二")])
+    return {
+        "id": "agent-tool-send-idle",
+        "prompt": "L2_ROOT_TASK：主任务两轮",
+        "script": RoutedScript(_route_child, {"root": root, "child": child}),
+        "expected_requests": 7,
+        "checks": [
+            check_exit_zero,
+            check_turn_end("completed"),
+            check_final_contains("主完成两轮"),
+            check_tool_named("spawn_agent"),
+            check_tool_named("wait_agent", 2),
+            check_tool_named("send_message"),
+            check_tool_result_contains("send_message", "并唤醒它开始运行"),
+            check_tool_result_contains("wait_agent", "子结果二"),
+            check_event_min("user/inject", 2),
+            check_payload_contains("子结果二"),
+        ],
+    }
+
+
+def scenario_agent_tool_send_running() -> dict:
+    root = Script([
+        calls(("spawn_agent", {
+            "prompt": f"{_CHILD_MARKER}: 初始任务",
+            "name": "worker",
+        })),
+        calls(("send_message", {
+            "target": "worker",
+            "message": f"{_FOLLOWUP_MARKER}: 调整方向",
+        })),
+        calls(("wait_agent", {"target": "worker", "timeout_seconds": 10})),
+        msg("主完成：收到跟进"),
+    ])
+    child = Script([
+        {**calls(("list_agents", {})), "__delay__": 1.5},
+        _child_second_reply,
+    ])
+    return {
+        "id": "agent-tool-send-running",
+        "prompt": "L2_ROOT_TASK：运行时追加要求",
+        "script": RoutedScript(_route_child, {"root": root, "child": child}),
+        "expected_requests": 6,
+        "checks": [
+            check_exit_zero,
+            check_turn_end("completed"),
+            check_final_contains("主完成：收到跟进"),
+            check_tool_named("spawn_agent"),
+            check_tool_named("send_message"),
+            check_tool_named("wait_agent"),
+            check_tool_result_contains("send_message", "正在运行"),
+            check_tool_result_contains("wait_agent", "子结果：已收到跟进"),
+            _event_fields("user/inject", contains="已收到跟进",
+                          source_type="agent", sender="worker",
+                          message_kind="steer"),
+        ],
+    }
+
+
+def scenario_agent_tool_interrupt() -> dict:
+    root = Script([
+        calls(("spawn_agent", {
+            "prompt": f"{_CHILD_MARKER}: 长任务",
+            "name": "slow",
+        })),
+        calls(("interrupt_agent", {"target": "slow"})),
+        calls(("wait_agent", {"target": "slow", "timeout_seconds": 10})),
+        msg("父完成"),
+    ])
+    child = Script([{**msg("迟到的回答"), "__delay__": 1.0}])
+    return {
+        "id": "agent-tool-interrupt",
+        "prompt": "L2_ROOT_TASK：中断子任务",
+        "script": RoutedScript(_route_child, {"root": root, "child": child}),
+        "checks": [
+            check_exit_zero,
+            check_turn_end("completed"),
+            check_final_contains("父完成"),
+            check_tool_named("spawn_agent"),
+            check_tool_named("interrupt_agent"),
+            check_tool_named("wait_agent"),
+            check_tool_result_contains("interrupt_agent", "已请求中断"),
+            check_tool_result_contains("wait_agent", "执行失败"),
+            _event_fields("user/inject", contains="已被中断",
+                          source_type="agent", sender="slow",
+                          message_kind="steer"),
         ],
     }

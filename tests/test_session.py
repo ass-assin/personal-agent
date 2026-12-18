@@ -19,6 +19,7 @@ from bwrap_agent.session.session import (
     INTERRUPT_MARK_STARTED,
     INTERRUPT_MARK_WRITE,
     Session,
+    effective_mode,
     turn_chain,
     repair_open_turn,
     format_validation_report,
@@ -137,7 +138,7 @@ def t_file_roundtrip():
     _events(path).close()
     events = load(path)
     msgs = render(events)
-    check("落盘后 load() 能恢复事件", len(events) == 6)
+    check("落盘后 load() 能恢复事件", len(events) == 7)
     check("落盘后 render() 与内存一致", len(msgs) == 4 and is_turn_closed(msgs))
 
 
@@ -560,6 +561,40 @@ def t_latest_follows_writes():
             check("create_at 拒绝覆盖已有会话", False)
 
 
+def t_mode_events():
+    s = Session(log=RunLog(None))
+    s.turn_start("任务", mode="workspace-write", max_steps=2)
+    s.turn_end("aborted")
+    mode_events = [e for e in s.events if e.get("kind") == "sandbox/mode"]
+    check("turn_start 写首条模式事件", len(mode_events) == 1, mode_events)
+    check("模式事件记录来源与旧模式",
+          mode_events[0].get("source") == "turn-start" and
+          mode_events[0].get("from_mode") == "workspace-write", mode_events)
+    check("模式事件带 agent_id 与 turn_id",
+          bool(mode_events[0].get("agent_id")) and
+          mode_events[0].get("turn_id") == s.events[0]["turn_id"])
+    check("模式事件不进 messages", len(render(s.events)) == 1)
+    check("无 error 校验", not [i for i in validate_events(s.events)
+                                if i["severity"] == "error"])
+
+    s.record_mode("read-only", source="user")
+    check("record_mode 更新生效模式", effective_mode(s.events) == "read-only")
+    s.record_mode("read-only", source="user")
+    check("相同模式不重复写事件",
+          len([e for e in s.events if e["kind"] == "sandbox/mode"]) == 2)
+    s.record_mode("danger-full-access", source="cli")
+    check("最后一条 sandbox/mode 生效",
+          effective_mode(s.events) == "danger-full-access")
+    check("effective_mode 不回退 turn/start",
+          effective_mode([{"kind": "turn/start", "mode": "read-only"}]) == "workspace-write")
+    try:
+        s.record_mode("bad")
+    except ValueError:
+        check("非法模式被拒绝", True)
+    else:
+        check("非法模式被拒绝", False)
+
+
 def main():
     for fn in [t_render_roundtrip, t_render_missing_result, t_no_truncation,
                t_notice_replay, t_last_turn, t_file_roundtrip,
@@ -567,6 +602,7 @@ def main():
                t_event_boundaries, t_interrupt_marks,
                t_turn_end_closes_step, t_approval_events_not_rendered,
                t_schema_and_turn_id, t_single_turn_end, t_resume_chain,
+               t_mode_events,
                t_validate_flags, t_retention, t_render_skips_empty_assistant,
                t_latest_follows_writes]:
         fn()

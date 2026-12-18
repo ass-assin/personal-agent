@@ -17,7 +17,13 @@ from bwrap_agent import config, llm, loop
 from bwrap_agent.app.chat import Chat
 from bwrap_agent.core.isolation.policy import build_policy
 from bwrap_agent.session.runlog import RunLog
-from bwrap_agent.session.session import Session, group_turns, render, validate_events
+from bwrap_agent.session.session import (
+    Session,
+    effective_mode,
+    group_turns,
+    render,
+    validate_events,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -367,6 +373,26 @@ class TestSessionLifecycle(unittest.TestCase):
                              ["user", "assistant", "user", "assistant"])
             self.assertTrue(render(events)[-1]["content"] == "二")
             self.assertEqual(config.LOG_DIR.name, "logs")
+
+    def test_mode_switch_persists_without_a_following_turn(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _, sess = run_chat(tmp, ["/mode read-only"], [])
+            path = sess.log.path
+            self.assertEqual([e for e in sess.events if e["kind"] == "assistant"], [])
+            self.assertEqual([e["kind"] for e in sess.events if e["kind"] == "turn/start"], [])
+            modes = [e for e in sess.events if e["kind"] == "sandbox/mode"]
+            self.assertEqual(len(modes), 1)
+            self.assertEqual(modes[0]["mode"], "read-only")
+            self.assertEqual(modes[0]["from_mode"], "workspace-write")
+            self.assertEqual(modes[0]["source"], "user")
+            sess.close()
+
+            from bwrap_agent.session.session import load
+
+            events = load(path)
+            self.assertEqual(effective_mode(events), "read-only")
+            self.assertEqual([i for i in validate_events(events)
+                              if i["severity"] == "error"], [])
 
 
 if __name__ == "__main__":
