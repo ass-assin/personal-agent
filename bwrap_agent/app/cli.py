@@ -179,6 +179,7 @@ def _run_once(options: argparse.Namespace, task: str) -> int:
         return 2
     runtime = _open_mcp(options, sess)
     agents = AgentRuntime()
+    agents.configure_dependencies(mcp=runtime, jobs=sess.jobs)
     root = agents.create_root(session=sess)
     try:
         with root.active():
@@ -275,6 +276,7 @@ def _resume_into(log, path: Path, options: argparse.Namespace) -> int:
         sess.record_mode(options.mode, source="cli")
     runtime = _open_mcp(options, sess)
     agents = AgentRuntime()
+    agents.configure_dependencies(mcp=runtime, jobs=sess.jobs)
     root = agents.create_root(session=sess)
     restored = runtime.restore(events)
     if restored:

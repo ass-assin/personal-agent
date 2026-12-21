@@ -113,6 +113,11 @@ def check_summary_served(ctx: dict) -> tuple[str, bool, str]:
     return "摘要请求被假模型接住", got >= 1, f"summary_calls={got}"
 
 
+def check_summary_check_served(ctx: dict) -> tuple[str, bool, str]:
+    got = ctx.get("summary_check_calls") or 0
+    return "摘要自检请求被假模型接住", got >= 1, f"summary_check_calls={got}"
+
+
 def check_tool_count(minimum: int):
     def check(ctx: dict) -> tuple[str, bool, str]:
         got = ctx["metrics"].get("tool_calls") or 0

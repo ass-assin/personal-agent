@@ -389,6 +389,16 @@ _RAW_SPECS: list[dict] = [
                         "maxLength": 64,
                         "description": "可选的名字标签，便于在列表和消息中识别（默认 worker）",
                     },
+                    "max_steps": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "description": "可选：子 agent 本轮步数预算（0 表示不限制）",
+                    },
+                    "max_seconds": {
+                        "type": "number",
+                        "minimum": 0,
+                        "description": "可选：子 agent 本轮墙钟预算秒数（0 表示不限制）",
+                    },
                 },
                 "required": ["prompt"],
             },

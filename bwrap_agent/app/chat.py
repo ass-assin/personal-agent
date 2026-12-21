@@ -111,6 +111,16 @@ class Chat:
         self._owns_agents = agents is None
         self.agents = agents if agents is not None else AgentRuntime()
         self.root: AgentHandle = self._bind_root()
+        self.agents.configure_dependencies(
+            mcp=self.mcp,
+            jobs=self.sess.jobs,
+            tool_pipeline=self.tool_pipeline,
+            run_config=self.run_config,
+            model_settings=self.model_settings,
+            prompt_spec=self.prompt_spec,
+            approve=self._ask_owner_to_approve,
+            ask_handler=self._ask_user,
+        )
         self._prompt_waiters: deque[queue.Queue[str | None]] = deque()
         self._eof = False
         self._turn_running = False

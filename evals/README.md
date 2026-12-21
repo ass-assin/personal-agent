@@ -190,7 +190,7 @@ agent 照常连它跑，然后断言事件日志。它测的是**机制**，不�
 | 预算 | `step-budget`、`time-budget` | 步数/墙钟用尽 → 提醒 + `step_budget_exhausted`/`turn_timeout` + 不再发起工具调用 + 时间上限内收口 |
 | 输出畸变 | `args-object`、`content-plus-calls`、`empty-calls`、`finish-length`、`finish-length-empty`、`usage-missing` | 对象参数、正文+调用、空调用、`finish_reason=length`（空输出会补问）、无 usage 都不能崩 |
 | 审批 | `approval-deny`、`approval-allow` | 连续拒绝 → `breaker`；显式允许 → 真的落盘 + `granted` 审计 |
-| 压缩 | `compaction-fold`、`compaction-summary-failed` | 小窗口 + 依赖链强制真实折叠；摘要失败时不提交折叠、记录 `compaction_failed` 并保留历史继续收口 |
+| 压缩 | `compaction-fold`、`compaction-summary-failed`、`compaction-summary-check-failed` | 小窗口 + 依赖链强制真实折叠；摘要失败或自检不通过时不提交折叠、记录 `compaction_failed` 并保留历史继续收口 |
 | MCP | `mcp-load`、`mcp-start-failure`、`mcp-invalid-config`、`mcp-tool-error` | 正常加载调用；启动失败只告警；配置损坏自动降级；远端工具报错回传模型且可继续收口 |
 | 技能 | `skill-home`、`skill-priority`、`skill-bad` | 隔离 `HOME` 下可发现/加载/读资源；项目根同名技能优先；坏技能与未知技能给出错误但不崩溃 |
 | 交互 | `interactive-multiturn`、`interactive-steer`、`interactive-steer-final-answer`、`interactive-steer-requeue`、`ask-user-unavailable` | PTY 下多轮 REPL；运行中输入进入 steer 并在下一步注入同一 turn；最终回答前 steer 让同 turn 继续；步数用尽后 steer 转存下一轮；非交互 stdin 下 `ask_user` 返回 `unavailable` 并收口 |
@@ -206,7 +206,7 @@ agent 照常连它跑，然后断言事件日志。它测的是**机制**，不�
 
 扩展一个场景：在 `L2/scenarios/` 对应功能文件中加一个返回 dict 的函数，
 并把它登记到 `L2/scenarios/__init__.py` 的 `SCENARIOS`（`env`/`args`/`max_steps`/`prepare` 都可选，
-`summary` 用来接住压缩摘要请求）：
+`summary` 用来接住压缩摘要请求，`summary_check` 用来控制摘要自检的回答）：
 
 ```python
 def scenario_x() -> dict:

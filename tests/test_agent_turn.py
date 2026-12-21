@@ -8,6 +8,7 @@ from unittest import mock
 import pytest
 
 from bwrap_agent.core.interaction.inbox import InboxMessage
+from bwrap_agent.core.isolation.policy import build_policy
 from bwrap_agent.core.runtime import AgentDescriptor, AgentRuntime
 from bwrap_agent.loop import entry as loop_entry
 
@@ -143,6 +144,75 @@ def test_descriptor_config_inherited_and_overridable() -> None:
     assert captured["policy"] is override_policy
     assert captured["model_settings"] is override_model
     assert captured["prompt_spec"] is override_prompt
+    runtime.close()
+
+
+def test_child_turn_inherits_shared_dependencies_and_denies_approval() -> None:
+    runtime, root, child = _runtime()
+    mcp = object()
+    jobs = object()
+    pipeline = object()
+    run_config = object()
+    model_settings = object()
+    prompt_spec = object()
+    shared_approve = mock.Mock(return_value=True)
+
+    def ask_handler(req):
+        return "ok"
+
+    runtime.configure_dependencies(
+        mcp=mcp,
+        jobs=jobs,
+        tool_pipeline=pipeline,
+        run_config=run_config,
+        model_settings=model_settings,
+        prompt_spec=prompt_spec,
+        approve=shared_approve,
+        ask_handler=ask_handler,
+    )
+    captured: dict = {}
+
+    def fake_run_turn(task, **kwargs):
+        captured.update(kwargs)
+        return "ok"
+
+    with mock.patch.object(loop_entry, "run_turn", side_effect=fake_run_turn):
+        assert runtime.run_turn(
+            child, "任务", max_steps=5, max_seconds=1.5,
+            approve=mock.Mock(return_value=True),
+        ) == "ok"
+
+    assert captured["mcp"] is mcp
+    assert captured["jobs"] is jobs
+    assert captured["tool_pipeline"] is pipeline
+    assert captured["run_config"] is run_config
+    assert captured["model_settings"] is model_settings
+    assert captured["prompt_spec"] is prompt_spec
+    assert captured["ask_handler"] is ask_handler
+    assert captured["max_steps"] == 5
+    assert captured["max_seconds"] == 1.5
+    assert captured["approve"](object()) is False
+    shared_approve.assert_not_called()
+    runtime.close()
+
+
+def test_child_policy_cannot_widen(tmp_path) -> None:
+    runtime = AgentRuntime(max_agents=4, max_depth=1)
+    root = runtime.create_root(descriptor=AgentDescriptor.root(
+        agent_id="root-policy",
+        policy=build_policy("read-only", workdir=tmp_path),
+    ))
+    with pytest.raises(ValueError, match="不能宽于"):
+        runtime.spawn(
+            root, name="bad",
+            policy=build_policy("workspace-write", workdir=tmp_path),
+        )
+    child = runtime.spawn(root, name="ok")
+    with pytest.raises(ValueError, match="不能宽于"):
+        runtime.start_turn(
+            child, "任务",
+            policy=build_policy("danger-full-access", workdir=tmp_path),
+        )
     runtime.close()
 
 

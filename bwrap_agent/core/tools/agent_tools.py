@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
@@ -48,7 +49,9 @@ def _resolve_target(agents: "AgentRuntime", current: "AgentHandle",
 
 
 def spawn_agent(policy: Policy, agents: "AgentRuntime", agent_id: str,
-                prompt: str, name: str | None = None) -> str:
+                prompt: str, name: str | None = None,
+                max_steps: int | None = None,
+                max_seconds: float | None = None) -> str:
     """启动一个子 agent 在后台执行任务，立刻返回。"""
     parent, error = _agent_context(agents, agent_id)
     if error:
@@ -60,12 +63,25 @@ def spawn_agent(policy: Policy, agents: "AgentRuntime", agent_id: str,
     label = (name or "").strip() or "worker"
     if len(label) > 64:
         return "错误：name 不能超过 64 个字符"
+    if max_steps is not None:
+        if (not isinstance(max_steps, int) or isinstance(max_steps, bool)
+                or max_steps < 0):
+            return "错误：max_steps 必须是非负整数（0 表示不限制）"
+    if max_seconds is not None:
+        if (not isinstance(max_seconds, (int, float))
+                or isinstance(max_seconds, bool)):
+            return "错误：max_seconds 必须是非负数（0 表示不限制）"
+        seconds = float(max_seconds)
+        if not math.isfinite(seconds) or seconds < 0:
+            return "错误：max_seconds 必须是非负数（0 表示不限制）"
+        max_seconds = seconds
     try:
         # descriptor 里的 policy 是配置默认值，不带当前 turn 的墙钟 deadline。
         child = agents.spawn(parent, name=label,
                              policy=replace(policy, deadline=None))
         try:
-            agents.start_turn(child, prompt)
+            agents.start_turn(child, prompt, max_steps=max_steps,
+                              max_seconds=max_seconds)
         except BaseException:
             try:
                 agents.dispose(child.agent_id)

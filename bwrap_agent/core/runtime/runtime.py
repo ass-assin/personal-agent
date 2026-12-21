@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, TypeVar
 
 from ...core.interaction.inbox import AgentInbox, InboxMessage
+from ..isolation.policy import MODES
 from .agent import AgentDescriptor
 
 if TYPE_CHECKING:
@@ -34,6 +35,18 @@ T = TypeVar("T")
 STATE_IDLE = "idle"
 STATE_RUNNING = "running"
 STATE_STOPPED = "stopped"
+
+_UNSET = object()
+_MODE_RANK = {mode: index for index, mode in enumerate(MODES)}
+
+
+def _policy_mode_rank(policy: Any) -> int:
+    return _MODE_RANK.get(getattr(policy, "mode", ""), -1)
+
+
+def _deny_child_approval(req: Any, **_kwargs: Any) -> bool:
+    """子 agent 不能请求交互式升权；统一按拒绝处理。"""
+    return False
 
 
 class AgentHandle:
@@ -237,6 +250,44 @@ class AgentRuntime:
         self._lock = threading.RLock()
         self._agents: dict[str, AgentHandle] = {}
         self._running_count = 0
+        self._shared_dependencies: dict[str, Any] = {}
+
+    def configure_dependencies(
+        self,
+        *,
+        mcp: Any = _UNSET,
+        jobs: Any = _UNSET,
+        tool_pipeline: Any = _UNSET,
+        run_config: Any = _UNSET,
+        model_settings: Any = _UNSET,
+        prompt_spec: Any = _UNSET,
+        approve: Any = _UNSET,
+        ask_handler: Any = _UNSET,
+    ) -> "AgentRuntime":
+        """配置子 agent 继承的共享运行时依赖。
+
+        显式传给 ``start_turn()`` 的参数优先；没有显式传入时使用这里的值。
+        子 agent 的 approve 始终被覆盖为拒绝，不接受这里的配置。
+        """
+        values = {
+            "mcp": mcp,
+            "jobs": jobs,
+            "tool_pipeline": tool_pipeline,
+            "run_config": run_config,
+            "model_settings": model_settings,
+            "prompt_spec": prompt_spec,
+            "approve": approve,
+            "ask_handler": ask_handler,
+        }
+        with self._lock:
+            for key, value in values.items():
+                if value is not _UNSET:
+                    self._shared_dependencies[key] = value
+        return self
+
+    def _shared_dependencies_snapshot(self) -> dict[str, Any]:
+        with self._lock:
+            return dict(self._shared_dependencies)
 
     def __len__(self) -> int:
         with self._lock:
@@ -518,6 +569,13 @@ class AgentRuntime:
         if child.depth != parent.depth + 1:
             raise ValueError(
                 f"子 agent depth={child.depth} 必须等于父 depth+1 ({parent.depth + 1})")
+        if parent.policy is not None and child.policy is not None:
+            parent_rank = _policy_mode_rank(parent.policy)
+            child_rank = _policy_mode_rank(child.policy)
+            if parent_rank >= 0 and child_rank >= 0 and child_rank > parent_rank:
+                raise ValueError(
+                    f"子 agent 权限 {getattr(child.policy, 'mode', '?')} "
+                    f"不能宽于父 agent {getattr(parent.policy, 'mode', '?')}")
 
     def start(self, agent_id: str, fn: Callable[[AgentHandle], T], *,
               name: str | None = None) -> AgentHandle:
@@ -558,9 +616,43 @@ class AgentRuntime:
         if not isinstance(task, str) or not task.strip():
             raise ValueError("task 必须是非空字符串")
         desc = handle.descriptor
+        shared = self._shared_dependencies_snapshot()
+        is_child = not desc.is_root
         effective_policy = policy if policy is not None else desc.policy
+        if is_child and policy is not None:
+            parent = self.get(desc.parent_id) if desc.parent_id else None
+            baseline = desc.policy or (parent.descriptor.policy if parent is not None else None)
+            if baseline is not None:
+                baseline_rank = _policy_mode_rank(baseline)
+                policy_rank = _policy_mode_rank(policy)
+                if (baseline_rank >= 0 and policy_rank >= 0
+                        and policy_rank > baseline_rank):
+                    raise ValueError(
+                        f"子 agent 权限 {getattr(policy, 'mode', '?')} "
+                        f"不能宽于父 agent {getattr(baseline, 'mode', '?')}")
         effective_model = model_settings if model_settings is not None else desc.model
+        if effective_model is None:
+            effective_model = shared.get("model_settings")
         effective_prompt = prompt_spec if prompt_spec is not None else desc.prompt
+        if effective_prompt is None:
+            effective_prompt = shared.get("prompt_spec")
+        effective_mcp = mcp if mcp is not None else shared.get("mcp")
+        effective_jobs = jobs if jobs is not None else shared.get("jobs")
+        effective_pipeline = (
+            tool_pipeline if tool_pipeline is not None else shared.get("tool_pipeline")
+        )
+        effective_run_config = (
+            run_config if run_config is not None else shared.get("run_config")
+        )
+        effective_ask_handler = (
+            ask_handler if ask_handler is not None else shared.get("ask_handler")
+        )
+        if is_child:
+            effective_approve = _deny_child_approval
+        else:
+            effective_approve = (
+                approve if approve is not None else shared.get("approve")
+            )
 
         def work(h: AgentHandle) -> str:
             from ...loop.entry import run_turn
@@ -571,11 +663,11 @@ class AgentRuntime:
                 "verbose": verbose,
                 "max_steps": max_steps,
                 "max_seconds": max_seconds,
-                "mcp": mcp,
-                "jobs": jobs,
+                "mcp": effective_mcp,
+                "jobs": effective_jobs,
                 "tool_scope": desc.tool_scope,
-                "tool_pipeline": tool_pipeline,
-                "run_config": run_config,
+                "tool_pipeline": effective_pipeline,
+                "run_config": effective_run_config,
                 "model_settings": effective_model,
                 "prompt_spec": effective_prompt,
                 "agents": self,
@@ -584,10 +676,10 @@ class AgentRuntime:
             }
             if effective_policy is not None:
                 kwargs["policy"] = effective_policy
-            if approve is not None:
-                kwargs["approve"] = approve
-            if ask_handler is not None:
-                kwargs["ask_handler"] = ask_handler
+            if effective_approve is not None:
+                kwargs["approve"] = effective_approve
+            if effective_ask_handler is not None:
+                kwargs["ask_handler"] = effective_ask_handler
             try:
                 answer = run_turn(task, **kwargs)
             except BaseException as exc:

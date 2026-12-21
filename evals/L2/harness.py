@@ -103,13 +103,15 @@ class Script:
     """
 
     def __init__(self, entries: list[dict], summary: str | None = None, *,
-                 summary_error: bool = False):
+                 summary_error: bool = False, summary_check: str = "OK"):
         self.entries = entries
         self.summary = summary
         self.summary_error = summary_error
+        self.summary_check = summary_check
         self._lock = threading.RLock()
         self.calls = 0
         self.summary_calls = 0
+        self.summary_check_calls = 0
         self.overflow_calls = 0
         self.payloads: list[dict] = []
         self.requests: list[dict] = []
@@ -130,7 +132,8 @@ class Script:
     def next(self, payload: dict) -> dict:
         with self._lock:
             if self.is_summary_check_request(payload):
-                return msg("OK")
+                self.summary_check_calls += 1
+                return msg(self.summary_check)
             if self.is_summary_request(payload):
                 self.summary_calls += 1
                 if self.summary_error:
@@ -180,6 +183,10 @@ class RoutedScript:
     @property
     def summary_calls(self) -> int:
         return sum(script.summary_calls for script in self.scripts.values())
+
+    @property
+    def summary_check_calls(self) -> int:
+        return sum(script.summary_check_calls for script in self.scripts.values())
 
     @property
     def overflow_calls(self) -> int:
@@ -244,11 +251,12 @@ class FakeModel:
 
     def __init__(self, entries: list[dict] | Script | RoutedScript,
                  summary: str | None = None, *,
-                 summary_error: bool = False):
+                 summary_error: bool = False, summary_check: str = "OK"):
         if hasattr(entries, "next"):
             self.script = entries
         else:
-            self.script = Script(entries, summary, summary_error=summary_error)
+            self.script = Script(entries, summary, summary_error=summary_error,
+                                 summary_check=summary_check)
         handler = type("Handler", (_Handler,), {"script": self.script})
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
         self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
@@ -319,7 +327,8 @@ def run_scenario(scenario: dict, run_dir: Path, *, keep_workspace: bool = False)
         started = time.monotonic()
         timed_out = False
         with FakeModel(scenario["script"], scenario.get("summary"),
-                       summary_error=bool(scenario.get("summary_error"))) as model:
+                       summary_error=bool(scenario.get("summary_error")),
+                       summary_check=scenario.get("summary_check", "OK")) as model:
             env = run.build_env({"env": scenario.get("env") or {}}, workspace)
             env.update({
                 "COMPLETION_BASE_URL": model.base_url,
@@ -378,6 +387,7 @@ def run_scenario(scenario: dict, run_dir: Path, *, keep_workspace: bool = False)
             "stdout_text": stdout_text,
             "repo": workspace,
             "summary_calls": summary_calls,
+            "summary_check_calls": model.script.summary_check_calls,
             "model_calls": model_calls,
             "overflow_calls": overflow_calls,
             "pre_hashes": pre_hashes,

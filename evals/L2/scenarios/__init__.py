@@ -8,7 +8,11 @@ from .loop import scenario_bad_args, scenario_repeat, scenario_unknown_tool
 from .output import scenario_args_object, scenario_content_plus_calls, scenario_empty_calls, scenario_finish_length, scenario_finish_length_empty, scenario_usage_missing
 from .budget import scenario_step_budget, scenario_time_budget
 from .approval import scenario_approval_deny, scenario_approval_allow
-from .compaction import scenario_compaction_fold, scenario_compaction_summary_failed
+from .compaction import (
+    scenario_compaction_fold,
+    scenario_compaction_summary_check_failed,
+    scenario_compaction_summary_failed,
+)
 from .mcp import (
     scenario_mcp_invalid_config,
     scenario_mcp_load,
@@ -85,6 +89,7 @@ SCENARIOS = {
     "approval-allow": scenario_approval_allow,
     "compaction-fold": scenario_compaction_fold,
     "compaction-summary-failed": scenario_compaction_summary_failed,
+    "compaction-summary-check-failed": scenario_compaction_summary_check_failed,
     "mcp-load": scenario_mcp_load,
     "mcp-start-failure": scenario_mcp_start_failure,
     "mcp-invalid-config": scenario_mcp_invalid_config,

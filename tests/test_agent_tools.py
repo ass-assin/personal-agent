@@ -55,7 +55,11 @@ def test_agent_tools_are_registered_with_schemas_and_dependencies() -> None:
         assert not tool.concurrency_safe({})
     spawn_schema = tools.TOOL_REGISTRY["spawn_agent"].spec["function"]["parameters"]
     assert spawn_schema["required"] == ["prompt"]
-    assert set(spawn_schema["properties"]) == {"prompt", "name"}
+    assert set(spawn_schema["properties"]) == {
+        "prompt", "name", "max_steps", "max_seconds",
+    }
+    assert spawn_schema["properties"]["max_steps"]["minimum"] == 0
+    assert spawn_schema["properties"]["max_seconds"]["minimum"] == 0
     wait_schema = tools.TOOL_REGISTRY["wait_agent"].spec["function"]["parameters"]
     assert wait_schema["properties"]["timeout_seconds"]["maximum"] == 600
     assert wait_schema["properties"]["timeout_seconds"]["minimum"] == 0.1
@@ -145,6 +149,69 @@ def test_spawn_list_wait_and_send_message_through_model_tools(tmp_path: Path) ->
             "list_agents", {}, policy, runtime=rt).count("worker") >= 2
         second.stop()
     runtime.close()
+
+
+def test_spawn_agent_inherits_dependencies_and_passes_budget(tmp_path: Path) -> None:
+    policy = _policy(tmp_path)
+    runtime = AgentRuntime(max_agents=4, max_depth=1)
+    root = runtime.create_root()
+    mcp = object()
+    jobs = object()
+    pipeline = object()
+    run_config = object()
+    model_settings = object()
+    prompt_spec = object()
+    shared_approve = mock.Mock(return_value=True)
+
+    def ask_handler(req):
+        return "ok"
+
+    runtime.configure_dependencies(
+        mcp=mcp,
+        jobs=jobs,
+        tool_pipeline=pipeline,
+        run_config=run_config,
+        model_settings=model_settings,
+        prompt_spec=prompt_spec,
+        approve=shared_approve,
+        ask_handler=ask_handler,
+    )
+    seen: dict = {}
+
+    def fake_run_turn(task, **kwargs):
+        seen["task"] = task
+        seen.update(kwargs)
+        return "done"
+
+    try:
+        with mock.patch.object(loop_entry, "run_turn", side_effect=fake_run_turn):
+            out = tools.run_tool(
+                "spawn_agent",
+                {"prompt": "子任务", "max_steps": 7, "max_seconds": 3.5},
+                policy,
+                runtime=ToolRuntime(agents=runtime, agent_id=root.agent_id),
+            )
+            assert "已启动子 agent" in out
+            child = runtime.children(root.agent_id)[0]
+            assert child.wait(timeout=2) == "done"
+    finally:
+        runtime.close()
+
+    assert seen["task"] == "子任务"
+    assert seen["mcp"] is mcp
+    assert seen["jobs"] is jobs
+    assert seen["tool_pipeline"] is pipeline
+    assert seen["run_config"] is run_config
+    assert seen["model_settings"] is model_settings
+    assert seen["prompt_spec"] is prompt_spec
+    assert seen["ask_handler"] is ask_handler
+    assert seen["max_steps"] == 7
+    assert seen["max_seconds"] == 3.5
+    assert seen["policy"].mode == policy.mode
+    assert seen["policy"].deadline is None
+    assert seen["approve"] is not shared_approve
+    assert seen["approve"](object()) is False
+    shared_approve.assert_not_called()
 
 
 def test_interrupt_agent_requests_cancel_and_child_aborts(tmp_path: Path) -> None:
