@@ -182,6 +182,23 @@ class TestOutputContract(Base):
         self.assertIn("dict", out)
         self.assertIn("必须返回字符串", out)
 
+    def test_argument_errors_carry_structured_metadata(self):
+        bad = tools.run_tool(
+            "write_file",
+            {"path": str(self.work / "typed.txt"), "content": 42},
+            self.policy,
+        )
+        self.assertIsInstance(bad, str)
+        self.assertTrue(bad.metadata.get("invalid_arguments"))
+        self.assertFalse((self.work / "typed.txt").exists())
+
+        ok = tools.run_tool(
+            "write_file",
+            {"path": str(self.work / "ok.txt"), "content": "ok"},
+            self.policy,
+        )
+        self.assertFalse(ok.metadata.get("invalid_arguments"))
+
     def test_declared_dependencies_are_injected_and_validated(self):
         seen = {}
 

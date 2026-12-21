@@ -311,62 +311,7 @@ class TestRenderReplay(unittest.TestCase):
         self.assertEqual(session.validate_events(events), [])
 
 
-class TestToolResultPrune(unittest.TestCase):
-    def test_config_validation(self):
-        with self.assertRaises(ValueError):
-            comp.ToolResultPruneConfig(threshold_chars=0)
-        with self.assertRaises(ValueError):
-            comp.ToolResultPruneConfig(head_chars=-1)
-        with self.assertRaises(ValueError):
-            comp.ToolResultPruneConfig(tail_chars=-1)
-        with self.assertRaises(ValueError):
-            comp.ToolResultPruneConfig(
-                threshold_chars=100, head_chars=60, tail_chars=40)
-
-    def test_config_from_env_and_fallback(self):
-        old = dict(os.environ)
-        try:
-            os.environ["AGENT_PRUNE_THRESHOLD_CHARS"] = "100"
-            os.environ["AGENT_PRUNE_HEAD_CHARS"] = "20"
-            os.environ["AGENT_PRUNE_TAIL_CHARS"] = "10"
-            cfg = comp.ToolResultPruneConfig.from_env()
-            self.assertEqual((cfg.threshold_chars, cfg.head_chars,
-                              cfg.tail_chars), (100, 20, 10))
-            os.environ["AGENT_PRUNE_HEAD_CHARS"] = "abc"
-            cfg = comp.ToolResultPruneConfig.from_env()
-            # 非法 head 保留默认 4096，与 threshold=100 组合不成立 → 整份回退默认
-            self.assertEqual(cfg, comp.ToolResultPruneConfig())
-            os.environ["AGENT_PRUNE_HEAD_CHARS"] = "20"
-            os.environ["AGENT_PRUNE_THRESHOLD_CHARS"] = "abc"
-            cfg = comp.ToolResultPruneConfig.from_env()
-            self.assertEqual((cfg.threshold_chars, cfg.head_chars,
-                              cfg.tail_chars), (comp.PRUNE_THRESHOLD_CHARS, 20, 10))
-            os.environ["AGENT_PRUNE_THRESHOLD_CHARS"] = "50"
-            # head + marker + tail > threshold → 整份配置回退默认
-            cfg = comp.ToolResultPruneConfig.from_env()
-            self.assertEqual(cfg, comp.ToolResultPruneConfig())
-        finally:
-            os.environ.clear()
-            os.environ.update(old)
-
-    def test_prune_tool_content_boundaries(self):
-        cfg = comp.ToolResultPruneConfig(
-            threshold_chars=100, head_chars=40, tail_chars=20)
-        self.assertIsNone(comp.prune_tool_content("x" * 100, cfg))
-        out = comp.prune_tool_content("x" * 101, cfg)
-        self.assertEqual(out, "x" * 40 + comp.PRUNE_MARKER + "x" * 20)
-        self.assertLess(len(out), 101)
-        # tail_chars=0 时不能因为 Python 的 [-0:] 把整段又拼回来
-        cfg_no_tail = comp.ToolResultPruneConfig(
-            threshold_chars=100, head_chars=40, tail_chars=0)
-        out = comp.prune_tool_content("y" * 101, cfg_no_tail)
-        self.assertEqual(out, "y" * 40 + comp.PRUNE_MARKER)
-        self.assertEqual(out.count("y"), 40)
-        # 长度按字符（不是字节）计算，中文也能正确裁剪
-        cfg_unicode = comp.ToolResultPruneConfig(
-            threshold_chars=50, head_chars=2, tail_chars=2)
-        out = comp.prune_tool_content("中" * 51, cfg_unicode)
-        self.assertEqual(out, "中" * 2 + comp.PRUNE_MARKER + "中" * 2)
+class TestSurfaceAndPairing(unittest.TestCase):
 
     def test_surface_index_skips_system_and_ephemeral(self):
         msgs = [
@@ -404,63 +349,7 @@ class TestToolResultPrune(unittest.TestCase):
             comp.tool_pairing_balance(corrupt)
 
 
-class TestRenderPruneAndPairing(unittest.TestCase):
-    def _session_with_call(self, content="原始工具结果"):
-        s = session.Session()
-        s.turn_start("任务", mode="read-only", max_steps=12)
-        s.step_start(1, n_messages=0)
-        call = {"id": "c1", "type": "function",
-                "function": {"name": "read_file", "arguments": '{"path":"a.txt"}'}}
-        s.assistant({"role": "assistant", "content": "",
-                     "tool_calls": [call]}, step=1)
-        s.tool_call("c1", "read_file", step=1, subject="a.txt", args_chars=18)
-        s.tool_result("c1", "read_file", content, step=1, ok=True)
-        s.step_end(1, outcome="completed", tool_calls=1, tool_results=1,
-                   n_messages=3)
-        return s
-
-    def test_prune_replay(self):
-        s = self._session_with_call("原始内容" * 100)
-        # surface: task=0, assistant=1, tool=2
-        s.compaction_prune(at_step=2, tool_call_id="c1", content="裁剪后",
-                           chars_before=400, chars_after=3,
-                           start_index=2, end_index=2, shadowed_tokens=99)
-        s.turn_end("completed", steps=1)
-        msgs = session.render(s.events)
-        self.assertEqual(msgs[2]["role"], "tool")
-        self.assertEqual(msgs[2]["tool_call_id"], "c1")
-        self.assertEqual(msgs[2]["content"], "裁剪后")
-        self.assertEqual(session.validate_events(s.events), [])
-
-    def test_invalid_prune_ranges_are_errors(self):
-        def events_with(**fields):
-            s = self._session_with_call()
-            payload = dict(
-                at_step=2, tool_call_id="c1", content="x",
-                chars_before=10, chars_after=1,
-                start_index=2, end_index=2, shadowed_tokens=1)
-            payload.update(fields)
-            s.compaction_prune(**payload)
-            s.turn_end("completed", steps=1)
-            return s.events
-
-        with self.assertRaisesRegex(ValueError, "区间非法"):
-            session.render(events_with(start_index=-1, end_index=-1))
-        with self.assertRaisesRegex(ValueError, "区间非法"):
-            session.render(events_with(start_index=2, end_index=3))
-        with self.assertRaisesRegex(ValueError, "区间越界"):
-            session.render(events_with(start_index=99, end_index=99))
-        with self.assertRaisesRegex(ValueError, "目标不是 tool 消息"):
-            session.render(events_with(start_index=1, end_index=1))
-        with self.assertRaisesRegex(ValueError, "tool_call_id 不匹配"):
-            session.render(events_with(tool_call_id="wrong"))
-        with self.assertRaisesRegex(ValueError, "缺少 start_index/end_index"):
-            events = events_with()
-            for event in events:
-                if event.get("kind") == "compaction/prune":
-                    event.pop("start_index")
-            session.render(events)
-
+class TestRenderPairing(unittest.TestCase):
     def test_compaction_must_not_split_tool_pair(self):
         s = session.Session()
         s.turn_start("任务", mode="read-only", max_steps=12)
@@ -569,6 +458,8 @@ class TestAgentIntegration(unittest.TestCase):
             if finish_out is not None:
                 finish_out["reason"] = "stop"
             last = str((messages[-1] if messages else {}).get("content") or "")
+            if comp.SUMMARY_CHECK_MARK in last:
+                return {"role": "assistant", "content": "OK"}
             # 摘要请求靠**最后一条消息里的压缩指令**识别：摘要请求现在复用会话
             # 的 system 提示词（为了前缀缓存），系统提示词里没有「压缩器」字样了。
             if comp.COMPACTION_MARK in last:
@@ -780,6 +671,8 @@ class TestAgentIntegration(unittest.TestCase):
         def fake(messages, tool_specs=None, *, log=None, usage_out=None,
                  finish_out=None):
             last = str((messages[-1] if messages else {}).get("content") or "")
+            if comp.SUMMARY_CHECK_MARK in last:
+                return {"role": "assistant", "content": "OK"}
             if comp.COMPACTION_MARK in last:
                 return {"role": "assistant", "content": "摘要"}
             state["n"] += 1
@@ -810,56 +703,6 @@ class TestAgentIntegration(unittest.TestCase):
         self.assertEqual(forced[1]["attempt"], 2)
         self.assertEqual(sess.events[-1].get("reason"), "error")
         self.assertEqual(session.validate_events(sess.events), [])
-
-    def test_prune_runs_and_replays(self):
-        os.environ["AGENT_CONTEXT_WINDOW"] = "200000"
-        os.environ["AGENT_COMPACTION_CHAR_GATE"] = "1000000"
-        os.environ["AGENT_PRUNE_THRESHOLD_CHARS"] = "100"
-        os.environ["AGENT_PRUNE_HEAD_CHARS"] = "20"
-        os.environ["AGENT_PRUNE_TAIL_CHARS"] = "10"
-        fake, _ = self._fake_chat(max_calls=4)
-        answer, sess = self._run(fake, tool_content="abcdefghij" * 100)
-        self.assertEqual(answer, "完成")
-        kinds = [e.get("kind") for e in sess.events]
-        self.assertGreaterEqual(kinds.count("compaction/prune"), 1)
-        self.assertNotIn("compaction", kinds)
-        rendered = session.render(sess.events)
-        tool_messages = [m for m in rendered if m.get("role") == "tool"]
-        self.assertTrue(tool_messages)
-        self.assertTrue(all(comp.PRUNE_MARKER in str(m.get("content") or "")
-                            for m in tool_messages))
-        self.assertEqual(session.validate_events(sess.events), [])
-        prunes = [e for e in sess.events
-                  if e.get("kind") == "compaction/prune"]
-        self.assertTrue(all(e["start_index"] == e["end_index"] for e in prunes))
-
-    def test_prune_clears_budget_anchor(self):
-        sess = session.Session()
-        runner = loop.TurnRunner(sess, loop.build_policy("read-only"),
-                                 verbose=False)
-        big = "内容" * 100
-        msgs = [
-            comp.ephemeral_message({"role": "system", "content": "sys"}),
-            {"role": "user", "content": "task"},
-            {"role": "assistant", "content": "", "tool_calls": [
-                {"id": "c1", "type": "function",
-                 "function": {"name": "glob", "arguments": "{}"}}]},
-            {"role": "tool", "tool_call_id": "c1", "content": big},
-        ]
-        runner.messages = msgs
-        runner.prune_config = comp.ToolResultPruneConfig(
-            threshold_chars=100, head_chars=20, tail_chars=10)
-        runner.budget.observe_usage(1000, msgs)
-        self.assertTrue(runner.budget.has_anchor)
-        touched = runner._maybe_prune_tool_results(step=2)
-        self.assertEqual(touched, 1)
-        self.assertFalse(runner.budget.has_anchor)
-        self.assertIn(comp.PRUNE_MARKER, runner.messages[-1]["content"])
-        self.assertEqual(runner.messages[-1]["tool_call_id"], "c1")
-        events = [e for e in sess.events
-                  if e.get("kind") == "compaction/prune"]
-        # 表面消息：task=0、assistant=1、tool=2（system 不计入）
-        self.assertEqual(events[0]["start_index"], 2)
 
     def test_compaction_with_ephemeral_injections_replays(self):
         fake, _ = self._fake_chat(max_calls=8)
@@ -912,7 +755,10 @@ class TestSummaryRequest(unittest.TestCase):
     def test_summarize_falls_back_without_tools(self):
         calls = []
 
-        def complete(messages, specs, *, usage_out=None):
+        def complete(messages, specs, *, usage_out=None, finish_out=None):
+            last = str((messages[-1] if messages else {}).get("content") or "")
+            if comp.SUMMARY_CHECK_MARK in last:
+                return {"role": "assistant", "content": "OK"}
             calls.append(specs)
             if specs:
                 return {"role": "assistant", "content": "",
@@ -926,17 +772,59 @@ class TestSummaryRequest(unittest.TestCase):
         self.assertEqual(calls, [[{"type": "function"}], None])
 
     def test_summarize_gives_up_on_error_or_empty(self):
-        def boom(messages, specs, *, usage_out=None):
+        def boom(messages, specs, *, usage_out=None, finish_out=None):
             raise RuntimeError("boom")
 
         self.assertIsNone(comp.summarize_prefix(
             [{"role": "user", "content": "x"}], boom))
 
-        def empty(messages, specs, *, usage_out=None):
+        def empty(messages, specs, *, usage_out=None, finish_out=None):
             return {"role": "assistant", "content": ""}
 
         self.assertIsNone(comp.summarize_prefix(
             [{"role": "user", "content": "x"}], empty))
+
+    def test_summarize_check_passes_and_counts_usage(self):
+        calls = []
+
+        def complete(messages, specs, *, usage_out=None, finish_out=None):
+            last = str((messages[-1] if messages else {}).get("content") or "")
+            if comp.SUMMARY_CHECK_MARK in last:
+                self.assertEqual(specs, None)
+                if usage_out is not None:
+                    usage_out.update({"prompt_tokens": 50, "completion_tokens": 5})
+                return {"role": "assistant", "content": "OK"}
+            calls.append(specs)
+            if usage_out is not None:
+                usage_out.update({"prompt_tokens": 10, "completion_tokens": 3})
+            return {"role": "assistant", "content": "摘要正文"}
+
+        result = comp.summarize_prefix(
+            [{"role": "user", "content": "x"}], complete)
+        self.assertIsNotNone(result)
+        self.assertEqual(result.text, "摘要正文")
+        self.assertEqual((result.prompt_tokens, result.completion_tokens), (60, 8))
+        self.assertEqual(calls, [None])
+
+    def test_summarize_rejects_failed_self_check(self):
+        def complete(messages, specs, *, usage_out=None, finish_out=None):
+            last = str((messages[-1] if messages else {}).get("content") or "")
+            if comp.SUMMARY_CHECK_MARK in last:
+                return {"role": "assistant",
+                        "content": "FAIL: 缺少未完成事项和文件路径"}
+            return {"role": "assistant", "content": "摘要正文"}
+
+        self.assertIsNone(comp.summarize_prefix(
+            [{"role": "user", "content": "x"}], complete))
+
+    def test_summarize_rejects_truncated_summary(self):
+        def complete(messages, specs, *, usage_out=None, finish_out=None):
+            if finish_out is not None:
+                finish_out["reason"] = "length"
+            return {"role": "assistant", "content": "摘要正文"}
+
+        self.assertIsNone(comp.summarize_prefix(
+            [{"role": "user", "content": "x"}], complete))
 
 
 if __name__ == "__main__":

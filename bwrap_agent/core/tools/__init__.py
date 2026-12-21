@@ -15,7 +15,9 @@ from ..interaction.ask_user import (
     MIN_OPTIONS,
 )
 from ..isolation.policy import Denial, Policy
-from ..runtime.tool_pipeline import ToolCall, ToolPipeline, ToolResult
+from ..runtime.tool_pipeline import (
+    ARGUMENT_ERROR_METADATA, ToolCall, ToolPipeline, ToolResult, ToolText,
+)
 from ... import config, skills as skills_mod
 from ...memory.store import MemoryStore
 

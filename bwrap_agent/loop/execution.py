@@ -30,10 +30,10 @@ from ..ui.color import CYAN, MAGENTA, RED, YELLOW
 from .helpers import (
     _ToolJob, TurnStuck, TurnSameError, TurnBrokenArgs, TurnTruncated,
     TurnCancelled,
-Approve, _is_denial_reply, _is_failed_reply, _is_argument_error_reply,
-_error_signature, _denial_kind, _escalation_of, _parse_tool_arguments,
-_abbreviate_arguments, _subject_of_tool_call, _step_outcome_for,
-_take_finished_result, _first_user_text,
+    Approve, _is_denial_reply, _is_failed_reply, _is_argument_error_result,
+    _error_signature, _denial_kind, _escalation_of, _parse_tool_arguments,
+    _abbreviate_arguments, _subject_of_tool_call, _step_outcome_for,
+    _take_finished_result, _first_user_text,
 )
 from .context import ContextMixin
 
@@ -178,7 +178,6 @@ class ExecutionMixin:
             raise TurnCancelled("agent 已请求中断")
         self._inject_steering(step)
         self._inject_job_notifications(step)
-        ContextMixin._maybe_prune_tool_results(self, step)
         ContextMixin._maybe_compact_context(self, step)
         ContextMixin._refresh_instructions(self, step)
         ContextMixin._refresh_memory(self, step)
@@ -491,7 +490,7 @@ class ExecutionMixin:
     def _warn_broken_arguments(self, step: int, *, final: bool = False) -> None:
         self.invalid_noted = True
         self._emit_no_progress(
-            step, final=final, kind="invalid_args_warning", tag="参数损坏",
+            step, final=final, kind="invalid_args_warning", tag="参数不合法",
             note=prompts.invalid_note(self.invalid_args),
             repeats=self.invalid_args)
 
@@ -580,7 +579,7 @@ class ExecutionMixin:
             self.sess.event("memory_write", step=step, text=str(job.args.get("text", "")))
         if job.name == "skill":
             self._record_skill_load(job, text, step)
-        if _is_argument_error_reply(text):
+        if _is_argument_error_result(text):
             self.invalid_args += 1
         else:
             self.invalid_args = 0

@@ -71,13 +71,14 @@ def retry_note(tool: str, times: int) -> str:
 
 
 def invalid_note(times: int) -> str:
-    return (f"连续 {times} 次工具参数不是合法 JSON，本次调用没有执行。"
-            "请只输出一个完整的 JSON 对象；如果内容太长，先拆成几次小调用。")
+    return (f"连续 {times} 次工具参数不合法，本次调用没有执行。"
+            "请按错误提示修正参数，确保输出完整的 JSON 对象；"
+            "如果内容太长，先拆成几次小调用。")
 
 
 def broken_args_note(times: int) -> str:
-    return (f"连续 {times} 次工具参数不是合法 JSON，已停止本轮。"
-            "请把参数拆小、确保是完整 JSON 后重新开始。")
+    return (f"连续 {times} 次工具参数不合法，已停止本轮。"
+            "请按错误提示修正参数，确保是完整 JSON 后重新开始。")
 
 
 def stuck_note(tool: str, times: int) -> str:

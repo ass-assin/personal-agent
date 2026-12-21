@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Callable
 
 # 预算默认值（用户定稿：W=200k，触发 70%，每 turn 最多 2 次）
@@ -44,13 +44,6 @@ SUMMARY_MSG_CHARS = 12_000
 
 # 生成回答的预留（不用于估算，留出来给目标水位做参考）
 RESERVE_OUT = 4096
-
-# 确定性工具结果裁剪（对齐 DSH 的 tool-result-pruner）：超过阈值才裁，
-# 保留头尾，中间换成固定标记。纯字符计算，不依赖模型，可确定性地重放。
-PRUNE_MARKER = "\n\n[... tool result middle pruned ...]\n\n"
-PRUNE_THRESHOLD_CHARS = 8192
-PRUNE_HEAD_CHARS = 4096
-PRUNE_TAIL_CHARS = 1024
 
 _ENC = None
 
@@ -108,63 +101,6 @@ def _env_gate() -> int | None:
     except ValueError:
         return None
     return value if value > 0 else None
-
-
-@dataclass(frozen=True)
-class ToolResultPruneConfig:
-    """确定性裁剪配置：内容长度超过 threshold 才裁，保留 head 与 tail。"""
-
-    threshold_chars: int = PRUNE_THRESHOLD_CHARS
-    head_chars: int = PRUNE_HEAD_CHARS
-    tail_chars: int = PRUNE_TAIL_CHARS
-
-    def __post_init__(self) -> None:
-        if self.threshold_chars <= 0:
-            raise ValueError("ToolResultPruneConfig: threshold_chars 必须为正数")
-        if self.head_chars < 0 or self.tail_chars < 0:
-            raise ValueError("ToolResultPruneConfig: head_chars/tail_chars 不能为负数")
-        if self.head_chars + len(PRUNE_MARKER) + self.tail_chars > self.threshold_chars:
-            raise ValueError(
-                "ToolResultPruneConfig: head_chars + marker + tail_chars 不能超过 "
-                "threshold_chars")
-
-    @classmethod
-    def from_env(cls) -> "ToolResultPruneConfig":
-        defaults = {
-            "threshold_chars": PRUNE_THRESHOLD_CHARS,
-            "head_chars": PRUNE_HEAD_CHARS,
-            "tail_chars": PRUNE_TAIL_CHARS,
-        }
-        for env_name, attr in (
-            ("AGENT_PRUNE_THRESHOLD_CHARS", "threshold_chars"),
-            ("AGENT_PRUNE_HEAD_CHARS", "head_chars"),
-            ("AGENT_PRUNE_TAIL_CHARS", "tail_chars"),
-        ):
-            raw = os.environ.get(env_name)
-            if not raw:
-                continue
-            try:
-                defaults[attr] = int(raw)
-            except ValueError:
-                pass
-        try:
-            return cls(**defaults)
-        except ValueError:
-            return cls()
-
-
-def prune_tool_content(content: str,
-                       config: ToolResultPruneConfig | None = None) -> str | None:
-    """裁剪过长的工具结果；未超过阈值时返回 None（无需改动）。"""
-    if not isinstance(content, str):
-        return None
-    if config is None:
-        config = ToolResultPruneConfig()
-    if len(content) <= config.threshold_chars:
-        return None
-    head = content[:config.head_chars] if config.head_chars else ""
-    tail = content[-config.tail_chars:] if config.tail_chars else ""
-    return head + PRUNE_MARKER + tail
 
 
 class EphemeralMessage(dict):
@@ -253,7 +189,6 @@ class CompactionSettings:
     target_ratio: float = TARGET_RATIO
     reserve: int = RESERVE_OUT
     gate: int | None = None
-    prune: ToolResultPruneConfig = field(default_factory=ToolResultPruneConfig)
 
     @classmethod
     def from_env(cls) -> "CompactionSettings":
@@ -261,8 +196,7 @@ class CompactionSettings:
             window = int(os.environ.get("AGENT_CONTEXT_WINDOW") or DEFAULT_WINDOW)
         except ValueError:
             window = DEFAULT_WINDOW
-        return cls(window=window, gate=_env_gate(),
-                   prune=ToolResultPruneConfig.from_env())
+        return cls(window=window, gate=_env_gate())
 
     def make_budget(self) -> "Budget":
         return Budget(
@@ -563,6 +497,14 @@ COMPACTION_INSTRUCTION = (
     "保留仍然成立的事实、丢掉已经过时的、把新信息合并进同一份摘要。"
 )
 
+SUMMARY_CHECK_MARK = "检查上面的摘要是否遗漏关键结论"
+
+SUMMARY_CHECK_INSTRUCTION = (
+    SUMMARY_CHECK_MARK + "：任务目标与进度、关键事实（路径、数值、结论）、"
+    "已做的修改、未完成事项与重要限制。\n"
+    "不要调用任何工具。如果摘要完整，只输出 OK；如果遗漏，输出 FAIL 并说明缺了什么。"
+)
+
 
 def _clip_message(message: dict) -> dict:
     """单条超长消息保头保尾；正常消息原样返回（不截断，截断是有损的）。"""
@@ -604,6 +546,15 @@ class SummaryResult:
     completion_tokens: int = 0
 
 
+def _summary_check_passed(message: dict) -> bool:
+    text = str((message or {}).get("content") or "").strip()
+    head = text.lstrip("*#` ").upper()
+    if not head or head.startswith("FAIL") or head.startswith("不通过"):
+        return False
+    return (head.startswith("OK") or head.startswith("PASS")
+            or text.startswith("通过"))
+
+
 def summarize_prefix(request: list[dict], complete: Callable[..., dict],
                      tool_specs: list[dict] | None = None) -> SummaryResult | None:
     """请模型写一次摘要；返回 None = 这次摘要不可用，调用方**不得**提交折叠。
@@ -616,14 +567,37 @@ def summarize_prefix(request: list[dict], complete: Callable[..., dict],
     attempts: list[list[dict] | None] = [tool_specs, None] if tool_specs else [None]
     for specs in attempts:
         usage: dict = {}
+        finish: dict = {}
         try:
-            message = complete(request, specs, usage_out=usage)
+            message = complete(request, specs, usage_out=usage, finish_out=finish)
         except Exception:                # 摘要失败不能把主任务带崩
             return None
         text = str((message or {}).get("content") or "").strip()
         if text:
-            return SummaryResult(text, int(usage.get("prompt_tokens") or 0),
-                                 int(usage.get("completion_tokens") or 0))
+            if finish.get("reason") == "length":
+                return None             # 摘要被截断：不能当作完整 checkpoint
+            check_usage: dict = {}
+            check_finish: dict = {}
+            check_request = request + [
+                {"role": "assistant", "content": text},
+                {"role": "user", "content": SUMMARY_CHECK_INSTRUCTION},
+            ]
+            try:
+                verdict = complete(check_request, None, usage_out=check_usage,
+                                   finish_out=check_finish)
+            except Exception:
+                return None             # 自检失败同样回退原文
+            if check_finish.get("reason") == "length":
+                return None
+            if not _summary_check_passed(verdict):
+                return None
+            return SummaryResult(
+                text,
+                int(usage.get("prompt_tokens") or 0)
+                + int(check_usage.get("prompt_tokens") or 0),
+                int(usage.get("completion_tokens") or 0)
+                + int(check_usage.get("completion_tokens") or 0),
+            )
         if not (message or {}).get("tool_calls"):
             return None                  # 真空回答：不是「想调工具」，没必要再试
     return None

@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from typing import Callable
 
 from ..core.isolation import escalation
+from ..core.runtime.tool_pipeline import ARGUMENT_ERROR_METADATA
 
 
 Approve = Callable[[escalation.EscalationRequest], bool]
@@ -47,10 +48,10 @@ class TurnSameError(Exception):
 
 
 class TurnBrokenArgs(Exception):
-    """连续多次参数不是合法 JSON：模型没有按 schema 输出，再跑也是白烧步数。"""
+    """连续多次参数不合法：坏 JSON 或未通过 schema/签名校验，继续跑也是白烧步数。"""
 
     def __init__(self, times: int):
-        super().__init__(f"连续 {times} 次工具参数不是合法 JSON")
+        super().__init__(f"连续 {times} 次工具参数不合法")
         self.times = times
 
 
@@ -78,6 +79,18 @@ def _is_argument_error_reply(text: str) -> bool:
         "错误：参数不合法：",
         "错误：参数不匹配：",
     ))
+
+
+def _is_argument_error_result(text: str) -> bool:
+    """优先读 ToolResult 的结构化标记；普通字符串回退到历史前缀判定。
+
+    `run_tool` 返回的是带 `.metadata` 的 `ToolText`；测试替身或旧调用方
+    可能返回普通 str，此时保留前缀判定，行为不变。
+    """
+    metadata = getattr(text, "metadata", None)
+    if isinstance(metadata, dict):
+        return bool(metadata.get(ARGUMENT_ERROR_METADATA))
+    return _is_argument_error_reply(text)
 
 
 def _error_signature(text: str) -> tuple[str, str] | None:

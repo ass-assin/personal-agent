@@ -21,6 +21,26 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable, Protocol
 
+ARGUMENT_ERROR_METADATA = "invalid_arguments"
+
+
+class ToolText(str):
+    """工具返回给模型看的文本，并附带流水线结果的 metadata。
+
+    继承 str 是为了保持 `run_tool(...) -> str` 的历史调用方式不变；
+    调用方可以通过 `.metadata` 读取结构化标记（例如参数错误），
+    普通字符串调用方拿到的仍然是普通文本。
+    """
+
+    __slots__ = ("metadata",)
+
+    def __new__(cls, text: str, metadata: dict[str, Any] | None = None):
+        if not isinstance(text, str):
+            raise TypeError("ToolText 的 text 必须是字符串")
+        obj = super().__new__(cls, text)
+        obj.metadata = dict(metadata or {})
+        return obj
+
 
 @dataclass(frozen=True)
 class ToolCall:
@@ -144,6 +164,14 @@ class ToolPipeline:
     @staticmethod
     def _ensure_result(result: Any, source: str) -> ToolResult:
         if isinstance(result, ToolResult):
+            if not isinstance(result.text, str):
+                return ToolResult(
+                    f"错误：工具流水线{source}返回的 ToolResult 文本必须返回字符串，"
+                    f"收到 {type(result.text).__name__}")
+            if not isinstance(result.metadata, dict):
+                return ToolResult(
+                    f"错误：工具流水线{source}返回的 ToolResult metadata 必须是字典，"
+                    f"收到 {type(result.metadata).__name__}")
             return result
         return ToolResult(
             f"错误：工具流水线{source}返回了 {type(result).__name__}，"

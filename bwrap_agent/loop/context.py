@@ -61,7 +61,6 @@ class ContextMixin:
     compactions: int
     forced_compactions: int
     last_compact_step: int
-    prune_config: compaction.ToolResultPruneConfig
 
     specs: list[dict]
 
@@ -207,45 +206,6 @@ class ContextMixin:
         if self.budget.count_chars(self.messages, self.specs) < self.budget.gate_chars:
             return False
         return self.budget.estimate_context(self.messages, self.specs) >= self.budget.high
-
-    def _maybe_prune_tool_results(self, step: int) -> int:
-        """确定性裁剪过长的 tool 结果；返回裁剪条数（0 表示没动）。"""
-        config = self.prune_config
-        touched = 0
-        for live_index, message in enumerate(self.messages):
-            if message.get("role") != "tool" or compaction.is_ephemeral(message):
-                continue
-            content = message.get("content")
-            if not isinstance(content, str):
-                continue
-            pruned = compaction.prune_tool_content(content, config)
-            if pruned is None:
-                continue
-            surface = compaction.surface_index(self.messages, live_index)
-            replacement = dict(message)
-            replacement["content"] = pruned
-            self.messages[live_index] = replacement
-            self.sess.compaction_prune(
-                at_step=step,
-                tool_call_id=str(message.get("tool_call_id") or ""),
-                content=pruned,
-                chars_before=len(content),
-                chars_after=len(pruned),
-                start_index=surface,
-                end_index=surface,
-                shadowed_tokens=max(
-                    0,
-                    compaction.estimate_text(content)
-                    - compaction.estimate_text(pruned)),
-            )
-            touched += 1
-        if touched:
-            # 原地缩短了已有消息，旧 usage 锚点的「前缀未变」前提失效。
-            self.budget.clear_anchor()
-            if self.verbose:
-                console.heartbeat(
-                    f"[prune] 第 {step} 步：裁剪 {touched} 条过长工具结果")
-        return touched
 
     def _maybe_compact_context(self, step: int, *, force: bool = False) -> bool:
         """按预算折叠较早消息；返回是否真的折了。

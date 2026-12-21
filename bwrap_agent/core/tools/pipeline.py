@@ -8,7 +8,9 @@ from typing import Callable
 from ..isolation import escalation
 from ..runtime import spill
 from ..isolation.policy import Policy
-from ..runtime.tool_pipeline import ToolCall, ToolPipeline, ToolResult
+from ..runtime.tool_pipeline import (
+    ARGUMENT_ERROR_METADATA, ToolCall, ToolPipeline, ToolResult, ToolText,
+)
 from .authorization import _authorize_tool_call
 from .registry import TOOL_REGISTRY
 from .runtime import ToolRuntime, _resolve_tool_dependencies
@@ -26,7 +28,7 @@ class ValidateToolMiddleware:
             return ToolResult(f"错误：未知工具 {call.name}")
         updated = call if call.tool is tool else replace(call, tool=tool)
         if (error := _schema_error_text(tool, call.args)):
-            return ToolResult(error)
+            return ToolResult(error, {ARGUMENT_ERROR_METADATA: True})
         return next(updated)
 
 
@@ -46,7 +48,10 @@ class AuthorizeToolMiddleware:
                 call.requested, call.justification, call.approve,
                 scope=call.scope)
         except (KeyError, ValueError) as exc:  # 防线：校验与判定不同步时也不许放行
-            return ToolResult(f"错误：参数不合法：{exc}")
+            return ToolResult(
+                f"错误：参数不合法：{exc}",
+                {ARGUMENT_ERROR_METADATA: True},
+            )
         if decision.policy is None:
             return ToolResult(decision.refusal)
         return next(replace(
@@ -134,7 +139,8 @@ def run_tool(
         scope=scope,
     )
     active_pipeline = pipeline if pipeline is not None else TOOL_PIPELINE
-    return active_pipeline.run(call).text
+    result = active_pipeline.run(call)
+    return ToolText(result.text, result.metadata)
 
 
 def _call_implementation(impl: Callable, policy: Policy, args: dict, *,

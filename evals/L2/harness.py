@@ -24,7 +24,7 @@ from .checks import (
     check_request_count,
     check_tool_result_roundtrip,
 )
-from .config import REPLAY_RUNS, ROOT, SUMMARY_MARK
+from .config import REPLAY_RUNS, ROOT, SUMMARY_CHECK_MARK, SUMMARY_MARK
 
 def msg(text: str) -> dict:
     """一条普通 assistant 回答（无工具调用）。"""
@@ -121,8 +121,16 @@ class Script:
         last = messages[-1] if messages else {}
         return SUMMARY_MARK in str(last.get("content") or "")
 
+    @staticmethod
+    def is_summary_check_request(payload: dict) -> bool:
+        messages = payload.get("messages") or []
+        last = messages[-1] if messages else {}
+        return SUMMARY_CHECK_MARK in str(last.get("content") or "")
+
     def next(self, payload: dict) -> dict:
         with self._lock:
+            if self.is_summary_check_request(payload):
+                return msg("OK")
             if self.is_summary_request(payload):
                 self.summary_calls += 1
                 if self.summary_error:

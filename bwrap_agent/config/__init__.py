@@ -42,7 +42,7 @@ RETRY_WARN = 5            # 同参数重复、但上次失败 → 这是重试�
 RETRY_STOP = 8            # 失败后仍重试 N 次 → 判定卡死
 SAME_ERROR_WARN = 3       # 同类错误（不同参数/工具）累计 N 次 → 提醒换思路
 SAME_ERROR_STOP = 5       # 同类错误累计 N 次 → 判定根因阻塞，停止本轮
-INVALID_WARN = 3          # 连续 N 次工具参数不是合法 JSON → 提醒
+INVALID_WARN = 3          # 连续 N 次工具参数不合法（坏 JSON / schema / 签名）→ 提醒
 INVALID_STOP = 5          # 连续 N 次仍是坏参数 → 结束本轮
 MAX_PARALLEL_CALLS = 4    # 一步内最多同时跑几个只读工具
 # 流式响应是否请求服务端在最后一个分片附带 usage（便于上下文预算校准）。

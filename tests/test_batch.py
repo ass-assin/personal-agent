@@ -498,6 +498,14 @@ class TestNoProgressDetection(Base):
         self.step("文件内容", path="a.txt")
         self.assertEqual(self.runner.invalid_args, 0)
 
+    def test_structured_marker_overrides_text_prefix(self):
+        from bwrap_agent.core.runtime.tool_pipeline import ToolText
+
+        reply = ToolText("错误：参数不合法（工具 read_file）：\n  - 假装是参数错误", {})
+        self.assertIsNone(self.step(reply, path="a.txt"))
+        self.assertEqual(self.runner.invalid_args, 0,
+                         "带结构化 metadata 的成功结果不能被文本前缀误判为参数错误")
+
     def test_no_arg_tool_still_counts_as_repeat(self):
         """无参工具同样进签名：`name\x00{}` 相同即重复。"""
         self.assertIsNone(self.batch(3, "同一份结果", name="run_shell"))

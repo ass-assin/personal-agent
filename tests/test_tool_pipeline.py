@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
+from unittest import mock
 
 from bwrap_agent import loop
 from bwrap_agent.core import tools
@@ -161,6 +162,27 @@ class TestToolPipeline(unittest.TestCase):
             (lambda call, next: "not a result",),
         ).run(_call())
         self.assertIn("必须返回 ToolResult", result.text)
+
+    def test_invalid_result_text_and_metadata_are_reported(self):
+        result = ToolPipeline(lambda call: ToolResult(42)).run(_call())
+        self.assertIn("必须返回字符串", result.text)
+        self.assertIn("int", result.text)
+
+        result = ToolPipeline(
+            lambda call: ToolResult("ok", metadata=[]),
+        ).run(_call())
+        self.assertIn("metadata 必须是字典", result.text)
+
+    def test_authorization_argument_error_carries_structured_metadata(self):
+        pipeline = tools.build_tool_pipeline()
+        with mock.patch(
+            "bwrap_agent.core.tools.pipeline._authorize_tool_call",
+            side_effect=ValueError("bad escalation args"),
+        ):
+            result = pipeline.run(_call(
+                name="read_file", args={"path": "README.md"}))
+        self.assertIn("参数不合法", result.text)
+        self.assertTrue(result.metadata.get("invalid_arguments"))
 
     def test_non_callable_middleware_and_duplicate_next_are_rejected(self):
         with self.assertRaises(TypeError):

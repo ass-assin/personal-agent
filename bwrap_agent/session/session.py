@@ -562,22 +562,6 @@ class Session:
         self._emit("compaction/end", compaction_id=compaction_id,
                    step=at_step, at_step=at_step, error=error, **extra)
 
-    def compaction_prune(self, *, at_step: int, tool_call_id: str,
-                         content: str, chars_before: int, chars_after: int,
-                         start_index: int, end_index: int,
-                         shadowed_tokens: int = 0):
-        """确定性裁剪单条 tool/result：记录被替换后的完整内容，render 可重放。
-
-        索引与 compaction 一样是 render 视图下标；start_index == end_index。
-        """
-        self._emit(
-            "compaction/prune", step=at_step, at_step=at_step,
-            tool_call_id=tool_call_id, content=content,
-            chars_before=chars_before, chars_after=chars_after,
-            start_index=start_index, end_index=end_index,
-            shadowed_tokens=shadowed_tokens,
-        )
-
     def compaction_skipped(self, *, at_step: int, dropped: int,
                            before_tokens: int, after_tokens: int,
                            net_gain: int, reason: str,
@@ -928,9 +912,8 @@ def render(events: list[dict], turn_id: str | None = None) -> list[dict]:
     for turn in chain_turns:
         messages.extend(_fold_turn(turn))
         replayed.extend(event for event in turn["events"]
-                        if event.get("kind") in ("compaction",
-                                                 "compaction/prune"))
-    # 按事件顺序回放折叠与裁剪：每次替换「[start_index, end_index]」这段，与 agent
+                        if event.get("kind") == "compaction")
+    # 按事件顺序回放折叠：每次替换「[start_index, end_index]」这段，与 agent
     # 当时的 messages 状态一致。区间是必填字段（旧日志已不再支持）：缺失就报错，
     # 避免静默折错位置。
     for event in replayed:
@@ -941,37 +924,6 @@ def render(events: list[dict], turn_id: str | None = None) -> list[dict]:
             raise ValueError(
                 f"{kind} 事件缺少 start_index/end_index（v2.5 起必填）："
                 f"at_step={event.get('at_step')}")
-        if kind == "compaction/prune":
-            if start != end:
-                raise ValueError(
-                    f"compaction/prune 区间非法：[{start}, {end}]，裁剪只能改一条"
-                    f"tool 消息（at_step={event.get('at_step')}）")
-            if start < 0:
-                raise ValueError(
-                    f"compaction/prune 区间非法：[{start}, {end}]"
-                    f"（at_step={event.get('at_step')}）")
-            if end >= len(messages):
-                raise ValueError(
-                    f"compaction/prune 区间越界：[{start}, {end}]，当前只有 "
-                    f"{len(messages)} 条（at_step={event.get('at_step')}）")
-            target = messages[start]
-            if target.get("role") != "tool":
-                raise ValueError(
-                    f"compaction/prune 目标不是 tool 消息：index={start} "
-                    f"role={target.get('role')!r}（at_step={event.get('at_step')}）")
-            event_call_id = event.get("tool_call_id") or ""
-            target_call_id = target.get("tool_call_id") or ""
-            if event_call_id and target_call_id and event_call_id != target_call_id:
-                raise ValueError(
-                    f"compaction/prune tool_call_id 不匹配：index={start} "
-                    f"事件={event_call_id!r} 目标={target_call_id!r}"
-                    f"（at_step={event.get('at_step')}）")
-            replacement = dict(target)
-            replacement["content"] = event.get("content") or ""
-            if event_call_id:
-                replacement["tool_call_id"] = event_call_id
-            messages[start] = replacement
-            continue
         if start < 0 or end < start:
             raise ValueError(
                 f"compaction 区间非法：[{start}, {end}]（at_step={event.get('at_step')}）")

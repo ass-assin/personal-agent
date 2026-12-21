@@ -30,8 +30,8 @@ from ..ui.color import CYAN, MAGENTA, RED, YELLOW
 from .helpers import (
     _ToolJob, TurnStuck, TurnSameError, TurnBrokenArgs, TurnTruncated,
     TurnCancelled,
-Approve, _is_denial_reply, _is_failed_reply, _is_argument_error_reply,
-_error_signature, _denial_kind, _escalation_of, _parse_tool_arguments,
+    Approve, _is_denial_reply, _is_failed_reply,
+    _error_signature, _denial_kind, _escalation_of, _parse_tool_arguments,
 _abbreviate_arguments, _subject_of_tool_call, _step_outcome_for,
 _take_finished_result, _first_user_text,
 )
@@ -127,7 +127,6 @@ class TurnRunner(ExecutionMixin, ContextMixin):
             else compaction.CompactionSettings.from_env()
         )
         self.budget = self.compaction_settings.make_budget()
-        self.prune_config = self.compaction_settings.prune
         self.budget.restore_anchor(sess.events)   # --resume：把上一条 budget/observed 的锚点取回来
         self.messages: list[dict] = []
         self.finish_reason: str | None = None   # 最近一次响应的 finish_reason
