@@ -7,10 +7,11 @@ from unittest import mock
 
 import pytest
 
-from bwrap_agent.core.interaction.inbox import InboxMessage
+from bwrap_agent.core.interaction.inbox import InboxMessage, render_inbox_content
 from bwrap_agent.core.isolation.policy import build_policy
 from bwrap_agent.core.runtime import AgentDescriptor, AgentRuntime
 from bwrap_agent.loop import entry as loop_entry
+from bwrap_agent.loop.helpers import TurnCancelled
 
 
 def _runtime() -> tuple[AgentRuntime, object, object]:
@@ -254,4 +255,86 @@ def test_leftover_steering_is_requeued_after_turn() -> None:
     assert queued is not None
     assert queued.text == "迟到补充"
     assert queued.kind == "user"
+    runtime.close()
+
+
+def test_child_notification_includes_structured_result_metadata() -> None:
+    runtime, root, child = _runtime()
+
+    def fake_run_turn(task, **kwargs):
+        child.session.turn_start(task, record_input=False)
+        child.session._emit("llm_response", usage={
+            "prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15})
+        child.session._emit("llm_response", usage={
+            "prompt_tokens": 4, "completion_tokens": 2, "total_tokens": 6})
+        child.session._emit(
+            "turn/end", reason="step_budget_exhausted",
+            steps=2, steps_run=3, elapsed_s=1.25)
+        return "完成"
+
+    with mock.patch.object(loop_entry, "run_turn", side_effect=fake_run_turn):
+        runtime.start_turn(child, "任务").wait(timeout=2)
+
+    message = root.inbox.pop_queued()
+    assert message is not None
+    metadata = message.metadata
+    assert metadata["type"] == "agent_result"
+    assert metadata["agent_id"] == "worker-1"
+    assert metadata["agent_name"] == "worker"
+    assert metadata["parent_id"] == "root-1"
+    assert metadata["root_id"] == "root-1"
+    assert metadata["session_id"] == child.session.session_id
+    assert metadata["status"] == "completed"
+    assert metadata["stop_reason"] == "step_budget_exhausted"
+    assert metadata["error_type"] is None
+    assert metadata["steps"] == 2
+    assert metadata["steps_run"] == 3
+    assert metadata["usage"] == {
+        "prompt_tokens": 14, "completion_tokens": 7, "total_tokens": 21}
+    assert isinstance(metadata["elapsed_s"], float)
+    rendered = render_inbox_content(message)
+    assert rendered.startswith("[notice:worker] 完成\n")
+    assert '"status": "completed"' in rendered
+    assert '"stop_reason": "step_budget_exhausted"' in rendered
+    runtime.close()
+
+
+def test_failed_child_notification_has_error_metadata() -> None:
+    runtime, root, child = _runtime()
+
+    def boom(task, **kwargs):
+        raise ValueError("模型不可用")
+
+    with mock.patch.object(loop_entry, "run_turn", side_effect=boom):
+        runtime.start_turn(child, "会失败的任务")
+        with pytest.raises(ValueError, match="模型不可用"):
+            child.wait(timeout=2)
+
+    message = root.inbox.pop_queued()
+    assert message is not None
+    assert message.metadata["status"] == "failed"
+    assert message.metadata["stop_reason"] == "error"
+    assert message.metadata["error_type"] == "ValueError"
+    assert "执行失败" in message.text
+    assert '"error_type": "ValueError"' in render_inbox_content(message)
+    runtime.close()
+
+
+def test_cancelled_child_notification_has_cancelled_metadata() -> None:
+    runtime, root, child = _runtime()
+
+    def cancelled(task, **kwargs):
+        raise TurnCancelled()
+
+    with mock.patch.object(loop_entry, "run_turn", side_effect=cancelled):
+        runtime.start_turn(child, "会被中断的任务")
+        with pytest.raises(TurnCancelled):
+            child.wait(timeout=2)
+
+    message = root.inbox.pop_queued()
+    assert message is not None
+    assert message.metadata["status"] == "cancelled"
+    assert message.metadata["stop_reason"] == "aborted"
+    assert message.metadata["error_type"] == "TurnCancelled"
+    assert "已被中断" in message.text
     runtime.close()

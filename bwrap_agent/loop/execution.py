@@ -201,6 +201,17 @@ class ExecutionMixin:
             self.messages.append(message)
             self.sess.assistant(message, step=step)
             self._dispatch_calls(calls, step, results)
+            if (self._structured_capture is not None
+                    and self._structured_capture.get("called")):
+                value = self._structured_capture["value"]
+                answer = json.dumps(value, ensure_ascii=False, sort_keys=True)
+                self._answer_fallback = False
+                self.messages.append({"role": "assistant", "content": answer})
+                self.sess.assistant({"role": "assistant", "content": answer},
+                                    step=step)
+                self.sess.event("structured_output", step=step, value=value,
+                                answer=answer)
+                return True, self._close_turn_completed(answer, step)
             return False, ""
         except BaseException as exc:      # 先定 outcome，再原样上抛
             outcome = _step_outcome_for(exc)
@@ -282,6 +293,12 @@ class ExecutionMixin:
 
     def _dispatch_calls(self, calls: list[dict], step: int, results: list[int]) -> None:
         for batch in self._split_into_batches(calls):
+            if (self._structured_capture is not None
+                    and self._structured_capture.get("called")):
+                for call in batch:
+                    self._skip_after_structured(call, step)
+                    results[0] += 1
+                continue
             try:
                 if len(batch) == 1:
                     self._run_single_call(batch[0], step)
@@ -295,6 +312,25 @@ class ExecutionMixin:
         # 提示放在整批结果之后：tool_calls 与 tool 消息必须紧挨着，不能在中间插 user
         self._sync_todos(step)
         self._check_for_no_progress(step)
+
+    def _skip_after_structured(self, call: dict, step: int) -> None:
+        """结构化结果已提交后，同响应剩余调用只记配对，不再执行。"""
+        function = call.get("function") or {}
+        name = function.get("name") or ""
+        raw = function.get("arguments") or ""
+        call_id = call.get("id") or ""
+        args = _parse_tool_arguments(raw)
+        if args is None:
+            self._record_broken_arguments(call_id, name, raw, step)
+            return
+        self._track_call_signature(name, args)
+        self.sess.tool_call(call_id, name, step=step,
+                            subject=_subject_of_tool_call(name, args),
+                            args_chars=len(raw))
+        text = prompts.STRUCTURED_OUTPUT_CLOSED
+        self.sess.tool_result(call_id, name, text, step=step, ok=False)
+        self.messages.append({"role": "tool", "tool_call_id": call_id,
+                              "content": text})
 
     def _sync_todos(self, step: int, *, reason: str | None = None) -> None:
         """清单变了才注入一次（和指令/记忆一样按 digest 比），没变就一个 token 都不花。
@@ -632,6 +668,7 @@ class ExecutionMixin:
                 ask_handler=self._ask_user,
                 agents=self.agents,
                 agent_id=self.agent_id,
+                output_capture=self._structured_capture,
             )
             return tools.run_tool(name, args, self.policy,
                                   approve=self._ask_for_approval, runtime=runtime,

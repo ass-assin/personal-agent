@@ -162,10 +162,17 @@ class TestToolScopeRunner(unittest.TestCase):
     def test_runner_default_specs_unchanged(self):
         runner = loop.TurnRunner(
             Session(), self.policy, verbose=False, approve=lambda _request: False)
+        expected = [
+            spec for spec in tools.specs_for_granted(self.policy.permissions())
+            if spec["function"]["name"] != "structured_output"
+        ]
         self.assertEqual(
             runner.specs,
-            tools.specs_for_granted(self.policy.permissions()),
+            expected,
         )
+        self.assertFalse(any(
+            spec["function"]["name"] == "structured_output"
+            for spec in runner.specs))
         self.assertEqual(runner.tool_scope.permission_mode, self.policy.mode)
 
     def test_runner_restricted_specs_and_call_denial(self):

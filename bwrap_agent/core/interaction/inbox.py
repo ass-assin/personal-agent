@@ -21,8 +21,10 @@ from __future__ import annotations
 
 from collections import deque
 from dataclasses import dataclass, field, replace
+import json
 import threading
 import time
+from typing import Any
 import uuid
 
 
@@ -39,6 +41,7 @@ class InboxMessage:
     source_type: str = ""
     message_id: str = field(default_factory=lambda: uuid.uuid4().hex)
     created_at: float = field(default_factory=time.time)
+    metadata: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         if not isinstance(self.text, str):
@@ -53,6 +56,10 @@ class InboxMessage:
             raise ValueError("InboxMessage.sender 不能为空")
         if not isinstance(self.source_type, str):
             raise TypeError("InboxMessage.source_type 必须是字符串")
+        if not isinstance(self.metadata, dict):
+            raise TypeError("InboxMessage.metadata 必须是字典")
+        if self.metadata:
+            object.__setattr__(self, "metadata", dict(self.metadata))
 
 
 def render_inbox_content(message: InboxMessage) -> str:
@@ -62,8 +69,13 @@ def render_inbox_content(message: InboxMessage) -> str:
     agent/system/notice 消息带上 kind 和 sender，模型能区分来源。
     """
     if message.sender == "user" and message.kind in ("user", "steer"):
-        return message.text
-    return f"[{message.kind}:{message.sender}] {message.text}"
+        content = message.text
+    else:
+        content = f"[{message.kind}:{message.sender}] {message.text}"
+    if message.metadata:
+        content += "\n" + json.dumps(
+            message.metadata, ensure_ascii=False, sort_keys=True, default=str)
+    return content
 
 
 def _queued_kind(message: InboxMessage) -> str:

@@ -417,6 +417,27 @@ def list_sessions(log_dir: Path | str) -> list[Path]:
     return sorted(files, key=lambda p: p.name)
 
 
+def find_session(log_dir: Path | str, identifier: str) -> Path | None:
+    """按 session_id（文件名/header）或 agent_id（header）定位会话文件。"""
+    target = str(identifier).strip()
+    if not target:
+        return None
+    sessions = list_sessions(log_dir)
+    for path in reversed(sessions):
+        if path.stem == target:
+            return path
+    for path in reversed(sessions):
+        try:
+            header = _read_header_record(path)
+        except OSError:
+            continue
+        if not header:
+            continue
+        if header.get("session_id") == target or header.get("agent_id") == target:
+            return path
+    return None
+
+
 def latest_session(log_dir: Path | str) -> Path | None:
     """最近**写入**的会话（按文件 mtime）。
 

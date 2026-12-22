@@ -17,11 +17,14 @@ from bwrap_agent.app import cli as cli_mod
 from bwrap_agent.core import tools
 from bwrap_agent.core.isolation.policy import build_policy
 from bwrap_agent.core.runtime import AgentRuntime
+from bwrap_agent.core.runtime.agent import AgentDescriptor
 from bwrap_agent.core.tools import agent_tools
+from bwrap_agent.core.tools.registry import ToolScope
 from bwrap_agent.core.tools.runtime import ToolRuntime
 from bwrap_agent.loop import entry as loop_entry
 from bwrap_agent.loop.helpers import TurnCancelled
 from bwrap_agent.session.runlog import RunLog
+from bwrap_agent.session import session as session_mod
 from bwrap_agent.session.session import Session, effective_mode
 
 
@@ -56,7 +59,7 @@ def test_agent_tools_are_registered_with_schemas_and_dependencies() -> None:
     spawn_schema = tools.TOOL_REGISTRY["spawn_agent"].spec["function"]["parameters"]
     assert spawn_schema["required"] == ["prompt"]
     assert set(spawn_schema["properties"]) == {
-        "prompt", "name", "max_steps", "max_seconds",
+        "prompt", "name", "max_steps", "max_seconds", "output_schema",
     }
     assert spawn_schema["properties"]["max_steps"]["minimum"] == 0
     assert spawn_schema["properties"]["max_seconds"]["minimum"] == 0
@@ -324,6 +327,239 @@ def test_chat_root_is_active_during_turn_and_child_completion_reaches_inbox(tmp_
     assert messages[0].sender == "worker"
     assert len(chat.agents) == 2
     chat._close_session()
+
+
+def test_agent_end_to_end_parent_sees_metadata_and_reclaims_completed_child(
+        tmp_path: Path) -> None:
+    """真实 run_turn/工具链路：父下一 step 看到通知 metadata，且自动回收持久化子日志。"""
+    policy = _policy(tmp_path)
+    logs = tmp_path / "logs"
+    log = RunLog.create(logs, session_id="root-e2e")
+    sess = Session(log=log)
+    runtime = AgentRuntime(max_agents=2, max_depth=1)
+    chat = chat_mod.Chat(sess, policy, verbose=False, agents=runtime)
+    lock = threading.Lock()
+    state = {
+        "spawned_a": False,
+        "waited_a": False,
+        "seen_a": False,
+        "spawned_b": False,
+        "waited_b": False,
+        "seen_b": False,
+    }
+    metadata_docs: dict[str, dict] = {}
+    call_count = {"parent": 0}
+    import re
+
+    def latest_agent_id(messages: list[dict], name: str) -> str:
+        for message in reversed(messages):
+            if message.get("role") != "tool":
+                continue
+            content = str(message.get("content", ""))
+            marker = f"已启动子 agent {name}"
+            if marker not in content:
+                continue
+            match = re.search(r"agent_id=([^，]+)", content)
+            if match:
+                return match.group(1).strip()
+        raise AssertionError(f"没有找到 {name} 的启动结果")
+
+    def metadata_in(messages: list[dict], name: str) -> dict | None:
+        for message in messages:
+            if message.get("role") != "user":
+                continue
+            content = str(message.get("content", ""))
+            if f'"agent_name": "{name}"' not in content:
+                continue
+            start = content.find("{")
+            end = content.rfind("}")
+            if start < 0 or end < start:
+                continue
+            import json as _json
+            try:
+                data = _json.loads(content[start:end + 1])
+            except ValueError:
+                continue
+            if isinstance(data, dict) and data.get("type") == "agent_result":
+                return data
+        return None
+
+    def fake_chat(messages, tool_specs=None, **kwargs):
+        user_texts = [str(m.get("content", "")) for m in messages
+                      if m.get("role") == "user"]
+        if any("子任务A" in text for text in user_texts):
+            return {"role": "assistant", "content": "子结果A"}
+        if any("子任务B" in text for text in user_texts):
+            return {"role": "assistant", "content": "子结果B"}
+        if not any("主任务" in text for text in user_texts):
+            return {"role": "assistant", "content": "意外任务"}
+        with lock:
+            call_count["parent"] += 1
+            doc_a = metadata_in(messages, "worker-a")
+            if doc_a is not None:
+                state["seen_a"] = True
+                metadata_docs["worker-a"] = doc_a
+            doc_b = metadata_in(messages, "worker-b")
+            if doc_b is not None:
+                state["seen_b"] = True
+                metadata_docs["worker-b"] = doc_b
+            if not state["spawned_a"]:
+                state["spawned_a"] = True
+                return {"role": "assistant", "content": "", "tool_calls": [{
+                    "id": "spawn-a", "type": "function",
+                    "function": {
+                        "name": "spawn_agent",
+                        "arguments": json.dumps(
+                            {"prompt": "子任务A", "name": "worker-a"}),
+                    },
+                }]}
+            if not state["waited_a"]:
+                state["waited_a"] = True
+                target = latest_agent_id(messages, "worker-a")
+                return {"role": "assistant", "content": "", "tool_calls": [{
+                    "id": "wait-a", "type": "function",
+                    "function": {
+                        "name": "wait_agent",
+                        "arguments": json.dumps(
+                            {"target": target, "timeout_seconds": 5}),
+                    },
+                }]}
+            assert state["seen_a"], "父 agent 下一个 step 没有看到 worker-a 的 metadata 通知"
+            if not state["spawned_b"]:
+                state["spawned_b"] = True
+                return {"role": "assistant", "content": "", "tool_calls": [{
+                    "id": "spawn-b", "type": "function",
+                    "function": {
+                        "name": "spawn_agent",
+                        "arguments": json.dumps(
+                            {"prompt": "子任务B", "name": "worker-b"}),
+                    },
+                }]}
+            if not state["waited_b"]:
+                state["waited_b"] = True
+                target = latest_agent_id(messages, "worker-b")
+                return {"role": "assistant", "content": "", "tool_calls": [{
+                    "id": "wait-b", "type": "function",
+                    "function": {
+                        "name": "wait_agent",
+                        "arguments": json.dumps(
+                            {"target": target, "timeout_seconds": 5}),
+                    },
+                }]}
+            assert state["seen_b"], "父 agent 下一个 step 没有看到 worker-b 的 metadata 通知"
+            return {"role": "assistant", "content": "主完成"}
+
+    try:
+        with mock.patch.object(llm, "complete", side_effect=fake_chat):
+            chat._run_turn("主任务")
+        assert state["seen_a"] and state["seen_b"]
+        assert metadata_docs["worker-a"]["status"] == "completed"
+        assert metadata_docs["worker-a"]["agent_name"] == "worker-a"
+        assert metadata_docs["worker-b"]["agent_name"] == "worker-b"
+        assert metadata_docs["worker-a"]["log_path"] is not None
+        child_log = Path(metadata_docs["worker-a"]["log_path"])
+        assert child_log.exists()
+        # max_agents=2（root + 一个子）：启动 worker-b 时应回收已完成且空闲的 worker-a，
+        # 但 worker-a 的独立日志应继续保留并可读取。
+        assert runtime.get(metadata_docs["worker-a"]["agent_id"]) is None
+        assert runtime.get(metadata_docs["worker-b"]["agent_id"]) is not None
+        assert len(runtime) == 2
+        reopened = RunLog.open(child_log)
+        try:
+            assert reopened.header["agent_id"] == metadata_docs["worker-a"]["agent_id"]
+            assert reopened.header["name"] == "worker-a"
+            kinds = [event.get("kind") for event in session_mod.load(child_log)]
+            assert "turn/start" in kinds and "turn/end" in kinds
+        finally:
+            reopened.close()
+    finally:
+        chat._close_session()
+
+
+def test_child_agent_cold_resume_inherits_config_and_continues(tmp_path: Path) -> None:
+    policy = _policy(tmp_path)
+    scope = ToolScope(
+        permission_mode="read-only", allowed_names=frozenset({"read_file"}))
+    root_desc = AgentDescriptor.root(
+        session_id="root-cold", agent_id="root-cold", name="main",
+        policy=policy, tool_scope=scope)
+    root_log = RunLog.create(
+        tmp_path / "logs", session_id="root-cold", agent=root_desc)
+    runtime1 = AgentRuntime(max_agents=4, max_depth=1)
+    try:
+        root1 = runtime1.create_root(log=root_log, descriptor=root_desc)
+        child1 = runtime1.spawn(root1, name="worker", session_id="child-cold")
+        assert child1.descriptor.policy is policy
+        assert child1.descriptor.tool_scope is scope
+        child_path = child1.session.path
+        assert child_path is not None and child_path.exists()
+        child_id = child1.agent_id
+        original_identity = child1.descriptor.identity()
+        answers = iter([
+            {"role": "assistant", "content": "第一轮回答"},
+            {"role": "assistant", "content": "第二轮回答"},
+        ])
+
+        def fake_chat(messages, tool_specs=None, **kwargs):
+            return next(answers)
+
+        with mock.patch.object(llm, "complete", side_effect=fake_chat):
+            assert runtime1.run_turn(child1, "第一轮") == "第一轮回答"
+            runtime1.close()
+
+            runtime2 = AgentRuntime(max_agents=4, max_depth=1)
+            try:
+                root2 = runtime2.resume(
+                    root_log.path, policy=policy, tool_scope=scope)
+                child2 = runtime2.resume(child_path, parent=root2)
+                assert child2.descriptor.identity() == original_identity
+                assert child2.descriptor.policy is policy
+                assert child2.descriptor.tool_scope == scope
+                assert child2.session.path == child_path
+                assert child2.session.turn_no == 1
+                assert any(
+                    event.get("kind") == "turn/start"
+                    and event.get("task") == "第一轮"
+                    for event in child2.session.events)
+                sent = agent_tools.send_message(
+                    policy, agents=runtime2, agent_id=root2.agent_id,
+                    target=child2.agent_id, message="第二轮")
+                assert "已发送" in sent
+                assert child2.wait() == "第二轮回答"
+                child_events = session_mod.load(child_path)
+                starts = [event for event in child_events
+                          if event.get("kind") == "turn/start"]
+                assert [event.get("turn") for event in starts] == [1, 2]
+                assert any(
+                    event.get("kind") == "assistant"
+                    and isinstance(event.get("message"), dict)
+                    and event["message"].get("content") == "第二轮回答"
+                    for event in child_events)
+            finally:
+                runtime2.close()
+
+            runtime3 = AgentRuntime(max_agents=4, max_depth=1)
+            try:
+                root3 = runtime3.resume(
+                    root_log.path, policy=policy, tool_scope=scope)
+                child3 = runtime3.resume(agent_id=child_id, parent=root3)
+                assert child3.descriptor.identity() == original_identity
+                assert child3.session.path == child_path
+            finally:
+                runtime3.close()
+
+            runtime4 = AgentRuntime(max_agents=4, max_depth=1)
+            try:
+                root4 = runtime4.resume(
+                    root_log.path, policy=policy, tool_scope=scope)
+                with pytest.raises(ValueError, match="不能宽于"):
+                    runtime4.resume(
+                        child_path, parent=root4,
+                        policy=build_policy("danger-full-access", workdir=tmp_path))
+            finally:
+                runtime4.close()
+    finally:
+        runtime1.close()
 
 
 def test_cli_run_once_and_resume_wire_agent_runtime(tmp_path: Path) -> None:

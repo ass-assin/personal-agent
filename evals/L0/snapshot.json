@@ -471,6 +471,10 @@
                 "minLength": 1,
                 "type": "string"
               },
+              "output_schema": {
+                "description": "可选：子 agent 最终结果的 JSON Schema，根类型必须是 object。配置后子 agent 必须调用 structured_output 提交符合该 schema 的结果。",
+                "type": "object"
+              },
               "prompt": {
                 "description": "交给子 agent 的完整任务说明（它看不到你的上下文）",
                 "minLength": 1,
@@ -568,6 +572,17 @@
             "required": [
               "target"
             ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "报告最终结构化结果。仅在当前 agent 配置了 output_schema 时可用；必须且只能调用一次，参数必须严格匹配 output_schema。",
+          "name": "structured_output",
+          "parameters": {
+            "additionalProperties": true,
             "type": "object"
           }
         },
@@ -1302,6 +1317,10 @@
               "minLength": 1,
               "type": "string"
             },
+            "output_schema": {
+              "description": "可选：子 agent 最终结果的 JSON Schema，根类型必须是 object。配置后子 agent 必须调用 structured_output 提交符合该 schema 的结果。",
+              "type": "object"
+            },
             "prompt": {
               "description": "交给子 agent 的完整任务说明（它看不到你的上下文）",
               "minLength": 1,
@@ -1399,6 +1418,17 @@
           "required": [
             "target"
           ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "报告最终结构化结果。仅在当前 agent 配置了 output_schema 时可用；必须且只能调用一次，参数必须严格匹配 output_schema。",
+        "name": "structured_output",
+        "parameters": {
+          "additionalProperties": true,
           "type": "object"
         }
       },

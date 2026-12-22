@@ -32,6 +32,7 @@ class ToolRuntime:
     ask_handler: AskUserHandler | None = prompt_user
     agents: "AgentRuntime | None" = None
     agent_id: str | None = None
+    output_capture: dict | None = None
 
 
 def _resolve_state_dependency(runtime: ToolRuntime,
@@ -91,6 +92,12 @@ def _resolve_agent_id_dependency(runtime: ToolRuntime,
     return runtime.agent_id, ""
 
 
+def _resolve_output_capture_dependency(runtime: ToolRuntime,
+                                       policy: Policy) -> tuple[object, str]:
+    """当前 turn 的结构化输出捕获槽；None 表示没有配置 output_schema。"""
+    return runtime.output_capture, ""
+
+
 # 依赖名 → 解析器。工具在 Tool.dependencies 里声明名字，执行时按声明顺序
 # 解析成关键字参数注入给 impl，所以「名字」同时就是 impl 的形参名。
 #
@@ -112,6 +119,7 @@ _DEPENDENCY_RESOLVERS: dict[
     "scope": _resolve_scope_dependency,
     "agents": _resolve_agents_dependency,
     "agent_id": _resolve_agent_id_dependency,
+    "_bwrap_output_capture": _resolve_output_capture_dependency,
 }
 
 # 工具实现可声明的运行时依赖（值名即注入时的关键字参数名）

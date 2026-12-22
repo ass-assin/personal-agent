@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import copy
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -64,7 +65,8 @@ class TurnRunner(ExecutionMixin, ContextMixin):
                  tool_pipeline: tools.ToolPipeline | None = None,
                  run_config: RunConfig | None = None,
                  model_settings: ModelSettings | None = None,
-                 prompt_spec: prompts.PromptSpec | None = None):
+                 prompt_spec: prompts.PromptSpec | None = None,
+                 output_schema: dict | None = None):
         self.sess = sess
         self.policy = policy
         self.mcp = mcp
@@ -77,6 +79,11 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         self._prompt_spec = (
             prompt_spec if prompt_spec is not None
             else (run_config.prompt if run_config is not None else None)
+        )
+        self.output_schema = copy.deepcopy(output_schema)
+        self._structured_capture = (
+            {"schema": self.output_schema, "called": False, "value": None}
+            if self.output_schema is not None else None
         )
         instructions_max_bytes = (
             run_config.instructions_max_bytes if run_config is not None
@@ -208,7 +215,20 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         每次取都重新按授予集算：MCP 加载工具后注册表变了，下一步的请求要立刻
         带上新工具。代价是一次很小的列表过滤，比在加载处手动失效缓存可靠。
         """
-        return tools.specs_for_scope(self.tool_scope)
+        specs = tools.specs_for_scope(self.tool_scope)
+        if self.output_schema is None:
+            return [spec for spec in specs
+                    if spec.get("function", {}).get("name") != "structured_output"]
+        rendered: list[dict] = []
+        for spec in specs:
+            name = spec.get("function", {}).get("name")
+            if name != "structured_output":
+                rendered.append(spec)
+                continue
+            item = copy.deepcopy(spec)
+            item["function"]["parameters"] = copy.deepcopy(self.output_schema)
+            rendered.append(item)
+        return rendered
 
     @property
     def catalog(self) -> str:
@@ -217,10 +237,16 @@ class TurnRunner(ExecutionMixin, ContextMixin):
 
     def run(self, history: list[dict], *, task: str = "",
             resumed: bool = False) -> str:
+        system_msg = prompts.system_message(
+            self.policy, self.catalog, spec=self._prompt_spec)
+        if self.output_schema is not None:
+            system_msg = {
+                **system_msg,
+                "content": (system_msg.get("content") or "")
+                + prompts.STRUCTURED_OUTPUT_INSTRUCTION,
+            }
         self.messages = [
-            compaction.ephemeral_message(
-                prompts.system_message(self.policy, self.catalog,
-                                       spec=self._prompt_spec)),
+            compaction.ephemeral_message(system_msg),
             *history,
         ]
         self._inject_instructions()

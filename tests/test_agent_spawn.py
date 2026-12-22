@@ -6,6 +6,7 @@ import threading
 
 import pytest
 
+from bwrap_agent.core.interaction.inbox import InboxMessage
 from bwrap_agent.core.runtime import (
     STATE_IDLE,
     STATE_STOPPED,
@@ -254,3 +255,94 @@ def test_spawn_start_concurrency_limit_releases_slots():
     assert runtime.running_count == 0
     runtime.close()
     assert child_a.state == STATE_STOPPED
+
+
+def test_spawn_auto_reclaims_finished_leaf_when_capacity_is_full():
+    runtime = AgentRuntime(max_agents=2, max_depth=1)
+    root = runtime.create_root(descriptor=_root("root-1"))
+    old = runtime.spawn(root, name="old", agent_id="child-old")
+    runtime.start(old.agent_id, lambda handle: "done").wait(timeout=2)
+    assert old.is_finished
+
+    new = runtime.spawn(root, name="new", agent_id="child-new")
+
+    assert runtime.get("child-old") is None
+    assert old.state == STATE_STOPPED
+    assert runtime.get("child-new") is new
+    assert runtime.children("root-1") == [new]
+    runtime.close()
+
+
+def test_spawn_auto_reclaims_finished_direct_child_for_max_children():
+    runtime = AgentRuntime(max_agents=4, max_depth=1, max_children=1)
+    root = runtime.create_root(descriptor=_root("root-1"))
+    old = runtime.spawn(root, name="old", agent_id="child-old")
+    runtime.start(old.agent_id, lambda handle: "done").wait(timeout=2)
+
+    new = runtime.spawn(root, name="new", agent_id="child-new")
+
+    assert runtime.get("child-old") is None
+    assert old.state == STATE_STOPPED
+    assert runtime.children("root-1") == [new]
+    runtime.close()
+
+
+def test_spawn_does_not_reclaim_unfinished_or_pending_children():
+    runtime = AgentRuntime(max_agents=2, max_depth=1)
+    root = runtime.create_root(descriptor=_root("root-1"))
+    old = runtime.spawn(root, name="old", agent_id="child-old")
+    runtime.start(old.agent_id, lambda handle: "done").wait(timeout=2)
+    old.inbox.put(InboxMessage("pending"))
+
+    with pytest.raises(RuntimeError, match="agent 数量达到上限 2"):
+        runtime.spawn(root, name="new", agent_id="child-new")
+
+    assert runtime.get("child-old") is old
+    assert old.state == STATE_IDLE
+    runtime.close()
+
+
+def test_spawn_protects_ancestor_and_non_leaf_children_from_reclaim():
+    runtime = AgentRuntime(max_agents=2, max_depth=2)
+    root = runtime.create_root(descriptor=_root("root-1"))
+    child = runtime.spawn(root, name="chain", agent_id="child-chain")
+    runtime.start(child.agent_id, lambda handle: "done").wait(timeout=2)
+
+    with pytest.raises(RuntimeError, match="agent 数量达到上限 2"):
+        runtime.spawn(child, name="grand", agent_id="grand-1")
+    assert runtime.get("child-chain") is child
+    runtime.close()
+
+    leaf_runtime = AgentRuntime(max_agents=3, max_depth=2)
+    leaf_root = leaf_runtime.create_root(descriptor=_root("root-leaf"))
+    parent = leaf_runtime.spawn(leaf_root, name="parent", agent_id="parent-1")
+    leaf_runtime.start(parent.agent_id, lambda handle: "done").wait(timeout=2)
+    grandchild = leaf_runtime.spawn(parent, name="grand", agent_id="grand-2")
+
+    with pytest.raises(RuntimeError, match="agent 数量达到上限 3"):
+        leaf_runtime.spawn(leaf_root, name="other", agent_id="other-1")
+    assert leaf_runtime.get("parent-1") is parent
+    assert leaf_runtime.get("grand-2") is grandchild
+    leaf_runtime.close()
+
+
+def test_spawn_derives_persisted_child_log_from_parent_session(tmp_path):
+    runtime = AgentRuntime(max_agents=3, max_depth=1)
+    root_log = RunLog.create(tmp_path / "logs", session_id="root-s")
+    root = runtime.create_root(log=root_log)
+
+    child = runtime.spawn(root, name="derived", agent_id="child-derived")
+
+    assert child.session.path is not None
+    assert child.session.path != root.session.path
+    path = child.session.path
+    runtime.close()
+
+    reopened = RunLog.open(path)
+    try:
+        assert reopened.header["agent_id"] == "child-derived"
+        assert reopened.header["parent_id"] == "root-s"
+        assert reopened.header["root_id"] == "root-s"
+        assert reopened.header["depth"] == 1
+    finally:
+        reopened.close()

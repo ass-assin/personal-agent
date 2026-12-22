@@ -59,6 +59,7 @@ def run_turn(
     run_config: RunConfig | None = None,
     model_settings: ModelSettings | None = None,
     prompt_spec: prompts.PromptSpec | None = None,
+    output_schema: dict | None = None,
 ) -> str:
     """跑一个任务，返回模型最终回答（放弃时返回空串）。
 
@@ -98,5 +99,6 @@ def run_turn(
                         cancel_event=cancel_event,
                         tool_scope=tool_scope,
                         tool_pipeline=tool_pipeline, run_config=run_config,
-                        model_settings=model_settings, prompt_spec=prompt_spec)
+                        model_settings=model_settings, prompt_spec=prompt_spec,
+                        output_schema=output_schema)
     return runner.run(history, task=task or "", resumed=resumed_from is not None)

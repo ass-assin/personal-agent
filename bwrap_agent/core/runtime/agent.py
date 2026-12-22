@@ -14,6 +14,8 @@
 
 from __future__ import annotations
 
+import copy
+import json
 import uuid
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
@@ -50,6 +52,7 @@ class AgentDescriptor:
     prompt: PromptSpec | None = None
     tool_scope: ToolScope | None = None
     policy: Policy | None = None
+    output_schema: dict | None = None
 
     def __post_init__(self) -> None:
         _require_text(self.agent_id, "agent_id")
@@ -62,6 +65,17 @@ class AgentDescriptor:
                 raise ValueError("agent 不能以自己为 parent_id")
         if self.session_id is not None:
             _require_text(self.session_id, "session_id")
+        if self.output_schema is not None:
+            if not isinstance(self.output_schema, dict):
+                raise ValueError("output_schema 必须是 JSON Schema 对象")
+            if self.output_schema.get("type") != "object":
+                raise ValueError("output_schema 的根类型必须是 object")
+            try:
+                json.dumps(self.output_schema, ensure_ascii=False, allow_nan=False)
+            except (TypeError, ValueError) as exc:
+                raise ValueError("output_schema 必须可以 JSON 序列化") from exc
+            # dict 字段在 frozen dataclass 里仍可被外部修改，复制一份避免共享状态。
+            object.__setattr__(self, "output_schema", copy.deepcopy(self.output_schema))
 
         if self.parent_id is None:
             if self.depth != 0:
@@ -91,12 +105,14 @@ class AgentDescriptor:
              model: ModelSettings | None = None,
              prompt: PromptSpec | None = None,
              tool_scope: ToolScope | None = None,
-             policy: Policy | None = None) -> "AgentDescriptor":
+             policy: Policy | None = None,
+             output_schema: dict | None = None) -> "AgentDescriptor":
         """创建根 agent；默认 ``agent_id = session_id``（无 session 时生成 id）。"""
         aid = agent_id or session_id or new_agent_id("root")
         return cls(agent_id=aid, parent_id=None, root_id=aid, name=name,
                    depth=0, session_id=session_id, model=model, prompt=prompt,
-                   tool_scope=tool_scope, policy=policy)
+                   tool_scope=tool_scope, policy=policy,
+                   output_schema=output_schema)
 
     @classmethod
     def child(cls, parent: "AgentDescriptor", *, name: str,
@@ -104,7 +120,8 @@ class AgentDescriptor:
               model: ModelSettings | None = None,
               prompt: PromptSpec | None = None,
               tool_scope: ToolScope | None = None,
-              policy: Policy | None = None) -> "AgentDescriptor":
+              policy: Policy | None = None,
+              output_schema: dict | None = None) -> "AgentDescriptor":
         """从父 descriptor 创建子 agent，默认继承父的配置对象。"""
         if not isinstance(parent, AgentDescriptor):
             raise TypeError("parent 必须是 AgentDescriptor")
@@ -120,6 +137,7 @@ class AgentDescriptor:
             prompt=parent.prompt if prompt is None else prompt,
             tool_scope=parent.tool_scope if tool_scope is None else tool_scope,
             policy=parent.policy if policy is None else policy,
+            output_schema=output_schema,
         )
 
     def identity(self) -> dict:
@@ -135,13 +153,16 @@ class AgentDescriptor:
 
     def header_fields(self) -> dict:
         """写入 session/start header 的字段；session_id 已由 header 自己携带。"""
-        return {
+        fields = {
             "agent_id": self.agent_id,
             "name": self.name,
             "parent_id": self.parent_id,
             "root_id": self.root_id,
             "depth": self.depth,
         }
+        if self.output_schema is not None:
+            fields["output_schema"] = copy.deepcopy(self.output_schema)
+        return fields
 
     def to_event(self) -> dict:
         """构造一条完整的 ``agent/created`` 事件载荷。"""
@@ -161,6 +182,7 @@ class AgentDescriptor:
             name=data.get("name", "root"),
             depth=data.get("depth", 0),
             session_id=data.get("session_id", session_id),
+            output_schema=data.get("output_schema"),
         )
 
     @classmethod

@@ -19,6 +19,15 @@ INVALID_ARGS_HINT = (
     "本次调用未执行；请精简 content 后重试，或拆成多次 write_file/edit_file 追加。"
 )
 
+STRUCTURED_OUTPUT_INSTRUCTION = (
+    "\n\n本 agent 配置了 output_schema。完成工作后必须调用 structured_output 工具提交"
+    "最终结果，参数必须严格符合该 schema；不要只返回普通文本结束。"
+)
+
+STRUCTURED_OUTPUT_CLOSED = (
+    "错误：本轮已经提交结构化输出，后续工具调用不再执行。"
+)
+
 TODO_HEADER = "当前计划（你刚更新的；继续按它推进，完成一项就更新状态）："
 
 BUDGET_NOTE = "步数已用尽。不要再调用任何工具，用一段话给出最终回答。"

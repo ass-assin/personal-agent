@@ -40,7 +40,8 @@ from .file_tools import (
 )
 from .job_tools import _job_ids, _render_jobs, job_kill, job_poll, job_start
 from .agent_tools import (
-    interrupt_agent, list_agents, send_message, spawn_agent, wait_agent,
+    interrupt_agent, list_agents, send_message, spawn_agent, structured_output,
+    wait_agent,
 )
 from .session_tools import (
     ask_user, memory_add, render_todos, skill_load, todo_write,
@@ -51,7 +52,8 @@ from .runtime import (
     TOOL_DEPENDENCIES, ToolRuntime, _DEPENDENCY_RESOLVERS,
     _resolve_agent_id_dependency, _resolve_agents_dependency,
     _resolve_ask_handler_dependency, _resolve_jobs_dependency,
-    _resolve_scope_dependency, _resolve_shell_jobs_dependency,
+    _resolve_output_capture_dependency, _resolve_scope_dependency,
+    _resolve_shell_jobs_dependency,
     _resolve_skills_dependency, _resolve_state_dependency,
     _resolve_tool_dependencies,
 )

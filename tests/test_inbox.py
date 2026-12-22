@@ -84,6 +84,20 @@ class TestInboxMessage(unittest.TestCase):
             "[notice:system] 通知",
         )
 
+    def test_metadata_is_copied_validated_and_rendered(self) -> None:
+        raw = {"status": "completed", "steps": 2}
+        message = InboxMessage(
+            "完成", kind="notice", sender="worker", metadata=raw)
+        raw["status"] = "changed"
+        self.assertEqual(message.metadata, {
+            "status": "completed", "steps": 2})
+        with self.assertRaises(TypeError):
+            InboxMessage("x", metadata=[])  # type: ignore[arg-type]
+        rendered = render_inbox_content(message)
+        self.assertTrue(rendered.startswith("[notice:worker] 完成\n"))
+        self.assertIn('"status": "completed"', rendered)
+        self.assertIn('"steps": 2', rendered)
+
 
 class TestAgentInbox(unittest.TestCase):
     def test_put_routes_steering_and_queue_fifo(self) -> None:

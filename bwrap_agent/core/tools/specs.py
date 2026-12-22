@@ -399,6 +399,13 @@ _RAW_SPECS: list[dict] = [
                         "minimum": 0,
                         "description": "可选：子 agent 本轮墙钟预算秒数（0 表示不限制）",
                     },
+                    "output_schema": {
+                        "type": "object",
+                        "description": (
+                            "可选：子 agent 最终结果的 JSON Schema，根类型必须是 object。"
+                            "配置后子 agent 必须调用 structured_output 提交符合该 schema 的结果。"
+                        ),
+                    },
                 },
                 "required": ["prompt"],
             },
@@ -494,6 +501,20 @@ _RAW_SPECS: list[dict] = [
                     },
                 },
                 "required": ["target"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "structured_output",
+            "description": (
+                "报告最终结构化结果。仅在当前 agent 配置了 output_schema 时可用；"
+                "必须且只能调用一次，参数必须严格匹配 output_schema。"
+            ),
+            "parameters": {
+                "type": "object",
+                "additionalProperties": True,
             },
         },
     },

@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+import copy
+import json
 import math
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from ..interaction.inbox import InboxMessage
 from ..isolation.policy import Policy
+from ..runtime import schema
 
 if TYPE_CHECKING:
     from ..runtime.runtime import AgentHandle, AgentRuntime
@@ -51,7 +54,8 @@ def _resolve_target(agents: "AgentRuntime", current: "AgentHandle",
 def spawn_agent(policy: Policy, agents: "AgentRuntime", agent_id: str,
                 prompt: str, name: str | None = None,
                 max_steps: int | None = None,
-                max_seconds: float | None = None) -> str:
+                max_seconds: float | None = None,
+                output_schema: dict | None = None) -> str:
     """启动一个子 agent 在后台执行任务，立刻返回。"""
     parent, error = _agent_context(agents, agent_id)
     if error:
@@ -75,10 +79,20 @@ def spawn_agent(policy: Policy, agents: "AgentRuntime", agent_id: str,
         if not math.isfinite(seconds) or seconds < 0:
             return "错误：max_seconds 必须是非负数（0 表示不限制）"
         max_seconds = seconds
+    if output_schema is not None:
+        if not isinstance(output_schema, dict):
+            return "错误：output_schema 必须是 JSON Schema 对象"
+        if output_schema.get("type") != "object":
+            return "错误：output_schema 的根类型必须是 object"
+        try:
+            json.dumps(output_schema, ensure_ascii=False, allow_nan=False)
+        except (TypeError, ValueError):
+            return "错误：output_schema 必须可以 JSON 序列化"
     try:
         # descriptor 里的 policy 是配置默认值，不带当前 turn 的墙钟 deadline。
         child = agents.spawn(parent, name=label,
-                             policy=replace(policy, deadline=None))
+                             policy=replace(policy, deadline=None),
+                             output_schema=output_schema)
         try:
             agents.start_turn(child, prompt, max_steps=max_steps,
                               max_seconds=max_seconds)
@@ -98,6 +112,25 @@ def spawn_agent(policy: Policy, agents: "AgentRuntime", agent_id: str,
         f"send_message(\"{child.agent_id}\", ...) 补充要求，"
         f"interrupt_agent(\"{child.agent_id}\") 请求中断。"
     )
+
+
+def structured_output(policy: Policy,
+                      _bwrap_output_capture: dict | None = None,
+                      **payload: object) -> str:
+    """记录并用 JSON Schema 校验最终结构化结果；仅显式配置输出模式时可用。"""
+    if not isinstance(_bwrap_output_capture, dict):
+        return "错误：当前没有配置结构化输出模式，不能调用 structured_output"
+    output_schema = _bwrap_output_capture.get("schema")
+    if not isinstance(output_schema, dict):
+        return "错误：结构化输出模式缺少有效的 output_schema"
+    if _bwrap_output_capture.get("called"):
+        return "错误：本轮已经提交过结构化输出，不能重复提交"
+    problems = schema.find_argument_violations(output_schema, payload)
+    if problems:
+        return schema.format_argument_error("structured_output", problems)
+    _bwrap_output_capture["called"] = True
+    _bwrap_output_capture["value"] = copy.deepcopy(payload)
+    return "已记录结构化输出，本轮将以此作为最终结果结束。"
 
 
 def send_message(policy: Policy, agents: "AgentRuntime", agent_id: str,
