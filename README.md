@@ -52,6 +52,7 @@ bwrap-agent/
 │   │   │   ├── atomic.py        # 原子写：临时文件 + rename
 │   │   │   ├── budget.py        # 墙钟预算：剩余时间、到期判定、提醒阈值
 │   │   │   ├── jobs.py          # 会话级后台任务（进程组 / 日志 / 完成通知 / manifest 恢复）
+│   │   │   ├── presets.py       # 子 agent preset 注册表（内置 + .dsh/presets/*.json）与解析
 │   │   │   ├── runtime.py       # AgentRuntime / AgentHandle：注册表、父子树、spawn 与并发受限 worker
 │   │   │   ├── schema.py        # 参数校验（类型 / 必填 / 未知键 / 取值 / 非空）
 │   │   │   ├── spill.py         # 大输出落盘：头尾内联 + 指针 + 读回提示，全文进 logs/spill/
@@ -63,7 +64,7 @@ bwrap-agent/
 │   │   │   ├── ask_user.py      # ask_user 工具与问答交互
 │   │   │   └── user_prompt.py   # 用户输入读取
 │   │   └── tools/               # 工具实现按功能拆分，由 __init__.py 统一导出
-│   │       ├── agent_tools.py   # spawn_agent / send_message / wait_agent / list_agents / interrupt_agent
+│   │       ├── agent_tools.py   # spawn_agent / send_message / wait_agent / list_agents / interrupt_agent / dispose_agent
 │   │       ├── specs.py         # 给模型的工具 schema
 │   │       ├── file_tools.py    # read_file / glob / grep / write_file / edit_file
 │   │       ├── job_tools.py     # job_start / job_poll / job_kill
@@ -535,7 +536,7 @@ agent 自己往 `memory/MEMORY.md` 里写「值得跨会话记住的结论」，
 的任务判成失败。这里改成两条互相独立的闸门：
 
 ```bash
-python3 agent.py "复杂任务"                    # 默认预算 40 步
+python3 agent.py "复杂任务"                    # 默认预算 100 步
 python3 agent.py --max-steps 0 "长任务"         # 0 = 不限制（只靠下面两条兜底）
 python3 agent.py --max-steps 8 "小任务"         # 明确压缩预算
 ```
@@ -569,12 +570,17 @@ max-tokens / concluded」三种正常收口），所以这里的定位是：**�
 ### 墙钟预算（`--max-seconds`）
 
 步数管「做几步」，它管「最多多久」。两者不能互相替代：一个每步 30 秒的任务，
-40 步预算能合法跑二十分钟——期间只有 Ctrl+C 停得下来。
+100 步预算能合法跑五十分钟——期间墙钟预算负责兜底。
 
 ```bash
-python3 agent.py --max-seconds 300 "查三个仓库并写总结"   # 最多 5 分钟
+python3 agent.py --max-seconds 600 "查三个仓库并写总结"   # 最多 10 分钟
 python3 agent.py --max-seconds 0 "慢慢来"                  # 关闭墙钟限制
 ```
+
+默认建议保留非零值（600s），`--max-seconds 0` 只作为显式 opt-in：步数预算不限制
+单步耗时，100 步任务在极端情况下可以合法运行很久。父 agent 有墙钟预算时，
+子 agent 的墙钟、空闲唤醒与 `wait_agent` 等待都会截断到父本轮剩余时间，
+父已耗尽则拒绝启动新子 agent / 唤醒，避免子任务越过父预算无限运行。
 
 | 位置 | 行为 |
 | --- | --- |
@@ -585,7 +591,7 @@ python3 agent.py --max-seconds 0 "慢慢来"                  # 关闭墙钟限�
 
 到点后是**收口**而不是硬截断：先写 `turn_timeout` 事件，再发一次不带工具的
 请求；有回答就记 `turn/end.reason=completed(fallback)`，没回答才记 `timeout`。
-环境变量 `AGENT_MAX_SECONDS` 给默认值（默认 300 秒），`--max-seconds` 覆盖它；
+环境变量 `AGENT_MAX_SECONDS` 给默认值（默认 600 秒），`--max-seconds` 覆盖它；
 `--max-seconds 0` 表示不限制。
 
 ## 工具并发
@@ -700,8 +706,8 @@ job_kill("j2")                      → [job j2 已终止] 退出码 -9
 | 进程组与回收 | `start_new_session=True`，`killpg` 收整组；job 启动时不带 `--die-with-parent`，配合 manifest 做恢复 | 正常关闭走 `job_kill`/session/`atexit`；进程崩溃后下一个 JobRegistry 用 `/proc/<pid>/stat` 的 starttime 校验存活并收养或清理，避免孤儿和 PID 复用误判 |
 | 日志文件 | stdout/stderr 直接重定向到 `logs/jobs/<日期>/<时分秒>-<序号>.log` | 不经过内存缓冲：agent 崩了文件还在；也不需要「读干净的管道」 |
 | poll/wait | 按**字节**偏移增量读，一次最多 6000 字节；`job_poll.wait_seconds` 最多阻塞 60 秒等待任务退出（超时则返回当前状态）；`run_shell` 超时会自动晋升 | 不重复喂同一段、不丢中间段；长任务无需重跑或用 `run_shell sleep` 空转，20 秒默认超时保持不变 |
-| 完成通知 | watcher 检测退出并排队，下一步开头注入模型（`job/notify` + `job/finished` 事件）；交互空闲时 Chat 主动唤醒新一轮 | 不依赖模型反复轮询；通知文本包含退出码、耗时、日志路径和增量输出 |
-| 归属与生命周期 | `JobRegistry` 归 `Session` 所有，同会话所有 turn 共用；turn 结束不 kill；`session.close()`/`job_kill`/TTL（默认 3600 秒）/进程退出统一回收 | 后台任务可以跨 turn 继续运行；Chat 提供 `/jobs`、`/kill <job_id>`，模型可通过工具管理 |
+| 完成通知 | watcher 检测退出并排队为 `InboxMessage`；运行中下一步以 `user/inject` 注入，空闲时 Chat 从统一收件箱唤醒；保留 `job/finished` 诊断事件 | 不依赖模型反复轮询；通知带信封和 metadata，与用户输入共用持久化/claim/commit/release 生命周期 |
+| 归属与生命周期 | 每个 agent 独立 `Session.jobs`/`JobRegistry`，job 记录 `owner_agent_id` 与日志/manifest 目录；turn 结束不 kill；`session.close()`/`job_kill`/TTL（默认 3600 秒）/进程退出统一回收 | 后台任务只对所属 agent 可见、可 poll/kill；Chat 提供 `/jobs`、`/kill <job_id>`，模型可通过工具管理自己的任务 |
 
 生命周期是**会话之内、跨 turn**：`TurnRunner` 接收 `Session.jobs`（或显式传入），
 `run()` 结束时不再杀 job；只有显式 `job_kill`、`session.close()`、TTL 到期或
@@ -719,7 +725,7 @@ python3 agent.py "后台跑 seq 1 2000000，用 job_poll 看两次进度，再 j
 逐行时序（8 步真实记录、字节偏移表、四种收尾、排错表）见
 [`docs/tools/后台任务.md`](docs/tools/后台任务.md)。
 
-## 子 agent 工具（`spawn_agent` / `send_message` / `wait_agent` / `list_agents` / `interrupt_agent`）
+## 子 agent 工具（`spawn_agent` / `send_message` / `wait_agent` / `list_agents` / `interrupt_agent` / `dispose_agent`）
 
 模型可以在后台派生一层子 agent，并行处理相互独立的子任务：
 
@@ -731,26 +737,51 @@ list_agents()            → 当前 agent 树、状态、session 与容量（总
 wait_agent(target="worker", timeout_seconds=60)
 send_message(target="worker", message="补充要求")
 interrupt_agent(target="worker")  → 请求在下一个模型/步骤边界协作式停止
+dispose_agent(target="worker", recursive=False)  → 显式释放后代并回收容量
 ```
 
 - 子 agent 有独立 `AgentDescriptor` 与 session（日志、父子关系、root_id 可追溯到根）；
-- 子 agent 配置可覆盖并随日志 header 持久化：`preset` / `role`（身份标签）、
-  `model` / `base_url` / `temperature` / `max_output_tokens`、`allowed_tools`
-  （必须是父白名单的子集）、`permission_mode`（不能宽于父权限）、`output_schema`。
-  `api_key` 不写入日志，冷恢复时从当前环境读取；`preset` / `role` 目前仅作为
-  身份与追踪标签，不改变系统提示词；
+- 子 agent 配置可覆盖并随日志 header 持久化：`preset`（解析后的 prompt /
+  model / tool_scope / output_schema）、`model` / `base_url` / `temperature` /
+  `max_output_tokens`、`allowed_tools`（必须是父白名单的子集）、
+  `permission_mode`（不能宽于父权限）、`output_schema`。
+  `api_key` 不写入日志，冷恢复时从当前环境读取；
 - 支持冷恢复与自动发现：`AgentRuntime.resume(...)` 支持按日志路径 / session_id /
   agent_id 恢复，`resume_persisted_child(parent, ...)` 或 `send_message` 可按父子
   日志关系继续已落盘的一层子 agent；恢复前会修复/校验日志并检查身份链和权限不宽于父；
 - 完成结果/失败/取消会通过 `AgentInbox` 通知父 agent：父 agent 正在运行时作为
   `steer` 在下一步注入，空闲时落入队列并由宿主下一轮唤醒；
 - 运行受 `AgentRuntime` 的 `max_agents` / `max_children` / `max_depth` /
-  `max_concurrent` 限制；5 个工具权限位均为 `read`，依赖 `agents` 与 `agent_id`，
+  `max_concurrent` 限制；容量满时不会静默回收已完成/空闲 agent，而是明确报错，
+  需要先显式 `dispose()` 释放；5 个工具权限位均为 `read`，依赖 `agents` 与 `agent_id`，
   只能通过 `ToolRuntime` 注入运行时与当前身份；
 - 中断是协作式的：`AgentHandle.interrupt()` 只设置 `cancel_event`，由 TurnRunner
   在步骤/模型边界抛出 `TurnCancelled`，日志收口为 `turn/end reason=aborted`；
+- 预算包含：父 agent 的墙钟预算会限制子 agent 的 `max_seconds`（spawn/空闲唤醒
+  时截断到父剩余时间）、`wait_agent` 的等待超时，父预算耗尽时拒绝启动或唤醒；
 - 一次性 CLI、交互 `Chat`、`--resume` 都会创建/传递 root agent 与 `AgentRuntime`；
 - 当前只支持一层子 agent（默认 `max_depth=1`），暂不支持子 agent 再派生孙 agent。
+
+### Preset（`.dsh/presets/*.json`）
+
+内置 `standard` 等价于不额外覆盖；项目根目录 `.dsh/presets/<id>.json` 可新增
+preset，同 id 时项目定义覆盖内置。preset 只在新建子 agent 时按 id 解析，
+解析结果写入日志 header，`--resume` / `AgentRuntime.resume` 不再按 id 重解析。
+
+```json
+{
+  "description": "只读代码审查",
+  "prompt": {"suffix": "你只做代码审查，不修改文件。"},
+  "model": {"temperature": 0.2},
+  "tool_scope": {"permission_mode": "read-only", "allowed_tools": ["read_file"]},
+  "output_schema": {"type": "object", "properties": {"ok": {"type": "boolean"}}}
+}
+```
+
+- `prompt.base` / `prompt.suffix`、`model` 未提供的字段继承父 agent（父缺失时
+  用环境默认）；`tool_scope` 只能继承或收窄，`allowed_tools` 必须是父白名单子集；
+- 显式传给 `spawn_agent` 的模型参数、白名单、权限模式仍可进一步覆盖/收窄；
+- 非法 JSON、未知字段、未知 preset、越权 preset 都会拒绝创建子 agent。
 
 ### 结构化输出（`output_schema` + `structured_output`）
 
@@ -971,8 +1002,9 @@ DSH 的围栏**只覆盖变更**（write/edit/patch/delete/move），读取不�
 
 ## 已知取舍 / 限制
 
-- 后台任务归 session 所有、跨 turn 存活；Chat 空闲时会收到完成通知，工具结果也能
-  在下一步看到 `job-finished` 通知。一次性运行结束后 session 关闭，仍会统一回收；
+- 后台任务归当前 agent 的 session 所有、跨 turn 存活；Chat 空闲时会从统一收件箱
+  收到完成通知，工具结果也能在下一步看到 `job/finished` 信息。一次性运行结束后
+  session 关闭，仍会统一回收；
   TTL 默认 3600 秒，可通过 `AGENT_JOB_TTL_SECONDS` 调整。日志目前不轮转，且没有
   全量 `job_log` 工具（可直接 `read_file` 日志路径）；
 - `deny_globs` 只在 fence 层：bash 仍可 `cat work/.env`；彻底封死需要逐文件
@@ -1049,7 +1081,7 @@ DSH 的围栏**只覆盖变更**（write/edit/patch/delete/move），读取不�
 原因：`max_tokens=800` 时，长中文 `content` 会被截断成不合法的 JSON，
 解析失败后参数退化成 `{}`。现在：
 
-- `MAX_OUTPUT_TOKENS` 提到 8192（`AGENT_MAX_TOKENS` 可覆盖）；网关若拒绝这个值，会**自动减半
+- `MAX_OUTPUT_TOKENS` 默认 16384（`AGENT_MAX_TOKENS` 可覆盖）；网关若拒绝这个值，会**自动减半
   重试**并记 `llm_max_tokens_shrunk` 事件，不会整轮失败；
 - 响应 `finish_reason=length` 会在 stderr 警告；
 - 参数 JSON 不合法时直接回
@@ -1075,16 +1107,19 @@ DSH 的围栏**只覆盖变更**（write/edit/patch/delete/move），读取不�
 ## 日志与续跑
 
 每次运行创建一个会话文件 `logs/sessions/<日期>/<session_id>.jsonl`（JSONL，一行一个
-事件，行首 `ts` 带本地时间戳），同时维护 `logs/latest.jsonl` 软链指向**最近写入**的会话
-（按文件 mtime 判定，原子替换）。第一行是 `session/start` header：用「写临时文件 →
+事件，行首 `ts` 带本地时间戳），同时维护 `logs/latest.jsonl` 软链指向**最近写入的父/根
+agent 会话**（按文件 mtime 判定，原子替换；子 agent 会话的创建/续写不会抢占 latest，
+`logview -f` 也不会因为 subagent 写日志而自动切走）。第一行是 `session/start` header：用「写临时文件 →
 `fsync` → `os.link`」原子创建，值里有 `session_id`、schema 名、schema 版本、pid
 以及会话归属的 Agent 身份（`agent_id` / `name` / `parent_id` / `root_id` / `depth`）。
 
 「最近写入」而不是「最后创建」：`--resume` / `--log` 都往旧文件里追加，那之后
 `latest.jsonl` 要跟着旧文件走，否则 `logview -f` 会一直停在别的会话上（真实踩过：
 一次 read-only 运行的 turn 追加进旧会话，软链没动，于是 `-f` 里根本看不到它）。
-`RunLog.open()` / `create_at()` / `create()` 都会重指软链，`logview` 读目录前也会顺手
-修正一次（`refresh_latest()`，已是正确的就不动）。
+`RunLog.open()` / `create_at()` / `create()` 都会重指软链（仅限父/根 agent 会话），
+`logview` 读目录前也会顺手修正一次（`refresh_latest()`，已是正确的就不动；只从父/根
+agent 会话里挑最近写入的，子 agent 会话不参与）。要看子 agent 日志请显式传它的
+session 文件路径。
 `--resume` 在原文件里追加新 turn，不会新建文件；同一个会话文件用 `flock` 排他，
 第二个进程打开会直接报「会话正被另一个进程写入」。`--log 路径` 可指定文件，
 `--no-log` 关闭日志（此时不能 resume）。
@@ -1092,7 +1127,7 @@ DSH 的围栏**只覆盖变更**（write/edit/patch/delete/move），读取不�
 看哪个会话（`--all` 只作用于**一个**会话，不跨会话）：
 
 ```bash
-python3 logview.py --list              # 列出会话：最近写入的排第一，* = latest.jsonl 当前指向
+python3 logview.py --list              # 列出所有会话：最近写入的排第一，* = latest.jsonl 当前指向（父/根 agent）
 python3 logview.py --session 1         # 第 1 个（= 最近写入的那个）
 python3 logview.py --session 2 --all   # 第 2 个会话的全部 turn
 python3 logview.py --session logs/sessions/2026-12-11/xxx.jsonl   # 也可直接给文件
@@ -1131,7 +1166,8 @@ turn 内从 1 数；`steps_run` 只是「实际执行了几个 step」的统计�
 
 每条事件都带 `"v": 3`（schema 版本；v2 旧日志仍可读取，Agent 身份字段视为可选，
 旧会话按根 agent 归属）。每个事件都带归属的 `agent_id`；header 里的 Agent 身份
-就是整个会话的所有者（Agent 身份只进日志，不进入模型历史或系统提示词；`validate_events`
+就是整个会话的所有者（Agent 身份写入日志/header，并由 TurnRunner 以稳定段注入
+system 提示词；不进入逐事件模型历史。`validate_events`
 会校验归属字段一致性和 `agent/created` 是否重复）。**一次 CLI 运行 = 一个 turn**：`turn/start`
 记 `turn`（会话内 1..n）和 `turn_id`，`--resume` 不把事件插回旧 turn，而是新开
 一个 turn 用 `resumed_from` 指向被续跑的 turn——所以每个 turn 恰好一条
@@ -1227,7 +1263,7 @@ AGENT_PRICE_IN=2 AGENT_PRICE_OUT=8 \
 - 网关回 400/413「context length exceeded」时强制压缩一次（折到只剩 1 个 step）再重试；
   **每轮最多强折 1 次**（`MAX_FORCED_PER_TURN`），再溢出就报错收口，不会「折一次 →
   再试 → 再折」无限循环；日志里 `compaction_forced` 带 `attempt` 与 `limit`；
-- 输出上限与压缩水位是两件事：`MAX_OUTPUT_TOKENS`（`AGENT_MAX_TOKENS`，默认 8192）决定
+- 输出上限与压缩水位是两件事：`MAX_OUTPUT_TOKENS`（`AGENT_MAX_TOKENS`，默认 16384）决定
   单步能写多长正文，窗口水位决定什么时候折；正文被截断的处理见
   「排错：只看到思考、没有最终回答」。
 

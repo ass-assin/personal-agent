@@ -353,6 +353,36 @@ class SessionPickTest(unittest.TestCase):
             self.assertEqual(runlog.latest_link_target(base), a.resolve())
 
 
+    def test_default_dir_ignores_subagent_session(self):
+        from bwrap_agent.core.runtime.agent import AgentDescriptor
+        from bwrap_agent.session.runlog import RunLog
+        from bwrap_agent.session.session import Session
+        from bwrap_agent.session import runlog
+
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / "logs"
+            parent_path = self._make_session(base, "任务A-父会话")
+            parent_desc = AgentDescriptor.root(session_id=parent_path.stem)
+            child_log = RunLog.create(
+                base, session_id="20261212T000002-bbbb",
+                agent=AgentDescriptor.child(parent_desc, name="worker"))
+            child_session = Session(log=child_log)
+            child_session.turn_start("子任务-不要自动切", mode="read-only", max_steps=2)
+            child_session.step_start(1)
+            child_session.assistant({"role": "assistant", "content": "答"}, step=1)
+            child_session.step_end(1, outcome="completed")
+            child_session.turn_end("completed", steps=1)
+            child_session.close()
+            newer = time.time() + 5
+            os.utime(child_log.path, (newer, newer))
+
+            r = run_logview(str(base), "--color=never")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("任务A-父会话", r.stdout)
+            self.assertNotIn("子任务-不要自动切", r.stdout)
+            self.assertEqual(runlog.latest_link_target(base), parent_path.resolve())
+
+
 class FollowTest(unittest.TestCase):
     """logview -f：跟随 latest.jsonl，新会话出现时自动切换。"""
 

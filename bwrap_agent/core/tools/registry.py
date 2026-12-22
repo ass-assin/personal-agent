@@ -8,8 +8,8 @@ from typing import Callable
 
 from .file_tools import edit_file, glob, grep, read_file, write_file
 from .agent_tools import (
-    interrupt_agent, list_agents, send_message, spawn_agent, structured_output,
-    wait_agent,
+    dispose_agent, interrupt_agent, list_agents, send_message, spawn_agent,
+    structured_output, wait_agent,
 )
 from .job_tools import job_kill, job_poll, job_start
 from ..isolation.policy import MODE_PERMISSIONS, Mode, Policy
@@ -185,6 +185,8 @@ TOOL_REGISTRY: dict[str, Tool] = {tool.name: tool for tool in (
     _register_tool(Tool, "list_agents", "read", list_agents,
                    dependencies=("agents", "agent_id")),
     _register_tool(Tool, "interrupt_agent", "read", interrupt_agent,
+                   dependencies=("agents", "agent_id")),
+    _register_tool(Tool, "dispose_agent", "read", dispose_agent,
                    dependencies=("agents", "agent_id")),
     _register_tool(Tool, "structured_output", "read", structured_output,
                    dependencies=("_bwrap_output_capture",)),

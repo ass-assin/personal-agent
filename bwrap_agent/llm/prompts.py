@@ -199,15 +199,43 @@ class PromptSpec:
             suffix=os.environ.get("AGENT_SYSTEM_PROMPT_SUFFIX", ""),
         )
 
-    def render(self, policy, catalog: str = "") -> dict:
-        content = self.base + self.suffix + f"\n当前策略：{policy.describe()}"
+    def render(self, policy, catalog: str = "",
+               identity: str = "") -> dict:
+        content = self.base + self.suffix
+        if identity:
+            content += "\n\n" + identity
+        content += f"\n当前策略：{policy.describe()}"
         if catalog:
             content += "\n" + catalog
         return {"role": "system", "content": content}
 
 
+def agent_identity_context(descriptor, *, parent_name: str | None = None,
+                           root_name: str | None = None) -> str:
+    """生成跨轮稳定的 agent 身份段，由 TurnRunner 拼入 system 消息。"""
+    if descriptor.is_root:
+        return (
+            "## 当前 agent 身份\n"
+            f"你是协作树的根 agent「{descriptor.name}」"
+            f"（agent_id={descriptor.agent_id}）。"
+            "send_message / wait_agent / list_agents / interrupt_agent "
+            "只能寻址同一协作树内的 agent；不要向其他树的 agent 通信。"
+        )
+    parent = parent_name or descriptor.parent_id or "未知"
+    root = root_name or descriptor.root_id or "未知"
+    return (
+        "## 当前 agent 身份\n"
+        f"你是子 agent「{descriptor.name}」（agent_id={descriptor.agent_id}），"
+        f"由 agent「{parent}」派生；协作树的根是「{root}」"
+        f"（agent_id={descriptor.root_id}）。"
+        "send_message / wait_agent / list_agents / interrupt_agent "
+        "只能寻址同一协作树内的 agent；不要向其他树的 agent 通信。"
+    )
+
+
 def system_message(policy, catalog: str = "",
-                   spec: PromptSpec | None = None) -> dict:
+                   spec: PromptSpec | None = None,
+                   identity: str = "") -> dict:
     """系统消息 = 规则 + 当前策略 +（可选）远程 MCP 工具目录。
 
     `catalog` 由 mcp 运行时按当前配置生成，只有一行一个工具的简介；完整 schema
@@ -219,7 +247,8 @@ def system_message(policy, catalog: str = "",
     # 评测/实验可以通过环境变量替换或补充系统提示；正常运行时两者都没设，
     # 行为与原来完全一致。AGENT_SYSTEM_PROMPT 替换正文，SUFFIX 只追加。
     # 显式传入 spec（例如子 agent 自己的提示词）时不再读环境变量。
-    return (spec or PromptSpec.from_env()).render(policy, catalog)
+    return (spec or PromptSpec.from_env()).render(
+        policy, catalog, identity=identity)
 
 
 def breaker_note(denials: int) -> str:

@@ -151,7 +151,6 @@ def test_descriptor_config_inherited_and_overridable() -> None:
 def test_child_turn_inherits_shared_dependencies_and_denies_approval() -> None:
     runtime, root, child = _runtime()
     mcp = object()
-    jobs = object()
     pipeline = object()
     run_config = object()
     model_settings = object()
@@ -163,7 +162,6 @@ def test_child_turn_inherits_shared_dependencies_and_denies_approval() -> None:
 
     runtime.configure_dependencies(
         mcp=mcp,
-        jobs=jobs,
         tool_pipeline=pipeline,
         run_config=run_config,
         model_settings=model_settings,
@@ -184,7 +182,8 @@ def test_child_turn_inherits_shared_dependencies_and_denies_approval() -> None:
         ) == "ok"
 
     assert captured["mcp"] is mcp
-    assert captured["jobs"] is jobs
+    assert captured["jobs"] is child.session.jobs
+    assert captured["jobs"] is not root.session.jobs
     assert captured["tool_pipeline"] is pipeline
     assert captured["run_config"] is run_config
     assert captured["model_settings"] is model_settings

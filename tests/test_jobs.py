@@ -249,6 +249,26 @@ class TestJobRegistry(Base):
         self.assertEqual(payload["jobs"][0]["offset"], job.offset)
         self.assertGreater(job.offset, 0)
 
+    def test_job_registry_owner_isolation(self):
+        owner = jobs.JobRegistry(
+            root=self.root / "owner-a", session_id="s1", agent_id="agent-a")
+        other = jobs.JobRegistry(
+            root=self.root / "owner-b", session_id="s1", agent_id="agent-b")
+        self.addCleanup(owner.close)
+        self.addCleanup(other.close)
+        job = owner.start(self.policy, "sleep 30")
+        try:
+            self.assertIs(other.get(job.job_id), None)
+            self.assertEqual(other.all(), [])
+            with self.assertRaises(RuntimeError) as ctx:
+                other.wait(job, timeout=0.01)
+            self.assertIn("不属于当前 agent agent-b", str(ctx.exception))
+            with self.assertRaises(RuntimeError) as ctx:
+                other.kill(job)
+            self.assertIn("不属于当前 agent agent-b", str(ctx.exception))
+        finally:
+            owner.kill(job)
+
     @staticmethod
     def _reap(proc):
         try:
@@ -478,20 +498,24 @@ class TestChatJobs(unittest.TestCase):
                         chat._handle_one_input()
                 run_turn.assert_called_once()
                 text = run_turn.call_args.args[0]
-                self.assertIn("[后台任务 j1 已完成]", text)
+                self.assertIn("[notice:jobs]", text)
+                self.assertIn("\"job_id\": \"j1\"", text)
                 self.assertIn("finished", text)
-                notes = run_turn.call_args.kwargs["job_finished"]
-                self.assertEqual(notes[0]["job_id"], job.job_id)
+                message = run_turn.call_args.kwargs["inbox_message"]
+                self.assertEqual(message.kind, "notice")
+                self.assertEqual(message.source_type, "job")
+                self.assertEqual(message.metadata["job_id"], job.job_id)
+                self.assertEqual(chat.inbox.queued_count, 0)
+                kinds = [event.get("kind") for event in sess.events]
+                self.assertIn("inbox/enqueued", kinds)
+                self.assertNotIn("job/notify", kinds)
             finally:
                 sess.close()
 
 
     def test_chat_job_wake_not_recorded_as_user_and_user_input_has_priority(self):
-        from bwrap_agent import llm
         from bwrap_agent.app.chat import Chat
-        from bwrap_agent.session.session import (
-            JOB_NOTIFY_HEADER, Session, render,
-        )
+        from bwrap_agent.session.session import Session
 
         class Reader:
             supports_background = True
@@ -515,29 +539,30 @@ class TestChatJobs(unittest.TestCase):
                     "display_log": "logs/jobs/x.log", "output": "hi",
                     "more": False,
                 }
-                with mock.patch.object(
-                        llm, "complete",
-                        return_value={"role": "assistant",
-                                      "content": "收到", "tool_calls": None}):
-                    chat._run_turn(chat._job_turn_text([note]),
-                                   job_finished=[note])
+                with mock.patch.object(registry, "drain_notifications",
+                                       return_value=[note]), \
+                        mock.patch.object(chat, "_run_turn") as run_turn:
+                    chat._handle_one_input()
+                run_turn.assert_called_once()
+                message = run_turn.call_args.kwargs["inbox_message"]
+                self.assertEqual(message.kind, "notice")
+                self.assertEqual(message.source_type, "job")
+                self.assertEqual(message.metadata["job_id"], "j1")
+                self.assertIn("[notice:jobs]", run_turn.call_args.args[0])
                 kinds = [e.get("kind") for e in sess.events]
-                self.assertIn("job/notify", kinds)
-                self.assertNotIn("user", kinds)
-                rendered = render(sess.events)
-                self.assertTrue(any(
-                    JOB_NOTIFY_HEADER in (m.get("content") or "")
-                    for m in rendered if m.get("role") == "user"
-                ))
+                self.assertIn("inbox/enqueued", kinds)
+                self.assertNotIn("job/notify", kinds)
 
                 # 用户排在队列里的输入优先于后台通知自动唤醒。
                 chat._route_input("用户先问的问题")
-                registry._pending_notices.append("j1")
-                with mock.patch.object(chat, "_run_turn") as run_turn:
+                with mock.patch.object(registry, "drain_notifications",
+                                       return_value=[note]) as drain, \
+                        mock.patch.object(chat, "_run_turn") as run_turn:
                     chat._handle_one_input()
                 run_turn.assert_called_once()
                 self.assertEqual(run_turn.call_args.args[0], "用户先问的问题")
-                self.assertIsNone(run_turn.call_args.kwargs.get("job_finished"))
+                self.assertIsNotNone(run_turn.call_args.kwargs.get("inbox_message"))
+                drain.assert_not_called()
             finally:
                 sess.close()
 

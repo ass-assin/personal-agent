@@ -35,7 +35,7 @@ import shutil
 import signal
 import subprocess
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from .policy import Policy, build_policy
@@ -271,14 +271,8 @@ def _resolve_policy(policy: Policy | None, workdir: Path | str | None) -> Policy
         )
     if workdir is None:
         return policy
-    return Policy(
-        mode=policy.mode,
-        writable=policy.writable,
-        ro_roots=policy.ro_roots,
-        hidden=policy.hidden,
-        deny_globs=policy.deny_globs,
-        cwd=Path(workdir),
-    )
+    # 只替换 cwd，保留 deadline、memory_dir 等其他策略字段。
+    return replace(policy, cwd=Path(workdir))
 
 
 def _check_before_spawn(command: str, policy: Policy) -> CommandResult | None:

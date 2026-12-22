@@ -83,6 +83,22 @@ class TestPolicyDeadline(unittest.TestCase):
             self.assertIsNotNone(runner.policy.time_left())
             self.assertIsNone(policy.time_left(), "原策略不该被就地修改")
 
+    def test_resolve_policy_preserves_deadline_and_memory_dir(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp) / "work"
+            work.mkdir()
+            sub = work / "sub"
+            sub.mkdir()
+            memory = Path(tmp) / "memory"
+            memory.mkdir()
+            deadline = time.monotonic() + 30
+            policy = Policy(writable=(work,), cwd=work, ro_roots=(work,),
+                            deadline=deadline, memory_dir=memory)
+            resolved = sandbox._resolve_policy(policy, sub)
+            self.assertEqual(resolved.cwd, sub.resolve())
+            self.assertEqual(resolved.deadline, deadline)
+            self.assertEqual(resolved.memory_dir, memory.resolve())
+
 
 class TestShellTimeoutClamp(unittest.TestCase):
     def _fake_run(self):
@@ -117,12 +133,12 @@ class TestRunnerBudget(unittest.TestCase):
         policy = build_policy("workspace-write", workdir=work)
         return loop.TurnRunner(session.Session(), policy, verbose=False, **kwargs)
 
-    def test_default_wall_clock_is_five_minutes(self):
+    def test_default_wall_clock_is_ten_minutes(self):
         with tempfile.TemporaryDirectory() as tmp:
             runner = self._runner(Path(tmp))
             self.assertTrue(runner.time_budget.limited)
             self.assertEqual(runner.time_budget.max_seconds, config.MAX_SECONDS)
-            self.assertEqual(config.MAX_SECONDS, 300)
+            self.assertEqual(config.MAX_SECONDS, 600)
 
     def test_zero_disables_wall_clock(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -183,6 +199,27 @@ class TestRunnerBudget(unittest.TestCase):
 
 
 class TestSameErrorBreaker(unittest.TestCase):
+    def test_success_clears_same_error_state(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp) / "work"
+            work.mkdir()
+            policy = build_policy("workspace-write", workdir=work)
+            runner = loop.TurnRunner(session.Session(), policy, verbose=False)
+            for _ in range(config.SAME_ERROR_STOP):
+                runner._track_error("glob", '{"error":"同一个错误"}')
+            self.assertIsNotNone(runner.error_sig)
+            self.assertTrue(runner.error_signatures)
+
+            runner._track_error("glob", "成功结果")
+            self.assertIsNone(runner.error_sig)
+            self.assertEqual(runner.error_signatures, {})
+            self.assertEqual(runner.error_display, "")
+            self.assertEqual(runner.error_tool, "")
+            self.assertFalse(runner.same_error_noted)
+
+            runner._track_error("glob", '{"error":"同一个错误"}')
+            self.assertEqual(list(runner.error_signatures.values()), [1])
+
     def test_same_error_stops_even_when_args_change(self):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp) / "work"

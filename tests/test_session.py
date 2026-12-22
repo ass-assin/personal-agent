@@ -561,6 +561,63 @@ def t_latest_follows_writes():
             check("create_at 拒绝覆盖已有会话", False)
 
 
+def t_latest_ignores_subagents():
+    """subagent 的会话日志不能抢占 latest.jsonl，也不能被当作默认最新会话。"""
+    from bwrap_agent.core.runtime.agent import AgentDescriptor
+    from bwrap_agent.session import runlog
+    from bwrap_agent.session.runlog import latest_link_target, newest_session
+
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp) / "logs"
+        parent = RunLog.create(base, session_id="20261212T000001-aaaa")
+        parent.append({"kind": "turn/start", "turn": 1})
+        parent_path = parent.path.resolve()
+        parent.close()
+
+        parent_desc = AgentDescriptor.root(session_id=parent.session_id)
+        child = RunLog.create(
+            base, session_id="20261212T000002-bbbb",
+            agent=AgentDescriptor.child(parent_desc, name="worker"))
+        # 让子会话的 mtime 明显晚于父会话
+        child.append({"kind": "turn/start", "turn": 1})
+        child_path = child.path.resolve()
+        child.close()
+        os.utime(child_path, (parent_path.stat().st_atime + 10,
+                              parent_path.stat().st_mtime + 10))
+
+        check("创建子会话后 latest 仍指向父会话",
+              latest_link_target(base) == parent_path, latest_link_target(base))
+        check("latest_session 选父会话而不是更新写入的子会话",
+              runlog.latest_session(base) == parent_path.resolve(),
+              runlog.latest_session(base))
+        check("newest_session 忽略子会话",
+              newest_session(base) == parent_path.resolve(),
+              newest_session(base))
+
+        reopened = RunLog.open(child_path)
+        reopened.append({"kind": "notice", "text": "子会话续写"})
+        reopened.close()
+        check("打开/写子会话后 latest 仍指向父会话",
+              latest_link_target(base) == parent_path, latest_link_target(base))
+
+        # 模拟旧行为留下的滞后软链：人工指向子会话，再 refresh_latest
+        link = base / "latest.jsonl"
+        link.unlink()
+        link.symlink_to(os.path.relpath(child_path, base))
+        check("人为把 latest 指向子会话",
+              latest_link_target(base) == child_path, latest_link_target(base))
+        runlog.refresh_latest(base)
+        check("refresh_latest 把 latest 修正回父会话",
+              latest_link_target(base) == parent_path, latest_link_target(base))
+        runlog._update_latest(base, child_path)     # noqa: SLF001
+        check("_update_latest 拒绝把 latest 指向子会话",
+              latest_link_target(base) == parent_path, latest_link_target(base))
+
+        events = load(base)
+        check("目录读取取的是父会话",
+              events[0].get("session_id") == parent.session_id, events[0])
+
+
 def t_mode_events():
     s = Session(log=RunLog(None))
     s.turn_start("任务", mode="workspace-write", max_steps=2)
@@ -604,7 +661,7 @@ def main():
                t_schema_and_turn_id, t_single_turn_end, t_resume_chain,
                t_mode_events,
                t_validate_flags, t_retention, t_render_skips_empty_assistant,
-               t_latest_follows_writes]:
+               t_latest_follows_writes, t_latest_ignores_subagents]:
         fn()
 
     failed = [r for r in RESULTS if not r[1]]

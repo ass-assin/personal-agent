@@ -372,7 +372,7 @@ _RAW_SPECS: list[dict] = [
             "description": (
                 "启动一个子 agent 在后台执行独立任务，并立刻返回 agent_id。"
                 "子 agent 拥有独立会话和收件箱，默认继承当前配置，也可在本次调用中"
-                "覆盖 preset/role、模型参数、工具白名单与权限模式（配置会随日志持久化，"
+                "指定 preset 或覆盖模型参数、工具白名单与权限模式（配置会随日志持久化，"
                 "冷恢复后保留，且权限不能宽于父 agent）；"
                 "完成或失败时会自动发消息通知你。适合可并行、职责边界清晰的任务。"
             ),
@@ -411,12 +411,11 @@ _RAW_SPECS: list[dict] = [
                     "preset": {
                         "type": "string",
                         "minLength": 1,
-                        "description": "可选：子 agent 预设标签（随日志持久化）",
-                    },
-                    "role": {
-                        "type": "string",
-                        "minLength": 1,
-                        "description": "可选：子 agent 角色说明标签（随日志持久化）",
+                        "description": (
+                            "可选：子 agent preset id（内置 standard 或项目 "
+                            ".dsh/presets/*.json）；解析为 prompt、模型参数、"
+                            "工具范围与 output_schema，结果随日志持久化"
+                        ),
                     },
                     "model": {
                         "type": "string",
@@ -462,7 +461,7 @@ _RAW_SPECS: list[dict] = [
             "description": (
                 "给另一个 agent 发送消息。目标正在运行时，消息会在它下一个 step "
                 "开头注入；目标空闲时，会唤醒它开始一个新的 turn。"
-                "target 可填 agent_id，或唯一的 name。"
+                "只能寻址当前协作树内的 agent；target 可填 agent_id，或树内唯一的 name。"
             ),
             "parameters": {
                 "type": "object",
@@ -471,7 +470,7 @@ _RAW_SPECS: list[dict] = [
                     "target": {
                         "type": "string",
                         "minLength": 1,
-                        "description": "目标 agent 的 agent_id 或唯一 name",
+                        "description": "同协作树内目标 agent 的 agent_id 或唯一 name",
                     },
                     "message": {
                         "type": "string",
@@ -488,7 +487,7 @@ _RAW_SPECS: list[dict] = [
         "function": {
             "name": "wait_agent",
             "description": (
-                "等待指定 agent 当前运行结束，并返回最终回答或错误摘要。"
+                "等待当前协作树内指定 agent 当前运行结束，并返回最终回答或错误摘要。"
                 "默认最多等 60 秒；超时后对方仍在后台运行，可稍后再等。"
             ),
             "parameters": {
@@ -498,7 +497,7 @@ _RAW_SPECS: list[dict] = [
                     "target": {
                         "type": "string",
                         "minLength": 1,
-                        "description": "目标 agent 的 agent_id 或唯一 name",
+                        "description": "同协作树内目标 agent 的 agent_id 或唯一 name",
                     },
                     "timeout_seconds": {
                         "type": "number",
@@ -516,7 +515,7 @@ _RAW_SPECS: list[dict] = [
         "function": {
             "name": "list_agents",
             "description": (
-                "列出当前运行时的 agent 树、状态和容量，并标出当前 agent。"
+                "列出当前 agent 所在协作树的节点、状态和运行时容量，并标出当前 agent。"
             ),
             "parameters": {
                 "type": "object",
@@ -541,7 +540,34 @@ _RAW_SPECS: list[dict] = [
                     "target": {
                         "type": "string",
                         "minLength": 1,
-                        "description": "目标 agent 的 agent_id 或唯一 name",
+                        "description": "同协作树内目标 agent 的 agent_id 或唯一 name",
+                    },
+                },
+                "required": ["target"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "dispose_agent",
+            "description": (
+                "显式释放当前 agent 的一个后代：停止并关闭它的 session，"
+                "释放运行时容量；目标仍在运行时会被停止。"
+            ),
+            "parameters": {
+                "type": "object",
+                "additionalProperties": False,
+                "properties": {
+                    "target": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "当前 agent 的后代 agent_id 或唯一 name",
+                    },
+                    "recursive": {
+                        "type": "boolean",
+                        "default": False,
+                        "description": "目标还有子 agent 时必须为 true，先释放其全部后代",
                     },
                 },
                 "required": ["target"],

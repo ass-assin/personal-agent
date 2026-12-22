@@ -1,14 +1,15 @@
 """Agent 身份描述：一个 agent 的名字、父子关系、根归属与可选配置。
 
 这一层只描述身份，不负责注册表、会话生命周期或消息投递；注册表与 worker
-线程见同目录的 ``runtime.py``。身份信息只写入事件日志/日志 header，
-**不进入模型历史或系统提示词**。
+线程见同目录的 ``runtime.py``。身份信息写入事件日志/日志 header；模型侧只在
+稳定的 system 消息中以身份上下文呈现（由 TurnRunner 注入），**不进入逐事件
+模型历史**。
 
 约定：
   * 根 agent：``parent_id is None``、``depth == 0``、``root_id == agent_id``；
   * 子 agent：必须有 ``parent_id``、``root_id``，且 ``depth >= 1``；
   * 所有 ID/name/session_id 都是非空字符串；
-  * 配置字段（preset/role/model/prompt/tool_scope/policy）可随 header 持久化，
+  * 配置字段（preset/model/prompt/tool_scope/policy）可随 header 持久化，
     冷恢复时由它们还原子 Agent 自己的配置；api_key 等凭据永远不写入日志。
 """
 
@@ -174,7 +175,6 @@ class AgentDescriptor:
     policy: Policy | None = None
     output_schema: dict | None = None
     preset: str | None = None
-    role: str | None = None
 
     def __post_init__(self) -> None:
         _require_text(self.agent_id, "agent_id")
@@ -189,8 +189,6 @@ class AgentDescriptor:
             _require_text(self.session_id, "session_id")
         if self.preset is not None:
             _require_text(self.preset, "preset")
-        if self.role is not None:
-            _require_text(self.role, "role")
         if self.output_schema is not None:
             try:
                 json.dumps(self.output_schema, ensure_ascii=False, allow_nan=False)
@@ -230,14 +228,13 @@ class AgentDescriptor:
              tool_scope: ToolScope | None = None,
              policy: Policy | None = None,
              output_schema: dict | None = None,
-             preset: str | None = None,
-             role: str | None = None) -> "AgentDescriptor":
+             preset: str | None = None) -> "AgentDescriptor":
         """创建根 agent；默认 ``agent_id = session_id``（无 session 时生成 id）。"""
         aid = agent_id or session_id or new_agent_id("root")
         return cls(agent_id=aid, parent_id=None, root_id=aid, name=name,
                    depth=0, session_id=session_id, model=model, prompt=prompt,
                    tool_scope=tool_scope, policy=policy,
-                   output_schema=output_schema, preset=preset, role=role)
+                   output_schema=output_schema, preset=preset)
 
     @classmethod
     def child(cls, parent: "AgentDescriptor", *, name: str,
@@ -247,8 +244,7 @@ class AgentDescriptor:
               tool_scope: ToolScope | None = None,
               policy: Policy | None = None,
               output_schema: dict | None = None,
-              preset: str | None = None,
-              role: str | None = None) -> "AgentDescriptor":
+              preset: str | None = None) -> "AgentDescriptor":
         """从父 descriptor 创建子 agent，默认继承父的配置对象。"""
         if not isinstance(parent, AgentDescriptor):
             raise TypeError("parent 必须是 AgentDescriptor")
@@ -266,7 +262,6 @@ class AgentDescriptor:
             policy=parent.policy if policy is None else policy,
             output_schema=output_schema,
             preset=parent.preset if preset is None else preset,
-            role=parent.role if role is None else role,
         )
 
     def identity(self) -> dict:
@@ -293,8 +288,6 @@ class AgentDescriptor:
             fields["output_schema"] = copy.deepcopy(self.output_schema)
         if self.preset is not None:
             fields["preset"] = self.preset
-        if self.role is not None:
-            fields["role"] = self.role
         if self.model is not None:
             fields["model"] = _model_fields(self.model)
         if self.prompt is not None:
@@ -330,7 +323,6 @@ class AgentDescriptor:
             session_id=data.get("session_id", session_id),
             output_schema=data.get("output_schema"),
             preset=data.get("preset"),
-            role=data.get("role"),
             model=_model_from_fields(data.get("model")),
             prompt=_prompt_from_fields(data.get("prompt")),
             tool_scope=_scope_from_fields(data.get("tool_scope")),

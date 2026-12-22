@@ -36,6 +36,7 @@ from pathlib import Path
 from typing import Any
 
 from ... import config
+from ..interaction.inbox import InboxMessage
 from ..isolation import sandbox
 from ..isolation.policy import Policy
 
@@ -131,6 +132,7 @@ class Job:
     notified: bool = False
     adopted: bool = False
     session_id: str = ""
+    owner_agent_id: str = ""
 
     def __post_init__(self) -> None:
         if not self.pid:
@@ -167,12 +169,14 @@ class JobRegistry:
     """会话/运行时的后台任务表；线程安全，支持跨 turn 存活与 manifest 恢复。"""
 
     def __init__(self, root: Path | None = None, *, ttl_seconds: float | None = None,
-                 session_id: str = "", owner_id: str | None = None):
+                 session_id: str = "", owner_id: str | None = None,
+                 agent_id: str = ""):
         self.root = Path(root) if root else Path(config.LOG_DIR) / "jobs"
         self.ttl_seconds = float(
             config.JOB_TTL_SECONDS if ttl_seconds is None else ttl_seconds
         )
         self.session_id = str(session_id or "")
+        self.agent_id = str(agent_id or "")
         self.owner_id = owner_id or uuid.uuid4().hex
         self._owner_pid = os.getpid()
         self._owner_start = _proc_starttime(self._owner_pid)
@@ -191,18 +195,28 @@ class JobRegistry:
         self._recover()
 
     # -- 查询 ----------------------------------------------------------
+    def _owns_locked(self, job: Job) -> bool:
+        """空 owner 仅用于兼容旧 registry/job；双方都有 owner 时必须一致。"""
+        if not job.owner_agent_id or not self.agent_id:
+            return True
+        return job.owner_agent_id == self.agent_id
+
     def get(self, job_id: str) -> Job | None:
         with self._lock:
-            return self._jobs.get(str(job_id).strip().lower())
+            job = self._jobs.get(str(job_id).strip().lower())
+            if job is None or not self._owns_locked(job):
+                return None
+            return job
 
     def all(self) -> list[Job]:
         with self._lock:
-            return list(self._jobs.values())
+            return [job for job in self._jobs.values() if self._owns_locked(job)]
 
     def active(self) -> list[Job]:
         with self._lock:
             self._refresh_all_locked()
-            return [job for job in self._jobs.values() if job.running]
+            return [job for job in self._jobs.values()
+                    if self._owns_locked(job) and job.running]
 
     def display(self, path: Path) -> str:
         """给模型看的日志路径（能相对项目根就相对）。"""
@@ -243,6 +257,7 @@ class JobRegistry:
                 pgid=proc.pid,
                 starttime=_proc_starttime(proc.pid),
                 session_id=self.session_id,
+                owner_agent_id=self.agent_id,
             )
             self._jobs[job.job_id] = job
             self._write_manifest_locked()
@@ -302,6 +317,7 @@ class JobRegistry:
                 pgid=proc.pid,
                 starttime=_proc_starttime(proc.pid),
                 session_id=self.session_id,
+                owner_agent_id=self.agent_id,
             )
             self._jobs[job.job_id] = job
             self._write_manifest_locked()
@@ -314,6 +330,7 @@ class JobRegistry:
         deadline = time.monotonic() + max(0.0, float(timeout))
         while True:
             with self._lock:
+                self._require_owned_locked(job)
                 self._refresh_job_locked(job)
                 if not job.running:
                     return True
@@ -328,6 +345,7 @@ class JobRegistry:
         被切开时偏移量会错位（表现为重复输出或跳过一段）。
         """
         with self._lock:
+            self._require_owned_locked(job)
             self._refresh_job_locked(job)
             # 模型已经 poll 到退出状态，视为已消费完成信息，避免重复通知。
             if job.settled and not job.notified:
@@ -410,6 +428,7 @@ class JobRegistry:
     # -- kill ----------------------------------------------------------
     def kill(self, job: Job) -> str:
         with self._lock:
+            self._require_owned_locked(job)
             # 自然退出
             self._refresh_job_locked(job)
             if not job.running:
@@ -498,7 +517,8 @@ class JobRegistry:
     def render_jobs(self) -> str:
         with self._lock:
             self._refresh_all_locked()
-            items = list(self._jobs.values())
+            items = [job for job in self._jobs.values()
+                     if self._owns_locked(job)]
             if not items:
                 return "[后台任务] 没有任务。用 job_start 起一条命令。"
             running = sum(1 for job in items if job.running)
@@ -515,6 +535,12 @@ class JobRegistry:
     def _check_open_locked(self) -> None:
         if self._closed:
             raise RuntimeError("后台任务表已关闭")
+
+    def _require_owned_locked(self, job: Job) -> None:
+        if not self._owns_locked(job):
+            raise RuntimeError(
+                f"job {job.job_id} 属于 agent {job.owner_agent_id}，"
+                f"不属于当前 agent {self.agent_id}")
 
     def _refresh_job_locked(self, job: Job) -> None:
         # 自然退出的任务，加入通知列表
@@ -626,8 +652,17 @@ class JobRegistry:
                 continue
             manifest_session = str(owner.get("session_id") or "")
             same_session = bool(manifest_session) and manifest_session == self.session_id
-            adopted = self._adopt_manifest_jobs(data, manifest_session) if same_session else []
-            if not same_session:
+            manifest_agent = str(
+                owner.get("agent_id") or owner.get("owner_agent_id") or "")
+            same_agent = (
+                not manifest_agent or not self.agent_id
+                or manifest_agent == self.agent_id
+            )
+            same_owner = same_session and same_agent
+            adopted = (self._adopt_manifest_jobs(
+                data, manifest_session, manifest_agent)
+                if same_owner else [])
+            if not same_owner:
                 self._reap_dead_owner_jobs(data)
             self._unlink_best_effort(path)
             if adopted:
@@ -640,7 +675,8 @@ class JobRegistry:
                             self._refresh_job_locked(job)
 
     def _adopt_manifest_jobs(self, data: dict,
-                             manifest_session: str) -> list[Job]:
+                             manifest_session: str,
+                             manifest_agent: str = "") -> list[Job]:
         adopted: list[Job] = []
         for entry in data.get("jobs") or []:
             if not isinstance(entry, dict) or entry.get("settled"):
@@ -654,6 +690,10 @@ class JobRegistry:
                 continue
             entry_session = str(entry.get("session_id") or manifest_session)
             if not entry_session or entry_session != self.session_id:
+                continue
+            entry_owner = str(
+                entry.get("owner_agent_id") or entry.get("agent_id") or "")
+            if entry_owner and self.agent_id and entry_owner != self.agent_id:
                 continue
             created_at = _as_float(entry.get("created_at"), time.time())
             offset = _as_int(entry.get("offset"))
@@ -677,6 +717,7 @@ class JobRegistry:
                     starttime=str(starttime),
                     adopted=True,
                     session_id=entry_session,
+                    owner_agent_id=entry_owner or self.agent_id or manifest_agent,
                 )
                 self._jobs[job_id] = job
                 adopted.append(job)
@@ -742,6 +783,7 @@ class JobRegistry:
                 "killed": job.killed,
                 "settled": job.settled,
                 "session_id": job.session_id,
+                "owner_agent_id": job.owner_agent_id,
             }
             for job in self._jobs.values()
         ]
@@ -752,6 +794,7 @@ class JobRegistry:
                 "pid": self._owner_pid,
                 "starttime": self._owner_start,
                 "session_id": self.session_id,
+                "agent_id": self.agent_id,
             },
             "jobs": entries,
             "updated_at": time.time(),
@@ -819,6 +862,29 @@ def format_notification(note: dict[str, Any]) -> str:
     if note.get("more"):
         lines.append(f"（还有更多输出，继续 job_poll(\"{job_id}\") 读取）")
     return "\n".join(lines)
+
+
+def job_notification_message(note: dict[str, Any]) -> InboxMessage:
+    """把完成通知转成统一 InboxMessage：文本给人看，metadata 供恢复与调度。"""
+    metadata = {
+        "job_id": note.get("job_id"),
+        "command": note.get("command"),
+        "exit_code": note.get("exit_code"),
+        "killed": note.get("killed", False),
+        "kill_reason": note.get("kill_reason"),
+        "elapsed_s": note.get("elapsed_s"),
+        "log_path": note.get("log_path"),
+        "display_log": note.get("display_log"),
+        "more": note.get("more", False),
+        "adopted": note.get("adopted", False),
+    }
+    return InboxMessage(
+        text=format_notification(note),
+        kind="notice",
+        sender="jobs",
+        source_type="job",
+        metadata=metadata,
+    )
 
 
 def _display(path: Path) -> str:

@@ -3,7 +3,7 @@
 v2.3 起不再有「固定 agent.log + 1MB 轮转」。一次运行创建一个会话文件，按天
 分目录（控制单目录文件数，删除也按天整目录删）：
 
-    logs/latest.jsonl -> sessions/2026-12-10/20261210T113045-4f2a.jsonl  （指向最近写入的会话）
+    logs/latest.jsonl -> sessions/2026-12-10/20261210T113045-4f2a.jsonl  （指向最近写入的父/根 agent 会话）
     logs/sessions/2026-12-10/20261210T113045-4f2a.jsonl
     ├── 第一行：session/start header（session_id / 创建时间 / schema / pid /
     │            agent_id / name / parent_id / root_id / depth）
@@ -39,7 +39,7 @@ SCHEMA_VERSION = 3        # 事件 schema 版本；v2 日志仍可读取（身�
 MAX_FIELD_CHARS = 2000          # 单个长字段（content/result/args/raw）落盘上限
 SCHEMA_NAME = "bwrap-agent.event-log"
 SESSIONS_SUBDIR = "sessions"
-LATEST_LINK = "latest.jsonl"   # 指向最新会话文件的相对符号链（原子替换）
+LATEST_LINK = "latest.jsonl"   # 指向最新父/根 agent 会话文件的相对符号链（原子替换）
 
 try:
     import fcntl
@@ -393,8 +393,37 @@ def _descriptor_for_session(agent: AgentDescriptor | None,
     return descriptor.with_session(session_id)
 
 
+def is_root_session(session_path: Path | str) -> bool:
+    """会话是否归属根（父）agent：header 里 parent_id 为 None 且 depth 为 0。
+
+    子 agent 的会话 header 一定带 parent_id / depth>=1；旧日志没有身份字段时
+    按根会话处理，保持向后兼容。
+    """
+    try:
+        header = _read_header_record(Path(session_path))
+    except (OSError, ValueError):
+        return False
+    if not header:
+        return True
+    depth = header.get("depth", 0)
+    return (header.get("parent_id") is None
+            and isinstance(depth, int) and not isinstance(depth, bool)
+            and depth == 0)
+
+
+def list_root_sessions(log_dir: Path | str) -> list[Path]:
+    """按创建时间（文件名）从旧到新列出根（父）agent 会话文件。"""
+    return [path for path in list_sessions(log_dir) if is_root_session(path)]
+
+
 def _update_latest(log_dir: Path, session_path: Path) -> None:
-    """原子地把 <log_dir>/latest.jsonl 指向最新会话（先建临时链再 os.replace）。"""
+    """原子地把 <log_dir>/latest.jsonl 指向最新父/根 agent 会话。
+
+    子 agent 会话创建/打开/追加都不会抢占 latest.jsonl。先建临时链再
+    os.replace()。
+    """
+    if not is_root_session(session_path):
+        return
     link = log_dir / LATEST_LINK
     tmp = log_dir / f".{LATEST_LINK}.tmp-{os.getpid()}"
     try:
@@ -439,17 +468,18 @@ def find_session(log_dir: Path | str, identifier: str) -> Path | None:
 
 
 def latest_session(log_dir: Path | str) -> Path | None:
-    """最近**写入**的会话（按文件 mtime）。
+    """最近**写入**的父/根 agent 会话（按文件 mtime）。
 
     刻意不用「名字最大的那个」：`--resume` / `--log` 都往旧文件里追加，那时
-    「最近写的」不是「最后创建的」。--resume 1 与 logview 默认都取这一个。
+    「最近写的」不是「最后创建的」。只统计父/根 agent 会话，子 agent 日志
+    不参与，避免随 subagent 写入自动切走。--resume 1 与 logview 默认都取这一个。
     """
     return newest_session(log_dir)
 
 
 def newest_session(log_dir: Path | str) -> Path | None:
-    """按 mtime 找最近写入的会话（latest_session 的实现）。"""
-    sessions = list_sessions(log_dir)
+    """按 mtime 找最近写入的父/根 agent 会话（子 agent 日志不参与）。"""
+    sessions = list_root_sessions(log_dir)
     if not sessions:
         return None
     # 用 options + 文件名做稳定排序：同一秒内的两次追加靠名字（创建时间）决胜负
@@ -478,7 +508,7 @@ def log_dir_of_session(session_path: Path | str) -> Path | None:
 
 
 def refresh_latest(log_dir: Path | str) -> Path | None:
-    """把 latest.jsonl 重指到最近写入的会话（已正确则不动）；返回该会话。"""
+    """把 latest.jsonl 重指到最近写入的父/根 agent 会话（已正确则不动）；返回该会话。"""
     log_dir = Path(log_dir)
     newest = newest_session(log_dir)
     if newest is None:
@@ -490,7 +520,10 @@ def refresh_latest(log_dir: Path | str) -> Path | None:
 
 
 def _touch_latest(session_path: Path) -> None:
-    """会话被打开/显式创建后，让 latest.jsonl 跟上（只对 sessions/<日期>/ 布局生效）。"""
+    """父/根 agent 会话被打开/显式创建后，让 latest.jsonl 跟上。
+
+    只对 sessions/<日期>/ 布局生效；子 agent 会话不重指 latest.jsonl。
+    """
     path = Path(session_path).resolve()
     log_dir = log_dir_of_session(path)
     if log_dir is not None:

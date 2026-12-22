@@ -83,6 +83,11 @@ STRUCTURAL_EVENTS = (
     "user",
     "user/inject",
     "job/notify",
+    "inbox/enqueued",
+    "inbox/claimed",
+    "inbox/committed",
+    "inbox/discarded",
+    "inbox/released",
     "agent/created",
     "step/start",
     "assistant",
@@ -291,7 +296,17 @@ class Session:
         if self._jobs is None:
             from ..core.runtime.jobs import JobRegistry
 
-            self._jobs = JobRegistry(session_id=self._session_id)
+            root = None
+            if self.log.path is not None:
+                # 每个 agent 的 jobs 目录独立，避免同 session 下不同 agent 的
+                # j1/j2 日志文件与 manifest 互相覆盖。
+                root = (Path(self.log.path).parent / "jobs" /
+                        (self.agent.agent_id or self._session_id))
+            self._jobs = JobRegistry(
+                root=root,
+                session_id=self._session_id,
+                agent_id=self.agent.agent_id,
+            )
         return self._jobs
 
     def existing_jobs(self):
@@ -379,16 +394,40 @@ class Session:
         if record_input:
             self.user(task)
 
-    def user(self, content: str, *, step: int | None = None):
-        """这一轮用户说的话；必须在任何 step/start 之前。"""
-        self._emit("user", step=step, content=content)
+    def user(self, content: str, *, step: int | None = None,
+             sender: str | None = None,
+             message_kind: str | None = None,
+             source_type: str = "",
+             message_id: str | None = None,
+             raw_content: str | None = None,
+             metadata: dict | None = None):
+        """这一轮用户说的话；必须在任何 step/start 之前。
+
+        交互式输入也可以带完整信封（sender/kind/metadata）；旧的纯文本调用
+        保持只写 content，兼容历史日志。
+        """
+        fields: dict = {"step": step, "content": content}
+        if sender is not None:
+            fields["sender"] = sender
+        if message_kind is not None:
+            fields["message_kind"] = message_kind
+        if source_type:
+            fields["source_type"] = source_type
+        if message_id is not None:
+            fields["message_id"] = message_id
+        if raw_content is not None and raw_content != content:
+            fields["raw_content"] = raw_content
+        if metadata:
+            fields["metadata"] = dict(metadata)
+        self._emit("user", **fields)
 
     def user_inject(self, content: str, *, step: int | None = None,
                     sender: str | None = None,
                     message_kind: str | None = None,
                     source_type: str = "",
                     message_id: str | None = None,
-                    raw_content: str | None = None):
+                    raw_content: str | None = None,
+                    metadata: dict | None = None):
         """运行中注入的消息，在 step 边界进入上下文（不占原有 user 事件）。
 
         默认的旧调用形式只写 content/step；新调用可附加来源信封字段。
@@ -406,6 +445,8 @@ class Session:
             fields["message_id"] = message_id
         if raw_content is not None and raw_content != content:
             fields["raw_content"] = raw_content
+        if metadata:
+            fields["metadata"] = dict(metadata)
         self._emit("user/inject", **fields)
 
     def job_notify(self, content: str, *, job_id: str | None = None,
@@ -1414,7 +1455,7 @@ def _parse_file(path: Path) -> list[dict]:
 
 
 def load_dir(dir_path: Path) -> list[dict]:
-    """目录：取最近写入的会话（mtime 最新；latest.jsonl 只是缓存，可能滞后）。"""
+    """目录：取最近写入的父/根 agent 会话（mtime 最新；子 agent 日志不参与）。"""
     from .runlog import newest_session
 
     newest = newest_session(dir_path)

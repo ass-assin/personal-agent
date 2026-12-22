@@ -212,12 +212,13 @@ def _show_check(target: str) -> int:
 
 
 def _follow_target(path: Path, palette: Palette, options) -> int:
-    """目录跟随 = 跟“最近写入的会话”，而不是只认 latest.jsonl 当时指向哪个。
+    """目录跟随 = 跟“最近写入的父/根 agent 会话”，而不是只认 latest.jsonl 当时指向哪个。
 
     为什么不能只跟软链：`--resume` / `--log` 是往旧会话文件里追加，软链本来不会
     重指，于是 -f 一直停在旧会话上（这就是“怎么看不到刚才那次运行”的成因）。
-    现在每轮 resync 一次（runlog.refresh_latest 把软链修到 mtime 最新的会话），
-    软链被原子替换 → inode 变化 → 切会话，追加进旧文件的新 turn 也能实时看到。
+    现在每轮 resync 一次（runlog.refresh_latest 把软链修到 mtime 最新的父/根
+    agent 会话，子 agent 会话不参与），软链被原子替换 → inode 变化 → 切会话，
+    追加进旧文件的新 turn 也能实时看到。
     """
     if not path.is_dir():
         return _follow(path, palette, options)

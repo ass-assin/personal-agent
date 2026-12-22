@@ -271,10 +271,32 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         return (self.mcp.catalog_text(self.policy, scope=self.tool_scope)
                 if self.mcp is not None else "")
 
+    def _agent_identity(self) -> str:
+        """当前 agent 的稳定身份段；没有运行时身份时返回空串。"""
+        if self.agents is None or not self.agent_id:
+            return ""
+        handle = self.agents.get(self.agent_id)
+        if handle is None:
+            return ""
+        descriptor = handle.descriptor
+        parent_name = None
+        root_name = None
+        if descriptor.parent_id:
+            parent = self.agents.get(descriptor.parent_id)
+            if parent is not None:
+                parent_name = parent.name
+        if descriptor.root_id:
+            root = self.agents.get(descriptor.root_id)
+            if root is not None:
+                root_name = root.name
+        return prompts.agent_identity_context(
+            descriptor, parent_name=parent_name, root_name=root_name)
+
     def run(self, history: list[dict], *, task: str = "",
             resumed: bool = False) -> str:
         system_msg = prompts.system_message(
-            self.policy, self.catalog, spec=self._prompt_spec)
+            self.policy, self.catalog, spec=self._prompt_spec,
+            identity=self._agent_identity())
         if self.output_schema is not None:
             system_msg = {
                 **system_msg,

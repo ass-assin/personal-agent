@@ -66,10 +66,10 @@ def _validate_spawn_arguments(
         descriptor: AgentDescriptor | None, *,
         name, agent_id, session_id, session, log, log_dir,
         model, prompt, tool_scope, policy,
-        output_schema, preset, role) -> None:
+        output_schema, preset) -> None:
     """校验 spawn 的入参组合；不涉及运行时状态。"""
     builder_values = (name, agent_id, session_id, model, prompt, tool_scope,
-                      policy, output_schema, preset, role)
+                      policy, output_schema, preset)
     if descriptor is not None:
         if not isinstance(descriptor, AgentDescriptor):
             raise TypeError("descriptor 必须是 AgentDescriptor")
@@ -85,7 +85,7 @@ def _validate_spawn_arguments(
 def _descriptor_with_overrides(
         base: AgentDescriptor, *,
         model=None, prompt=None, tool_scope=None, policy=None,
-        output_schema=None, preset=None, role=None) -> AgentDescriptor:
+        output_schema=None, preset=None) -> AgentDescriptor:
     """用非 None 的覆盖值更新 descriptor，保留其余字段。"""
     return dataclasses.replace(
         base,
@@ -96,7 +96,6 @@ def _descriptor_with_overrides(
         output_schema=(output_schema if output_schema is not None
                        else base.output_schema),
         preset=preset if preset is not None else base.preset,
-        role=role if role is not None else base.role,
     )
 
 
@@ -116,7 +115,13 @@ class AgentHandle:
                  inbox: AgentInbox | None = None):
         self.descriptor = descriptor
         self.session = session
-        self.inbox = inbox if inbox is not None else AgentInbox()
+        if inbox is None:
+            self.inbox = AgentInbox(session=session)
+        else:
+            self.inbox = inbox
+            self.inbox.bind_session(session, restore=False)
+            if not self.inbox.has_pending:
+                self.inbox.restore_from_session()
         self._runtime: AgentRuntime | None = None
         self._lock = threading.RLock()
         self._cond = threading.Condition(self._lock)
@@ -160,8 +165,7 @@ class AgentHandle:
             self._completed
             and self._state == STATE_IDLE
             and (self._thread is None or not self._thread.is_alive())
-            and not self.inbox.has_queued
-            and not self.inbox.has_steering
+            and not self.inbox.has_pending
         )
 
     @property
@@ -241,7 +245,9 @@ class AgentHandle:
             with self._cond:
                 self._error = exc
                 self._result = None
-                self._state = STATE_IDLE
+                # 如果期间已被 stop()/dispose() 标成 stopped，保留停止状态。
+                if self._state != STATE_STOPPED:
+                    self._state = STATE_IDLE
                 self._completed = True
                 self._cond.notify_all()
         else:
@@ -304,7 +310,8 @@ class AgentRuntime:
 
     默认允许根 agent + 一层子 agent（``max_depth=1``）；``spawn()`` 负责派生
     子 agent 和独立 session，``start()``/``AgentHandle.start()`` 统一受
-    ``max_concurrent`` 并发槽位限制。不会自动把 Agent 身份注入模型历史。
+    ``max_concurrent`` 并发槽位限制。身份段由 TurnRunner 拼入稳定 system
+    消息，不写入逐事件模型历史。
     """
 
     def __init__(self, *, max_agents: int = 8, max_depth: int = 1,
@@ -336,7 +343,6 @@ class AgentRuntime:
         self,
         *,
         mcp: Any = _UNSET,
-        jobs: Any = _UNSET,
         tool_pipeline: Any = _UNSET,
         tool_scope: Any = _UNSET,
         run_config: Any = _UNSET,
@@ -349,10 +355,10 @@ class AgentRuntime:
 
         显式传给 ``start_turn()`` 的参数优先；没有显式传入时使用这里的值。
         子 agent 的 approve 始终被覆盖为拒绝，不接受这里的配置。
+        jobs 不属于共享依赖：每个 agent 始终使用自己 Session 的 jobs。
         """
         values = {
             "mcp": mcp,
-            "jobs": jobs,
             "tool_pipeline": tool_pipeline,
             "tool_scope": tool_scope,
             "run_config": run_config,
@@ -448,49 +454,6 @@ class AgentRuntime:
             current = handle.descriptor.parent_id
         return protected
 
-    def _reclaim_for_capacity_locked(self, *, protected: set[str],
-                                     parent_id: str | None) -> list[AgentHandle]:
-        """在锁内回收可回收叶节点，腾出 max_agents / max_children 槽位。
-
-        只在容量或子节点数量已满时回收；未运行过、正在运行、有挂起消息、
-        有子节点、root 以及父链上的 agent 都不回收。返回的 handle 已从注册表
-        移除、已 stop，调用方必须在锁外 close 它们的 session。
-        """
-        def over_agents() -> bool:
-            return len(self._agents) >= self.max_agents
-
-        def over_children() -> bool:
-            return (parent_id is not None and self.max_children is not None
-                    and len(self._children_locked(parent_id)) >= self.max_children)
-
-        if not over_agents() and not over_children():
-            return []
-        must_be_direct_child = over_children()
-        candidates = sorted(
-            self._agents.values(),
-            key=lambda h: (h.descriptor.depth, h.name, h.agent_id),
-            reverse=True,
-        )
-        victims: list[AgentHandle] = []
-        for handle in candidates:
-            if not over_agents() and not over_children():
-                break
-            if handle.agent_id in protected or handle.descriptor.is_root:
-                continue
-            if must_be_direct_child and handle.descriptor.parent_id != parent_id:
-                continue
-            if self._children_locked(handle.agent_id):
-                continue
-            if not handle._is_reclaimable_locked():
-                continue
-            self._agents.pop(handle.agent_id, None)
-            try:
-                handle.stop(wait=False)
-            except BaseException:
-                pass
-            victims.append(handle)
-        return victims
-
     def create_root(self, *, session: Session | None = None,
                     log: RunLog | None = None,
                     descriptor: AgentDescriptor | None = None,
@@ -533,47 +496,41 @@ class AgentRuntime:
                 self._check_session_identity(session, descriptor)
             elif session.agent.agent_id != descriptor.agent_id:
                 raise ValueError("session 身份与 descriptor 不一致")
-        victims: list[AgentHandle] = []
-        try:
-            with self._lock:
-                if descriptor.agent_id in self._agents:
-                    raise ValueError(f"agent 已注册: {descriptor.agent_id}")
-                if descriptor.depth > self.max_depth:
+        with self._lock:
+            if descriptor.agent_id in self._agents:
+                raise ValueError(f"agent 已注册: {descriptor.agent_id}")
+            if descriptor.depth > self.max_depth:
+                raise RuntimeError(
+                    f"agent depth={descriptor.depth} 超过上限 {self.max_depth}")
+            parent_id = descriptor.parent_id
+            if not descriptor.is_root:
+                parent = self._agents.get(descriptor.parent_id or "")
+                if parent is None:
+                    raise ValueError(f"父 agent 未注册: {descriptor.parent_id}")
+                if parent.state == STATE_STOPPED:
                     raise RuntimeError(
-                        f"agent depth={descriptor.depth} 超过上限 {self.max_depth}")
-                parent_id = descriptor.parent_id
-                if not descriptor.is_root:
-                    parent = self._agents.get(descriptor.parent_id or "")
-                    if parent is None:
-                        raise ValueError(f"父 agent 未注册: {descriptor.parent_id}")
-                    if parent.state == STATE_STOPPED:
-                        raise RuntimeError(
-                            f"父 agent {parent.agent_id} 已停止，不能注册子 agent")
-                    if parent.descriptor.root_id != descriptor.root_id:
-                        raise ValueError(
-                            f"子 agent root_id={descriptor.root_id} 与父 root_id="
-                            f"{parent.descriptor.root_id} 不一致")
-                protected = self._ancestor_ids_locked(parent_id)
-                victims = self._reclaim_for_capacity_locked(
-                    protected=protected, parent_id=parent_id)
-                if len(self._agents) >= self.max_agents:
-                    raise RuntimeError(f"agent 数量达到上限 {self.max_agents}")
-                if (not descriptor.is_root and self.max_children is not None
-                        and len(self._children_locked(parent_id or "")) >= self.max_children):
-                    raise RuntimeError(
-                        f"父 agent {parent_id} 的子 agent 数量达到上限 "
-                        f"{self.max_children}")
-                # 同一个 Session 不能挂到两个 agent 上。
-                for existing in self._agents.values():
-                    if existing.session is session:
-                        raise ValueError(f"session 已归属 agent {existing.agent_id}")
-                handle = AgentHandle(descriptor, session, inbox=inbox)
-                handle._runtime = self
-                self._agents[descriptor.agent_id] = handle
-                return handle
-        finally:
-            for victim in victims:
-                victim.session.close()
+                        f"父 agent {parent.agent_id} 已停止，不能注册子 agent")
+                if parent.descriptor.root_id != descriptor.root_id:
+                    raise ValueError(
+                        f"子 agent root_id={descriptor.root_id} 与父 root_id="
+                        f"{parent.descriptor.root_id} 不一致")
+            if len(self._agents) >= self.max_agents:
+                raise RuntimeError(
+                    f"agent 数量达到上限 {self.max_agents}；请先显式释放 "
+                    "dispose() 一个 agent")
+            if (not descriptor.is_root and self.max_children is not None
+                    and len(self._children_locked(parent_id or "")) >= self.max_children):
+                raise RuntimeError(
+                    f"父 agent {parent_id} 的子 agent 数量达到上限 "
+                    f"{self.max_children}；请先显式释放 dispose() 一个子 agent")
+            # 同一个 Session 不能挂到两个 agent 上。
+            for existing in self._agents.values():
+                if existing.session is session:
+                    raise ValueError(f"session 已归属 agent {existing.agent_id}")
+            handle = AgentHandle(descriptor, session, inbox=inbox)
+            handle._runtime = self
+            self._agents[descriptor.agent_id] = handle
+            return handle
 
     def spawn(self, parent: str | AgentHandle | AgentDescriptor,
               descriptor: AgentDescriptor | None = None, *,
@@ -585,7 +542,7 @@ class AgentRuntime:
               log_dir: Path | str | None = None,
               inbox: AgentInbox | None = None,
               model=None, prompt=None, tool_scope=None, policy=None,
-              output_schema=None, preset=None, role=None) -> AgentHandle:
+              output_schema=None, preset=None) -> AgentHandle:
         """从已注册的父 agent 派生一个子 agent，并分配独立 session。
 
         ``parent`` 可以是父 agent 的 id、``AgentHandle`` 或 ``AgentDescriptor``。
@@ -600,56 +557,47 @@ class AgentRuntime:
           * 都不传且父 session 在内存中：创建独立内存 session，并分配新的 session_id。
 
         子 agent 必须已注册父 agent，受 ``max_agents``/``max_depth``/
-        ``max_children`` 限制；容量不足时会自动回收已结束、无挂起消息且
-        无子节点的叶 agent。实际并发 worker 数由 ``start()`` 按
+        ``max_children`` 限制；容量不足时直接报错，不会静默回收已有 agent，
+        需调用方显式 ``dispose()`` 释放。实际并发 worker 数由 ``start()`` 按
         ``max_concurrent`` 限制。
         """
         builder_values = (name, agent_id, session_id, model, prompt,
-                          tool_scope, policy, output_schema, preset, role)
+                          tool_scope, policy, output_schema, preset)
         _validate_spawn_arguments(
             descriptor, name=name, agent_id=agent_id, session_id=session_id,
             session=session, log=log, log_dir=log_dir, model=model,
             prompt=prompt, tool_scope=tool_scope, policy=policy,
-            output_schema=output_schema, preset=preset, role=role)
-        victims: list[AgentHandle] = []
-        try:
-            with self._lock:
-                parent_handle = self._require_parent_locked(parent, "spawn")
-                parent_desc = parent_handle.descriptor
-                parent_id = parent_handle.agent_id
-                parent_session_path = parent_handle.session.path
-                if session is not None:
-                    self._check_spawn_session_locked(parent_handle, session)
-                child_desc = self._resolve_spawn_descriptor(
-                    parent_desc, descriptor,
-                    session=session,
-                    has_builder_args=_has_any_value(*builder_values),
-                    name=name, agent_id=agent_id, session_id=session_id,
-                    model=model, prompt=prompt, tool_scope=tool_scope,
-                    policy=policy, output_schema=output_schema,
-                    preset=preset, role=role)
-                # 先在锁内做完轻量校验，避免拒绝时创建 session/日志文件。
-                if child_desc.agent_id in self._agents:
-                    raise ValueError(f"agent 已注册: {child_desc.agent_id}")
-                if child_desc.depth > self.max_depth:
-                    raise RuntimeError(
-                        f"agent depth={child_desc.depth} 超过上限 {self.max_depth}")
-                protected = self._ancestor_ids_locked(parent_id)
-                victims = self._reclaim_for_capacity_locked(
-                    protected=protected, parent_id=parent_id)
-                if len(self._agents) >= self.max_agents:
-                    raise RuntimeError(f"agent 数量达到上限 {self.max_agents}")
-                if (self.max_children is not None
-                        and len(self._children_locked(parent_id)) >= self.max_children):
-                    raise RuntimeError(
-                        f"父 agent {parent_id} 的子 agent 数量达到上限 {self.max_children}")
-            for victim in victims:
-                victim.session.close()
-            victims.clear()
-        except BaseException:
-            for victim in victims:
-                victim.session.close()
-            raise
+            output_schema=output_schema, preset=preset)
+        with self._lock:
+            parent_handle = self._require_parent_locked(parent, "spawn")
+            parent_desc = parent_handle.descriptor
+            parent_id = parent_handle.agent_id
+            parent_session_path = parent_handle.session.path
+            if session is not None:
+                self._check_spawn_session_locked(parent_handle, session)
+            child_desc = self._resolve_spawn_descriptor(
+                parent_desc, descriptor,
+                session=session,
+                has_builder_args=_has_any_value(*builder_values),
+                name=name, agent_id=agent_id, session_id=session_id,
+                model=model, prompt=prompt, tool_scope=tool_scope,
+                policy=policy, output_schema=output_schema,
+                preset=preset)
+            # 先在锁内做完轻量校验，避免拒绝时创建 session/日志文件。
+            if child_desc.agent_id in self._agents:
+                raise ValueError(f"agent 已注册: {child_desc.agent_id}")
+            if child_desc.depth > self.max_depth:
+                raise RuntimeError(
+                    f"agent depth={child_desc.depth} 超过上限 {self.max_depth}")
+            if len(self._agents) >= self.max_agents:
+                raise RuntimeError(
+                    f"agent 数量达到上限 {self.max_agents}；请先显式释放 "
+                    "dispose() 一个 agent")
+            if (self.max_children is not None
+                    and len(self._children_locked(parent_id)) >= self.max_children):
+                raise RuntimeError(
+                    f"父 agent {parent_id} 的子 agent 数量达到上限 "
+                    f"{self.max_children}；请先显式释放 dispose() 一个子 agent")
         session, child_desc, owned_session = self._create_child_session(
             child_desc, session=session, log=log, log_dir=log_dir,
             parent_session_path=parent_session_path)
@@ -686,16 +634,51 @@ class AgentRuntime:
             descriptor: AgentDescriptor | None, *,
             session: Session | None, has_builder_args: bool,
             name, agent_id, session_id, model, prompt, tool_scope,
-            policy, output_schema, preset, role) -> AgentDescriptor:
+            policy, output_schema, preset) -> AgentDescriptor:
         if descriptor is None and session is not None and not has_builder_args:
             self._check_child_descriptor(parent_desc, session.agent)
             return session.agent
         if descriptor is None:
+            if preset is not None:
+                from .presets import resolve_preset
+
+                resolved = resolve_preset(parent_desc, preset, policy=policy)
+                if tool_scope is not None and resolved.tool_scope is not None:
+                    parent_mode = resolved.tool_scope.permission_mode
+                    child_mode = tool_scope.permission_mode
+                    if (_MODE_RANK.get(child_mode, 999)
+                            > _MODE_RANK.get(parent_mode, 999)):
+                        raise ValueError(
+                            f"子 agent 工具权限 {child_mode} 不能宽于 preset 的 "
+                            f"{parent_mode}")
+                    parent_allowed = resolved.tool_scope.allowed_names
+                    if parent_allowed is not None:
+                        child_allowed = tool_scope.allowed_names
+                        if child_allowed is None:
+                            raise ValueError("子 agent 工具白名单不能宽于 preset")
+                        extra = child_allowed - parent_allowed
+                        if extra:
+                            raise ValueError(
+                                "子 agent 工具白名单超出 preset："
+                                + ", ".join(sorted(extra)))
+                model = model if model is not None else resolved.model
+                prompt = prompt if prompt is not None else resolved.prompt
+                tool_scope = (tool_scope if tool_scope is not None
+                              else resolved.tool_scope)
+                output_schema = (output_schema if output_schema is not None
+                                 else resolved.output_schema)
+                if (policy is None and parent_desc.policy is not None
+                        and resolved.tool_scope is not None):
+                    scope_mode = resolved.tool_scope.permission_mode
+                    if (_MODE_RANK.get(scope_mode, 999)
+                            < _policy_mode_rank(parent_desc.policy)):
+                        policy = dataclasses.replace(
+                            parent_desc.policy, mode=scope_mode, deadline=None)
             return AgentDescriptor.child(
                 parent_desc, name=name or "worker", agent_id=agent_id,
                 session_id=session_id, model=model, prompt=prompt,
                 tool_scope=tool_scope, policy=policy,
-                output_schema=output_schema, preset=preset, role=role)
+                output_schema=output_schema, preset=preset)
         self._check_child_descriptor(parent_desc, descriptor)
         return descriptor
 
@@ -746,7 +729,6 @@ class AgentRuntime:
                            if child_desc.output_schema is not None
                            else canonical.output_schema),
             preset=child_desc.preset if child_desc.preset is not None else canonical.preset,
-            role=child_desc.role if child_desc.role is not None else canonical.role,
         )
         session.agent = canonical
         return canonical
@@ -760,7 +742,7 @@ class AgentRuntime:
                parent: str | AgentHandle | AgentDescriptor | None = None,
                inbox: AgentInbox | None = None,
                model=None, prompt=None, tool_scope=None, policy=None,
-               output_schema=None, preset=None, role=None) -> AgentHandle:
+               output_schema=None, preset=None) -> AgentHandle:
         """冷恢复一个已持久化的 agent 会话并重新注册。
 
         可以传 ``path``（会话文件或 RunLog），也可以传 ``session_id``/``agent_id``
@@ -769,7 +751,7 @@ class AgentRuntime:
 
         恢复前会补齐未闭合 turn（``repair_open_turn``）并做事件校验；子 agent
         的身份链、root/depth、policy 与工具范围不宽于父都会重新校验。配置字段
-        （preset/role/model/prompt/tool_scope/policy/output_schema）会从日志 header
+        （preset/model/prompt/tool_scope/policy/output_schema）会从日志 header
         恢复，缺失时回退继承父的配置；api_key 不落盘，恢复后从父 agent 或当前
         环境补齐。日志在恢复成功后才会追加收口事件，校验或注册失败不会污染原文件。
         """
@@ -788,13 +770,13 @@ class AgentRuntime:
                 canonical = self._build_resumed_root_descriptor(
                     base, events, policy=policy, model=model,
                     prompt=prompt, tool_scope=tool_scope,
-                    output_schema=output_schema, preset=preset, role=role)
+                    output_schema=output_schema, preset=preset)
             else:
                 canonical = self._build_resumed_child_descriptor(
                     base, events, parent_handle,
-                    policy=policy, model=model, prompt=prompt,
-                    tool_scope=tool_scope, output_schema=output_schema,
-                    preset=preset, role=role)
+                     policy=policy, model=model, prompt=prompt,
+                     tool_scope=tool_scope, output_schema=output_schema,
+                     preset=preset)
             canonical = self._with_api_key_fallback(canonical, parent_handle)
             session.agent = canonical
             session.log.agent_id = canonical.agent_id
@@ -879,7 +861,7 @@ class AgentRuntime:
             self, base: AgentDescriptor, events: list[dict], *,
             policy=None, model=None, prompt=None,
             tool_scope=None, output_schema=None,
-            preset=None, role=None) -> AgentDescriptor:
+            preset=None) -> AgentDescriptor:
         from ...session import session as session_mod
 
         if not base.is_root:
@@ -893,13 +875,13 @@ class AgentRuntime:
         return _descriptor_with_overrides(
             base, model=model, prompt=prompt, tool_scope=tool_scope,
             policy=final_policy, output_schema=output_schema,
-            preset=preset, role=role)
+            preset=preset)
 
     def _build_resumed_child_descriptor(
             self, base: AgentDescriptor, events: list[dict],
             parent_handle: AgentHandle, *,
             policy=None, model=None, prompt=None, tool_scope=None,
-            output_schema=None, preset=None, role=None) -> AgentDescriptor:
+            output_schema=None, preset=None) -> AgentDescriptor:
         if base.is_root:
             raise ValueError(f"根 agent 不能指定 parent: {base.agent_id}")
         parent_desc = parent_handle.descriptor
@@ -927,14 +909,11 @@ class AgentRuntime:
         resolved_preset = (preset if preset is not None else
                            (base.preset if base.preset is not None
                             else parent_desc.preset))
-        resolved_role = (role if role is not None else
-                         (base.role if base.role is not None
-                          else parent_desc.role))
         canonical = _descriptor_with_overrides(
             base, model=resolved_model, prompt=resolved_prompt,
             tool_scope=resolved_scope, policy=final_policy,
             output_schema=output_schema,
-            preset=resolved_preset, role=resolved_role)
+            preset=resolved_preset)
         self._check_child_descriptor(parent_desc, canonical)
         return canonical
 
@@ -1113,7 +1092,7 @@ class AgentRuntime:
         if not desc.is_root and policy is not None:
             self._check_child_policy_narrowing(desc, policy)
         config = self._resolve_turn_config(
-            desc, shared, mcp=mcp, jobs=jobs, policy=policy,
+            handle, shared, mcp=mcp, jobs=jobs, policy=policy,
             model_settings=model_settings, prompt_spec=prompt_spec,
             run_config=run_config, approve=approve,
             ask_handler=ask_handler, tool_pipeline=tool_pipeline)
@@ -1152,10 +1131,11 @@ class AgentRuntime:
                 f"不能宽于父 agent {getattr(baseline, 'mode', '?')}")
 
     def _resolve_turn_config(
-            self, desc: AgentDescriptor, shared: dict[str, Any], *,
+            self, handle: AgentHandle, shared: dict[str, Any], *,
             mcp, jobs, policy, model_settings, prompt_spec,
             run_config, approve, ask_handler,
             tool_pipeline) -> _TurnConfig:
+        desc = handle.descriptor
         effective_policy = policy if policy is not None else desc.policy
         effective_model = (
             model_settings if model_settings is not None else desc.model)
@@ -1169,7 +1149,21 @@ class AgentRuntime:
         if effective_scope is None:
             effective_scope = shared.get("tool_scope")
         effective_mcp = mcp if mcp is not None else shared.get("mcp")
-        effective_jobs = jobs if jobs is not None else shared.get("jobs")
+        if jobs is not None:
+            job_owner = str(getattr(jobs, "agent_id", "") or "")
+            if job_owner and job_owner != desc.agent_id:
+                raise ValueError(
+                    f"jobs 属于 agent {job_owner}，不能注入 agent "
+                    f"{desc.agent_id}")
+            job_session = str(getattr(jobs, "session_id", "") or "")
+            if (job_session and handle.session.session_id
+                    and job_session != handle.session.session_id):
+                raise ValueError(
+                    f"jobs 属于 session {job_session}，不能注入 session "
+                    f"{handle.session.session_id}")
+            effective_jobs = jobs
+        else:
+            effective_jobs = handle.session.jobs
         effective_pipeline = (
             tool_pipeline if tool_pipeline is not None
             else shared.get("tool_pipeline"))

@@ -1,7 +1,7 @@
 {
   "catalog": "## 远程 MCP 工具（按需加载）\n以下工具不在你的工具列表里。需要时先调用 `mcp_load_tools`：\n  {\"server\": \"ssh\", \"tools\": [\"ssh_execute\"]}\n加载后它们以 `mcp__<服务器>__<工具>` 出现在工具列表里，下一轮可直接调用。\n一次把要用的都加载上；加载过的不用再加载。\n这些工具运行在宿主侧，不依赖沙箱内是否有同名命令；若工具报认证/网络错误，按错误提示报告或处理，不要改去安装 CLI。\n\n服务器 ssh（2 个工具）：\n- ssh_execute(host*, command*, timeout) — 在远程服务器上执行命令\n- ssh_test_connection(host*) — 测试 SSH 连接是否可用\n",
   "payload": {
-    "max_tokens": 8192,
+    "max_tokens": 16384,
     "messages": [
       {
         "content": "ping",
@@ -450,7 +450,7 @@
       },
       {
         "function": {
-          "description": "启动一个子 agent 在后台执行独立任务，并立刻返回 agent_id。子 agent 拥有独立会话和收件箱，默认继承当前配置，也可在本次调用中覆盖 preset/role、模型参数、工具白名单与权限模式（配置会随日志持久化，冷恢复后保留，且权限不能宽于父 agent）；完成或失败时会自动发消息通知你。适合可并行、职责边界清晰的任务。",
+          "description": "启动一个子 agent 在后台执行独立任务，并立刻返回 agent_id。子 agent 拥有独立会话和收件箱，默认继承当前配置，也可在本次调用中指定 preset 或覆盖模型参数、工具白名单与权限模式（配置会随日志持久化，冷恢复后保留，且权限不能宽于父 agent）；完成或失败时会自动发消息通知你。适合可并行、职责边界清晰的任务。",
           "name": "spawn_agent",
           "parameters": {
             "additionalProperties": false,
@@ -508,17 +508,12 @@
                 "type": "string"
               },
               "preset": {
-                "description": "可选：子 agent 预设标签（随日志持久化）",
+                "description": "可选：子 agent preset id（内置 standard 或项目 .dsh/presets/*.json）；解析为 prompt、模型参数、工具范围与 output_schema，结果随日志持久化",
                 "minLength": 1,
                 "type": "string"
               },
               "prompt": {
                 "description": "交给子 agent 的完整任务说明（它看不到你的上下文）",
-                "minLength": 1,
-                "type": "string"
-              },
-              "role": {
-                "description": "可选：子 agent 角色说明标签（随日志持久化）",
                 "minLength": 1,
                 "type": "string"
               },
@@ -537,7 +532,7 @@
       },
       {
         "function": {
-          "description": "给另一个 agent 发送消息。目标正在运行时，消息会在它下一个 step 开头注入；目标空闲时，会唤醒它开始一个新的 turn。target 可填 agent_id，或唯一的 name。",
+          "description": "给另一个 agent 发送消息。目标正在运行时，消息会在它下一个 step 开头注入；目标空闲时，会唤醒它开始一个新的 turn。只能寻址当前协作树内的 agent；target 可填 agent_id，或树内唯一的 name。",
           "name": "send_message",
           "parameters": {
             "additionalProperties": false,
@@ -548,7 +543,7 @@
                 "type": "string"
               },
               "target": {
-                "description": "目标 agent 的 agent_id 或唯一 name",
+                "description": "同协作树内目标 agent 的 agent_id 或唯一 name",
                 "minLength": 1,
                 "type": "string"
               }
@@ -564,13 +559,13 @@
       },
       {
         "function": {
-          "description": "等待指定 agent 当前运行结束，并返回最终回答或错误摘要。默认最多等 60 秒；超时后对方仍在后台运行，可稍后再等。",
+          "description": "等待当前协作树内指定 agent 当前运行结束，并返回最终回答或错误摘要。默认最多等 60 秒；超时后对方仍在后台运行，可稍后再等。",
           "name": "wait_agent",
           "parameters": {
             "additionalProperties": false,
             "properties": {
               "target": {
-                "description": "目标 agent 的 agent_id 或唯一 name",
+                "description": "同协作树内目标 agent 的 agent_id 或唯一 name",
                 "minLength": 1,
                 "type": "string"
               },
@@ -591,7 +586,7 @@
       },
       {
         "function": {
-          "description": "列出当前运行时的 agent 树、状态和容量，并标出当前 agent。",
+          "description": "列出当前 agent 所在协作树的节点、状态和运行时容量，并标出当前 agent。",
           "name": "list_agents",
           "parameters": {
             "additionalProperties": false,
@@ -610,7 +605,33 @@
             "additionalProperties": false,
             "properties": {
               "target": {
-                "description": "目标 agent 的 agent_id 或唯一 name",
+                "description": "同协作树内目标 agent 的 agent_id 或唯一 name",
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "target"
+            ],
+            "type": "object"
+          }
+        },
+        "type": "function"
+      },
+      {
+        "function": {
+          "description": "显式释放当前 agent 的一个后代：停止并关闭它的 session，释放运行时容量；目标仍在运行时会被停止。",
+          "name": "dispose_agent",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "recursive": {
+                "default": false,
+                "description": "目标还有子 agent 时必须为 true，先释放其全部后代",
+                "type": "boolean"
+              },
+              "target": {
+                "description": "当前 agent 的后代 agent_id 或唯一 name",
                 "minLength": 1,
                 "type": "string"
               }
@@ -1342,7 +1363,7 @@
     },
     {
       "function": {
-        "description": "启动一个子 agent 在后台执行独立任务，并立刻返回 agent_id。子 agent 拥有独立会话和收件箱，默认继承当前配置，也可在本次调用中覆盖 preset/role、模型参数、工具白名单与权限模式（配置会随日志持久化，冷恢复后保留，且权限不能宽于父 agent）；完成或失败时会自动发消息通知你。适合可并行、职责边界清晰的任务。",
+        "description": "启动一个子 agent 在后台执行独立任务，并立刻返回 agent_id。子 agent 拥有独立会话和收件箱，默认继承当前配置，也可在本次调用中指定 preset 或覆盖模型参数、工具白名单与权限模式（配置会随日志持久化，冷恢复后保留，且权限不能宽于父 agent）；完成或失败时会自动发消息通知你。适合可并行、职责边界清晰的任务。",
         "name": "spawn_agent",
         "parameters": {
           "additionalProperties": false,
@@ -1400,17 +1421,12 @@
               "type": "string"
             },
             "preset": {
-              "description": "可选：子 agent 预设标签（随日志持久化）",
+              "description": "可选：子 agent preset id（内置 standard 或项目 .dsh/presets/*.json）；解析为 prompt、模型参数、工具范围与 output_schema，结果随日志持久化",
               "minLength": 1,
               "type": "string"
             },
             "prompt": {
               "description": "交给子 agent 的完整任务说明（它看不到你的上下文）",
-              "minLength": 1,
-              "type": "string"
-            },
-            "role": {
-              "description": "可选：子 agent 角色说明标签（随日志持久化）",
               "minLength": 1,
               "type": "string"
             },
@@ -1429,7 +1445,7 @@
     },
     {
       "function": {
-        "description": "给另一个 agent 发送消息。目标正在运行时，消息会在它下一个 step 开头注入；目标空闲时，会唤醒它开始一个新的 turn。target 可填 agent_id，或唯一的 name。",
+        "description": "给另一个 agent 发送消息。目标正在运行时，消息会在它下一个 step 开头注入；目标空闲时，会唤醒它开始一个新的 turn。只能寻址当前协作树内的 agent；target 可填 agent_id，或树内唯一的 name。",
         "name": "send_message",
         "parameters": {
           "additionalProperties": false,
@@ -1440,7 +1456,7 @@
               "type": "string"
             },
             "target": {
-              "description": "目标 agent 的 agent_id 或唯一 name",
+              "description": "同协作树内目标 agent 的 agent_id 或唯一 name",
               "minLength": 1,
               "type": "string"
             }
@@ -1456,13 +1472,13 @@
     },
     {
       "function": {
-        "description": "等待指定 agent 当前运行结束，并返回最终回答或错误摘要。默认最多等 60 秒；超时后对方仍在后台运行，可稍后再等。",
+        "description": "等待当前协作树内指定 agent 当前运行结束，并返回最终回答或错误摘要。默认最多等 60 秒；超时后对方仍在后台运行，可稍后再等。",
         "name": "wait_agent",
         "parameters": {
           "additionalProperties": false,
           "properties": {
             "target": {
-              "description": "目标 agent 的 agent_id 或唯一 name",
+              "description": "同协作树内目标 agent 的 agent_id 或唯一 name",
               "minLength": 1,
               "type": "string"
             },
@@ -1483,7 +1499,7 @@
     },
     {
       "function": {
-        "description": "列出当前运行时的 agent 树、状态和容量，并标出当前 agent。",
+        "description": "列出当前 agent 所在协作树的节点、状态和运行时容量，并标出当前 agent。",
         "name": "list_agents",
         "parameters": {
           "additionalProperties": false,
@@ -1502,7 +1518,33 @@
           "additionalProperties": false,
           "properties": {
             "target": {
-              "description": "目标 agent 的 agent_id 或唯一 name",
+              "description": "同协作树内目标 agent 的 agent_id 或唯一 name",
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "target"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "function"
+    },
+    {
+      "function": {
+        "description": "显式释放当前 agent 的一个后代：停止并关闭它的 session，释放运行时容量；目标仍在运行时会被停止。",
+        "name": "dispose_agent",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "recursive": {
+              "default": false,
+              "description": "目标还有子 agent 时必须为 true，先释放其全部后代",
+              "type": "boolean"
+            },
+            "target": {
+              "description": "当前 agent 的后代 agent_id 或唯一 name",
               "minLength": 1,
               "type": "string"
             }

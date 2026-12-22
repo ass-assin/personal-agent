@@ -16,7 +16,7 @@ from ..core.isolation import escalation
 from ..core.runtime import write_intent
 from ..core.interaction.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
 from ..core.interaction.inbox import AgentInbox, InboxMessage, render_inbox_content
-from ..core.runtime.jobs import JobRegistry, format_notification
+from ..core.runtime.jobs import JobRegistry, job_notification_message
 from ..core.runtime.budget import TimeBudget
 from ..memory.instructions import InstructionChain
 from ..memory.store import MemoryStore
@@ -105,19 +105,42 @@ class ExecutionMixin:
 
     def _inject_steering(self, step: int) -> None:
         """在上一步收尾、下一步请求模型前，注入用户排队的普通文本。"""
-        self._append_steering(step, self._claim_steering())
+        messages = self._claim_steering()
+        if not messages:
+            return
+        try:
+            self._append_steering(step, messages)
+        except BaseException:
+            if self.inbox is not None:
+                self.inbox.release(messages)
+            raise
+        if self.inbox is not None:
+            self.inbox.commit(messages)
 
     def _inject_job_notifications(self, step: int) -> None:
-        """在 step 边界注入已完成的后台任务通知（模型下一步可见）。"""
+        """在 step 边界注入已完成的后台任务通知（模型下一步可见）。
+
+        通知先作为统一 ``InboxMessage`` 进入本 agent 的收件箱，再 claim 并
+        写入模型上下文；成功后 commit，异常时 release，确保信封和 metadata
+        与用户输入走同一条持久化生命周期。
+        """
         notes = self.jobs.drain_notifications()
+        if not notes:
+            return
+        messages = [job_notification_message(note) for note in notes]
+        if self.inbox is not None:
+            for message in messages:
+                self.inbox.put_steering(message)
+            claimed = self.inbox.claim_steering()
+            try:
+                self._append_steering(step, claimed)
+            except BaseException:
+                self.inbox.release(claimed)
+                raise
+            self.inbox.commit(claimed)
+        else:
+            self._append_steering(step, messages)
         for note in notes:
-            content = format_notification(note)
-            self.messages.append({
-                "role": "user",
-                "content": session.job_notify_message(content),
-            })
-            self.sess.job_notify(content, step=step,
-                                 job_id=note.get("job_id"))
             self.sess.event(
                 "job/finished",
                 turn=self.sess.turn_no,
@@ -140,7 +163,7 @@ class ExecutionMixin:
         messages = list(self._pending_steering)
         self._pending_steering.clear()
         if self.inbox is not None:
-            messages.extend(self.inbox.take_steering())
+            messages.extend(self.inbox.claim_steering())
         if self.steering is not None:
             for item in self.steering():
                 if isinstance(item, InboxMessage):
@@ -164,6 +187,7 @@ class ExecutionMixin:
                 source_type=message.source_type,
                 message_id=message.message_id,
                 raw_content=message.text,
+                metadata=message.metadata,
             )
             if self.verbose:
                 if message.sender == "user" and message.kind in ("user", "steer"):
@@ -661,10 +685,16 @@ class ExecutionMixin:
 
     def _track_error(self, tool: str, text: str, *, exact_retry: bool = False) -> None:
         """累计同类错误；完全相同参数的连续重试交给 repeat/retry 闸门。"""
-        if exact_retry:
-            return
         parsed = _error_signature(text)
         if parsed is None:
+            # 成功结果清零同类错误状态，避免旧错误在下一步误触发收口。
+            self.error_signatures.clear()
+            self.error_sig = None
+            self.error_display = ""
+            self.error_tool = ""
+            self.same_error_noted = False
+            return
+        if exact_retry:
             return
         signature, display = parsed
         self.error_signatures[signature] = self.error_signatures.get(signature, 0) + 1

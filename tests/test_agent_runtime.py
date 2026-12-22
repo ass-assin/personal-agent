@@ -282,6 +282,22 @@ def test_running_worker_stop_and_dispose_requires_wait_or_cooperation() -> None:
     runtime.close()
 
 
+def test_worker_exception_does_not_revive_stopped_handle() -> None:
+    runtime = AgentRuntime()
+    handle = runtime.create_root(descriptor=_root("root-1"))
+    handle.stop()
+    assert handle.state == STATE_STOPPED
+
+    def late_boom(h: AgentHandle) -> None:
+        raise ValueError("late boom")
+
+    # 模拟 stop() 已落状态后，迟到的 worker 异常分支才执行。
+    handle._worker(late_boom, threading.Event())
+    assert handle.state == STATE_STOPPED
+    assert isinstance(handle.last_error, ValueError)
+    runtime.close()
+
+
 def test_close_is_idempotent_and_context_manager() -> None:
     with AgentRuntime(max_agents=2) as runtime:
         root = runtime.create_root(descriptor=_root("root-1"))

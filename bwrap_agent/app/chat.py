@@ -16,8 +16,8 @@ from collections import deque
 from .. import config, loop
 from ..core import tools
 from ..core.isolation import escalation
-from ..core.interaction.inbox import AgentInbox, InboxMessage
-from ..core.runtime.jobs import format_notification
+from ..core.interaction.inbox import AgentInbox, InboxMessage, render_inbox_content
+from ..core.runtime.jobs import job_notification_message
 from ..core.runtime.runtime import AgentHandle, AgentRuntime
 from ..core.interaction.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
 from ..core.isolation.policy import MODES, Policy
@@ -41,9 +41,6 @@ COMMANDS = {
     "/jobs": "列出当前会话的后台任务",
     "/kill <job_id>": "终止指定的后台任务",
 }
-
-
-_JOB_WAKE = object()
 
 
 class InputReader:
@@ -77,6 +74,7 @@ class Chat:
                  mcp=None,
                  verbose: bool = True,
                  max_steps: int | None = None,
+                 max_seconds: float | None = None,
                  approve: loop.Approve | None = None,
                  ask_handler: AskUserHandler | None = None,
                  reader: InputReader | None = None,
@@ -98,6 +96,11 @@ class Chat:
             run_config.max_steps if run_config is not None else config.MAX_STEPS
         )
         self.max_steps = default_max_steps if max_steps is None else max_steps
+        default_max_seconds = (
+            run_config.max_seconds if run_config is not None else config.MAX_SECONDS
+        )
+        self.max_seconds = (
+            default_max_seconds if max_seconds is None else max_seconds)
         self.tool_scope = tool_scope
         self.reader = reader or InputReader()
         self._approve: loop.Approve = approve or escalation.ask_for_approval
@@ -120,7 +123,6 @@ class Chat:
             self.tool_scope = root_desc.tool_scope
         self.agents.configure_dependencies(
             mcp=self.mcp,
-            jobs=self.sess.jobs,
             tool_pipeline=self.tool_pipeline,
             tool_scope=self.tool_scope,
             run_config=self.run_config,
@@ -133,7 +135,6 @@ class Chat:
         self._eof = False
         self._turn_running = False
         self._pump_started = False
-        self._pending_job_notes: list[dict] = []
 
     def _bind_root(self) -> AgentHandle:
         """把当前会话注册成 runtime 的 root agent。"""
@@ -162,22 +163,25 @@ class Chat:
 
     def _handle_one_input(self) -> None:
         if not self._background_input:
-            notes = self._drain_job_notifications()
-            if notes:
-                self._run_turn(self._job_turn_text(notes), job_finished=notes)
-                return
+            self._enqueue_job_notifications()
         try:
             line = self._read_idle_line(self._prompt_text())
         except KeyboardInterrupt:
             print(console.paint("\n（输入已取消；/exit 或 Ctrl+D 退出）", DIM))
             return
-        if line is _JOB_WAKE:
-            notes, self._pending_job_notes = self._pending_job_notes, []
-            self._run_turn(self._job_turn_text(notes), job_finished=notes)
-            return
         if line is None:
             print()
             self._running = False
+            return
+        if isinstance(line, InboxMessage):
+            text = render_inbox_content(line).strip()
+            if not text:
+                return
+            if text.startswith("/"):
+                self.inbox.commit([line])
+                self._handle_command(text)
+            else:
+                self._run_turn(text, inbox_message=line)
             return
         text = line.strip()
         if not text:
@@ -188,48 +192,56 @@ class Chat:
             self._run_turn(text)
 
     # -- 一个 turn -----------------------------------------------------
-    def _drain_job_notifications(self) -> list[dict]:
+    def _enqueue_job_notifications(self) -> int:
+        """把已完成的后台任务通知放入本 agent 的统一收件箱。"""
         registry = self.sess.existing_jobs()
         if registry is None:
-            return []
-        return registry.drain_notifications()
+            return 0
+        notes = registry.drain_notifications()
+        for note in notes:
+            self.inbox.put(job_notification_message(note))
+        return len(notes)
 
-    @staticmethod
-    def _job_turn_text(notes: list[dict]) -> str:
-        body = "\n\n".join(format_notification(note) for note in notes)
-        return f"后台任务完成通知（系统自动唤醒，不是用户输入）：\n{body}"
-
-    def _run_turn(self, text: str, *, job_finished: list[dict] | None = None) -> None:
+    def _run_turn(self, text: str, *,
+                  inbox_message: InboxMessage | None = None) -> None:
         self._begin_turn_input()
-        job_turn = bool(job_finished)
         try:
-            self.sess.turn_start(text, mode=self.policy.mode,
-                                 resumed_from=self._latest_turn_id(),
-                                 record_input=not job_turn,
-                                 max_steps=self.max_steps)
-            for note in job_finished or []:
-                self.sess.job_notify(format_notification(note),
-                                     job_id=note.get("job_id"))
-                self.sess.event(
-                    "job/finished",
-                    turn=self.sess.turn_no,
-                    turn_id=self.sess.turn_id,
-                    job_id=note.get("job_id"),
-                    exit_code=note.get("exit_code"),
-                    killed=note.get("killed", False),
-                    kill_reason=note.get("kill_reason"),
-                    elapsed_s=note.get("elapsed_s"),
-                    log_path=note.get("display_log") or note.get("log_path"),
-                )
+            if inbox_message is not None:
+                # 先 claim 再写 user 事件；确认事件落盘后才 commit。
+                try:
+                    self.sess.turn_start(
+                        text, mode=self.policy.mode,
+                        resumed_from=self._latest_turn_id(),
+                        record_input=False, max_steps=self.max_steps)
+                    self.sess.user(
+                        text,
+                        sender=inbox_message.sender,
+                        message_kind=inbox_message.kind,
+                        source_type=inbox_message.source_type,
+                        message_id=inbox_message.message_id,
+                        raw_content=inbox_message.text,
+                        metadata=inbox_message.metadata,
+                    )
+                except BaseException:
+                    self.inbox.release([inbox_message])
+                    raise
+                self.inbox.commit([inbox_message])
+            else:
+                self.sess.turn_start(text, mode=self.policy.mode,
+                                     resumed_from=self._latest_turn_id(),
+                                     record_input=True,
+                                     max_steps=self.max_steps)
             self.messages = self.sess.render()
             runner = loop.TurnRunner(self.sess, self.policy, mcp=self.mcp,
                                      verbose=self.verbose,
                                      approve=self._ask_owner_to_approve,
                                      ask_handler=self._ask_user,
                                      max_steps=self.max_steps,
+                                     max_seconds=self.max_seconds,
                                      agents=self.agents,
                                      agent_id=self.root.agent_id,
                                      inbox=self.inbox,
+                                     cancel_event=self.root.cancel_event,
                                      tool_scope=self.tool_scope,
                                      tool_pipeline=self.tool_pipeline,
                                      run_config=self.run_config,
@@ -320,35 +332,39 @@ class Chat:
         if notice:
             print(console.paint(notice, DIM), flush=True)
 
-    def _read_idle_line(self, prompt: str) -> str | object | None:
+    def _read_idle_line(self, prompt: str) -> InboxMessage | str | object | None:
         if not self._background_input:
-            queued = self.inbox.pop_queued()
+            queued = self.inbox.claim_queued()
             if queued is not None:
-                return queued.text
+                return queued
+            self._enqueue_job_notifications()
+            queued = self.inbox.claim_queued()
+            if queued is not None:
+                return queued
             return self.reader.read_line(prompt)
         # 用户已排队的输入优先于后台任务通知；真正空闲时才自动唤醒通知 turn。
         with self._input_cond:
-            queued = self.inbox.pop_queued()
+            queued = self.inbox.claim_queued()
             if queued is not None:
-                return queued.text
+                return queued
             if self._eof:
                 return None
-        notes = self._drain_job_notifications()
-        if notes:
-            self._pending_job_notes.extend(notes)
-            return _JOB_WAKE
+        self._enqueue_job_notifications()
+        queued = self.inbox.claim_queued()
+        if queued is not None:
+            return queued
         print(prompt, end="", flush=True)
         while True:
             with self._input_cond:
-                queued = self.inbox.pop_queued()
+                queued = self.inbox.claim_queued()
                 if queued is not None:
-                    return queued.text
+                    return queued
                 if self._eof:
                     return None
-            notes = self._drain_job_notifications()
-            if notes:
-                self._pending_job_notes.extend(notes)
-                return _JOB_WAKE
+            self._enqueue_job_notifications()
+            queued = self.inbox.claim_queued()
+            if queued is not None:
+                return queued
             with self._input_cond:
                 if self.inbox.has_queued or self._eof:
                     continue
@@ -394,7 +410,7 @@ class Chat:
         """兼容旧的字符串回调接口。"""
         if not self._background_input:
             return []
-        return [message.text for message in self.inbox.take_steering()]
+        return [message.text for message in self.inbox.claim_steering()]
 
     def _close_turn_aborted(self) -> None:
         print()

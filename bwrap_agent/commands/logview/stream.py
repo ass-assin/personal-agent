@@ -76,8 +76,8 @@ def _follow(path: Path, palette: Palette, options, *, wait: bool = False,
     """跟随一个文件；path 是软链时，软链被原子替换就自动切到新会话。
 
     wait=True 用于“目录 / 最新会话”模式：文件还没出现就先等，出现后从开头读。
-    resync 每轮调用一次（目录模式用来把 latest.jsonl 重指到最近写入的会话）：
-    软链被替换后下面的 inode 检查会自动切过去。
+    resync 每轮调用一次（目录模式用来把 latest.jsonl 重指到最近写入的父/根
+    agent 会话，子 agent 会话不参与）：软链被替换后下面的 inode 检查会自动切过去。
     """
     if not path.exists():
         if not wait:

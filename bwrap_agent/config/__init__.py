@@ -26,15 +26,15 @@ def _read_env_int(name: str, default: int) -> int:
 
 TEMPERATURE = 0.0
 REQUEST_TIMEOUT = 120
-MAX_STEPS = 40            # 步数预算：0 表示不限制（见 loop.TurnRunner）
-# 墙钟预算（秒）：默认 5 分钟；0 表示不限制。步数管「做几步」，它管「最多多久」
+MAX_STEPS = 100           # 步数预算：0 表示不限制（见 loop.TurnRunner）
+# 墙钟预算（秒）：默认 10 分钟；0 表示不限制。步数管「做几步」，它管「最多多久」
 # （core/runtime/budget.py）。默认非零，避免长安装/轮询把一步任务拖成无限等待。
-MAX_SECONDS = _read_env_int("AGENT_MAX_SECONDS", 300)
+MAX_SECONDS = _read_env_int("AGENT_MAX_SECONDS", 600)
 MAX_DENIALS = 3
 # 单次响应的输出上限。reasoning 模型的 reasoning_content 也计入
 # completion_tokens：2000 时模型「想完就没钱写正文」，最终回答会是空串。
 # 800 时 write_file 的长 content 会被截断成空参数。用 AGENT_MAX_TOKENS 覆盖。
-MAX_OUTPUT_TOKENS = _read_env_int("AGENT_MAX_TOKENS", 8192)
+MAX_OUTPUT_TOKENS = _read_env_int("AGENT_MAX_TOKENS", 16384)
 STEP_WARN_RATIO = 0.8     # 预算用到 80% 时提醒模型尽快收口
 REPEAT_WARN = 3           # 同工具同参数连续成功 N 次 → 提醒换做法
 REPEAT_STOP = 5           # 连续成功仍重复 N 次 → 判定原地打转，结束本轮

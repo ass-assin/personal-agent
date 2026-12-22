@@ -167,6 +167,45 @@ class TestAgentInbox(unittest.TestCase):
         self.assertFalse(waiter.is_alive())
         self.assertEqual(got, [sent])
 
+    def test_claim_commit_release_and_session_restore(self) -> None:
+        sess = Session()
+        inbox = AgentInbox(session=sess)
+        first = inbox.put(InboxMessage(
+            "第一条", kind="user", sender="user", source_type="chat",
+            metadata={"k": "v"}))
+        second = inbox.put(InboxMessage(
+            "第二条", kind="notice", sender="jobs", source_type="job",
+            metadata={"job_id": "j1"}))
+        claimed = inbox.claim_queued()
+        self.assertEqual(claimed.message_id, first.message_id)  # type: ignore[union-attr]
+        inbox.commit([claimed])  # type: ignore[list-item]
+        claimed2 = inbox.claim_queued()
+        self.assertEqual(claimed2.message_id, second.message_id)  # type: ignore[union-attr]
+        self.assertEqual(inbox.queued_count, 0)
+
+        # 未 commit 的 claim 在重建时回到队列，不能静默丢失。
+        restored = AgentInbox(session=sess)
+        self.assertEqual(restored.queued_count, 1)
+        message = restored.pop_queued()
+        self.assertIsNotNone(message)
+        self.assertEqual(message.text, "第二条")  # type: ignore[union-attr]
+        self.assertEqual(message.kind, "notice")  # type: ignore[union-attr]
+        self.assertEqual(message.source_type, "job")  # type: ignore[union-attr]
+        self.assertEqual(message.metadata, {"job_id": "j1"})  # type: ignore[union-attr]
+        kinds = [event.get("kind") for event in sess.events]
+        self.assertIn("inbox/enqueued", kinds)
+        self.assertIn("inbox/claimed", kinds)
+        self.assertIn("inbox/committed", kinds)
+        self.assertFalse([issue for issue in validate_events(sess.events)
+                          if issue["severity"] == "error"])
+
+        # release 把未成功的 claim 放回队首。
+        restored.put(InboxMessage("第三条", kind="user"))
+        released = restored.claim_queued()
+        restored.release([released])  # type: ignore[list-item]
+        again = restored.claim_queued()
+        self.assertEqual(again.text, "第三条")  # type: ignore[union-attr]
+
 
 class TestRunnerInbox(unittest.TestCase):
     def test_inbox_user_steering_injected_with_envelope(self) -> None:

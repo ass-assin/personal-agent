@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import threading
 import time
@@ -30,6 +31,7 @@ from bwrap_agent.session.session import Session, effective_mode
 
 AGENT_TOOL_NAMES = {
     "spawn_agent", "send_message", "wait_agent", "list_agents", "interrupt_agent",
+    "dispose_agent",
 }
 
 
@@ -62,7 +64,7 @@ def test_agent_tools_are_registered_with_schemas_and_dependencies() -> None:
     assert spawn_schema["required"] == ["prompt"]
     assert set(spawn_schema["properties"]) == {
         "prompt", "name", "max_steps", "max_seconds", "output_schema",
-        "preset", "role", "model", "base_url", "temperature",
+        "preset", "model", "base_url", "temperature",
         "max_output_tokens", "allowed_tools", "permission_mode",
     }
     assert spawn_schema["properties"]["max_steps"]["minimum"] == 0
@@ -163,7 +165,6 @@ def test_spawn_agent_inherits_dependencies_and_passes_budget(tmp_path: Path) -> 
     runtime = AgentRuntime(max_agents=4, max_depth=1)
     root = runtime.create_root()
     mcp = object()
-    jobs = object()
     pipeline = object()
     run_config = object()
     model_settings = object()
@@ -175,7 +176,6 @@ def test_spawn_agent_inherits_dependencies_and_passes_budget(tmp_path: Path) -> 
 
     runtime.configure_dependencies(
         mcp=mcp,
-        jobs=jobs,
         tool_pipeline=pipeline,
         run_config=run_config,
         model_settings=model_settings,
@@ -206,7 +206,8 @@ def test_spawn_agent_inherits_dependencies_and_passes_budget(tmp_path: Path) -> 
 
     assert seen["task"] == "子任务"
     assert seen["mcp"] is mcp
-    assert seen["jobs"] is jobs
+    assert seen["jobs"] is child.session.jobs
+    assert seen["jobs"] is not root.session.jobs
     assert seen["tool_pipeline"] is pipeline
     assert seen["run_config"] is run_config
     assert seen["model_settings"] is model_settings
@@ -219,6 +220,198 @@ def test_spawn_agent_inherits_dependencies_and_passes_budget(tmp_path: Path) -> 
     assert seen["approve"] is not shared_approve
     assert seen["approve"](object()) is False
     shared_approve.assert_not_called()
+
+
+def test_spawn_agent_caps_child_wall_clock_to_parent_remaining(tmp_path: Path) -> None:
+    policy = dataclasses.replace(
+        _policy(tmp_path), deadline=time.monotonic() + 5.0)
+    runtime = _runtime()
+    root = _root(runtime)
+    seen: list[float | None] = []
+
+    def fake_run_turn(task, **kwargs):
+        seen.append(kwargs.get("max_seconds"))
+        return "done"
+
+    try:
+        with mock.patch.object(loop_entry, "run_turn", side_effect=fake_run_turn):
+            rt = ToolRuntime(agents=runtime, agent_id=root.agent_id)
+            out = tools.run_tool(
+                "spawn_agent", {"prompt": "子任务", "max_seconds": 100},
+                policy, runtime=rt)
+            assert "已启动子 agent" in out
+            child = runtime.children(root.agent_id)[0]
+            assert child.wait(timeout=2) == "done"
+            assert seen and 0 < seen[0] <= 5.0
+
+            # 未指定或 0（不限制）同样受父剩余墙钟约束。
+            policy2 = dataclasses.replace(
+                policy, deadline=time.monotonic() + 4.0)
+            out = tools.run_tool(
+                "spawn_agent", {"prompt": "子任务2", "max_seconds": 0},
+                policy2, runtime=rt)
+            assert "已启动子 agent" in out
+            child2 = runtime.children(root.agent_id)[1]
+            assert child2.wait(timeout=2) == "done"
+            assert seen[1] is not None and 0 < seen[1] <= 4.0
+    finally:
+        runtime.close()
+
+
+def test_spawn_and_wake_reject_when_parent_wall_clock_exhausted(
+        tmp_path: Path) -> None:
+    policy = dataclasses.replace(
+        _policy(tmp_path), deadline=time.monotonic() - 1.0)
+    runtime = _runtime()
+    root = _root(runtime)
+    try:
+        rt = ToolRuntime(agents=runtime, agent_id=root.agent_id)
+        out = tools.run_tool(
+            "spawn_agent", {"prompt": "子任务"}, policy, runtime=rt)
+        assert "本轮墙钟预算已用尽" in out
+        assert runtime.children(root.agent_id) == []
+
+        child = runtime.spawn(root, name="worker")
+        out = tools.run_tool(
+            "send_message", {"target": "worker", "message": "继续"},
+            policy, runtime=rt)
+        assert "本轮墙钟预算已用尽" in out
+        assert child.state != "running"
+    finally:
+        runtime.close()
+
+
+def test_wait_agent_caps_wait_to_parent_remaining_wall_clock(
+        tmp_path: Path) -> None:
+    policy = _policy(tmp_path)
+    runtime = _runtime()
+    root = _root(runtime)
+    started = threading.Event()
+    release = threading.Event()
+
+    def fake_run_turn(task, **kwargs):
+        started.set()
+        assert release.wait(timeout=2)
+        return "done"
+
+    try:
+        with mock.patch.object(loop_entry, "run_turn", side_effect=fake_run_turn):
+            rt = ToolRuntime(agents=runtime, agent_id=root.agent_id)
+            out = tools.run_tool(
+                "spawn_agent", {"prompt": "慢任务", "name": "slow"},
+                policy, runtime=rt)
+            assert "已启动子 agent" in out
+            child = runtime.children(root.agent_id)[0]
+            assert started.wait(timeout=2)
+
+            wait_policy = dataclasses.replace(
+                policy, deadline=time.monotonic() + 0.15)
+            began = time.monotonic()
+            out = tools.run_tool(
+                "wait_agent",
+                {"target": child.agent_id, "timeout_seconds": 5},
+                wait_policy, runtime=rt)
+            elapsed = time.monotonic() - began
+            assert elapsed < 2.0
+            assert "本轮墙钟预算已用尽" in out
+            assert "仍在运行" in out
+
+            exhausted = dataclasses.replace(
+                policy, deadline=time.monotonic() - 1.0)
+            out = tools.run_tool(
+                "wait_agent",
+                {"target": child.agent_id, "timeout_seconds": 5},
+                exhausted, runtime=rt)
+            assert "本轮墙钟预算已用尽" in out
+    finally:
+        release.set()
+        runtime.close()
+
+
+def test_wait_agent_propagates_parent_cancel(tmp_path: Path) -> None:
+    policy = _policy(tmp_path)
+    runtime = _runtime()
+    root = _root(runtime)
+    started = threading.Event()
+    release = threading.Event()
+
+    def fake_run_turn(task, **kwargs):
+        started.set()
+        assert release.wait(timeout=2)
+        return "done"
+
+    try:
+        with mock.patch.object(loop_entry, "run_turn", side_effect=fake_run_turn):
+            rt = ToolRuntime(agents=runtime, agent_id=root.agent_id)
+            out = tools.run_tool(
+                "spawn_agent", {"prompt": "慢任务", "name": "slow"},
+                policy, runtime=rt)
+            assert "已启动子 agent" in out
+            child = runtime.children(root.agent_id)[0]
+            assert started.wait(timeout=2)
+            root.cancel_event.set()
+            with pytest.raises(TurnCancelled):
+                agent_tools.wait_agent(
+                    policy, runtime, root.agent_id, child.agent_id,
+                    timeout_seconds=5)
+    finally:
+        release.set()
+        runtime.close()
+
+
+def test_cli_max_seconds_zero_applies_to_dispatch_and_resume(
+        monkeypatch, tmp_path: Path) -> None:
+    monkeypatch.setattr(cli_mod.config, "MAX_SECONDS", 600)
+    with mock.patch.object(cli_mod, "_dispatch", return_value=0) as dispatch:
+        assert cli_mod.main(["--max-seconds", "0", "任务"]) == 0
+        assert cli_mod.config.MAX_SECONDS == 0
+        dispatch.assert_called_once()
+    monkeypatch.setattr(cli_mod.config, "MAX_SECONDS", 600)
+    with mock.patch.object(cli_mod, "_resume", return_value=0) as resume:
+        assert cli_mod.main(["--resume", "1", "--max-seconds", "0"]) == 0
+        assert cli_mod.config.MAX_SECONDS == 0
+        resume.assert_called_once()
+    with mock.patch.object(cli_mod, "_resume", return_value=0) as resume:
+        assert cli_mod.main(["--resume", "1", "--max-seconds", "-1"]) == 2
+        resume.assert_not_called()
+
+
+def test_dispose_agent_frees_capacity_and_only_allows_descendants(tmp_path: Path) -> None:
+    policy = _policy(tmp_path)
+    runtime = AgentRuntime(max_agents=2, max_depth=1)
+    root = runtime.create_root()
+    with mock.patch.object(loop_entry, "run_turn", return_value="done"):
+        rt = ToolRuntime(agents=runtime, agent_id=root.agent_id)
+        out = tools.run_tool(
+            "spawn_agent", {"prompt": "任务", "name": "worker"},
+            policy, runtime=rt)
+        assert "已启动子 agent worker" in out
+        child = runtime.children(root.agent_id)[0]
+        child.wait(timeout=2)
+
+        # 容量满时由父 agent 显式释放，而不是运行时静默回收。
+        blocked = tools.run_tool(
+            "spawn_agent", {"prompt": "第二个"}, policy, runtime=rt)
+        assert "请先显式释放 dispose" in blocked
+        out = tools.run_tool(
+            "dispose_agent", {"target": child.agent_id}, policy, runtime=rt)
+        assert f"已释放 agent worker（{child.agent_id}）" in out
+        assert runtime.get(child.agent_id) is None
+
+        # 子 agent 不能反向释放父节点。
+        child2 = runtime.spawn(root, name="worker2")
+        child2.stop()
+        child_rt = ToolRuntime(agents=runtime, agent_id=child2.agent_id)
+        denied = tools.run_tool(
+            "dispose_agent", {"target": root.agent_id}, policy, runtime=child_rt)
+        assert "只能释放当前 agent" in denied
+        assert runtime.get(root.agent_id) is root
+        assert "已释放" in tools.run_tool(
+            "dispose_agent", {"target": child2.agent_id}, policy, runtime=rt)
+        out = tools.run_tool(
+            "spawn_agent", {"prompt": "第三个"}, policy, runtime=rt)
+        assert "已启动子 agent" in out
+    runtime.close()
 
 
 def test_interrupt_agent_requests_cancel_and_child_aborts(tmp_path: Path) -> None:
@@ -431,6 +624,8 @@ def test_agent_end_to_end_parent_sees_metadata_and_reclaims_completed_child(
             assert state["seen_a"], "父 agent 下一个 step 没有看到 worker-a 的 metadata 通知"
             if not state["spawned_b"]:
                 state["spawned_b"] = True
+                # 容量满时不再静默回收；父 agent 必须先显式释放已完成的 worker-a。
+                runtime.dispose(latest_agent_id(messages, "worker-a"))
                 return {"role": "assistant", "content": "", "tool_calls": [{
                     "id": "spawn-b", "type": "function",
                     "function": {
@@ -463,8 +658,8 @@ def test_agent_end_to_end_parent_sees_metadata_and_reclaims_completed_child(
         assert metadata_docs["worker-a"]["log_path"] is not None
         child_log = Path(metadata_docs["worker-a"]["log_path"])
         assert child_log.exists()
-        # max_agents=2（root + 一个子）：启动 worker-b 时应回收已完成且空闲的 worker-a，
-        # 但 worker-a 的独立日志应继续保留并可读取。
+        # max_agents=2（root + 一个子）：父 agent 显式释放 worker-a 后才能启动
+        # worker-b；worker-a 的独立日志应继续保留并可读取。
         assert runtime.get(metadata_docs["worker-a"]["agent_id"]) is None
         assert runtime.get(metadata_docs["worker-b"]["agent_id"]) is not None
         assert len(runtime) == 2
@@ -633,3 +828,72 @@ def test_cli_resume_explicit_mode_is_recorded_as_cli_change(tmp_path: Path) -> N
     assert last["mode"] == "read-only"
     assert last["from_mode"] == "workspace-write"
     assert last["source"] == "cli"
+
+
+def test_agent_tool_targets_are_scoped_to_current_tree(tmp_path: Path) -> None:
+    policy = _policy(tmp_path)
+    runtime = AgentRuntime(max_agents=8, max_depth=1)
+    try:
+        root_a = runtime.create_root(
+            descriptor=AgentDescriptor.root(name="root-a", policy=policy))
+        root_b = runtime.create_root(
+            descriptor=AgentDescriptor.root(name="root-b", policy=policy))
+        child_a = runtime.spawn(root_a, name="worker")
+        child_b = runtime.spawn(root_b, name="worker")
+        rt_a = ToolRuntime(agents=runtime, agent_id=root_a.agent_id)
+
+        handle, error = agent_tools._resolve_target(runtime, root_a, "worker")
+        assert handle is child_a and error == ""
+        handle, error = agent_tools._resolve_target(
+            runtime, root_a, root_b.agent_id)
+        assert handle is None and "不属于当前协作树" in error
+
+        for tool_name, args in (
+            ("send_message", {"target": root_b.agent_id, "message": "hi"}),
+            ("wait_agent", {"target": root_b.agent_id, "timeout_seconds": 0.1}),
+            ("interrupt_agent", {"target": child_b.agent_id}),
+        ):
+            out = tools.run_tool(tool_name, args, policy, runtime=rt_a)
+            assert "不属于当前协作树" in out
+
+        listing = tools.run_tool("list_agents", {}, policy, runtime=rt_a)
+        assert root_a.agent_id in listing and child_a.agent_id in listing
+        assert root_b.agent_id not in listing and child_b.agent_id not in listing
+    finally:
+        runtime.close()
+
+
+def test_agent_identity_is_injected_into_system_prompt(tmp_path: Path) -> None:
+    policy = _policy(tmp_path)
+    runtime = AgentRuntime(max_agents=4, max_depth=1)
+    seen: list[list[dict]] = []
+
+    def fake_chat(messages, tool_specs=None, **kwargs):
+        seen.append(messages)
+        return {"role": "assistant", "content": "done"}
+
+    try:
+        root = runtime.create_root(
+            descriptor=AgentDescriptor.root(name="root-x", policy=policy))
+        with mock.patch.object(llm, "complete", side_effect=fake_chat):
+            assert runtime.run_turn(root, "主任务") == "done"
+            child = runtime.spawn(root, name="worker")
+            assert runtime.run_turn(child, "子任务") == "done"
+    finally:
+        runtime.close()
+
+    def system_content(messages: list[dict]) -> str:
+        return next(str(m.get("content", "")) for m in messages
+                    if m.get("role") == "system")
+
+    root_system = system_content(seen[0])
+    assert "## 当前 agent 身份" in root_system
+    assert "根 agent「root-x」" in root_system
+    assert root.agent_id in root_system
+
+    child_system = system_content(seen[1])
+    assert "## 当前 agent 身份" in child_system
+    assert "子 agent「worker」" in child_system
+    assert "由 agent「root-x」派生" in child_system
+    assert child.agent_id in child_system
+    assert root.agent_id in child_system

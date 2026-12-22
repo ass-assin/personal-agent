@@ -45,7 +45,7 @@ def test_descriptor_config_persists_without_credentials():
     policy = build_policy("read-only", workdir=Path("/tmp"))
     descriptor = AgentDescriptor.root(
         agent_id="root-config", model=model, prompt=prompt, tool_scope=scope,
-        policy=policy, preset="reviewer", role="代码审查",
+        policy=policy, preset="reviewer",
     )
     fields = descriptor.header_fields()
     encoded = json.dumps(fields, ensure_ascii=False)
@@ -66,7 +66,6 @@ def test_descriptor_config_persists_without_credentials():
     assert restored.tool_scope == scope
     assert restored.policy == policy
     assert restored.preset == "reviewer"
-    assert restored.role == "代码审查"
 
 
 def test_spawn_creates_child_with_independent_session_and_identity():
@@ -305,15 +304,19 @@ def test_spawn_start_concurrency_limit_releases_slots():
     assert child_a.state == STATE_STOPPED
 
 
-def test_spawn_auto_reclaims_finished_leaf_when_capacity_is_full():
+def test_spawn_does_not_auto_reclaim_finished_leaf_when_capacity_is_full():
     runtime = AgentRuntime(max_agents=2, max_depth=1)
     root = runtime.create_root(descriptor=_root("root-1"))
     old = runtime.spawn(root, name="old", agent_id="child-old")
     runtime.start(old.agent_id, lambda handle: "done").wait(timeout=2)
     assert old.is_finished
 
+    with pytest.raises(RuntimeError, match="请先显式释放 dispose"):
+        runtime.spawn(root, name="new", agent_id="child-new")
+    assert runtime.get("child-old") is old
+    assert old.state == STATE_IDLE
+    runtime.dispose(old.agent_id)
     new = runtime.spawn(root, name="new", agent_id="child-new")
-
     assert runtime.get("child-old") is None
     assert old.state == STATE_STOPPED
     assert runtime.get("child-new") is new
@@ -321,14 +324,17 @@ def test_spawn_auto_reclaims_finished_leaf_when_capacity_is_full():
     runtime.close()
 
 
-def test_spawn_auto_reclaims_finished_direct_child_for_max_children():
+def test_spawn_does_not_auto_reclaim_finished_direct_child_for_max_children():
     runtime = AgentRuntime(max_agents=4, max_depth=1, max_children=1)
     root = runtime.create_root(descriptor=_root("root-1"))
     old = runtime.spawn(root, name="old", agent_id="child-old")
     runtime.start(old.agent_id, lambda handle: "done").wait(timeout=2)
 
+    with pytest.raises(RuntimeError, match="请先显式释放 dispose"):
+        runtime.spawn(root, name="new", agent_id="child-new")
+    assert runtime.get("child-old") is old
+    runtime.dispose(old.agent_id)
     new = runtime.spawn(root, name="new", agent_id="child-new")
-
     assert runtime.get("child-old") is None
     assert old.state == STATE_STOPPED
     assert runtime.children("root-1") == [new]

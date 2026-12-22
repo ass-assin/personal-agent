@@ -82,16 +82,16 @@ def main(argv: list[str] | None = None) -> int:
     if raw_argv and raw_argv[0] == "skills":
         return skill.main(raw_argv[1:])
     options = _parse_args(argv)
-    if options.resume:
-        return _resume(options)
     if options.max_steps < 0:
         print("--max-steps 不能为负数（0 表示不限制）", file=sys.stderr)
         return 2
     if options.max_seconds < 0:
         print("--max-seconds 不能为负数（0 表示不限制）", file=sys.stderr)
         return 2
-    if options.max_seconds:
-        config.MAX_SECONDS = options.max_seconds
+    # 0 也写入（表示不限制）；resume 同样沿用命令行预算。
+    config.MAX_SECONDS = options.max_seconds
+    if options.resume:
+        return _resume(options)
     return _dispatch(options)
 
 
@@ -192,7 +192,9 @@ def _run_repl(options: argparse.Namespace) -> int:
     runtime = _open_mcp(options, sess)
     try:
         return chat.Chat(sess, policy, mcp=runtime, verbose=not options.quiet,
-                         max_steps=options.max_steps).serve_forever()
+                         max_steps=options.max_steps,
+                         max_seconds=getattr(
+                             options, "max_seconds", None)).serve_forever()
     finally:
         runtime.close()
         sess.close()
@@ -209,14 +211,17 @@ def _run_once(options: argparse.Namespace, task: str) -> int:
     agents = AgentRuntime()
     root = agents.create_root(session=sess)
     agents.configure_dependencies(
-        mcp=runtime, jobs=sess.jobs, model_settings=root.descriptor.model,
+        mcp=runtime, model_settings=root.descriptor.model,
         prompt_spec=root.descriptor.prompt, tool_scope=root.descriptor.tool_scope)
     try:
         with root.active():
             loop.run_turn(task, policy=policy, verbose=not options.quiet, turn_session=sess,
-                          max_steps=options.max_steps, mcp=runtime,
+                          max_steps=options.max_steps,
+                          max_seconds=getattr(options, "max_seconds", None),
+                          mcp=runtime,
                           agents=agents, agent_id=root.agent_id,
                           inbox=root.inbox,
+                          cancel_event=root.cancel_event,
                           model_settings=root.descriptor.model,
                           prompt_spec=root.descriptor.prompt,
                           tool_scope=root.descriptor.tool_scope,
@@ -264,7 +269,7 @@ def _resolve_resume_path(target: str) -> Path | None:
         n = int(target)
     except ValueError:
         return None
-    sessions = runlog.list_sessions(config.LOG_DIR)
+    sessions = runlog.list_root_sessions(config.LOG_DIR)
     return sessions[-n] if 1 <= n <= len(sessions) else None
 
 
@@ -312,23 +317,26 @@ def _resume_into(log, path: Path, options: argparse.Namespace) -> int:
     agents = AgentRuntime()
     root = agents.create_root(session=sess)
     agents.configure_dependencies(
-        mcp=runtime, jobs=sess.jobs, model_settings=root.descriptor.model,
+        mcp=runtime, model_settings=root.descriptor.model,
         prompt_spec=root.descriptor.prompt, tool_scope=root.descriptor.tool_scope)
     restored = runtime.restore(events)
     if restored:
         print(f"[mcp] 从日志恢复了 {restored} 个已加载的 MCP 工具")
     next_turn = (tip.get("turn") or 0) + 1
     budget = "不限制" if options.max_steps == 0 else f"{options.max_steps} 步"
-    wall = "不限制" if not options.max_seconds else f"{options.max_seconds:g}s"
+    max_seconds = getattr(options, "max_seconds", None)
+    wall = "不限制" if not max_seconds else f"{max_seconds:g}s"
     print(f"[resume] 新 turn #{next_turn}：step 从 1 数，步数预算 {budget} / 墙钟 {wall}"
           f"（resumed_from={tip['turn_id']}）")
     try:
         with root.active():
             loop.run_turn(messages=messages, task=task, resumed_from=tip["turn_id"],
                           policy=policy, verbose=not options.quiet, turn_session=sess,
-                          max_steps=options.max_steps, mcp=runtime,
+                          max_steps=options.max_steps,
+                          max_seconds=max_seconds, mcp=runtime,
                           agents=agents, agent_id=root.agent_id,
                           inbox=root.inbox,
+                          cancel_event=root.cancel_event,
                           model_settings=root.descriptor.model,
                           prompt_spec=root.descriptor.prompt,
                           tool_scope=root.descriptor.tool_scope,
