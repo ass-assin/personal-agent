@@ -16,6 +16,8 @@ from ..commands import skill
 from ..llm import prompts
 from ..core.runtime.write_intent import check_write_outcome, fingerprints_by_call
 from ..core.runtime.runtime import AgentRuntime
+from ..core.runtime.agent import AgentDescriptor
+from ..core.runtime.schema import validate_output_schema
 from ..core.interaction.user_prompt import ensure_line_buffered
 from ..core.isolation.policy import Policy, build_policy
 from ..loop.helpers import TurnCancelled
@@ -54,6 +56,8 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     ap.add_argument("--mcp-config", default=None, metavar="路径",
                     help="MCP 服务器配置（默认项目根 mcp.json；文件不存在则不接 MCP）")
     ap.add_argument("--no-mcp", action="store_true", help="本次不连任何 MCP 服务器")
+    ap.add_argument("--output-schema", default=None, metavar="JSON|@文件",
+                    help="根 agent 结构化输出的 JSON Schema（根类型 object；写入会话 header）")
     return ap.parse_args(argv)
 
 
@@ -138,13 +142,37 @@ def _open_mcp(options: argparse.Namespace, sess: session.Session | None = None):
 
 
 def _open_session(options: argparse.Namespace) -> session.Session | None:
+    raw_schema = getattr(options, "output_schema", None)
+    schema = _load_output_schema(options) if raw_schema is not None else None
+    if raw_schema is not None and schema is None:
+        return None
+    descriptor = AgentDescriptor.root(output_schema=schema)
     try:
-        log = (runlog.RunLog.create_at(options.log) if options.log
-               else runlog.RunLog.create(config.LOG_DIR))
+        log = (runlog.RunLog.create_at(options.log, agent=descriptor) if options.log
+               else runlog.RunLog.create(config.LOG_DIR, agent=descriptor))
     except (FileExistsError, runlog.SessionBusyError, OSError) as exc:
         print(f"无法创建会话日志：{exc}", file=sys.stderr)
         return None
     return session.Session(log=log)
+
+
+def _load_output_schema(options: argparse.Namespace) -> dict | None:
+    raw = getattr(options, "output_schema", None)
+    if raw is None:
+        return None
+    try:
+        import json
+        if raw.startswith("@"):
+            text = Path(raw[1:]).read_text(encoding="utf-8")
+        else:
+            text = raw
+        value = json.loads(text)
+        json.dumps(value, ensure_ascii=False, allow_nan=False)
+        validate_output_schema(value)
+    except (OSError, ValueError) as exc:
+        print(f"--output-schema 无效：{exc}", file=sys.stderr)
+        return None
+    return value
 
 
 def _run_repl(options: argparse.Namespace) -> int:
@@ -179,14 +207,20 @@ def _run_once(options: argparse.Namespace, task: str) -> int:
         return 2
     runtime = _open_mcp(options, sess)
     agents = AgentRuntime()
-    agents.configure_dependencies(mcp=runtime, jobs=sess.jobs)
     root = agents.create_root(session=sess)
+    agents.configure_dependencies(
+        mcp=runtime, jobs=sess.jobs, model_settings=root.descriptor.model,
+        prompt_spec=root.descriptor.prompt, tool_scope=root.descriptor.tool_scope)
     try:
         with root.active():
             loop.run_turn(task, policy=policy, verbose=not options.quiet, turn_session=sess,
                           max_steps=options.max_steps, mcp=runtime,
                           agents=agents, agent_id=root.agent_id,
-                          inbox=root.inbox)
+                          inbox=root.inbox,
+                          model_settings=root.descriptor.model,
+                          prompt_spec=root.descriptor.prompt,
+                          tool_scope=root.descriptor.tool_scope,
+                          output_schema=root.descriptor.output_schema)
     except TurnCancelled:
         print(console.ERR.paint("\n已中断（agent 请求中断）", YELLOW), file=sys.stderr)
         return 130
@@ -276,8 +310,10 @@ def _resume_into(log, path: Path, options: argparse.Namespace) -> int:
         sess.record_mode(options.mode, source="cli")
     runtime = _open_mcp(options, sess)
     agents = AgentRuntime()
-    agents.configure_dependencies(mcp=runtime, jobs=sess.jobs)
     root = agents.create_root(session=sess)
+    agents.configure_dependencies(
+        mcp=runtime, jobs=sess.jobs, model_settings=root.descriptor.model,
+        prompt_spec=root.descriptor.prompt, tool_scope=root.descriptor.tool_scope)
     restored = runtime.restore(events)
     if restored:
         print(f"[mcp] 从日志恢复了 {restored} 个已加载的 MCP 工具")
@@ -292,7 +328,11 @@ def _resume_into(log, path: Path, options: argparse.Namespace) -> int:
                           policy=policy, verbose=not options.quiet, turn_session=sess,
                           max_steps=options.max_steps, mcp=runtime,
                           agents=agents, agent_id=root.agent_id,
-                          inbox=root.inbox)
+                          inbox=root.inbox,
+                          model_settings=root.descriptor.model,
+                          prompt_spec=root.descriptor.prompt,
+                          tool_scope=root.descriptor.tool_scope,
+                          output_schema=root.descriptor.output_schema)
     except TurnCancelled:
         print(console.ERR.paint("\n已中断（agent 请求中断）", YELLOW), file=sys.stderr)
         return 130

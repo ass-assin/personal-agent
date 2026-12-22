@@ -111,10 +111,18 @@ class Chat:
         self._owns_agents = agents is None
         self.agents = agents if agents is not None else AgentRuntime()
         self.root: AgentHandle = self._bind_root()
+        root_desc = self.root.descriptor
+        if self.model_settings is None:
+            self.model_settings = root_desc.model
+        if self.prompt_spec is None:
+            self.prompt_spec = root_desc.prompt
+        if self.tool_scope is None:
+            self.tool_scope = root_desc.tool_scope
         self.agents.configure_dependencies(
             mcp=self.mcp,
             jobs=self.sess.jobs,
             tool_pipeline=self.tool_pipeline,
+            tool_scope=self.tool_scope,
             run_config=self.run_config,
             model_settings=self.model_settings,
             prompt_spec=self.prompt_spec,
@@ -226,7 +234,8 @@ class Chat:
                                      tool_pipeline=self.tool_pipeline,
                                      run_config=self.run_config,
                                      model_settings=self.model_settings,
-                                     prompt_spec=self.prompt_spec)
+                                     prompt_spec=self.prompt_spec,
+                                     output_schema=self.root.descriptor.output_schema)
             try:
                 with self.root.active():
                     runner.run(self.messages, task=text)

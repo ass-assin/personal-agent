@@ -28,6 +28,11 @@ STRUCTURED_OUTPUT_CLOSED = (
     "错误：本轮已经提交结构化输出，后续工具调用不再执行。"
 )
 
+STRUCTURED_OUTPUT_REQUIRED = (
+    "错误：本 agent 配置了 output_schema，必须调用 structured_output 工具提交最终结果；"
+    "请不要只返回普通文本结束了事。"
+)
+
 TODO_HEADER = "当前计划（你刚更新的；继续按它推进，完成一项就更新状态）："
 
 BUDGET_NOTE = "步数已用尽。不要再调用任何工具，用一段话给出最终回答。"

@@ -197,6 +197,20 @@ class ExecutionMixin:
                 raise TurnCancelled("agent 已请求中断")
             calls = message.get("tool_calls") or []
             if not calls:
+                if (self._structured_capture is not None
+                        and not self._structured_capture.get("called")):
+                    if self.finish_reason == "length":
+                        self.sess.event(
+                            "output_truncated", step=step,
+                            max_tokens=self._max_output_tokens(),
+                            empty=not bool(
+                                str(message.get("content") or "").strip()))
+                    self.messages.append(message)
+                    self.sess.assistant(message, step=step)
+                    note = prompts.STRUCTURED_OUTPUT_REQUIRED
+                    self.messages.append({"role": "user", "content": note})
+                    self.sess.notice(note, step=step)
+                    return False, ""
                 return True, self._close_turn_with_answer(step, message)
             self.messages.append(message)
             self.sess.assistant(message, step=step)

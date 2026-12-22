@@ -59,7 +59,7 @@ def run_logview(*args, stdin_data=None, env=None):
 
 
 from bwrap_agent.ui.color import Palette
-from bwrap_agent.commands.logview import highlight_json
+from bwrap_agent.commands.logview import highlight_json, render_event
 from bwrap_agent.session.runlog import RunLog
 from bwrap_agent.session.session import Session
 
@@ -81,6 +81,17 @@ class HighlightTest(unittest.TestCase):
 
 
 class LogViewTest(unittest.TestCase):
+    def test_structured_output_is_rendered(self):
+        palette = Palette(None, "never")
+        out = render_event(
+            {"ts": "2026-12-16T10:00:00", "kind": "structured_output",
+             "step": 2, "value": {"answer": "子结果", "score": 3}},
+            palette)
+        self.assertIn("structured_output", out)
+        self.assertIn("step=2", out)
+        self.assertIn("子结果", out)
+        self.assertIn('"score": 3', out)
+
     def test_tool_result_shows_denial_and_escalation(self):
         """被拒与升权要在结果行上标出来：看日志的人不该去翻 content。"""
         from bwrap_agent.commands.logview import _detail_tool_result

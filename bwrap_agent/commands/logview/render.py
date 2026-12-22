@@ -35,6 +35,8 @@ def _color_for_kind(event: dict) -> str:
         return GREEN if event.get("ok", True) else RED
     if kind == "final_answer":
         return GREEN + BOLD
+    if kind == "structured_output":
+        return GREEN + BOLD
     if kind == "fatal":
         return RED + BOLD
     if kind in ("assistant",):
@@ -119,7 +121,29 @@ def _agent_summary(event: dict) -> str:
 
 
 def _detail_agent(event: dict, palette: Palette) -> list[str]:
-    return [palette.paint(_agent_summary(event) or "（无身份字段）", DIM)]
+    out = [palette.paint(_agent_summary(event) or "（无身份字段）", DIM)]
+    config: list[str] = []
+    if event.get("preset"):
+        config.append(f"preset={event.get('preset')}")
+    if event.get("role"):
+        config.append(f"role={event.get('role')}")
+    model = event.get("model")
+    if isinstance(model, dict) and model.get("model"):
+        config.append(f"model={model.get('model')}")
+    scope = event.get("tool_scope")
+    if isinstance(scope, dict):
+        mode = scope.get("permission_mode") or scope.get("mode")
+        if mode:
+            config.append(f"scope={mode}")
+        allowed = scope.get("allowed_names")
+        if isinstance(allowed, list):
+            config.append(f"tools={','.join(str(item) for item in allowed) or '（空）'}")
+    schema = event.get("output_schema")
+    if isinstance(schema, dict):
+        config.append("output_schema=on")
+    if config:
+        out.append(palette.paint(" ".join(config), DIM))
+    return out
 
 
 def _detail_turn_start(event: dict, palette: Palette) -> list[str]:
@@ -232,6 +256,14 @@ def _detail_compaction(event: dict, palette: Palette) -> list[str]:
         f"at_step={event.get('at_step')} dropped={event.get('dropped')}{span} "
         f"before={event.get('before_tokens')} after={event.get('after_tokens')} "
         f"keep={event.get('keep_steps')} source={event.get('source')}{tail}", DIM)]
+
+
+def _detail_structured_output(event: dict, palette: Palette) -> list[str]:
+    answer = event.get("answer")
+    if not isinstance(answer, str) or not answer:
+        answer = json.dumps(event.get("value"), ensure_ascii=False, sort_keys=True)
+    return [palette.paint(f"step={event.get('step')}", DIM)] + _wrap_text(
+        answer, palette)
 
 
 def _detail_compaction_skipped(event: dict, palette: Palette) -> list[str]:
@@ -374,6 +406,7 @@ _DETAIL_RENDERERS = {
     "ask_user/answered": _detail_ask_user,
     "compaction": _detail_compaction,
     "compaction_skipped": _detail_compaction_skipped,
+    "structured_output": _detail_structured_output,
     "final_answer": _detail_final_answer,
     "turn/end": _detail_turn_end,
     "resume": _detail_resume,

@@ -734,6 +734,14 @@ interrupt_agent(target="worker")  → 请求在下一个模型/步骤边界协�
 ```
 
 - 子 agent 有独立 `AgentDescriptor` 与 session（日志、父子关系、root_id 可追溯到根）；
+- 子 agent 配置可覆盖并随日志 header 持久化：`preset` / `role`（身份标签）、
+  `model` / `base_url` / `temperature` / `max_output_tokens`、`allowed_tools`
+  （必须是父白名单的子集）、`permission_mode`（不能宽于父权限）、`output_schema`。
+  `api_key` 不写入日志，冷恢复时从当前环境读取；`preset` / `role` 目前仅作为
+  身份与追踪标签，不改变系统提示词；
+- 支持冷恢复与自动发现：`AgentRuntime.resume(...)` 支持按日志路径 / session_id /
+  agent_id 恢复，`resume_persisted_child(parent, ...)` 或 `send_message` 可按父子
+  日志关系继续已落盘的一层子 agent；恢复前会修复/校验日志并检查身份链和权限不宽于父；
 - 完成结果/失败/取消会通过 `AgentInbox` 通知父 agent：父 agent 正在运行时作为
   `steer` 在下一步注入，空闲时落入队列并由宿主下一轮唤醒；
 - 运行受 `AgentRuntime` 的 `max_agents` / `max_children` / `max_depth` /
@@ -743,6 +751,23 @@ interrupt_agent(target="worker")  → 请求在下一个模型/步骤边界协�
   在步骤/模型边界抛出 `TurnCancelled`，日志收口为 `turn/end reason=aborted`；
 - 一次性 CLI、交互 `Chat`、`--resume` 都会创建/传递 root agent 与 `AgentRuntime`；
 - 当前只支持一层子 agent（默认 `max_depth=1`），暂不支持子 agent 再派生孙 agent。
+
+### 结构化输出（`output_schema` + `structured_output`）
+
+在 CLI 用 `--output-schema '{"type":"object",...}'`（或 `@schema.json`），或在
+`spawn_agent(..., output_schema=...)` 中声明子 agent 的结果 schema：
+
+- schema 必须是根类型为 `object` 的支持子集（`type` / `properties` / `required` /
+  `additionalProperties: false` / `enum` / 数值与字符串/数组长度限制 / `items` 等），
+  非法或含不支持关键字的 schema 会在创建时被拒绝；
+- 配置后工具列表中会暴露 `structured_output`，参数 schema 直接替换成该 output_schema，
+  并通过系统提示要求模型必须调用它提交最终结果；如果模型只返回普通文本，
+  运行时会注入提醒并要求下一步继续调用，而不是按普通完成收口；
+- 参数校验失败会把字段级错误作为工具结果回给模型重试；成功后写入
+  `structured_output` 事件、以 JSON 文本收口本轮，后续工具调用会被跳过但仍保持配对；
+  重复提交会被拒绝；
+- 结果可通过 `logview` 查看；子 agent 完成通知的 `metadata.structured_output`
+  携带结构化结果，子 agent 冷恢复时保留原 schema。
 
 ## 结构化提问（`ask_user`）
 

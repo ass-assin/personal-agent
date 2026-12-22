@@ -4,38 +4,29 @@ from __future__ import annotations
 
 import json
 import copy
+import dataclasses
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, replace
 from typing import Callable, TYPE_CHECKING
 
 from .. import config, llm
 from ..llm import prompts
 from ..core import tools
 from ..core.isolation import escalation
-from ..core.runtime import write_intent
-from ..core.interaction.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
-from ..core.interaction.inbox import AgentInbox, InboxMessage
-from ..core.runtime.jobs import JobRegistry
-from ..core.runtime.budget import TimeBudget
-from ..memory.instructions import InstructionChain
-from ..memory.store import MemoryStore
-from ..core.isolation.policy import PROJECT_ROOT, Policy, build_policy
-from ..skills import SkillRegistry, render_catalog, render_skill_content
-from ..config.settings import ModelSettings, RunConfig
+from ..core.interaction import ask_user as ask_user_mod
+from ..core.interaction import inbox as inbox_mod
+from ..core.runtime import jobs as jobs_mod
+from ..core.runtime import budget as budget_mod
+from ..memory import instructions as instructions_mod
+from ..memory import store as memory_mod
+from ..core.isolation import policy as policy_mod
+from .. import skills as skills_mod
+from ..config import settings as settings_mod
 from ..session import compaction, runlog, session
 from ..ui import console
 from ..ui.color import CYAN, MAGENTA, RED, YELLOW
 
-from .helpers import (
-    _ToolJob, TurnStuck, TurnSameError, TurnBrokenArgs, TurnTruncated,
-    TurnCancelled,
-    Approve, _is_denial_reply, _is_failed_reply,
-    _error_signature, _denial_kind, _escalation_of, _parse_tool_arguments,
-_abbreviate_arguments, _subject_of_tool_call, _step_outcome_for,
-_take_finished_result, _first_user_text,
-)
+from . import helpers
 from .execution import ExecutionMixin
 from .context import ContextMixin
 
@@ -46,25 +37,25 @@ if TYPE_CHECKING:
 class TurnRunner(ExecutionMixin, ContextMixin):
     """跑一个 turn。构造后调用 run(history)，返回模型最终回答。"""
 
-    def __init__(self, sess: session.Session, policy: Policy, *,
+    def __init__(self, sess: session.Session, policy: policy_mod.Policy, *,
                  mcp=None,
                  verbose: bool = True,
-                 approve: Approve = escalation.ask_for_approval,
-                 ask_handler: AskUserHandler = prompt_user,
+                 approve: helpers.Approve = escalation.ask_for_approval,
+                 ask_handler: ask_user_mod.AskUserHandler = ask_user_mod.prompt_user,
                  max_steps: int | None = None,
                  max_seconds: float | None = None,
-                 instructions: InstructionChain | None = None,
-                 skills: SkillRegistry | None = None,
-                 steering: Callable[[], list[str | InboxMessage]] | None = None,
-                 inbox: AgentInbox | None = None,
-                 jobs: JobRegistry | None = None,
+                 instructions: instructions_mod.InstructionChain | None = None,
+                 skills: skills_mod.SkillRegistry | None = None,
+                 steering: Callable[[], list[str | inbox_mod.InboxMessage]] | None = None,
+                 inbox: inbox_mod.AgentInbox | None = None,
+                 jobs: jobs_mod.JobRegistry | None = None,
                  agents: "AgentRuntime | None" = None,
                  agent_id: str | None = None,
                  cancel_event: threading.Event | None = None,
                  tool_scope: tools.ToolScope | None = None,
                  tool_pipeline: tools.ToolPipeline | None = None,
-                 run_config: RunConfig | None = None,
-                 model_settings: ModelSettings | None = None,
+                 run_config: settings_mod.RunConfig | None = None,
+                 model_settings: settings_mod.ModelSettings | None = None,
                  prompt_spec: prompts.PromptSpec | None = None,
                  output_schema: dict | None = None):
         self.sess = sess
@@ -80,11 +71,31 @@ class TurnRunner(ExecutionMixin, ContextMixin):
             prompt_spec if prompt_spec is not None
             else (run_config.prompt if run_config is not None else None)
         )
+        self._init_output_schema(output_schema)
+        self._init_instruction_and_memory(instructions, run_config, policy)
+        self._init_turn_settings(
+            verbose=verbose, approve=approve, ask_handler=ask_handler,
+            steering=steering, inbox=inbox, agents=agents,
+            agent_id=agent_id, cancel_event=cancel_event,
+            tool_scope=tool_scope, tool_pipeline=tool_pipeline,
+            max_steps=max_steps, max_seconds=max_seconds, policy=policy,
+            run_config=run_config)
+        self._init_skills(skills, policy)
+        self._init_compaction(run_config, sess)
+        self._init_runtime_state(jobs, sess)
+        self._init_progress_state()
+
+    def _init_output_schema(self, output_schema: dict | None) -> None:
         self.output_schema = copy.deepcopy(output_schema)
         self._structured_capture = (
             {"schema": self.output_schema, "called": False, "value": None}
             if self.output_schema is not None else None
         )
+
+    def _init_instruction_and_memory(
+            self, instructions: instructions_mod.InstructionChain | None,
+            run_config: settings_mod.RunConfig | None,
+            policy: policy_mod.Policy) -> None:
         instructions_max_bytes = (
             run_config.instructions_max_bytes if run_config is not None
             else config.INSTRUCTIONS_MAX_BYTES
@@ -94,15 +105,27 @@ class TurnRunner(ExecutionMixin, ContextMixin):
             else config.MEMORY_BUDGET_BYTES
         )
         # 工作区指令记忆：基线在 run() 注入，之后每步只看 digest 变没变
-        self.instructions = instructions or InstructionChain(
-            PROJECT_ROOT, policy.cwd,
+        self.instructions = instructions or instructions_mod.InstructionChain(
+            policy_mod.PROJECT_ROOT, policy.cwd,
             max_bytes=instructions_max_bytes, policy=policy)
         self.instructions_digest = ""
         self.instructions_files: dict[str, str] = {}
         # 长期记忆：每轮整份注入（按预算裁最旧的），本轮内 memory_add 改了就在下一步补
-        self.memory = MemoryStore(policy.memory_path(),
-                                  budget=memory_budget_bytes)
+        self.memory = memory_mod.MemoryStore(
+            policy.memory_path(), budget=memory_budget_bytes)
         self.memory_digest = ""
+
+    def _init_turn_settings(
+            self, *, verbose: bool, approve: helpers.Approve,
+            ask_handler: ask_user_mod.AskUserHandler,
+            steering: Callable[[], list[str | inbox_mod.InboxMessage]] | None,
+            inbox: inbox_mod.AgentInbox | None, agents: "AgentRuntime | None",
+            agent_id: str | None, cancel_event: threading.Event | None,
+            tool_scope: tools.ToolScope | None,
+            tool_pipeline: tools.ToolPipeline | None,
+            max_steps: int | None, max_seconds: float | None,
+            policy: policy_mod.Policy,
+            run_config: settings_mod.RunConfig | None) -> None:
         self.verbose = verbose
         self.approve = approve
         self.ask_handler = ask_handler
@@ -111,7 +134,7 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         self.agents = agents
         self.agent_id = agent_id
         self.cancel_event = cancel_event
-        self._pending_steering: list[InboxMessage] = []
+        self._pending_steering: list[inbox_mod.InboxMessage] = []
         self.tool_pipeline = tool_pipeline
         # 0 = 不限制（只靠时间/上下文/无进展检测兜底），None = 用默认预算
         default_max_steps = (
@@ -123,18 +146,30 @@ class TurnRunner(ExecutionMixin, ContextMixin):
             tool_scope if tool_scope is not None
             else tools.ToolScope.from_policy(self.policy)
         )
+
+    def _init_skills(
+            self, skills: skills_mod.SkillRegistry | None,
+            policy: policy_mod.Policy) -> None:
         # 技能目录：每步按 digest 检查是否变化；首次发布后变化时发完整替换目录。
-        self.skills = skills or SkillRegistry(self.policy)
+        self.skills = skills or skills_mod.SkillRegistry(self.policy)
         self.skills_digest = ""
         self.skills_published = False
         self.skills_names: set[str] = set()
         self.user_skills = []
+
+    def _init_compaction(
+            self, run_config: settings_mod.RunConfig | None,
+            sess: session.Session) -> None:
         self.compaction_settings = (
             run_config.compaction if run_config is not None
             else compaction.CompactionSettings.from_env()
         )
         self.budget = self.compaction_settings.make_budget()
         self.budget.restore_anchor(sess.events)   # --resume：把上一条 budget/observed 的锚点取回来
+
+    def _init_runtime_state(
+            self, jobs: jobs_mod.JobRegistry | None,
+            sess: session.Session) -> None:
         self.messages: list[dict] = []
         self.finish_reason: str | None = None   # 最近一次响应的 finish_reason
         # 流式正文：仅 verbose 模式下把增量内容实时打印；打印过的不再在收口时重复。
@@ -150,9 +185,10 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         # 后台任务归 session/runtime 所有；turn 结束时不停，session.close() 才回收。
         self.jobs = jobs or sess.jobs
         self.step = 0
-        self._init_progress_state()
 
-    def _attach_wall_clock(self, policy: Policy, max_seconds: float | None) -> Policy:
+    def _attach_wall_clock(
+            self, policy: policy_mod.Policy,
+            max_seconds: float | None) -> policy_mod.Policy:
         """建墙钟预算；有限时把绝对截止时刻挂到策略副本上。
 
         挂在 policy 上而不是逐层传参：每个工具都拿得到 policy，shell 与 HTTP
@@ -165,17 +201,17 @@ class TurnRunner(ExecutionMixin, ContextMixin):
             )
         else:
             seconds = max_seconds
-        self.time_budget = TimeBudget(float(seconds))
+        self.time_budget = budget_mod.TimeBudget(float(seconds))
         if not self.time_budget.limited:
             return policy
-        return replace(policy, deadline=self.time_budget.deadline)
+        return dataclasses.replace(policy, deadline=self.time_budget.deadline)
 
     @property
-    def model_settings(self) -> ModelSettings:
+    def model_settings(self) -> settings_mod.ModelSettings:
         """本次运行的模型配置；未显式传入时按当前 env/config 解析。"""
         if self._explicit_model_settings is not None:
             return self._explicit_model_settings
-        return ModelSettings.from_env()
+        return settings_mod.ModelSettings.from_env()
 
     def _max_output_tokens(self) -> int:
         """当前生效的输出上限：显式配置看对象，默认路径看全局 config。"""
@@ -257,7 +293,7 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         self._announce_run(history, task, resumed)
         try:
             return self._run_steps()
-        except TurnCancelled:
+        except helpers.TurnCancelled:
             self.sess.turn_end("aborted", steps=self.step)
             raise
 
@@ -266,7 +302,7 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         while not self.max_steps or step <= self.max_steps:
             self.step = step
             if self.cancel_event is not None and self.cancel_event.is_set():
-                raise TurnCancelled("agent 已请求中断")
+                raise helpers.TurnCancelled("agent 已请求中断")
             if self.time_budget.expired():
                 return self._force_close_turn(
                     "turn_timeout", prompts.TIME_BUDGET_NOTE, "timeout",
@@ -276,24 +312,24 @@ class TurnRunner(ExecutionMixin, ContextMixin):
             self._maybe_warn_time(step)
             try:
                 done, answer = self._run_step(step)
-            except TurnStuck as exc:
+            except helpers.TurnStuck as exc:
                 return self._force_close_turn(
                     "turn_stuck", prompts.stuck_note(exc.tool, exc.repeats),
                     "stuck", tool=exc.tool, repeats=exc.repeats)
-            except TurnSameError as exc:
+            except helpers.TurnSameError as exc:
                 return self._force_close_turn(
                     "turn_same_error",
                     prompts.same_error_note(exc.tool, exc.error, exc.times, final=True),
                     "stuck", tool=exc.tool, error=exc.error, repeats=exc.times)
-            except TurnBrokenArgs as exc:
+            except helpers.TurnBrokenArgs as exc:
                 return self._force_close_turn(
                     "turn_args_invalid", prompts.broken_args_note(exc.times),
                     "bad_args", times=exc.times)
-            except TurnTruncated:
+            except helpers.TurnTruncated:
                 return self._close_turn_truncated(step)
             if done:
                 if self.cancel_event is not None and self.cancel_event.is_set():
-                    raise TurnCancelled("agent 已请求中断")
+                    raise helpers.TurnCancelled("agent 已请求中断")
                 # DSH 语义：最终回答之后若用户已经插话，插话属于同一 turn 的
                 # 下一个 step，不先收口；预算也已用尽时仍按本轮收口，剩余插话
                 # 由交互层留到下一轮。
@@ -356,7 +392,7 @@ class TurnRunner(ExecutionMixin, ContextMixin):
             return
         print(f"策略：{self.policy.describe()}")
         print(f"工具：{', '.join(s['function']['name'] for s in self.specs)}")
-        print(f"任务：{task or _first_user_text(history)}")
+        print(f"任务：{task or helpers._first_user_text(history)}")
         console.rule()
 
     def _close_turn_with_answer(self, step: int, message: dict) -> str:
@@ -375,7 +411,7 @@ class TurnRunner(ExecutionMixin, ContextMixin):
                     answer = (self.messages[-1].get("content") or "").strip()
                     self._answer_fallback = True
                     return answer
-                raise TurnTruncated()
+                raise helpers.TurnTruncated()
         self.messages.append(message)
         self.sess.assistant(message, step=step)
         return answer

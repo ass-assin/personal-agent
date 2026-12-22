@@ -177,7 +177,7 @@ TOOL_REGISTRY: dict[str, Tool] = {tool.name: tool for tool in (
     _register_tool(Tool, "job_kill", "exec", job_kill,
                    dependencies=("jobs",)),
     _register_tool(Tool, "spawn_agent", "read", spawn_agent,
-                   dependencies=("agents", "agent_id")),
+                   dependencies=("agents", "agent_id", "scope")),
     _register_tool(Tool, "send_message", "read", send_message,
                    dependencies=("agents", "agent_id")),
     _register_tool(Tool, "wait_agent", "read", wait_agent,

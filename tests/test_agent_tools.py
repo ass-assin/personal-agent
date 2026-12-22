@@ -52,7 +52,9 @@ def test_agent_tools_are_registered_with_schemas_and_dependencies() -> None:
     for name in AGENT_TOOL_NAMES:
         tool = tools.TOOL_REGISTRY[name]
         assert tools.TOOL_PERMISSIONS[name] == "read"
-        assert tool.dependencies == ("agents", "agent_id")
+        expected = (("agents", "agent_id", "scope") if name == "spawn_agent"
+                    else ("agents", "agent_id"))
+        assert tool.dependencies == expected
         assert tool.spec["function"]["name"] == name
         assert tool.spec["function"]["parameters"]["additionalProperties"] is False
         assert not tool.concurrency_safe({})
@@ -60,6 +62,8 @@ def test_agent_tools_are_registered_with_schemas_and_dependencies() -> None:
     assert spawn_schema["required"] == ["prompt"]
     assert set(spawn_schema["properties"]) == {
         "prompt", "name", "max_steps", "max_seconds", "output_schema",
+        "preset", "role", "model", "base_url", "temperature",
+        "max_output_tokens", "allowed_tools", "permission_mode",
     }
     assert spawn_schema["properties"]["max_steps"]["minimum"] == 0
     assert spawn_schema["properties"]["max_seconds"]["minimum"] == 0

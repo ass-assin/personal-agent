@@ -15,6 +15,8 @@ minItems / maxItems / items。
 
 from __future__ import annotations
 
+import json
+
 _TYPE_NAMES = {
     "string": "字符串",
     "integer": "整数",
@@ -24,6 +26,111 @@ _TYPE_NAMES = {
     "object": "对象",
     "null": "null",
 }
+
+_OUTPUT_SCHEMA_KEYS = {
+    "type", "required", "properties", "additionalProperties", "enum",
+    "minimum", "maximum", "minLength", "maxLength", "minItems", "maxItems",
+    "items", "description", "title", "default", "examples",
+}
+
+
+def validate_output_schema(schema: object) -> dict:
+    """校验声明的输出 JSON Schema 是否落在本仓库支持的子集内。
+
+    这里只做静态结构校验；实际值校验仍由 find_argument_violations 完成。
+    拒绝不支持的字段，避免“看起来受限、实际没校验”的假安全感。
+    """
+    if not isinstance(schema, dict):
+        raise ValueError("output_schema 必须是 JSON Schema 对象")
+    if schema.get("type") != "object":
+        raise ValueError("output_schema 的根类型必须是 object")
+    _validate_schema_node(schema, "output_schema")
+    return schema
+
+
+def _validate_schema_node(schema: object, path: str) -> None:
+    if not isinstance(schema, dict):
+        raise ValueError(f"{path} 必须是 JSON Schema 对象")
+    unknown = sorted(set(schema) - _OUTPUT_SCHEMA_KEYS)
+    if unknown:
+        raise ValueError(
+            f"{path} 使用了不支持的字段：{', '.join(unknown)}；"
+            f"支持：{', '.join(sorted(_OUTPUT_SCHEMA_KEYS))}")
+    def _fail(message: str) -> None:
+        raise ValueError(f"{path}：{message}")
+
+    kind = schema.get("type")
+    if kind is not None:
+        if not isinstance(kind, str) or kind not in _TYPE_NAMES:
+            _fail(f"type 不受支持：{kind!r}")
+    structural = [key for key in ("properties", "required", "additionalProperties")
+                  if key in schema]
+    if structural and kind != "object":
+        _fail(f"{', '.join(structural)} 只能用于 type=object 的 schema")
+    if "items" in schema and kind != "array":
+        _fail("items 只能用于 type=array 的 schema")
+
+    for key in ("description", "title"):
+        if key in schema and not isinstance(schema[key], str):
+            _fail(f"{key} 必须是字符串")
+    if "default" in schema:
+        try:
+            json.dumps(schema["default"], ensure_ascii=False, allow_nan=False)
+        except (TypeError, ValueError):
+            _fail("default 必须是可 JSON 序列化的值")
+    if "examples" in schema and not isinstance(schema["examples"], list):
+        _fail("examples 必须是数组")
+
+    properties = schema.get("properties")
+    if properties is not None:
+        if not isinstance(properties, dict):
+            _fail("properties 必须是对象")
+        for key, child in properties.items():
+            if not isinstance(key, str) or not key:
+                _fail("properties 的键必须是非空字符串")
+            _validate_schema_node(child, f"{path}.properties.{key}")
+    required = schema.get("required")
+    if required is not None:
+        if not isinstance(required, list) or not all(
+                isinstance(item, str) and item for item in required):
+            _fail("required 必须是字符串数组")
+        if len(set(required)) != len(required):
+            _fail("required 不能包含重复字段")
+    additional = schema.get("additionalProperties")
+    if additional is not None and not isinstance(additional, bool):
+        _fail("additionalProperties 目前只支持布尔值")
+    if "items" in schema:
+        _validate_schema_node(schema["items"], f"{path}.items")
+
+    if "enum" in schema:
+        values = schema["enum"]
+        if not isinstance(values, list) or not values:
+            _fail("enum 必须是非空数组")
+        try:
+            json.dumps(values, ensure_ascii=False, allow_nan=False)
+        except (TypeError, ValueError):
+            _fail("enum 必须可以 JSON 序列化")
+    bounds = schema.get("minimum"), schema.get("maximum")
+    for key, value in zip(("minimum", "maximum"), bounds):
+        if value is not None and (isinstance(value, bool)
+                                  or not isinstance(value, (int, float))):
+            _fail(f"{key} 必须是数字")
+    if None not in bounds and bounds[0] > bounds[1]:
+        _fail("minimum 不能大于 maximum")
+    lengths = (schema.get("minLength"), schema.get("maxLength"))
+    counts = (schema.get("minItems"), schema.get("maxItems"))
+    for key, value in zip(("minLength", "maxLength"), lengths):
+        if value is not None and (isinstance(value, bool)
+                                  or not isinstance(value, int) or value < 0):
+            _fail(f"{key} 必须是非负整数")
+    if None not in lengths and lengths[0] > lengths[1]:
+        _fail("minLength 不能大于 maxLength")
+    for key, value in zip(("minItems", "maxItems"), counts):
+        if value is not None and (isinstance(value, bool)
+                                  or not isinstance(value, int) or value < 0):
+            _fail(f"{key} 必须是非负整数")
+    if None not in counts and counts[0] > counts[1]:
+        _fail("minItems 不能大于 maxItems")
 
 
 def find_argument_violations(parameters: dict, args: object) -> list[str]:

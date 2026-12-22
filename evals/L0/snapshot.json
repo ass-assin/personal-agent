@@ -450,11 +450,29 @@
       },
       {
         "function": {
-          "description": "启动一个子 agent 在后台执行独立任务，并立刻返回 agent_id。子 agent 拥有独立会话和收件箱，继承当前策略与模型配置；完成或失败时会自动发消息通知你。适合可并行、职责边界清晰的任务。",
+          "description": "启动一个子 agent 在后台执行独立任务，并立刻返回 agent_id。子 agent 拥有独立会话和收件箱，默认继承当前配置，也可在本次调用中覆盖 preset/role、模型参数、工具白名单与权限模式（配置会随日志持久化，冷恢复后保留，且权限不能宽于父 agent）；完成或失败时会自动发消息通知你。适合可并行、职责边界清晰的任务。",
           "name": "spawn_agent",
           "parameters": {
             "additionalProperties": false,
             "properties": {
+              "allowed_tools": {
+                "description": "可选：子 agent 工具白名单；必须是父 agent 白名单的子集，省略则继承父 agent",
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "base_url": {
+                "description": "可选：覆盖模型服务 base_url（继承父 agent）",
+                "minLength": 1,
+                "type": "string"
+              },
+              "max_output_tokens": {
+                "description": "可选：覆盖单次最大输出 tokens（继承父 agent）",
+                "minimum": 1,
+                "type": "integer"
+              },
               "max_seconds": {
                 "description": "可选：子 agent 本轮墙钟预算秒数（0 表示不限制）",
                 "minimum": 0,
@@ -464,6 +482,11 @@
                 "description": "可选：子 agent 本轮步数预算（0 表示不限制）",
                 "minimum": 0,
                 "type": "integer"
+              },
+              "model": {
+                "description": "可选：覆盖子 agent 模型名（继承父 agent）",
+                "minLength": 1,
+                "type": "string"
               },
               "name": {
                 "description": "可选的名字标签，便于在列表和消息中识别（默认 worker）",
@@ -475,10 +498,33 @@
                 "description": "可选：子 agent 最终结果的 JSON Schema，根类型必须是 object。配置后子 agent 必须调用 structured_output 提交符合该 schema 的结果。",
                 "type": "object"
               },
+              "permission_mode": {
+                "description": "可选：子 agent 权限模式，不能宽于父 agent",
+                "enum": [
+                  "read-only",
+                  "workspace-write",
+                  "danger-full-access"
+                ],
+                "type": "string"
+              },
+              "preset": {
+                "description": "可选：子 agent 预设标签（随日志持久化）",
+                "minLength": 1,
+                "type": "string"
+              },
               "prompt": {
                 "description": "交给子 agent 的完整任务说明（它看不到你的上下文）",
                 "minLength": 1,
                 "type": "string"
+              },
+              "role": {
+                "description": "可选：子 agent 角色说明标签（随日志持久化）",
+                "minLength": 1,
+                "type": "string"
+              },
+              "temperature": {
+                "description": "可选：覆盖采样温度（继承父 agent）",
+                "type": "number"
               }
             },
             "required": [
@@ -1296,11 +1342,29 @@
     },
     {
       "function": {
-        "description": "启动一个子 agent 在后台执行独立任务，并立刻返回 agent_id。子 agent 拥有独立会话和收件箱，继承当前策略与模型配置；完成或失败时会自动发消息通知你。适合可并行、职责边界清晰的任务。",
+        "description": "启动一个子 agent 在后台执行独立任务，并立刻返回 agent_id。子 agent 拥有独立会话和收件箱，默认继承当前配置，也可在本次调用中覆盖 preset/role、模型参数、工具白名单与权限模式（配置会随日志持久化，冷恢复后保留，且权限不能宽于父 agent）；完成或失败时会自动发消息通知你。适合可并行、职责边界清晰的任务。",
         "name": "spawn_agent",
         "parameters": {
           "additionalProperties": false,
           "properties": {
+            "allowed_tools": {
+              "description": "可选：子 agent 工具白名单；必须是父 agent 白名单的子集，省略则继承父 agent",
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "base_url": {
+              "description": "可选：覆盖模型服务 base_url（继承父 agent）",
+              "minLength": 1,
+              "type": "string"
+            },
+            "max_output_tokens": {
+              "description": "可选：覆盖单次最大输出 tokens（继承父 agent）",
+              "minimum": 1,
+              "type": "integer"
+            },
             "max_seconds": {
               "description": "可选：子 agent 本轮墙钟预算秒数（0 表示不限制）",
               "minimum": 0,
@@ -1310,6 +1374,11 @@
               "description": "可选：子 agent 本轮步数预算（0 表示不限制）",
               "minimum": 0,
               "type": "integer"
+            },
+            "model": {
+              "description": "可选：覆盖子 agent 模型名（继承父 agent）",
+              "minLength": 1,
+              "type": "string"
             },
             "name": {
               "description": "可选的名字标签，便于在列表和消息中识别（默认 worker）",
@@ -1321,10 +1390,33 @@
               "description": "可选：子 agent 最终结果的 JSON Schema，根类型必须是 object。配置后子 agent 必须调用 structured_output 提交符合该 schema 的结果。",
               "type": "object"
             },
+            "permission_mode": {
+              "description": "可选：子 agent 权限模式，不能宽于父 agent",
+              "enum": [
+                "read-only",
+                "workspace-write",
+                "danger-full-access"
+              ],
+              "type": "string"
+            },
+            "preset": {
+              "description": "可选：子 agent 预设标签（随日志持久化）",
+              "minLength": 1,
+              "type": "string"
+            },
             "prompt": {
               "description": "交给子 agent 的完整任务说明（它看不到你的上下文）",
               "minLength": 1,
               "type": "string"
+            },
+            "role": {
+              "description": "可选：子 agent 角色说明标签（随日志持久化）",
+              "minLength": 1,
+              "type": "string"
+            },
+            "temperature": {
+              "description": "可选：覆盖采样温度（继承父 agent）",
+              "type": "number"
             }
           },
           "required": [

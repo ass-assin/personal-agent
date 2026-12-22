@@ -371,7 +371,9 @@ _RAW_SPECS: list[dict] = [
             "name": "spawn_agent",
             "description": (
                 "启动一个子 agent 在后台执行独立任务，并立刻返回 agent_id。"
-                "子 agent 拥有独立会话和收件箱，继承当前策略与模型配置；"
+                "子 agent 拥有独立会话和收件箱，默认继承当前配置，也可在本次调用中"
+                "覆盖 preset/role、模型参数、工具白名单与权限模式（配置会随日志持久化，"
+                "冷恢复后保留，且权限不能宽于父 agent）；"
                 "完成或失败时会自动发消息通知你。适合可并行、职责边界清晰的任务。"
             ),
             "parameters": {
@@ -405,6 +407,48 @@ _RAW_SPECS: list[dict] = [
                             "可选：子 agent 最终结果的 JSON Schema，根类型必须是 object。"
                             "配置后子 agent 必须调用 structured_output 提交符合该 schema 的结果。"
                         ),
+                    },
+                    "preset": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "可选：子 agent 预设标签（随日志持久化）",
+                    },
+                    "role": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "可选：子 agent 角色说明标签（随日志持久化）",
+                    },
+                    "model": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "可选：覆盖子 agent 模型名（继承父 agent）",
+                    },
+                    "base_url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "可选：覆盖模型服务 base_url（继承父 agent）",
+                    },
+                    "temperature": {
+                        "type": "number",
+                        "description": "可选：覆盖采样温度（继承父 agent）",
+                    },
+                    "max_output_tokens": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "description": "可选：覆盖单次最大输出 tokens（继承父 agent）",
+                    },
+                    "allowed_tools": {
+                        "type": "array",
+                        "items": {"type": "string", "minLength": 1},
+                        "description": (
+                            "可选：子 agent 工具白名单；必须是父 agent 白名单的子集，"
+                            "省略则继承父 agent"
+                        ),
+                    },
+                    "permission_mode": {
+                        "type": "string",
+                        "enum": ["read-only", "workspace-write", "danger-full-access"],
+                        "description": "可选：子 agent 权限模式，不能宽于父 agent",
                     },
                 },
                 "required": ["prompt"],

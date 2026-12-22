@@ -8,17 +8,20 @@
   * 根 agent：``parent_id is None``、``depth == 0``、``root_id == agent_id``；
   * 子 agent：必须有 ``parent_id``、``root_id``，且 ``depth >= 1``；
   * 所有 ID/name/session_id 都是非空字符串；
-  * 配置字段（model/prompt/tool_scope/policy）为可选对象引用，不参与日志序列化，
-    后续由 AgentRuntime 负责继承和运行时使用。
+  * 配置字段（preset/role/model/prompt/tool_scope/policy）可随 header 持久化，
+    冷恢复时由它们还原子 Agent 自己的配置；api_key 等凭据永远不写入日志。
 """
 
 from __future__ import annotations
 
 import copy
 import json
+import os
 import uuid
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
+
+from .schema import validate_output_schema
 
 if TYPE_CHECKING:
     from ...config.settings import ModelSettings
@@ -38,6 +41,123 @@ def _require_text(value: object, field: str) -> str:
     return value
 
 
+def _model_fields(model: "ModelSettings") -> dict:
+    """序列化模型配置，但绝不写入 api_key。"""
+    return {
+        "base_url": model.base_url,
+        "model": model.model,
+        "temperature": model.temperature,
+        "max_output_tokens": model.max_output_tokens,
+        "request_timeout": model.request_timeout,
+        "retries": model.retries,
+        "backoff": model.backoff,
+        "stream_include_usage": model.stream_include_usage,
+    }
+
+
+def _model_from_fields(data: object) -> "ModelSettings | None":
+    if data is None:
+        return None
+    if not isinstance(data, dict):
+        raise ValueError("model 配置必须是 dict")
+    from ...config.settings import ModelSettings
+
+    defaults = ModelSettings.from_env()
+    return ModelSettings(
+        base_url=str(data.get("base_url", defaults.base_url)),
+        # 凭据不落盘：恢复时使用当前进程环境中的密钥，运行时还会尝试从父 agent 补齐。
+        api_key=(os.environ.get("COMPLETION_API_KEY") or "").strip(),
+        model=str(data.get("model", defaults.model)),
+        temperature=float(data.get("temperature", defaults.temperature)),
+        max_output_tokens=int(data.get("max_output_tokens", defaults.max_output_tokens)),
+        request_timeout=float(data.get("request_timeout", defaults.request_timeout)),
+        retries=int(data.get("retries", defaults.retries)),
+        backoff=float(data.get("backoff", defaults.backoff)),
+        stream_include_usage=bool(data.get("stream_include_usage",
+                                         defaults.stream_include_usage)),
+    )
+
+
+def _prompt_from_fields(data: object) -> "PromptSpec | None":
+    if data is None:
+        return None
+    if not isinstance(data, dict):
+        raise ValueError("prompt 配置必须是 dict")
+    from ...llm.prompts import PromptSpec
+
+    base = data.get("base")
+    suffix = data.get("suffix", "")
+    if not isinstance(base, str) or not isinstance(suffix, str):
+        raise ValueError("prompt.base/suffix 必须是字符串")
+    return PromptSpec(base=base, suffix=suffix)
+
+
+def _scope_from_fields(data: object) -> "ToolScope | None":
+    if data is None:
+        return None
+    if not isinstance(data, dict):
+        raise ValueError("tool_scope 配置必须是 dict")
+    from ..tools.registry import ToolScope
+
+    allowed = data.get("allowed_names")
+    if allowed is not None:
+        if not isinstance(allowed, (list, tuple)) or any(
+                not isinstance(name, str) for name in allowed):
+            raise ValueError("tool_scope.allowed_names 必须是字符串数组或 null")
+        allowed = frozenset(allowed)
+    return ToolScope(permission_mode=data.get("permission_mode", "workspace-write"),
+                     allowed_names=allowed)
+
+
+def _policy_fields(policy: "Policy") -> dict:
+    return {
+        "mode": policy.mode,
+        "writable": [str(p) for p in policy.writable],
+        "ro_roots": [str(p) for p in policy.ro_roots],
+        "hidden": [str(p) for p in policy.hidden],
+        "deny_globs": list(policy.deny_globs),
+        "cwd": str(policy.cwd),
+        "memory_dir": str(policy.memory_dir) if policy.memory_dir is not None else None,
+    }
+
+
+def _policy_from_fields(data: object) -> "Policy | None":
+    if data is None:
+        return None
+    if not isinstance(data, dict):
+        raise ValueError("policy 配置必须是 dict")
+    from ...core.isolation.policy import Policy
+
+    def paths(key: str) -> tuple:
+        value = data.get(key, ())
+        if not isinstance(value, (list, tuple)) or any(
+                not isinstance(item, str) for item in value):
+            raise ValueError(f"policy.{key} 必须是路径字符串数组")
+        return tuple(item for item in value)
+
+    def optional_path(key: str):
+        value = data.get(key)
+        if value is None:
+            return None
+        if not isinstance(value, str):
+            raise ValueError(f"policy.{key} 必须是路径字符串或 null")
+        return value
+
+    deny = data.get("deny_globs", ())
+    if not isinstance(deny, (list, tuple)) or any(
+            not isinstance(item, str) for item in deny):
+        raise ValueError("policy.deny_globs 必须是字符串数组")
+    return Policy(
+        mode=data.get("mode", "workspace-write"),
+        writable=paths("writable"),
+        ro_roots=paths("ro_roots"),
+        hidden=paths("hidden"),
+        deny_globs=tuple(deny),
+        cwd=data.get("cwd", "."),
+        memory_dir=optional_path("memory_dir"),
+    )
+
+
 @dataclass(frozen=True)
 class AgentDescriptor:
     """不可变的 agent 身份描述。"""
@@ -53,6 +173,8 @@ class AgentDescriptor:
     tool_scope: ToolScope | None = None
     policy: Policy | None = None
     output_schema: dict | None = None
+    preset: str | None = None
+    role: str | None = None
 
     def __post_init__(self) -> None:
         _require_text(self.agent_id, "agent_id")
@@ -65,15 +187,16 @@ class AgentDescriptor:
                 raise ValueError("agent 不能以自己为 parent_id")
         if self.session_id is not None:
             _require_text(self.session_id, "session_id")
+        if self.preset is not None:
+            _require_text(self.preset, "preset")
+        if self.role is not None:
+            _require_text(self.role, "role")
         if self.output_schema is not None:
-            if not isinstance(self.output_schema, dict):
-                raise ValueError("output_schema 必须是 JSON Schema 对象")
-            if self.output_schema.get("type") != "object":
-                raise ValueError("output_schema 的根类型必须是 object")
             try:
                 json.dumps(self.output_schema, ensure_ascii=False, allow_nan=False)
             except (TypeError, ValueError) as exc:
                 raise ValueError("output_schema 必须可以 JSON 序列化") from exc
+            validate_output_schema(self.output_schema)
             # dict 字段在 frozen dataclass 里仍可被外部修改，复制一份避免共享状态。
             object.__setattr__(self, "output_schema", copy.deepcopy(self.output_schema))
 
@@ -106,13 +229,15 @@ class AgentDescriptor:
              prompt: PromptSpec | None = None,
              tool_scope: ToolScope | None = None,
              policy: Policy | None = None,
-             output_schema: dict | None = None) -> "AgentDescriptor":
+             output_schema: dict | None = None,
+             preset: str | None = None,
+             role: str | None = None) -> "AgentDescriptor":
         """创建根 agent；默认 ``agent_id = session_id``（无 session 时生成 id）。"""
         aid = agent_id or session_id or new_agent_id("root")
         return cls(agent_id=aid, parent_id=None, root_id=aid, name=name,
                    depth=0, session_id=session_id, model=model, prompt=prompt,
                    tool_scope=tool_scope, policy=policy,
-                   output_schema=output_schema)
+                   output_schema=output_schema, preset=preset, role=role)
 
     @classmethod
     def child(cls, parent: "AgentDescriptor", *, name: str,
@@ -121,7 +246,9 @@ class AgentDescriptor:
               prompt: PromptSpec | None = None,
               tool_scope: ToolScope | None = None,
               policy: Policy | None = None,
-              output_schema: dict | None = None) -> "AgentDescriptor":
+              output_schema: dict | None = None,
+              preset: str | None = None,
+              role: str | None = None) -> "AgentDescriptor":
         """从父 descriptor 创建子 agent，默认继承父的配置对象。"""
         if not isinstance(parent, AgentDescriptor):
             raise TypeError("parent 必须是 AgentDescriptor")
@@ -138,6 +265,8 @@ class AgentDescriptor:
             tool_scope=parent.tool_scope if tool_scope is None else tool_scope,
             policy=parent.policy if policy is None else policy,
             output_schema=output_schema,
+            preset=parent.preset if preset is None else preset,
+            role=parent.role if role is None else role,
         )
 
     def identity(self) -> dict:
@@ -162,6 +291,23 @@ class AgentDescriptor:
         }
         if self.output_schema is not None:
             fields["output_schema"] = copy.deepcopy(self.output_schema)
+        if self.preset is not None:
+            fields["preset"] = self.preset
+        if self.role is not None:
+            fields["role"] = self.role
+        if self.model is not None:
+            fields["model"] = _model_fields(self.model)
+        if self.prompt is not None:
+            fields["prompt"] = {"base": self.prompt.base,
+                                "suffix": self.prompt.suffix}
+        if self.tool_scope is not None:
+            fields["tool_scope"] = {
+                "permission_mode": self.tool_scope.permission_mode,
+                "allowed_names": (None if self.tool_scope.allowed_names is None
+                                  else sorted(self.tool_scope.allowed_names)),
+            }
+        if self.policy is not None:
+            fields["policy"] = _policy_fields(self.policy)
         return fields
 
     def to_event(self) -> dict:
@@ -183,6 +329,12 @@ class AgentDescriptor:
             depth=data.get("depth", 0),
             session_id=data.get("session_id", session_id),
             output_schema=data.get("output_schema"),
+            preset=data.get("preset"),
+            role=data.get("role"),
+            model=_model_from_fields(data.get("model")),
+            prompt=_prompt_from_fields(data.get("prompt")),
+            tool_scope=_scope_from_fields(data.get("tool_scope")),
+            policy=_policy_from_fields(data.get("policy")),
         )
 
     @classmethod

@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import copy
+import dataclasses
 import json
 import math
-from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from ..interaction.inbox import InboxMessage
-from ..isolation.policy import Policy
+from ..interaction import inbox as inbox_mod
+from ..isolation import policy as policy_mod
 from ..runtime import schema
 
 if TYPE_CHECKING:
@@ -44,6 +44,11 @@ def _resolve_target(agents: "AgentRuntime", current: "AgentHandle",
             ids = ", ".join(item.agent_id for item in matches)
             return None, f"错误：存在多个名为 {text!r} 的 agent，请改用 agent_id（{ids}）"
     if handle is None:
+        try:
+            handle = agents.resume_persisted_child(current, text)
+        except Exception as exc:
+            return None, f"错误：无法恢复子 agent {text!r}：{exc}"
+    if handle is None:
         existing = ", ".join(item.agent_id for item in agents.list()) or "无"
         return None, f"错误：未知 agent {text!r}（现有：{existing}）"
     if handle.agent_id == current.agent_id:
@@ -51,59 +56,147 @@ def _resolve_target(agents: "AgentRuntime", current: "AgentHandle",
     return handle, ""
 
 
-def spawn_agent(policy: Policy, agents: "AgentRuntime", agent_id: str,
-                prompt: str, name: str | None = None,
-                max_steps: int | None = None,
-                max_seconds: float | None = None,
-                output_schema: dict | None = None) -> str:
-    """启动一个子 agent 在后台执行任务，立刻返回。"""
-    parent, error = _agent_context(agents, agent_id)
-    if error:
-        return error
+def _normalize_spawn_arguments(
+        *, prompt: object, name: object, preset: object, role: object,
+        model: object, base_url: object, temperature: object,
+        max_output_tokens: object, allowed_tools: object,
+        permission_mode: object, max_steps: object,
+        max_seconds: object, output_schema: object) -> tuple[dict | None, str]:
+    """校验并归一化 spawn_agent 参数，返回 (参数, 错误信息)。"""
     if not isinstance(prompt, str) or not prompt.strip():
-        return "错误：prompt 必须是非空字符串"
+        return None, "错误：prompt 必须是非空字符串"
     if name is not None and not isinstance(name, str):
-        return "错误：name 必须是字符串"
+        return None, "错误：name 必须是字符串"
     label = (name or "").strip() or "worker"
     if len(label) > 64:
-        return "错误：name 不能超过 64 个字符"
+        return None, "错误：name 不能超过 64 个字符"
+    for field_name, value in (("preset", preset), ("role", role)):
+        if value is not None and (not isinstance(value, str) or not value.strip()):
+            return None, f"错误：{field_name} 必须是非空字符串"
+    if preset is not None:
+        preset = preset.strip()
+    if role is not None:
+        role = role.strip()
+    for field_name, value in (("model", model), ("base_url", base_url)):
+        if value is not None and (not isinstance(value, str) or not value.strip()):
+            return None, f"错误：{field_name} 必须是非空字符串"
+    if temperature is not None:
+        if (not isinstance(temperature, (int, float))
+                or isinstance(temperature, bool)):
+            return None, "错误：temperature 必须是数字"
+        if not math.isfinite(float(temperature)):
+            return None, "错误：temperature 必须是有限数字"
+        temperature = float(temperature)
+    if max_output_tokens is not None:
+        if (not isinstance(max_output_tokens, int)
+                or isinstance(max_output_tokens, bool)
+                or max_output_tokens <= 0):
+            return None, "错误：max_output_tokens 必须是正整数"
+    if allowed_tools is not None:
+        if (not isinstance(allowed_tools, (list, tuple))
+                or any(not isinstance(item, str) or not item.strip()
+                       for item in allowed_tools)):
+            return None, "错误：allowed_tools 必须是工具名（非空字符串）数组"
+        allowed_tools = list(allowed_tools)
+    if (permission_mode is not None
+            and permission_mode not in policy_mod.MODES):
+        return None, (
+            f"错误：permission_mode 可选值：{', '.join(policy_mod.MODES)}")
     if max_steps is not None:
         if (not isinstance(max_steps, int) or isinstance(max_steps, bool)
                 or max_steps < 0):
-            return "错误：max_steps 必须是非负整数（0 表示不限制）"
+            return None, "错误：max_steps 必须是非负整数（0 表示不限制）"
     if max_seconds is not None:
         if (not isinstance(max_seconds, (int, float))
                 or isinstance(max_seconds, bool)):
-            return "错误：max_seconds 必须是非负数（0 表示不限制）"
+            return None, "错误：max_seconds 必须是非负数（0 表示不限制）"
         seconds = float(max_seconds)
         if not math.isfinite(seconds) or seconds < 0:
-            return "错误：max_seconds 必须是非负数（0 表示不限制）"
+            return None, "错误：max_seconds 必须是非负数（0 表示不限制）"
         max_seconds = seconds
     if output_schema is not None:
-        if not isinstance(output_schema, dict):
-            return "错误：output_schema 必须是 JSON Schema 对象"
-        if output_schema.get("type") != "object":
-            return "错误：output_schema 的根类型必须是 object"
         try:
             json.dumps(output_schema, ensure_ascii=False, allow_nan=False)
         except (TypeError, ValueError):
-            return "错误：output_schema 必须可以 JSON 序列化"
-    try:
-        # descriptor 里的 policy 是配置默认值，不带当前 turn 的墙钟 deadline。
-        child = agents.spawn(parent, name=label,
-                             policy=replace(policy, deadline=None),
-                             output_schema=output_schema)
+            return None, "错误：output_schema 必须可以 JSON 序列化"
         try:
-            agents.start_turn(child, prompt, max_steps=max_steps,
-                              max_seconds=max_seconds)
-        except BaseException:
-            try:
-                agents.dispose(child.agent_id)
-            except BaseException:
-                pass
-            raise
-    except Exception as exc:
-        return f"错误：无法启动子 agent：{exc}"
+            schema.validate_output_schema(output_schema)
+        except ValueError as exc:
+            return None, f"错误：{exc}"
+    return {
+        "label": label,
+        "preset": preset,
+        "role": role,
+        "model": model,
+        "base_url": base_url,
+        "temperature": temperature,
+        "max_output_tokens": max_output_tokens,
+        "allowed_tools": allowed_tools,
+        "permission_mode": permission_mode,
+        "max_steps": max_steps,
+        "max_seconds": max_seconds,
+        "output_schema": output_schema,
+    }, ""
+
+
+def _build_child_tool_scope(
+        policy: "policy_mod.Policy", parent_desc,
+        scope, permission_mode: str | None,
+        allowed_tools: list[str] | None):
+    """根据父 agent 作用域与请求参数构建子 agent 工具作用域。"""
+    from . import registry as registry_mod
+
+    parent_scope = scope if scope is not None else parent_desc.tool_scope
+    target_mode = (permission_mode if permission_mode is not None
+                   else (parent_scope.permission_mode
+                         if parent_scope is not None else policy.mode))
+    if policy_mod.MODES.index(target_mode) > policy_mod.MODES.index(policy.mode):
+        return None, (f"错误：子 agent 权限 {target_mode} 不能宽于当前策略 "
+                      f"{policy.mode}")
+    parent_allowed = None
+    if parent_scope is not None:
+        if (policy_mod.MODES.index(target_mode)
+                > policy_mod.MODES.index(parent_scope.permission_mode)):
+            return None, (f"错误：子 agent 工具权限 {target_mode} 不能宽于父 agent "
+                          f"{parent_scope.permission_mode}")
+        parent_allowed = parent_scope.allowed_names
+    if allowed_tools is not None:
+        target_allowed = frozenset(item.strip() for item in allowed_tools)
+        if parent_allowed is not None:
+            extra = target_allowed - parent_allowed
+            if extra:
+                return None, ("错误：allowed_tools 超出父 agent 允许范围："
+                              + ", ".join(sorted(extra)))
+    else:
+        target_allowed = parent_allowed
+    return registry_mod.ToolScope(permission_mode=target_mode,
+                                  allowed_names=target_allowed), ""
+
+
+def _build_child_model(parent_desc, args: dict):
+    """根据父 descriptor 和覆盖参数构造子 agent 模型配置。"""
+    from ...config import settings as settings_mod
+
+    child_model = parent_desc.model
+    if not (args["model"] is not None or args["base_url"] is not None
+            or args["temperature"] is not None
+            or args["max_output_tokens"] is not None):
+        return child_model
+    if child_model is None:
+        child_model = settings_mod.ModelSettings.from_env()
+    updates: dict = {}
+    if args["model"] is not None:
+        updates["model"] = args["model"].strip()
+    if args["base_url"] is not None:
+        updates["base_url"] = args["base_url"].strip().rstrip("/")
+    if args["temperature"] is not None:
+        updates["temperature"] = args["temperature"]
+    if args["max_output_tokens"] is not None:
+        updates["max_output_tokens"] = args["max_output_tokens"]
+    return dataclasses.replace(child_model, **updates)
+
+
+def _spawn_success_message(child) -> str:
     return (
         f"已启动子 agent {child.name}（agent_id={child.agent_id}，"
         f"session_id={child.descriptor.session_id}）。它在后台独立运行，"
@@ -114,7 +207,65 @@ def spawn_agent(policy: Policy, agents: "AgentRuntime", agent_id: str,
     )
 
 
-def structured_output(policy: Policy,
+def spawn_agent(policy: "policy_mod.Policy", agents: "AgentRuntime",
+                agent_id: str,
+                prompt: str, name: str | None = None,
+                max_steps: int | None = None,
+                max_seconds: float | None = None,
+                output_schema: dict | None = None,
+                scope=None,
+                preset: str | None = None,
+                role: str | None = None,
+                model: str | None = None,
+                base_url: str | None = None,
+                temperature: float | None = None,
+                max_output_tokens: int | None = None,
+                allowed_tools: list[str] | None = None,
+                permission_mode: str | None = None) -> str:
+    """启动一个子 agent 在后台执行任务，立刻返回。"""
+    parent, error = _agent_context(agents, agent_id)
+    if error:
+        return error
+    args, error = _normalize_spawn_arguments(
+        prompt=prompt, name=name, preset=preset, role=role, model=model,
+        base_url=base_url, temperature=temperature,
+        max_output_tokens=max_output_tokens, allowed_tools=allowed_tools,
+        permission_mode=permission_mode, max_steps=max_steps,
+        max_seconds=max_seconds, output_schema=output_schema)
+    if error:
+        return error
+    try:
+        parent_desc = parent.descriptor
+        child_tool_scope, error = _build_child_tool_scope(
+            policy, parent_desc, scope, args["permission_mode"],
+            args["allowed_tools"])
+        if error:
+            return error
+        child_policy = dataclasses.replace(
+            policy, mode=child_tool_scope.permission_mode, deadline=None)
+        child_model = _build_child_model(parent_desc, args)
+        # descriptor 里的 policy 是配置默认值，不带当前 turn 的墙钟 deadline。
+        child = agents.spawn(parent, name=args["label"],
+                             policy=child_policy,
+                             tool_scope=child_tool_scope,
+                             model=child_model,
+                             output_schema=args["output_schema"],
+                             preset=args["preset"], role=args["role"])
+        try:
+            agents.start_turn(child, prompt, max_steps=args["max_steps"],
+                              max_seconds=args["max_seconds"])
+        except BaseException:
+            try:
+                agents.dispose(child.agent_id)
+            except BaseException:
+                pass
+            raise
+    except Exception as exc:
+        return f"错误：无法启动子 agent：{exc}"
+    return _spawn_success_message(child)
+
+
+def structured_output(policy: "policy_mod.Policy",
                       _bwrap_output_capture: dict | None = None,
                       **payload: object) -> str:
     """记录并用 JSON Schema 校验最终结构化结果；仅显式配置输出模式时可用。"""
@@ -133,7 +284,8 @@ def structured_output(policy: Policy,
     return "已记录结构化输出，本轮将以此作为最终结果结束。"
 
 
-def send_message(policy: Policy, agents: "AgentRuntime", agent_id: str,
+def send_message(policy: "policy_mod.Policy", agents: "AgentRuntime",
+                 agent_id: str,
                  target: str, message: str) -> str:
     """给另一个 agent 发消息；运行中作为下一步插话，空闲时唤醒新 turn。"""
     current, error = _agent_context(agents, agent_id)
@@ -147,7 +299,7 @@ def send_message(policy: Policy, agents: "AgentRuntime", agent_id: str,
     if handle.state == "stopped":
         return f"错误：agent {handle.name}（{handle.agent_id}）已停止，不能接收消息"
     if handle.is_running:
-        handle.inbox.put(InboxMessage(
+        handle.inbox.put(inbox_mod.InboxMessage(
             text=message,
             kind="steer",
             sender=current.name,
@@ -164,7 +316,8 @@ def send_message(policy: Policy, agents: "AgentRuntime", agent_id: str,
     return f"已发送给 {handle.name}（{handle.agent_id}）并唤醒它开始运行。"
 
 
-def wait_agent(policy: Policy, agents: "AgentRuntime", agent_id: str,
+def wait_agent(policy: "policy_mod.Policy", agents: "AgentRuntime",
+               agent_id: str,
                target: str, timeout_seconds: float = 60) -> str:
     """等待另一个 agent 当前任务结束并返回最终结果。"""
     current, error = _agent_context(agents, agent_id)
@@ -211,7 +364,8 @@ def wait_agent(policy: Policy, agents: "AgentRuntime", agent_id: str,
     return text if text.strip() else f"agent {handle.name}（{handle.agent_id}）返回了空回答。"
 
 
-def list_agents(policy: Policy, agents: "AgentRuntime", agent_id: str) -> str:
+def list_agents(policy: "policy_mod.Policy", agents: "AgentRuntime",
+                agent_id: str) -> str:
     """列出运行时中的 agent 树、状态和容量。"""
     current, error = _agent_context(agents, agent_id)
     if error:
@@ -240,7 +394,8 @@ def list_agents(policy: Policy, agents: "AgentRuntime", agent_id: str) -> str:
     return "\n".join(lines)
 
 
-def interrupt_agent(policy: Policy, agents: "AgentRuntime", agent_id: str,
+def interrupt_agent(policy: "policy_mod.Policy", agents: "AgentRuntime",
+                    agent_id: str,
                     target: str) -> str:
     """请求协作式中断另一个 agent 当前运行的任务。"""
     current, error = _agent_context(agents, agent_id)

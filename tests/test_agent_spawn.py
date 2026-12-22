@@ -3,9 +3,14 @@
 from __future__ import annotations
 
 import threading
+import json
+from pathlib import Path
 
 import pytest
 
+from bwrap_agent import llm  # noqa: F401  (load llm before settings)
+from bwrap_agent.config.settings import ModelSettings
+from bwrap_agent.core.isolation.policy import build_policy
 from bwrap_agent.core.interaction.inbox import InboxMessage
 from bwrap_agent.core.runtime import (
     STATE_IDLE,
@@ -13,12 +18,55 @@ from bwrap_agent.core.runtime import (
     AgentDescriptor,
     AgentRuntime,
 )
+from bwrap_agent.core.tools.registry import ToolScope
+from bwrap_agent.llm.prompts import PromptSpec
 from bwrap_agent.session.runlog import RunLog
 from bwrap_agent.session.session import Session
 
 
 def _root(agent_id: str = "root-1", **kwargs) -> AgentDescriptor:
     return AgentDescriptor.root(agent_id=agent_id, **kwargs)
+
+
+def test_descriptor_config_persists_without_credentials():
+    model = ModelSettings(
+        base_url="https://example.invalid/v1",
+        api_key="super-secret-key",
+        model="demo-model",
+        temperature=0.25,
+        max_output_tokens=1234,
+        request_timeout=45.0,
+        retries=2,
+        backoff=0.5,
+        stream_include_usage=False,
+    )
+    prompt = PromptSpec(base="base prompt", suffix=" --child")
+    scope = ToolScope(permission_mode="read-only", allowed_names={"read_file"})
+    policy = build_policy("read-only", workdir=Path("/tmp"))
+    descriptor = AgentDescriptor.root(
+        agent_id="root-config", model=model, prompt=prompt, tool_scope=scope,
+        policy=policy, preset="reviewer", role="代码审查",
+    )
+    fields = descriptor.header_fields()
+    encoded = json.dumps(fields, ensure_ascii=False)
+    assert "super-secret-key" not in encoded
+    assert "api_key" not in encoded
+    restored = AgentDescriptor.from_mapping(fields, session_id="s1")
+    assert restored.model is not None
+    assert restored.model.base_url == model.base_url
+    assert restored.model.model == model.model
+    assert restored.model.temperature == model.temperature
+    assert restored.model.max_output_tokens == model.max_output_tokens
+    assert restored.model.request_timeout == model.request_timeout
+    assert restored.model.retries == model.retries
+    assert restored.model.backoff == model.backoff
+    assert restored.model.stream_include_usage == model.stream_include_usage
+    assert restored.model.api_key != "super-secret-key"
+    assert restored.prompt == prompt
+    assert restored.tool_scope == scope
+    assert restored.policy == policy
+    assert restored.preset == "reviewer"
+    assert restored.role == "代码审查"
 
 
 def test_spawn_creates_child_with_independent_session_and_identity():
