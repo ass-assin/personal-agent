@@ -1,18 +1,12 @@
 """增量静态检查：语法、参数、注解、基线扣减与未跟踪文件。"""
 from __future__ import annotations
 
-import importlib.util
-import shutil
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 from fault_fix import static_check
-
-
-def _has_tool(name: str) -> bool:
-    return bool(shutil.which(name)) or importlib.util.find_spec(name) is not None
 
 
 def _git(repo: Path, *args: str) -> str:
@@ -121,7 +115,6 @@ class TestStaticCheck(unittest.TestCase):
         self.assertIn("ANN001", codes)
         self.assertIn("ANN201", codes)
 
-    @unittest.skipUnless(_has_tool("flake8"), "需要 flake8")
     def test_flake8_baseline_is_subtracted(self) -> None:
         self._write(
             "mod.py",
@@ -148,7 +141,6 @@ class TestStaticCheck(unittest.TestCase):
             result["carried"],
         )
 
-    @unittest.skipUnless(_has_tool("mypy"), "需要 mypy")
     def test_mypy_baseline_is_subtracted(self) -> None:
         self._write(
             "mod.py",
