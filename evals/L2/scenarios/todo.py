@@ -24,7 +24,7 @@ def scenario_todo_write() -> dict:
         "expected_requests": 4,
         "checks": [
             check_tool_named("todo_write", 2),
-            check_event_min("todo", 2),
+            check_event_min("todo/write", 2),
             check_payload_contains("[~] 1. 读取 work/a.md"),
             check_payload_contains("[x] 1. 读取 work/a.md"),
             check_no_tool_errors,

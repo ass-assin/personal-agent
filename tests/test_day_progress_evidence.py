@@ -10,6 +10,11 @@ import pytest
 
 SCRIPT = Path(__file__).resolve().parents[1] / "skills/tcf-day-progress/scripts/day_progress.py"
 
+pytestmark = pytest.mark.skipif(
+    not SCRIPT.is_file(),
+    reason="需要本地 skills/tcf-day-progress/scripts/day_progress.py（skills/ 不随仓库发布）",
+)
+
 
 def _load():
     spec = importlib.util.spec_from_file_location("day_progress_under_test", SCRIPT)

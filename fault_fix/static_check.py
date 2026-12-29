@@ -10,6 +10,7 @@ import collections
 import dataclasses
 import datetime
 import hashlib
+import importlib.util
 import re
 import shutil
 import subprocess
@@ -425,6 +426,10 @@ def _tool_cmd(executable: str, module: str) -> list[str]:
     found = shutil.which(executable)
     if found:
         return [found]
+    if importlib.util.find_spec(module) is None:
+        raise StaticCheckError(
+            f"工具不存在: {executable}（未安装，且当前解释器无法导入 {module}）"
+        )
     return [sys.executable, "-m", module]
 
 

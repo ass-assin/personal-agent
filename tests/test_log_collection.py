@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import stat
 import sys
@@ -148,6 +149,9 @@ class TestSSHAuthentication(unittest.TestCase):
         env.jump_ip = "10.0.0.20"
         self.assertTrue(SSHConnection(env, "10.0.0.10")._should_use_jump())
 
+    @unittest.skipUnless(
+        importlib.util.find_spec("paramiko") is not None, "需要 paramiko"
+    )
     def test_login_auth_failure_stops_without_trying_other_passwords(self):
         import paramiko
 
