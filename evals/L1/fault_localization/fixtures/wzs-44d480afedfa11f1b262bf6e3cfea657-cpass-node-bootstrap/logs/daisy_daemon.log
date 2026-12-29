@@ -1,0 +1,161 @@
+2026-12-02 09:48:28.566 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:48:30.132 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:48:30.149 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:48:36.477 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:48:36.538 179 INFO paas_lcm.domain.log_agent.log_agent 65 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] working normal daisy hosts: ['113.101.0.10', '113.101.0.12', '113.101.0.11']
+2026-12-02 09:48:40.151 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:48:40.160 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:48:50.160 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:48:50.171 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:48:58.639 179 INFO daisy.cmd.heartbeat 40 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] checkers already initialized
+2026-12-02 09:48:58.641 179 INFO daisy.cmd.heartbeat 49 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] it's time to execute checkers
+2026-12-02 09:48:58.642 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] start execute container checkers
+2026-12-02 09:48:58.643 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] start execute ContainerChecker
+2026-12-02 09:48:58.644 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''
+2026-12-02 09:48:59.031 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 82 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed ContainerChecker-ContainerChecker success
+2026-12-02 09:48:59.032 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 90 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] end execute container checkers
+2026-12-02 09:48:59.032 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed ContainerChecker finished, result: True, message: 
+2026-12-02 09:48:59.044 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:48:59.116 179 INFO paas_lcm.domain.model.heratbeat.checkers.dir_checker 22 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Starting directory check on host 113.101.0.10
+2026-12-02 09:48:59.876 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed DirChecker finished, result: True, message: 
+2026-12-02 09:48:59.878 179 INFO paas_lcm.domain.model.heratbeat.checkers.syncthing_checker 24 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] SyncthingChecker status: True, message: syncthing is running
+2026-12-02 09:48:59.879 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed SyncthingChecker finished, result: True, message: syncthing is running
+2026-12-02 09:48:59.881 179 INFO daisy.cmd.heartbeat 87 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}, 'SyncthingChecker': {'status': 'healthy', 'messages': 'SyncthingChecker is healthy'}}
+2026-12-02 09:48:59.882 179 INFO daisy.cmd.heartbeat 89 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] all checkers final result: healthy, 
+2026-12-02 09:48:59.908 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:49:00.172 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:49:00.197 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:49:05.495 179 INFO paas_lcm.domain.task_monitor.daemon 64 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] current daisy is not master, disable task recycler daemon
+2026-12-02 09:49:06.619 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:49:06.697 179 INFO paas_lcm.domain.log_agent.log_agent 65 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] working normal daisy hosts: ['113.101.0.10', '113.101.0.12', '113.101.0.11']
+2026-12-02 09:49:10.199 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:49:10.219 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:49:12.486 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:49:20.223 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:49:20.241 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:49:30.013 179 INFO daisy.cmd.heartbeat 40 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] checkers already initialized
+2026-12-02 09:49:30.016 179 INFO daisy.cmd.heartbeat 49 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] it's time to execute checkers
+2026-12-02 09:49:30.017 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] start execute container checkers
+2026-12-02 09:49:30.018 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] start execute ContainerChecker
+2026-12-02 09:49:30.019 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''
+2026-12-02 09:49:30.242 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:49:30.334 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 82 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed ContainerChecker-ContainerChecker success
+2026-12-02 09:49:30.334 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 90 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] end execute container checkers
+2026-12-02 09:49:30.335 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed ContainerChecker finished, result: True, message: 
+2026-12-02 09:49:30.336 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:49:30.347 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:49:30.411 179 INFO paas_lcm.domain.model.heratbeat.checkers.dir_checker 22 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Starting directory check on host 113.101.0.10
+2026-12-02 09:49:31.136 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed DirChecker finished, result: True, message: 
+2026-12-02 09:49:31.138 179 INFO paas_lcm.domain.model.heratbeat.checkers.syncthing_checker 24 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] SyncthingChecker status: True, message: syncthing is running
+2026-12-02 09:49:31.138 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed SyncthingChecker finished, result: True, message: syncthing is running
+2026-12-02 09:49:31.139 179 INFO daisy.cmd.heartbeat 87 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}, 'SyncthingChecker': {'status': 'healthy', 'messages': 'SyncthingChecker is healthy'}}
+2026-12-02 09:49:31.139 179 INFO daisy.cmd.heartbeat 89 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] all checkers final result: healthy, 
+2026-12-02 09:49:31.156 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:49:36.756 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:49:36.823 179 INFO paas_lcm.domain.log_agent.log_agent 65 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] working normal daisy hosts: ['113.101.0.10', '113.101.0.12', '113.101.0.11']
+2026-12-02 09:49:40.337 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:49:40.357 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:49:50.358 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:49:50.370 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:50:00.371 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:50:00.383 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:50:01.212 179 INFO daisy.cmd.heartbeat 40 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] checkers already initialized
+2026-12-02 09:50:01.214 179 INFO daisy.cmd.heartbeat 49 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] it's time to execute checkers
+2026-12-02 09:50:01.215 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] start execute container checkers
+2026-12-02 09:50:01.217 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] start execute ContainerChecker
+2026-12-02 09:50:01.218 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''
+2026-12-02 09:50:01.510 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 82 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed ContainerChecker-ContainerChecker success
+2026-12-02 09:50:01.511 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 90 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] end execute container checkers
+2026-12-02 09:50:01.511 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed ContainerChecker finished, result: True, message: 
+2026-12-02 09:50:01.524 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:50:01.583 179 INFO paas_lcm.domain.model.heratbeat.checkers.dir_checker 22 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Starting directory check on host 113.101.0.10
+2026-12-02 09:50:02.284 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed DirChecker finished, result: True, message: 
+2026-12-02 09:50:02.286 179 INFO paas_lcm.domain.model.heratbeat.checkers.syncthing_checker 24 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] SyncthingChecker status: True, message: syncthing is running
+2026-12-02 09:50:02.287 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed SyncthingChecker finished, result: True, message: syncthing is running
+2026-12-02 09:50:02.290 179 INFO daisy.cmd.heartbeat 87 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}, 'SyncthingChecker': {'status': 'healthy', 'messages': 'SyncthingChecker is healthy'}}
+2026-12-02 09:50:02.292 179 INFO daisy.cmd.heartbeat 89 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] all checkers final result: healthy, 
+2026-12-02 09:50:02.311 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:50:06.895 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:50:06.969 179 INFO paas_lcm.domain.log_agent.log_agent 65 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] working normal daisy hosts: ['113.101.0.10', '113.101.0.12', '113.101.0.11']
+2026-12-02 09:50:10.385 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:50:10.405 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:50:20.406 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:50:20.421 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:50:30.422 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:50:30.439 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:50:32.378 179 INFO daisy.cmd.heartbeat 40 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] checkers already initialized
+2026-12-02 09:50:32.380 179 INFO daisy.cmd.heartbeat 49 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] it's time to execute checkers
+2026-12-02 09:50:32.380 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] start execute container checkers
+2026-12-02 09:50:32.381 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] start execute ContainerChecker
+2026-12-02 09:50:32.381 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''
+2026-12-02 09:50:32.641 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 82 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed ContainerChecker-ContainerChecker success
+2026-12-02 09:50:32.642 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 90 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] end execute container checkers
+2026-12-02 09:50:32.643 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed ContainerChecker finished, result: True, message: 
+2026-12-02 09:50:32.654 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:50:32.746 179 INFO paas_lcm.domain.model.heratbeat.checkers.dir_checker 22 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Starting directory check on host 113.101.0.10
+2026-12-02 09:50:33.399 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed DirChecker finished, result: True, message: 
+2026-12-02 09:50:33.402 179 INFO paas_lcm.domain.model.heratbeat.checkers.syncthing_checker 24 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] SyncthingChecker status: True, message: syncthing is running
+2026-12-02 09:50:33.403 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed SyncthingChecker finished, result: True, message: syncthing is running
+2026-12-02 09:50:33.405 179 INFO daisy.cmd.heartbeat 87 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}, 'SyncthingChecker': {'status': 'healthy', 'messages': 'SyncthingChecker is healthy'}}
+2026-12-02 09:50:33.406 179 INFO daisy.cmd.heartbeat 89 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] all checkers final result: healthy, 
+2026-12-02 09:50:33.424 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:50:37.044 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:50:37.109 179 INFO paas_lcm.domain.log_agent.log_agent 65 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] working normal daisy hosts: ['113.101.0.10', '113.101.0.12', '113.101.0.11']
+2026-12-02 09:50:40.441 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:50:40.458 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:50:50.460 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:50:50.480 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:51:00.481 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:51:00.500 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:51:03.519 179 INFO daisy.cmd.heartbeat 40 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] checkers already initialized
+2026-12-02 09:51:03.520 179 INFO daisy.cmd.heartbeat 49 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] it's time to execute checkers
+2026-12-02 09:51:03.521 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] start execute container checkers
+2026-12-02 09:51:03.522 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] start execute ContainerChecker
+2026-12-02 09:51:03.523 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''
+2026-12-02 09:51:03.925 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 82 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed ContainerChecker-ContainerChecker success
+2026-12-02 09:51:03.926 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 90 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] end execute container checkers
+2026-12-02 09:51:03.926 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed ContainerChecker finished, result: True, message: 
+2026-12-02 09:51:03.938 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:51:04.003 179 INFO paas_lcm.domain.model.heratbeat.checkers.dir_checker 22 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Starting directory check on host 113.101.0.10
+2026-12-02 09:51:04.669 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed DirChecker finished, result: True, message: 
+2026-12-02 09:51:04.670 179 INFO paas_lcm.domain.model.heratbeat.checkers.syncthing_checker 24 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] SyncthingChecker status: True, message: syncthing is running
+2026-12-02 09:51:04.670 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed SyncthingChecker finished, result: True, message: syncthing is running
+2026-12-02 09:51:04.671 179 INFO daisy.cmd.heartbeat 87 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}, 'SyncthingChecker': {'status': 'healthy', 'messages': 'SyncthingChecker is healthy'}}
+2026-12-02 09:51:04.671 179 INFO daisy.cmd.heartbeat 89 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] all checkers final result: healthy, 
+2026-12-02 09:51:04.684 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:51:05.497 179 INFO paas_lcm.domain.task_monitor.daemon 64 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] current daisy is not master, disable task recycler daemon
+2026-12-02 09:51:07.180 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:51:07.253 179 INFO paas_lcm.domain.log_agent.log_agent 65 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] working normal daisy hosts: ['113.101.0.10', '113.101.0.12', '113.101.0.11']
+2026-12-02 09:51:10.502 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:51:10.518 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:51:12.599 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:51:20.519 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:51:20.538 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:51:30.539 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:51:30.561 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:51:34.758 179 INFO daisy.cmd.heartbeat 40 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] checkers already initialized
+2026-12-02 09:51:34.760 179 INFO daisy.cmd.heartbeat 49 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] it's time to execute checkers
+2026-12-02 09:51:34.761 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] start execute container checkers
+2026-12-02 09:51:34.762 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] start execute ContainerChecker
+2026-12-02 09:51:34.763 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''
+2026-12-02 09:51:35.051 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 82 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed ContainerChecker-ContainerChecker success
+2026-12-02 09:51:35.052 179 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 90 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] end execute container checkers
+2026-12-02 09:51:35.052 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed ContainerChecker finished, result: True, message: 
+2026-12-02 09:51:35.064 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:51:35.126 179 INFO paas_lcm.domain.model.heratbeat.checkers.dir_checker 22 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Starting directory check on host 113.101.0.10
+2026-12-02 09:51:35.783 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed DirChecker finished, result: True, message: 
+2026-12-02 09:51:35.786 179 INFO paas_lcm.domain.model.heratbeat.checkers.syncthing_checker 24 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] SyncthingChecker status: True, message: syncthing is running
+2026-12-02 09:51:35.787 179 INFO daisy.cmd.heartbeat 53 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] executed SyncthingChecker finished, result: True, message: syncthing is running
+2026-12-02 09:51:35.787 179 INFO daisy.cmd.heartbeat 87 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}, 'SyncthingChecker': {'status': 'healthy', 'messages': 'SyncthingChecker is healthy'}}
+2026-12-02 09:51:35.788 179 INFO daisy.cmd.heartbeat 89 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] all checkers final result: healthy, 
+2026-12-02 09:51:35.811 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:51:37.334 179 INFO paas_lcm.infra.repo.host_repo 142 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] get host records: 3
+2026-12-02 09:51:37.428 179 INFO paas_lcm.domain.log_agent.log_agent 65 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] working normal daisy hosts: ['113.101.0.10', '113.101.0.12', '113.101.0.11']
+2026-12-02 09:51:40.562 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:51:40.582 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:51:50.584 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:51:50.602 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:52:00.604 179 INFO paas_lcm.common.utils 1679 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] Execute command 'ip addr show'
+2026-12-02 09:52:00.624 179 INFO daisy.cmd.api 153 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] wait_vip_or_any: Still waiting...
+2026-12-02 09:52:05.885 179 INFO daisy.cmd.heartbeat 40 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] checkers already initialized
+2026-12-02 09:52:05.886 179 INFO daisy.cmd.heartbeat 49 [req-aa5ecdb8-0ad2-403b-b9e9-ebb9c5b5e233 fake_user - - - -] it's time to execute checkers

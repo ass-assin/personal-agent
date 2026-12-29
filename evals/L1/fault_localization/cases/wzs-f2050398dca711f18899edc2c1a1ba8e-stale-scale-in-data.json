@@ -1,0 +1,19 @@
+{
+  "id": "wzs-f2050398dca711f18899edc2c1a1ba8e-stale-scale-in-data",
+  "title": "Daisy 扩容扫描接口超时与节点循环执行",
+  "category": "fault_localization",
+  "fixture": "wzs-f2050398dca711f18899edc2c1a1ba8e-stale-scale-in-data",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-f2050398dca711f18899edc2c1a1ba8e-stale-scale-in-data.json",
+  "gold": "gold/wzs-f2050398dca711f18899edc2c1a1ba8e-stale-scale-in-data.json",
+  "prompt": "场景：2026-11-10 08:50 至 09:27，扩容流程调用 `POST /v2/paas_silence_install_scan`，请求等待约 600 秒后返回 201，实际耗时约 663 秒，期间约 490 个节点循环执行，后续请求也持续循环并超时。请只根据 work/logs 中的日志、配置/模板数据和代码片段完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

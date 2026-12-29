@@ -47,7 +47,8 @@ class _Decision:
 
 
 def _authorize_tool_call(name: str, args: dict, policy: Policy, requested, justification,
-          approve: Callable, scope: ToolScope | None = None) -> _Decision:
+          approve: Callable, scope: ToolScope | None = None,
+          runtime=None) -> _Decision:
     """判定层：fence →（可选）升权 → 决定用哪个策略执行。
 
     三种「被拒」和一种「主动要求」都在这里分流：
@@ -64,6 +65,14 @@ def _authorize_tool_call(name: str, args: dict, policy: Policy, requested, justi
             "ToolScope 授权范围内。\n"
             "这是固定的工具边界，单次升权不能增加工具名；请改用已授权工具，"
             "或向用户说明需要做什么。"))
+    tool = TOOL_REGISTRY.get(name)
+    session = getattr(runtime, "session", None) if runtime is not None else None
+    agent = getattr(session, "agent", None) if session is not None else None
+    if (tool is not None and tool.root_only and agent is not None
+            and not getattr(agent, "is_root", False)):
+        return _Decision(None, (
+            f"[sandbox: tool not granted] 工具 {name} 仅根 agent 可用。\n"
+            "子 agent 不能读取或修改根会话的目标；请由根 agent 管理目标。"))
     denial = _path_denial_of_call(name, args, policy)
     if denial is None:
         return _no_denial_decision(name, args, policy, requested, justification, approve)

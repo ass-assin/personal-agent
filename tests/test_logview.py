@@ -81,6 +81,20 @@ class HighlightTest(unittest.TestCase):
 
 
 class LogViewTest(unittest.TestCase):
+    def test_todo_row_is_readable(self):
+        palette = Palette(None, "never")
+        todo = render_event(
+            {"ts": "2026-12-16T10:00:00", "kind": "todo/write", "step": 2,
+             "reason": "after-compaction",
+             "items": [
+                 {"content": "查日志", "status": "in_progress"},
+                 {"content": "定界", "status": "completed"}]},
+            palette)
+        self.assertIn("待办 2 项", todo)
+        self.assertIn("[~] 1. 查日志", todo)
+        self.assertIn("[x] 2. 定界", todo)
+        self.assertIn("reason=after-compaction", todo)
+
     def test_structured_output_is_rendered(self):
         palette = Palette(None, "never")
         out = render_event(

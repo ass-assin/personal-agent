@@ -1,0 +1,93 @@
+{
+  "id": "wzs-45b7ed1fe88211f186c65d61370daff6-lustre-template",
+  "description": "Gold candidate for page 45b7ed1fe88211f186c65d61370daff6 (五指山场景2，task a19da300-1ac2-4518-a269-51e8d8442e11). Grounded in the detailed page analysis and human confirmation “模版报错”（故障定界“模板配置错误”）。Pending expert review before treating as authoritative. Fixture 说明：daisy_api.log 为完整 api 日志（2584 行），仅将日志中已打码的 postgres 连接串密码统一替换为 ***；代码文件 template_check.py 为依据页面代码证据重建的局部片段（保留关键方法原文），不含模板 xlsm 二进制或 Cosmos 侧日志；页面正文、AI 结论、人工确认与凭据均未放入 fixture。",
+  "expected_component_aliases": [
+    "模版",
+    "模板",
+    "template",
+    "模板配置",
+    "模板数据",
+    "配置"
+  ],
+  "direct_cause_groups": [
+    [
+      "PaaS lustre storage config check",
+      "lustre storage config",
+      "lustre_storage_templates",
+      "lustre",
+      "template_check",
+      "模板检查",
+      "扩容前检查",
+      "检查项"
+    ],
+    [
+      "failed",
+      "fail",
+      "失败",
+      "operate-failed",
+      "Failed actions",
+      "some item checking failed",
+      "不通过",
+      "未通过",
+      "报错"
+    ],
+    [
+      "nodes",
+      "node",
+      "lustre_storage_templates",
+      "storage_templates",
+      "sheet",
+      "字段",
+      "节点"
+    ]
+  ],
+  "root_cause_groups": [
+    [
+      "模板",
+      "模版",
+      "template",
+      "scale.xlsm",
+      "用户上传",
+      "上传的"
+    ],
+    [
+      "lustre_storage_templates",
+      "storage_templates",
+      "nodes",
+      "node sheet",
+      "节点表",
+      "节点配置",
+      "字段"
+    ],
+    [
+      "多个",
+      "超过",
+      "大于1",
+      "more than 1",
+      "at most 1",
+      "最多",
+      "数量超限",
+      "重复",
+      "not exist",
+      "不存在",
+      "未定义",
+      "未声明",
+      "引用",
+      "配置错误",
+      "配置不正确",
+      "不符合",
+      "不规范",
+      "错误",
+      "异常"
+    ]
+  ],
+  "required_evidence_files": [
+    "daisy_api.log",
+    "template_check.py"
+  ],
+  "conditional_evidence_files": [],
+  "min_valid_evidence": 3,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "页面详细分析与人工确认一致：用户上传的 openpalette 一键式扩容模板 scale.xlsm 的 nodes sheet 中 lustre_storage_templates 数据配置错误——每节点配置了超过 1 个 lv_template 或 bare_disk template，且引用的模板名不在 storage_templates 中；Cosmos 模板检查 18 项中仅 PaaS lustre storage config check 失败（failed=1/success=17），Daisy 将 pre_scale_out_prepare.template_check 置为 operate-failed 并记录 Failed actions: ['pre_scale_out_prepare.template_check']。三次重试（2026-11-25 06:20、10:41、11:13）返回完全相同的确定性失败。Daisy 对 openpalette 模板不做 lld 转换，原样透传（template_check.py: if template_info.get('type') != 'lld': return template_name, template_reader），_query 只组装 details/statistics，不修改 status；Cosmos 接口 HTTP 200 正常返回，排除 Daisy 代码缺陷/Cosmos 服务异常；daisy_daemon.log 无 lustre/template_check 相关错误，排除 Daemon 超时/回收；近期提交均为响应结构、类型注解与分支同步，无代码回归。期望组件为模板/模版配置；Daisy 与 Cosmos 是正常执行方。Fixture 中 template_check.py 为页面中给出的代码片段重建，daisy_api.log 保留全量以便真实噪声与原始行号；因未提供模板原文与 Cosmos 侧日志，无法定位具体错误模板名。"
+}

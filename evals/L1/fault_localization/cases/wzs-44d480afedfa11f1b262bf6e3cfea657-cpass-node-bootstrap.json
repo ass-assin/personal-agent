@@ -1,0 +1,19 @@
+{
+  "id": "wzs-44d480afedfa11f1b262bf6e3cfea657-cpass-node-bootstrap",
+  "title": "一键式扩容 include_node 操作失败",
+  "category": "fault_localization",
+  "fixture": "wzs-44d480afedfa11f1b262bf6e3cfea657-cpass-node-bootstrap",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-44d480afedfa11f1b262bf6e3cfea657-cpass-node-bootstrap.json",
+  "gold": "gold/wzs-44d480afedfa11f1b262bf6e3cfea657-cpass-node-bootstrap.json",
+  "prompt": "场景3：2026-12-02 09:49:06.988，一键式扩容失败，报错 `2026-12-02 09:49:06.988 [ERROR] [] [Daisy] include_node: operation failed`。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

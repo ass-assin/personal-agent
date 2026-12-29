@@ -1,0 +1,9 @@
+主机模板名称,网口名,网口绑定类型,网口绑定模式,bond成员口,Trunk_enabled,网口映射的网络平面
+Controller-BM,bond1,dvs/sr-iov/ovs,active-backup,"eth2,eth3",/,"net_admin,net_sto,net_api,net_outband,net_sto2"
+Controller-BM,bond0,dvs/sr-iov/ovs,active-backup,"eth0,eth1",/,net_iapi
+Minion-BM,bond1,dvs/sr-iov/ovs,active-backup,"eth2,eth3",/,"net_admin,net_sto,net_api,net_outband,net_sto2"
+Minion-BM,bond0,dvs/sr-iov/ovs,active-backup,"eth0,eth1",/,net_iapi
+Controller-BM-slb,bond1,dvs/sr-iov/ovs,active-backup,"eth2,eth3",/,"net_admin,net_sto,net_api,net_outband,net_sto2,net_ext_ne"
+Controller-BM-slb,bond0,dvs/sr-iov/ovs,active-backup,"eth0,eth1",/,net_iapi
+Minion-BM-slb,bond1,dvs/sr-iov/ovs,active-backup,"eth2,eth3",/,"net_admin,net_sto,net_api,net_outband,net_sto2,net_ext_ne"
+Minion-BM-slb,bond0,dvs/sr-iov/ovs,active-backup,"eth0,eth1",/,net_iapi

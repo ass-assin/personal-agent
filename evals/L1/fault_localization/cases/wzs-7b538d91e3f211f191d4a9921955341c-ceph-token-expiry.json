@@ -1,0 +1,19 @@
+{
+  "id": "wzs-7b538d91e3f211f191d4a9921955341c-ceph-token-expiry",
+  "title": "场景2 部署后检查失败 cephfs13005",
+  "category": "fault_localization",
+  "fixture": "wzs-7b538d91e3f211f191d4a9921955341c-ceph-token-expiry",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-7b538d91e3f211f191d4a9921955341c-ceph-token-expiry.json",
+  "gold": "gold/wzs-7b538d91e3f211f191d4a9921955341c-ceph-token-expiry.json",
+  "prompt": "场景2：2026-11-19 部署后检查失败，检查项 cephfs13005 失败。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点和根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

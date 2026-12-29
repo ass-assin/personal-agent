@@ -1,0 +1,212 @@
+2026-12-21 10:54:39.581 449 INFO paas_lcm.api.backends.openpalette.common 140 [req-0fd416cc-edf0-40e7-a3ce-630591f45b91 - - - - -] get cosmos host, is_deploy False, cluster_id None
+2026-12-21 10:54:39.582 449 INFO paas_lcm.api.backends.openpalette.common 160 [req-0fd416cc-edf0-40e7-a3ce-630591f45b91 - - - - -] cosmos host: 172.30.80.235
+2026-12-21 10:54:39.582 449 INFO paas_lcm.infra.client.cosmosclient 689 [req-0fd416cc-edf0-40e7-a3ce-630591f45b91 - - - - -] do request cosmos, method: GET, url: /api/v1/paas/19aaadcf-d8e0-4677-9cab-6290f6b02991/nodes
+2026-12-21 10:54:40.773 449 INFO paas_lcm.infra.client.cosmosclient 672 [req-0fd416cc-edf0-40e7-a3ce-630591f45b91 - - - - -] cosmos host 172.30.80.235 port 2500 request GET /api/v1/paas/19aaadcf-d8e0-4677-9cab-6290f6b02991/nodes HTTPS 200
+2026-12-21 10:54:40.816 449 INFO eventlet.wsgi.server 27 [req-0fd416cc-edf0-40e7-a3ce-630591f45b91 - - - - -] 10.5.37.80,172.20.10.240 - - [21/Dec/2026 10:54:40] "GET /v2/cluster/4f6e7de8-30d4-4571-8d27-c65aeef505df/paas_nodes HTTP/1.1" 200 23954 1.311456
+2026-12-21 10:54:41.513 449 INFO eventlet.wsgi.server 27 [req-5cee41cb-37bb-463e-aa74-f95d492ffdf0 - - - - -] 10.54.159.248,172.30.80.98 - - [21/Dec/2026 10:54:41] "GET /v1/clusters HTTP/1.1" 200 2965 0.121088
+2026-12-21 10:54:51.089 242 INFO daisy.cmd.heartbeat 40 [req-f0cc74bf-12fc-44d3-99d7-709e6ef5c9ad fake_user - - - -] checkers already initialized
+2026-12-21 11:03:59.712 449 INFO eventlet.wsgi.server 27 [req-27bf220f-0320-4d24-8d2a-d1a7b3e3acdf - - - - -] 10.54.159.248,172.20.10.240 - - [21/Dec/2026 11:03:59] "GET /v1/clusters HTTP/1.1" 200 2965 0.106509
+2026-12-21 11:03:59.830 449 INFO paas_lcm.api.backends.openpalette.common 140 [req-59d590b7-cc49-4199-9ec0-895d34ad164f - - - - -] get cosmos host, is_deploy False, cluster_id None
+2026-12-21 11:03:59.831 449 INFO paas_lcm.api.backends.openpalette.common 160 [req-59d590b7-cc49-4199-9ec0-895d34ad164f - - - - -] cosmos host: 172.30.80.235
+2026-12-21 11:03:59.831 449 INFO paas_lcm.infra.client.cosmosclient 689 [req-59d590b7-cc49-4199-9ec0-895d34ad164f - - - - -] do request cosmos, method: POST, url: /api/v1/paas/19aaadcf-d8e0-4677-9cab-6290f6b02991/deletion/before-checking
+2026-12-21 11:04:07.432 242 INFO daisy.cmd.heartbeat 40 [req-f0cc74bf-12fc-44d3-99d7-709e6ef5c9ad fake_user - - - -] checkers already initialized
+2026-12-21 11:04:08.864 242 INFO daisy.cmd.heartbeat 87 [req-f0cc74bf-12fc-44d3-99d7-709e6ef5c9ad fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}, 'SyncthingChecker': {'status': 'healthy', 'messages': 'SyncthingChecker is healthy'}}
+2026-12-21 11:04:08.865 242 INFO daisy.cmd.heartbeat 89 [req-f0cc74bf-12fc-44d3-99d7-709e6ef5c9ad fake_user - - - -] all checkers final result: healthy, 
+2026-12-21 11:04:08.874 242 INFO paas_lcm.infra.repo.host_repo 138 [req-f0cc74bf-12fc-44d3-99d7-709e6ef5c9ad fake_user - - - -] get host records: 3
+2026-12-21 11:04:13.522 449 INFO eventlet.wsgi.server 27 [req-e493dfcb-9e1b-42b6-8135-fbfb90de7d97 - - - - -] 10.5.37.80,172.30.80.29 - - [21/Dec/2026 11:04:13] "GET /v1/clusters HTTP/1.1" 200 2965 0.113193
+2026-12-21 11:04:15.766 449 INFO eventlet.wsgi.server 27 [req-f2ee00af-f94e-433d-8fc3-4a32d4413328 - - - - -] 10.54.148.244,172.20.10.240 - - [21/Dec/2026 11:04:15] "GET /v1/clusters HTTP/1.1" 200 2965 0.127486
+2026-12-21 11:04:19.083 449 WARNING paas_lcm.infra.client.client 77 [req-a4ccf1e3-aadb-4bf6-b2c3-ec2a5a7b3587 - - - - -] Client connecting failed. Retrying...
+2026-12-21 11:04:25.878 449 INFO eventlet.wsgi.server 27 [req-e8bb0c96-0031-4f2a-b6d6-68b66cde627d - - - - -] 10.54.159.248,172.30.80.98 - - [21/Dec/2026 11:04:25] "GET /v1/clusters HTTP/1.1" 200 2965 0.104803
+2026-12-21 11:04:42.747 449 INFO eventlet.wsgi.server 27 [req-7546f799-f29b-4024-b54d-8b7d15956cd6 - - - - -] 10.54.159.248,172.30.80.98 - - [21/Dec/2026 11:04:42] "GET /v1/clusters HTTP/1.1" 200 2965 0.124915
+2026-12-21 11:04:54.309 449 INFO eventlet.wsgi.server 27 [req-89975c8d-ca58-4809-9d04-e0a33ef22d49 - - - - -] 10.54.159.248,172.30.80.29 - - [21/Dec/2026 11:04:54] "GET /v1/clusters HTTP/1.1" 200 2965 0.110258
+2026-12-21 11:04:59.835 449 WARNING paas_lcm.infra.client.client 77 [req-59d590b7-cc49-4199-9ec0-895d34ad164f - - - - -] Client connecting failed. Retrying...
+2026-12-21 11:05:07.263 242 INFO paas_lcm.infra.repo.host_repo 138 [req-f0cc74bf-12fc-44d3-99d7-709e6ef5c9ad fake_user - - - -] get host records: 3
+2026-12-21 11:05:18.434 449 INFO eventlet.wsgi.server 27 [req-2eb0427f-40a8-439d-b5c3-424a2a6fc7c4 - - - - -] 10.54.148.244,172.20.10.240 - - [21/Dec/2026 11:05:18] "GET /v1/clusters HTTP/1.1" 200 2965 0.129899
+2026-12-21 11:05:21.846 449 INFO eventlet.wsgi.server 27 [req-178bd69e-0648-40f7-b64c-11e792f89150 - - - - -] 10.5.37.80,172.30.80.98 - - [21/Dec/2026 11:05:21] "GET /v1/clusters HTTP/1.1" 200 2965 0.106128
+2026-12-21 11:05:24.087 449 WARNING paas_lcm.infra.client.client 77 [req-a4ccf1e3-aadb-4bf6-b2c3-ec2a5a7b3587 - - - - -] Client connecting failed. Retrying...
+2026-12-21 11:05:24.088 449 ERROR paas_lcm.infra.client.cosmosclient 682 [req-a4ccf1e3-aadb-4bf6-b2c3-ec2a5a7b3587 - - - - -] failed to call cosmos api, err: timed out, host: 172.30.80.235, port: 2500, url: /api/v1/paas/19aaadcf-d8e0-4677-9cab-6290f6b02991/deletion/before-checking: paas_lcm.common.exception.ClientConnectionError: timed out
+2026-12-21 11:05:24.088 449 ERROR paas_lcm.infra.client.cosmosclient Traceback (most recent call last):
+2026-12-21 11:05:24.088 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 610, in _execute_http_request
+2026-12-21 11:05:24.088 449 ERROR paas_lcm.infra.client.cosmosclient     return c.getresponse()
+2026-12-21 11:05:24.088 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^
+2026-12-21 11:05:24.088 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/lib64/python3.11/http/client.py", line 1386, in getresponse
+2026-12-21 11:05:24.088 449 ERROR paas_lcm.infra.client.cosmosclient     response.begin()
+2026-12-21 11:05:24.088 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/lib64/python3.11/http/client.py", line 325, in begin
+2026-12-21 11:05:24.088 449 ERROR paas_lcm.infra.client.cosmosclient     version, status, reason = self._read_status()
+2026-12-21 11:07:09.850 449 ERROR paas_lcm.infra.client.cosmosclient           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:07:09.850 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 614, in _execute_http_request
+2026-12-21 11:07:09.850 449 ERROR paas_lcm.infra.client.cosmosclient     raise exception.ClientConnectionError(e)
+2026-12-21 11:07:09.850 449 ERROR paas_lcm.infra.client.cosmosclient paas_lcm.common.exception.ClientConnectionError: timed out
+2026-12-21 11:07:09.850 449 ERROR paas_lcm.infra.client.cosmosclient 
+2026-12-21 11:07:09.857 449 WARNING paas_lcm.infra.client.cosmosclient 36 [req-59d590b7-cc49-4199-9ec0-895d34ad164f - - - - -] ClientClientConnectionError error. Retrying...: paas_lcm.common.exception.ClientConnectionError: timed out
+2026-12-21 11:07:09.858 449 WARNING paas_lcm.infra.client.cosmosclient 57 [req-59d590b7-cc49-4199-9ec0-895d34ad164f - - - - -] call cosmos(method: POST, url: /api/v1/paas/19aaadcf-d8e0-4677-9cab-6290f6b02991/deletion/before-checking) with err: timed out, retry times: 1: paas_lcm.common.exception.ClientConnectionError: timed out
+2026-12-21 11:07:14.674 242 INFO daisy.cmd.heartbeat 40 [req-f0cc74bf-12fc-44d3-99d7-709e6ef5c9ad fake_user - - - -] checkers already initialized
+2026-12-21 11:07:14.675 242 INFO daisy.cmd.heartbeat 49 [req-f0cc74bf-12fc-44d3-99d7-709e6ef5c9ad fake_user - - - -] it's time to execute checkers
+2026-12-21 11:07:14.676 242 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-f0cc74bf-12fc-44d3-99d7-709e6ef5c9ad fake_user - - - -] start execute container checkers
+2026-12-21 11:07:14.676 242 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-f0cc74bf-12fc-44d3-99d7-709e6ef5c9ad fake_user - - - -] start execute ContainerChecker
+2026-12-21 11:07:14.676 242 INFO paas_lcm.common.utils 1672 [req-f0cc74bf-12fc-44d3-99d7-709e6ef5c9ad fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''
+2026-12-21 11:07:15.051 242 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 82 [req-f0cc74bf-12fc-44d3-99d7-709e6ef5c9ad fake_user - - - -] executed ContainerChecker-ContainerChecker success
+2026-12-21 11:34:14.919 449 ERROR paas_lcm.infra.client.cosmosclient           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:14.919 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 614, in _execute_http_request
+2026-12-21 11:34:14.919 449 ERROR paas_lcm.infra.client.cosmosclient     raise exception.ClientConnectionError(e)
+2026-12-21 11:34:14.919 449 ERROR paas_lcm.infra.client.cosmosclient paas_lcm.common.exception.ClientConnectionError: timed out
+2026-12-21 11:34:14.919 449 ERROR paas_lcm.infra.client.cosmosclient 
+2026-12-21 11:34:14.930 449 WARNING paas_lcm.infra.client.cosmosclient 36 [req-8155a6ff-fd84-4e5e-9029-2f2c8c1ad769 - - - - -] ClientClientConnectionError error. Retrying...: paas_lcm.common.exception.ClientConnectionError: timed out
+2026-12-21 11:34:14.931 449 WARNING paas_lcm.infra.client.cosmosclient 57 [req-8155a6ff-fd84-4e5e-9029-2f2c8c1ad769 - - - - -] call cosmos(method: POST, url: /api/v1/paas/19aaadcf-d8e0-4677-9cab-6290f6b02991/deletion/before-checking) with err: timed out, retry times: 2: paas_lcm.common.exception.ClientConnectionError: timed out
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient 682 [req-59d590b7-cc49-4199-9ec0-895d34ad164f - - - - -] failed to call cosmos api, err: The request returned an unexpected status: 504.
+
+The response body:
+b'Sorry, the page you are looking for is currently unavailable. Please try again later.', host: 172.30.80.235, port: 2500, url: /api/v1/paas/19aaadcf-d8e0-4677-9cab-6290f6b02991/deletion/before-checking: paas_lcm.common.exception.UnexpectedStatus: The request returned an unexpected status: 504.
+
+The response body:
+b'Sorry, the page you are looking for is currently unavailable. Please try again later.'
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient Traceback (most recent call last):
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/cosmosclient.py", line 664, in do_request
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     res = super(CosmosClient, self).do_request(method,
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 90, in wrapped
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return func(self, *args, **kwargs)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 513, in do_request
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self._do_request(method=method, url=url,
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 108, in wrapped
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return func(self, method, url, body, headers, use_ssl=use_ssl)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/retrying.py", line 49, in wrapped_f
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return Retrying(*dargs, **dkw).call(f, *args, **kw)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/retrying.py", line 206, in call
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return attempt.get(self._wrap_exception)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/retrying.py", line 247, in get
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     six.reraise(self.value[0], self.value[1], self.value[2])
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/six.py", line 693, in reraise
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     raise value
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/retrying.py", line 200, in call
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     attempt = Attempt(fn(*args, **kwargs), attempt_number, False)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient                       ^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 575, in _do_request
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self._do_request_without_retry(method, url, body, headers, use_ssl)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 642, in _do_request_without_retry
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self.response_handler.handle(status_code, res, self, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 182, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return super().handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 171, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self._next_handler.handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 189, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return super().handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 171, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self._next_handler.handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 199, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return super().handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 171, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self._next_handler.handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 206, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return super().handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 171, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self._next_handler.handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 213, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return super().handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 171, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self._next_handler.handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 222, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return super().handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 171, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self._next_handler.handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 229, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return super().handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 171, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self._next_handler.handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 236, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return super().handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 171, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self._next_handler.handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 243, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return super().handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 171, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self._next_handler.handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 250, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return super().handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 171, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self._next_handler.handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 259, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return super().handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 171, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self._next_handler.handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 266, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return super().handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 171, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self._next_handler.handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 273, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return super().handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 171, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     return self._next_handler.handle(status_code, res, client, headers)
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 278, in handle
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient     raise exception.UnexpectedStatus(status=status_code, body=res.read())
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient paas_lcm.common.exception.UnexpectedStatus: The request returned an unexpected status: 504.
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient 
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient The response body:
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient b'Sorry, the page you are looking for is currently unavailable. Please try again later.'
+2026-12-21 11:34:15.184 449 ERROR paas_lcm.infra.client.cosmosclient 
+2026-12-21 11:34:15.200 449 WARNING paas_lcm.infra.client.cosmosclient 36 [req-59d590b7-cc49-4199-9ec0-895d34ad164f - - - - -] ClientUnexpectedStatus error. Retrying...: paas_lcm.common.exception.UnexpectedStatus: The request returned an unexpected status: 504.
+2026-12-21 11:34:15.201 449 ERROR paas_lcm.api.cluster 245 [req-59d590b7-cc49-4199-9ec0-895d34ad164f - - - - -] paas destroy pre check failed: The request returned an unexpected status: 504.
+
+The response body:
+b'Sorry, the page you are looking for is currently unavailable. Please try again later.': paas_lcm.common.exception.UnexpectedStatus: The request returned an unexpected status: 504.
+2026-12-21 11:34:15.203 449 INFO eventlet.wsgi.server 27 [req-59d590b7-cc49-4199-9ec0-895d34ad164f - - - - -] 10.54.159.248,172.30.80.98 - - [21/Dec/2026 11:34:15] "POST /v2/clusters/4f6e7de8-30d4-4571-8d27-c65aeef505df/actions/pre_paas_destroy_check HTTP/1.1" 500 508 1815.463422
+2026-12-21 12:12:39.954 449 ERROR paas_lcm.infra.client.cosmosclient           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-21 12:12:39.954 449 ERROR paas_lcm.infra.client.cosmosclient   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 614, in _execute_http_request
+2026-12-21 12:12:39.954 449 ERROR paas_lcm.infra.client.cosmosclient     raise exception.ClientConnectionError(e)
+2026-12-21 12:12:39.954 449 ERROR paas_lcm.infra.client.cosmosclient paas_lcm.common.exception.ClientConnectionError: timed out
+2026-12-21 12:12:39.954 449 ERROR paas_lcm.infra.client.cosmosclient 
+2026-12-21 12:12:39.960 449 WARNING paas_lcm.infra.client.cosmosclient 36 [req-01eec4a0-547f-4dc8-8cd3-eeac5799dc6d - - - - -] ClientClientConnectionError error. Retrying...: paas_lcm.common.exception.ClientConnectionError: timed out
+2026-12-21 12:12:39.961 449 ERROR paas_lcm.api.cluster 245 [req-01eec4a0-547f-4dc8-8cd3-eeac5799dc6d - - - - -] paas destroy pre check failed: timed out: paas_lcm.common.exception.ClientConnectionError: timed out
+2026-12-21 12:12:39.963 449 INFO eventlet.wsgi.server 27 [req-01eec4a0-547f-4dc8-8cd3-eeac5799dc6d - - - - -] Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/eventlet/wsgi.py", line 656, in handle_one_response
+    write(b''.join(towrite))
+  File "/usr/local/lib/python3.11/site-packages/eventlet/wsgi.py", line 581, in write
+    wfile.flush()
+  File "/usr/lib64/python3.11/socket.py", line 724, in write
+    return self._sock.send(b)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/eventlet/green/ssl.py", line 206, in send
+    return self._call_trampolining(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/eventlet/green/ssl.py", line 166, in _call_trampolining
+    return func(*a, **kw)
+           ^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.11/ssl.py", line 1243, in send
+    return self._sslobj.write(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+ssl.SSLEOFError: EOF occurred in violation of protocol (_ssl.c:2427)
+2026-12-21 12:12:39.963 449 INFO eventlet.wsgi.server 27 [req-01eec4a0-547f-4dc8-8cd3-eeac5799dc6d - - - - -] 10.54.159.248,172.30.80.98 - - [21/Dec/2026 12:12:39] "POST /v2/clusters/4f6e7de8-30d4-4571-8d27-c65aeef505df/actions/pre_paas_destroy_check HTTP/1.1" 500 0 1945.485322
+2026-12-21 12:12:56.774 449 INFO eventlet.wsgi.server 27 [req-85216fcc-a0be-412d-be65-df3f545f6f71 - - - - -] 10.54.148.244,172.20.10.240 - - [21/Dec/2026 12:12:56] "GET /v1/clusters HTTP/1.1" 200 2965 0.114818

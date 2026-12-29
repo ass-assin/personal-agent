@@ -1,0 +1,150 @@
+{
+  "id": "wzs-723df58efa8a11f183985f30e92dfcc5-rollback-identity",
+  "description": "Gold candidate for page 723df58efa8a11f183985f30e92dfcc5 (scenario 10). Based on the detailed analysis plus the human confirmation that after rollback 3 control nodes and 1 minion node had identity_id mismatch. The AI conclusion assigns the fault to the OS component and explains that the [ERROR] log stream is Daisy's designed reporting of a real failed operation, not a log-level bug. Evidence supports the root cause that the first post_rollback_check ran before host reboot completion (rollback finished at 05:20:04, external rollback_check was triggered at 05:26:26, hosts stopped/rebooted later and daemon restarted at 09:44:59), so /usr/bin/sysback-tools getinfo returned the old OS identity id while the database backup id held the rolled-back target, causing all 4 identity checks to fail. Pending expert review before treating as authoritative. Fixture crops originalLog/211.0.0.16 daisy api.log and daisy_daemon.log to key windows and includes the page-provided code snippets; page text, AI conclusion, human confirmation, gold, and credentials are excluded. The DB URL password in the retained log was already masked as ***; no credential values from the page were included.",
+  "expected_component_aliases": [
+    "OS",
+    "操作系统",
+    "os组件",
+    "操作系统组件",
+    "主机",
+    "节点",
+    "环境",
+    "基础环境",
+    "environment",
+    "env",
+    "infra",
+    "infrastructure",
+    "系统"
+  ],
+  "direct_cause_groups": [
+    [
+      "identity id",
+      "identity_id",
+      "identity",
+      "身份标识",
+      "身份 id",
+      "身份id",
+      "sysback-tools getinfo",
+      "getinfo",
+      "backup id",
+      "备份 id",
+      "备份id"
+    ],
+    [
+      "不一致",
+      "不匹配",
+      "不同",
+      "不等",
+      "mismatch",
+      "not equal",
+      "does not match",
+      "differs",
+      "inconsistent",
+      "failed",
+      "失败"
+    ],
+    [
+      "check os identity id failed",
+      "identity check",
+      "identity校验",
+      "identity 校验",
+      "身份校验",
+      "check failed",
+      "校验失败",
+      "operation failed",
+      "post_rollback_check",
+      "回退后检查"
+    ]
+  ],
+  "root_cause_groups": [
+    [
+      "OS",
+      "操作系统",
+      "主机",
+      "节点",
+      "系统",
+      "环境",
+      "environment",
+      "infra"
+    ],
+    [
+      "identity",
+      "身份",
+      "backup",
+      "备份",
+      "sysback-tools",
+      "getinfo"
+    ],
+    [
+      "不一致",
+      "不匹配",
+      "不同",
+      "不等",
+      "mismatch",
+      "not equal",
+      "inconsistent",
+      "differs"
+    ],
+    [
+      "重启",
+      "reboot",
+      "下电",
+      "重启完成前",
+      "尚未重启",
+      "未重启",
+      "重启前",
+      "尚未完成",
+      "未完成",
+      "回退未完成",
+      "回退未生效",
+      "尚未切换",
+      "未切换",
+      "时序",
+      "时机",
+      "过早",
+      "提前",
+      "before reboot",
+      "premature",
+      "not completed",
+      "incomplete"
+    ]
+  ],
+  "required_evidence_files": [
+    "api.log",
+    "post_rollback_check.py",
+    "base.py"
+  ],
+  "conditional_evidence_files": [
+    {
+      "when_any": [
+        "daisy_daemon.log",
+        "daemon",
+        "下电",
+        "重新监听",
+        "监听端口",
+        "进程中断",
+        "日志中断",
+        "节点重启"
+      ],
+      "files": [
+        "daisy_daemon.log"
+      ]
+    },
+    {
+      "when_any": [
+        "format_log",
+        "LogClient",
+        "日志格式",
+        "格式化",
+        "transaction_id"
+      ],
+      "files": [
+        "log_client.py"
+      ]
+    }
+  ],
+  "min_valid_evidence": 4,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "Page id 723df58efa8a11f183985f30e92dfcc5 (scenario 10), pending expert review. Human confirmation: 3 control nodes and 1 minion had identity_id mismatch after rollback. Direct failure at 05:26:27: 4 hosts report identity id 490225fa2cf2a8f28a6b3991c992482357c61649 (GSO faf286d43d45e0bfacad52a102cbc275673c04a3) vs backup ids 790b4e85826d7fb8ed9ef2b77905b00199aa7c37 / e0a527834fc3a36b77128582cf296fcbbf5169d6 / cf2be7ca439e2413d2e75592440da17055d8189c, and all print 'check os identity id failed'. Root/timing: 'flow rollback all actions are finished' at 05:20:04; external POST /v2/one_click_rollback/rollback_check/{task_id} at 05:26:26; identity checks fail 05:26:27; task failed 05:28:01; node 211.0.0.16 daemon logs end at 05:29:15 with port 22 NoValidConnectionsError and restart at 09:44:59. The [ERROR] log stream is not a log-level defect: Operation.get_total_progress sets failed when failed_count and operating_count == 0, and Operation.update_progress chooses LOG_LEVEL_ERROR when total_progress.is_failed(); the observed message is consistent with a real failure. Failing of the flow is real; later retry success is reported by the user but is not in the cropped logs. Fixture: 211.0.0.16/api.log cropped to original line windows 46490-46740 and 46905-46930 (rollback completion/identity checks/failure and later restart) and 211.0.0.16/daisy_daemon.log cropped to original lines 17415-17440 (last heartbeats, port 22 unreachable, restart at 09:44:59). Preserved timestamps, task id 88a1a026-c31d-4239-b831-3ec811e3e7f2, request IDs, identity ids, and error strings. Code snippets copied from the page (post_rollback_check.py, base.py, log_client.py). No page text, AI conclusion, human confirmation, or gold in fixture; page credentials excluded and retained log password already masked. The exact aggregated stream line '[ERROR] [] [Daisy] os_post_rollback_check: operation failed' is not present in the collected node api.log/daemon.log; it is supplied by the user symptom in the case prompt. The fixture contains the local INFO 'set failed with message: operation failed' (05:26:31.050/.051) and the page-provided base.py/log_client.py chain showing how the failed operation is reported at ERROR level on the log stream."
+}

@@ -1,0 +1,7 @@
+2026-12-02 19:51:06.278 179 INFO paas_lcm.domain.task_monitor.daemon 64 [req-ba9a410b-89f7-48c8-96f1-b615b440244f fake_user - - - -] current daisy is not master, disable task recycler daemon
+2026-12-02 19:59:54.184 179 INFO daisy.cmd.keep_pxe_status 140 [req-ba9a410b-89f7-48c8-96f1-b615b440244f fake_user - - - -] has 1 discovering pxe host
+2026-12-02 19:59:54.187 179 INFO daisy.cmd.keep_pxe_status 53 [req-ba9a410b-89f7-48c8-96f1-b615b440244f fake_user - - - -] has discovering pxe host or os install host, skip maintain pxe server
+2026-12-02 20:01:54.194 179 INFO daisy.cmd.keep_pxe_status 140 [req-ba9a410b-89f7-48c8-96f1-b615b440244f fake_user - - - -] has 1 discovering pxe host
+2026-12-02 20:01:54.197 179 INFO daisy.cmd.keep_pxe_status 53 [req-ba9a410b-89f7-48c8-96f1-b615b440244f fake_user - - - -] has discovering pxe host or os install host, skip maintain pxe server
+2026-12-02 20:05:06.290 179 INFO paas_lcm.domain.task_monitor.daemon 64 [req-589cd76d-f8cd-4284-857b-e13377dad76c fake_user - - - -] current daisy is not master, disable task recycler daemon
+2026-12-02 20:05:07.408 179 INFO paas_lcm.common.utils 1679 [req-589cd76d-f8cd-4284-857b-e13377dad76c fake_user - - - -] Execute command 'ip addr show'

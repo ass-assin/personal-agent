@@ -1,0 +1,115 @@
+{
+  "id": "wzs-0eda4ad6f79911f183984770b4e7b4bd-ntp-config-403",
+  "description": "Gold candidate for page 0eda4ad6f79911f183984770b4e7b4bd (scenario 9). Based on the detailed page analysis plus the human confirmation: at the time of the NTP update the configured x-app-conf-version was 8, no version greater than 8 was found, and when pconf returns 304 (no configuration change needed) Calla should not query progress. The human confirmation refines the AI draft's pconf-side emphasis: the key defect is that Daisy/Calla does not short-circuit on 304/no-change and still polls status_Global waiting for a version advance that never happens, ending in check_global_status 'out of time' and HTTP 403. Pending expert review before treating as authoritative. Fixture crops calla.log to the 2026-12-13 18:14:13-18:17:57 window and includes the page-provided paas_backend.py snippet; page text, AI conclusion, human confirmation, gold, and page credentials are excluded. No credential values were present in the cropped log window, so only defensive sanitization was applied.",
+  "expected_component_aliases": [
+    "Daisy",
+    "Calla",
+    "Calla/Daisy",
+    "paas_lcm",
+    "paas_backend",
+    "pconf",
+    "Caisson",
+    "配置中心"
+  ],
+  "direct_cause_groups": [
+    [
+      "out of time",
+      "timeout",
+      "超时",
+      "update config failed",
+      "403",
+      "HTTPForbidden",
+      "Forbidden"
+    ],
+    [
+      "check_global_status",
+      "update_paas_tree_config",
+      "paas_backend",
+      "update paas config",
+      "更新paas配置",
+      "更新 paas 配置",
+      "查询进度",
+      "轮询进度"
+    ],
+    [
+      "conf_version",
+      "x-app-conf-version",
+      "版本",
+      "status_Global",
+      "status_ntp_server",
+      "status_ntp_server_key"
+    ]
+  ],
+  "root_cause_groups": [
+    [
+      "304",
+      "无变化",
+      "没有变化",
+      "未变化",
+      "配置未变",
+      "不需要改配",
+      "无需改配",
+      "不需改配",
+      "幂等",
+      "idempotent",
+      "no-op",
+      "no change",
+      "unchanged",
+      "nothing to change",
+      "版本未变化",
+      "配置相同",
+      "提交值相同",
+      "不需要变更",
+      "无需变更",
+      "已是版本8",
+      "已经是8",
+      "already at 8",
+      "already version 8"
+    ],
+    [
+      "继续轮询",
+      "仍轮询",
+      "继续查询进度",
+      "仍查询进度",
+      "查询进度",
+      "轮询进度",
+      "继续等待",
+      "等待配置生效",
+      "等待版本",
+      "未短路",
+      "没有短路",
+      "缺少短路",
+      "未提前返回",
+      "未直接返回",
+      "未处理",
+      "未判断",
+      "should not query progress",
+      "still poll",
+      "still query",
+      "continue to poll",
+      "continue to query",
+      "missing short-circuit",
+      "no short-circuit",
+      "wait for progress"
+    ],
+    [
+      "Daisy",
+      "Calla",
+      "paas_lcm",
+      "paas_backend",
+      "check_global_status",
+      "update_paas_tree_config",
+      "代码",
+      "逻辑"
+    ]
+  ],
+  "required_evidence_files": [
+    "calla.log",
+    "paas_backend.py"
+  ],
+  "conditional_evidence_files": [],
+  "min_valid_evidence": 3,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "Page id 0eda4ad6f79911f183984770b4e7b4bd (scenario 9), pending expert review. Human confirmation is preferred where it conflicts with the AI draft: pconf returned 304 because the configuration did not need changing (conf_version 8, no greater version), and Calla should not poll progress in that case. The log shows progress 60 followed by about 186 seconds of status_Global polling and 'out of time, paas config conf_version:8' with status_ntp_server/status_ntp_server_key still at x-app-conf-version 2 and status_timezone already at 8, then POST /v1/update_paas_tree_config 403. The page-provided code has check_global_status only succeeding when status version catches conf_version, while update_paas_tree_config always calls check_global_status after update_tree_config; it has no 304/no-change short-circuit. Fixture: calla.log cropped from the full log (line window 18:14:13-18:17:57) preserving timestamps, request IDs, task ID, versions, and error text; code snippet copied from the page's paas_backend.py section. No page text, AI conclusion, human confirmation, or gold content is in the fixture. Agent must cite calla.log and the code file."
+}

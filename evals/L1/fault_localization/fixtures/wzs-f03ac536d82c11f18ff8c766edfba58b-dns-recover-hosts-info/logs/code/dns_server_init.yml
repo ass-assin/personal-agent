@@ -1,0 +1,17 @@
+# Source repo: code-for-dev/config
+# Source path: ansible/roles/dns_server/tasks/init.yml
+# Source commit: b08d1c84
+# Excerpt: lines 39-51
+- name: add dns_server client nodes
+  add_host:
+    groups: dns_server_client_nodes
+    hostname: "{{ item.hostname }}"
+    ansible_host: "{{ hosts_info[item.hostname]['ip'] }}"
+    ansible_host_name: "{{ item.hostname }}"
+    ansible_ssh_user: "{{ hosts_info[item.hostname]['user'] }}"
+    ansible_ssh_pass: "{{ hosts_info[item.hostname]['password'] | decrypt }}"
+    ansible_python_interpreter: python
+  with_items:
+    - "{{ dns_items|default([]) }}"
+  when:
+    - item.is_float == false or item.is_float == "false" or not item.is_float|default(false)

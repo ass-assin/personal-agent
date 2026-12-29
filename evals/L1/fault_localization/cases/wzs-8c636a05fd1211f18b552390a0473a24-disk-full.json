@@ -1,0 +1,19 @@
+{
+  "id": "wzs-8c636a05fd1211f18b552390a0473a24-disk-full",
+  "title": "Daisy 18080 页面无法访问",
+  "category": "fault_localization",
+  "fixture": "wzs-8c636a05fd1211f18b552390a0473a24-disk-full",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-8c636a05fd1211f18b552390a0473a24-disk-full.json",
+  "gold": "gold/wzs-8c636a05fd1211f18b552390a0473a24-disk-full.json",
+  "prompt": "场景7：2026-12-18 之后，Daisy 的 18080 登录页面无法访问。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

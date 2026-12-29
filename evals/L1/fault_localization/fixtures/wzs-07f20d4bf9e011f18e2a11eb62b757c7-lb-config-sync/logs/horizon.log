@@ -1,0 +1,776 @@
+2026-12-16 18:39:23,457 58615 WARNING openstack_dashboard.wsgi.wsgi_server:403 The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-16 18:39:23,880 58615 INFO openstack_dashboard.wsgi.wsgi_server:246 Starting single process server
+2026-12-16 18:39:23.880 58615 INFO wsgiserver 12 [-] (58615) wsgi starting up on https://193.101.2.31:18080
+2026-12-16 18:42:30,412 59205 WARNING openstack_dashboard.wsgi.wsgi_server:403 The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-16 18:42:30,844 59205 INFO openstack_dashboard.wsgi.wsgi_server:246 Starting single process server
+2026-12-16 18:42:30.844 59205 INFO wsgiserver 12 [-] (59205) wsgi starting up on https://127.0.0.1:18080
+2026-12-16 20:34:17,433 63326 WARNING openstack_dashboard.wsgi.wsgi_server:403 The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-16 20:34:17,856 63326 INFO openstack_dashboard.wsgi.wsgi_server:246 Starting single process server
+2026-12-16 20:34:17.857 63326 INFO wsgiserver 12 [-] (63326) wsgi starting up on https://127.0.0.1:18080
+2026-12-17 10:38:37,865 69560 WARNING openstack_dashboard.wsgi.wsgi_server:403 The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-17 10:38:38,289 69560 INFO openstack_dashboard.wsgi.wsgi_server:246 Starting single process server
+2026-12-17 10:38:38.289 69560 INFO wsgiserver 12 [-] (69560) wsgi starting up on https://127.0.0.1:18080
+2026-12-17 10:38:46.394 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:38:46] "GET /dashboard/ HTTP/1.1" 302 232 0.418090
+2026-12-17 10:38:46.406 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:38:46] "GET /dashboard/environment/ HTTP/1.1" 302 176 0.000651
+2026-12-17 10:38:46.417 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:38:46] "GET /dashboard/static/angular4/login HTTP/1.1" 200 1421 0.000661
+2026-12-17 10:38:46.479 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:38:46] "GET /dashboard/static/angular4/styles.bdda01e20ebeba7f.css HTTP/1.1" 200 920684 0.001612
+2026-12-17 10:38:46.532 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:38:46] "GET /dashboard/static/angular4/polyfills.3fc067032920164a.js HTTP/1.1" 200 297759 0.000822
+2026-12-17 10:38:46.561 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:38:46] "GET /dashboard/static/angular4/main.060802325ece5b52.js HTTP/1.1" 200 9086204 0.008927
+2026-12-17 10:38:46.575 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:38:46] "GET /dashboard/static/angular4/runtime.277abc088500539b.js HTTP/1.1" 200 3599 0.000487
+2026-12-17 10:38:47.287 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:38:47] "GET /dashboard/static/angular4/assets/i18n/zh.json HTTP/1.1" 200 299514 0.000938
+2026-12-17 10:38:47.439 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:38:47] "GET /dashboard/static/angular4/assets/images/logo.png HTTP/1.1" 200 23341 0.000510
+2026-12-17 10:38:47.454 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:38:47] "GET /dashboard/static/angular4/login-background.f71d56b9bb615725.png HTTP/1.1" 200 1528957 0.001948
+2026-12-17 10:38:47.487 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:38:47] "GET /dashboard/static/angular4/plx-icons.482acc965aa6530c.ttf?log9v3 HTTP/1.1" 200 322188 0.000778
+2026-12-17 10:38:53.975 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:38:53] "POST /dashboard/get_keystone_ciphers HTTP/1.1" 200 1075 0.127673
+2026-12-17 10:38:54,013 69560 INFO openstack_dashboard.views:749 After deleting expiry session at login, the cache user session is {}, the cache user expiry is {}
+2026-12-17 10:38:54,014 69560 INFO openstack_dashboard.views:405 cipher_id: 67e07deb3718433e86026f8ab306de11, session_id: None
+2026-12-17 10:38:54,057 69560 INFO openstack_dashboard.api.keystone:276 parse_login_response, resp={'token': {'user': {'domain': {'name': 'Default', 'id': 'default'}, 'id': '5251a859238b40319653a5421bb85f05', 'name': 'admin', 'failed_auth_count_since': 0}, 'project': {'domain': {'name': 'Default', 'id': 'default'}, 'id': '93ddd55b6eb04f4fb6ea9a91352eb781', 'name': 'admin'}, 'roles': [{'name': 'admin', 'id': 'a1001e7f96f64f30a6a96663fc5511b6'}, {'name': 'LicenseMgt', 'id': '4988ae279d4942b1a82fb26a832ef00d'}, {'name': 'HighriskOperationManager', 'id': '597fbb0be7b54d079067e5abb2c52704'}, {'name': 'member', 'id': 'da9767da4d2c465bb83ae691171d891b'}, {'name': 'ListProject', 'id': 'b1fdc4affa5c432ab956e3e6ace2f4a7'}, {'name': 'ManageDomain', 'id': '3ad996dc38e745ebbb315876518797c1'}, {'name': 'ReadDomainConfig', 'id': '1e0860c256a74086a8891e29681d585b'}, {'name': 'ManageEndpoint', 'id': '4def9e2ec7214b96b08504217e216daf'}, {'name': 'ReadGrant', 'id': '23bc3dcff94149c98206c799ff8d0e74'}, {'name': 'RevokeGrant', 'id': 'fce89aeee016454eb807b766df90e807'}, {'name': 'ManageGroup', 'id': 'd81ed3912edd42eebd19329ce6325997'}, {'name': 'ManageProject', 'id': '82f3e5412a334ad59789257c8e411fe0'}, {'name': 'ManageQuota', 'id': 'dcfb3b0dcb6d4537b01f2ee1934a4ae8'}, {'name': 'ReadRole', 'id': 'f0918d37fe9a48689f40fe167e41005f'}, {'name': 'ManageService', 'id': 'd5fb1288a2a047c484595f608e5085ec'}, {'name': 'ManageUser', 'id': '9d60cdb9988b4c539cd821b7a4f55059'}, {'name': 'security_admin', 'id': 'c5b9fdfde5a0426a88b2d6836d09c667'}, {'name': 'security_auditor', 'id': 'a1bf018dd5574f8a8e0cf2c31c2d2150'}, {'name': 'ReadIP', 'id': '1a256237f9354863aa9f6c08e4388d8b'}, {'name': 'ReadSSO', 'id': '9d35f1561b884b49aa51c20ec27bd572'}, {'name': 'ReadPasswordBlacklist', 'id': '978cd1e59da849f0b9adeff7f35cb991'}, {'name': 'ReadRadius', 'id': 'b7a293cb55c2417b85f4b733f970e927'}, {'name': 'ViewNetworkElementConfigure', 'id': 'e8affb9454924b4ea587a8ca51f525b2'}, {'name': 'ManageNetworkElementConfigure', 'id': 'b378ee0dcd7f44d69ea7ead394fa5439'}, {'name': 'ManageChannelSecurity', 'id': 'b22912be6e4b49a89b3a4a214f8f2a8c'}, {'name': 'ManageResPoolPara', 'id': 'a546ccaa298d404ab6f6347f72e5823a'}, {'name': 'ViewResPoolPara', 'id': '123305dbf1aa433385fe77558c0c0816'}, {'name': 'ManageCloudEnvironment', 'id': 'd3b5dde5ae244422963827549b575cb2'}, {'name': 'ViewCloudEnvironment', 'id': 'ab952762111b4236a2681703470eefab'}, {'name': 'ManageNorthConfigure', 'id': '41519516ad6a4bf98d8123e3b03822ed'}, {'name': 'ViewNorthConfigure', 'id': '80f5245e37e04fadb6a17194fb627c30'}, {'name': 'ManageNorthResource', 'id': '66b68b962ea64825b53a65deaa0d2c76'}, {'name': 'ExportSysLog', 'id': 'badd60a373fc4102bc4484344de28e6c'}, {'name': 'ViewSysLog', 'id': '4b43a8ed15884de093d048892b47cfa4'}, {'name': 'ViewLogConfigure', 'id': '4cd19b7ae2b94ca7ba4e22680e95be5a'}, {'name': 'ExportEvent', 'id': '79bbc43ad2714629b9aac7a17d5beffa'}, {'name': 'ManageEventConfigure', 'id': '90b0904e430f47e5ae341bc61bd2fece'}, {'name': 'ViewAlarmNotificationConvertSettings', 'id': '228e4a6d445f447d83d765bb3dd4f64d'}, {'name': 'ManageAlarmNotificationConvertSettings', 'id': '9fccb258ab3d47238351f9cb273eced5'}, {'name': 'ViewNorthTopoPerformance', 'id': '59c98ed5145d4df9a8e27b6fd74e23f4'}, {'name': 'ViewNorthPerformance', 'id': '65ec37c695fb4c14a8a451a92f5df37e'}, {'name': 'ManagePerformance', 'id': 'a418557a7a074b2abfef9ef2bbaf1a56'}, {'name': 'ViewPerformance', 'id': '3fadc886b75a4bf6be49b94656b25582'}, {'name': 'ExportPerformance', 'id': '7de18c622686403da01f83bf550e9533'}, {'name': 'ManagePerformanceConfigure', 'id': '6c93c1cb22b642269ea8f0b62618dba8'}, {'name': 'ExecuteCollectTask', 'id': 'e80bf63828ec45e0b7aa6f5c27b055a8'}, {'name': 'ViewOSService', 'id': '3489f35b117840fea76b5b676747143b'}, {'name': 'ManageMonitorTask', 'id': '0dc15719d3324d9f988d0cf0520be34e'}, {'name': 'ReadMonitorTask', 'id': 'cd36f01ecc354fddbe9b31efe097f4eb'}, {'name': 'ViewNorthResource', 'id': 'bd6c41f8aab34566a0ecdf70dae93b07'}, {'name': 'ExportSecurityVulLog', 'id': '24579b0f483841d5bd10efceba4456d7'}, {'name': 'ViewSecurityVulLog', 'id': 'db1735dc645944368f493c59dafeb861'}, {'name': 'ManageLogConfigure', 'id': '788a7e703ab34512a9763081ffb9f0a4'}, {'name': 'ExportAlarm', 'id': '19027559439c47d0861709570d395652'}, {'name': 'ManageTenantAlarm', 'id': '584090a1835c487db16c078d42cdd813'}, {'name': 'ViewAlarmSnmp', 'id': 'b853747c50134c8bb781add383674f72'}, {'name': 'ManageAlarmSoundSettings', 'id': '43ace564793e43698d8df74ab58e6e02'}, {'name': 'ViewPerformanceConfigure', 'id': 'a7e2698545a34593836f3cc4c331e2eb'}, {'name': 'ViewService', 'id': '47c0cb5e361642bd9b2aa644e622e3b1'}, {'name': 'ManageEvent', 'id': 'a698a57815784273879d0c1ed5b58f3c'}, {'name': 'ManageAlarmSnmp', 'id': '290ed2fb2a7b4a76a38658acce2a40c3'}, {'name': 'ManageAlarmRuleSettings', 'id': 'bc04e422dc3446b288837d9dd8e57144'}, {'name': 'ManageAlarmLevelSettings', 'id': 'c46fb2bf8f43462ba6f7c6433ab8678b'}, {'name': 'ViewAlarmLevelSettings', 'id': '349d4c81a5a448dba4d7b32ca3015e33'}, {'name': 'ViewAlarmSyslog', 'id': 'f296eff063644e25af87d0ce3672a494'}, {'name': 'ManageAlarmSyslog', 'id': '143c6b21676347928427232ecc2e5d6e'}, {'name': 'ViewWebhookSettings', 'id': '4578aefbb0294b32b7096a758fdcf9df'}, {'name': 'ViewEvent', 'id': '5be51031bfef461ba1d3af84e4fc948e'}, {'name': 'ViewEventConfigure', 'id': 'e84389189e2b4088a3ff939732c90505'}, {'name': 'ViewAlarm', 'id': 'f7912d074b984e89af6b971510cec987'}, {'name': 'ManageShareAlarm', 'id': '4c2faad98b7644409c7e3c88d96a3583'}, {'name': 'ViewAlarmRuleSettings', 'id': 'e7e5a405fe314646855eb070f7dd5fdc'}, {'name': 'ManageWebhookSettings', 'id': 'a684f61a022d47d1986598c1cc06dcee'}, {'name': 'ViewAlarmCleanup', 'id': '1f18394bed464d3199d0c49f29c278bd'}, {'name': 'ViewAlarmSoundSettings', 'id': 'f57506f00c1e4639932c943b33300f42'}, {'name': 'ManageAlarmCleanup', 'id': '06a90524846d4d2dad26355bc4625d43'}, {'name': 'ManageQosAlarmThreshold', 'id': '183719105229452e9e78ded652e04153'}, {'name': 'ViewQosAlarmThreshold', 'id': '19080e4cbd9b4c5d8842a1e0c7a041cb'}, {'name': 'ExportQosAlarmThreshold', 'id': '0b3ea8a799b94c1c9a6ae58c994d980f'}, {'name': 'ViewAlarmModuleSettings', 'id': 'c513725539124e609a4f2c4cae6cc6ba'}, {'name': 'ManageAlarmModuleSettings', 'id': '589cab430fb34ab79f19a6ef5fe28d70'}, {'name': 'ManageHardware', 'id': 'fc2dff37cccc482892979f1613661a86'}, {'name': 'ViewHardware', 'id': '80c5487886aa40b58d7701bcb3aabb71'}, {'name': 'PaaSClusterManagement', 'id': 'a3525f2e4dff402a8f60f2abc8c47f9f'}, {'name': 'PaaSManagement', 'id': '93e533c0e4374661839278d8bf955454'}, {'name': 'ManageMiscellany', 'id': '6f0de2b90e0247d1977d0cc56816a317'}, {'name': 'ManageOpsMiscellany', 'id': '05a6344f8dc44291bb1d1be216e5d903'}, {'name': 'ManageEventMiscellany', 'id': '5e9829aa6db24521a025b21d9e2ee43b'}, {'name': 'ManageConfigCenter', 'id': '1935b14a0f354d258fc6ac265a2d2791'}, {'name': 'ManageBR', 'id': '46695be6ee52461fa456e6252c648c1c'}, {'name': 'ManageNodeConfigController', 'id': '85609a07ca27478b83aec831dd05c527'}, {'name': 'DaisyManagement', 'id': '43835a01b3c24c31928bfc39c13bb52c'}, {'name': 'APICapabilityOpen', 'id': 'af2b9e61f10945c09b24e1229cdfd17c'}, {'name': 'ReadOverview', 'id': '340e3685646f4af595f99e64bd2c2c1c'}, {'name': 'ManageAPI', 'id': '387472ed12c940bf9acd3a681112da70'}, {'name': 'ManageApp', 'id': 'cf124a7dac15467e8eb95dea693dff4d'}, {'name': 'ManageConfiguration', 'id': '7910b5ece0a74b49963e82b58f2ebde1'}, {'name': 'reader', 'id': '0e35b3173cc7456d8e789787db3c3024'}, {'name': 'K8sUser', 'id': 'd1e225e798064830801d8f99c91b6e6a'}, {'name': 'ManageConsumerCertificate', 'id': 'dc88644d7f354d91b25dfa16994bef4f'}, {'name': 'ReadAccResource', 'id': 'd9c43d72e3bc40a1a6e90bef51968544'}, {'name': 'ReadAllAccResource', 'id': '864e8ff74eca478392ead376d0e5a2f0'}, {'name': 'ReadCertcenter', 'id': '4431ddbd9ed946c7b83ca39b1fec6f82'}, {'name': 'ReadInArt', 'id': '8fbd0b376cde4f59847f1c6ed24da436'}, {'name': 'ReadShareArt', 'id': '919d877fa9524e1187947b53261567f9'}, {'name': 'K8sReader', 'id': 'c81cfa4cd40344a98e3092773bc153be'}, {'name': 'ReadConsumerCertificate', 'id': '482ecc8197b146749410022c164cbf38'}, {'name': 'ManageInArt', 'id': '938c721ab7ec4332b66c742bfac380fd'}, {'name': 'ReadClusterArt', 'id': '84ec6d4dbb374d32b4648bc6a38a18dd'}, {'name': 'ReadPodRCT', 'id': '073a965a92664a92916ae05c301ab49b'}, {'name': 'ReadContainerNetwork', 'id': '6c5a9662680542c58a0f2afd595ada3b'}, {'name': 'ManageContainerNetwork', 'id': '6a66b85fde0948008fea5c6c330a61d9'}, {'name': 'ManageApplication', 'id': 'b6095cd345834c3583b01bc2f02c423c'}, {'name': 'ReadApplication', 'id': '77288929c8c543908b567b67d58a0730'}, {'name': 'ReadComponent', 'id': '2ce8f197b9f444a39f9a9b00c71b26d5'}, {'name': 'ReadPersistentVolumeClaim', 'id': '9f537e573c8d40ba928a04599bf1b515'}, {'name': 'ManagePersistentVolumeClaim', 'id': '43e9063b8bc449a7b9a1c169d7e49801'}, {'name': 'ReadStorageClusterResource', 'id': '12eedf72d5704e38beb883eff031d054'}, {'name': 'ReadBlockVolume', 'id': '97178fdc264949b89d418169eab9cd18'}, {'name': 'ManageBlockVolume', 'id': '3e0a3bc9a7c4494a9fa4d5e2d39d2d05'}, {'name': 'ReadAllOperator', 'id': 'ca51d5104cc34e68abc8a62d9b4d19e2'}, {'name': 'ReadCnrm', 'id': 'd82de11e31c94100bf4a211ef4025b2e'}, {'name': 'ReadChart', 'id': 'a9ef18dddc3f4174a4603dd1c480247b'}, {'name': 'ManageCOSG', 'id': 'e2e54c07ffdf49388a1f1ef5851e2672'}, {'name': 'ReadCOSG', 'id': 'c4736bafec494dc29b42d5b50949294d'}, {'name': 'ManageKMS', 'id': '8e457f2ef113477e950ae1f7952df1a4'}, {'name': 'ReadKMS', 'id': '42f8b079562c4daa8647b6e16410d7b7'}, {'name': 'RegistrationKMS', 'id': '588b1e42eb26401c98ec10a7d7f5a0f0'}, {'name': 'ReadAllKMSGR', 'id': '25f01ed51eac46a9a22f5e4260c99fea'}, {'name': 'ManageAppCluster', 'id': 'b7c6f91f688a494e89b3e94f70ac3dc8'}, {'name': 'ManageAppClusterNode', 'id': '256e79698aa14a8580a9ca656eac7352'}, {'name': 'ReadDomain', 'id': 'f5d5c4ff568544b09a22dde8ce34c811'}, {'name': 'ReadEndpoint', 'id': '31004448bef544b2871b495ffe1f734a'}, {'name': 'ReadGroup', 'id': '50891a617a3e4049a8e5d923f87da3d8'}, {'name': 'ReadProject', 'id': '9d1925a3db9b4ba2baa0a9ded67c7445'}, {'name': 'ReadQuota', 'id': '97445f11fdf94bdf89e37fa84b8f5953'}, {'name': 'ReadService', 'id': '588921970c5e4614be3f375d3e7feb0e'}, {'name': 'ReadUser', 'id': '5cfa6c2c54094b9d9de16be06cd1de0f'}, {'name': 'ManageDomainConfig', 'id': 'cd35e5295d2f46a48c9a90b34b498498'}, {'name': 'ManageGrant', 'id': '6a3ce97350f64a13a41c1725e57d780e'}, {'name': 'ManageRole', 'id': '5f0173f6e55b43edaf34094efa0f5f4c'}, {'name': 'ManagePasswordBlacklist', 'id': 'e5e7ab1748af4628aa3b328248dea959'}, {'name': 'ManageSSO', 'id': 'f74820c3a751421683aaa973ca65fdea'}, {'name': 'ManageRadius', 'id': '915483e337514f71a5b3f8f642df3cd5'}, {'name': 'ManageSecurityParamConfig', 'id': '3983c31ff5774ee19ea51828a95bf210'}, {'name': 'ViewSecurityParamConfig', 'id': '34d2e28805ea4e6a8b4ffa080184a30f'}, {'name': 'ManageSecondAuthorization', 'id': '9d15397f8c1348d8bcc4f94d4e12a55d'}, {'name': 'ViewSecondAuthorization', 'id': 'e42b1078afd74467a9c65c014e9915ae'}, {'name': 'ViewOperationLog', 'id': '2deb4da3850f4280a717e08ce4dbd1f6'}, {'name': 'ExportSecurityLog', 'id': '142f384baa664da9aad4ca3683e61522'}, {'name': 'ViewSecurityLog', 'id': '0efa324667554bc082f0194e52b75308'}, {'name': 'ExportOperationLog', 'id': 'd0a7a103ff09472a9c9e4c9ddd281223'}, {'name': 'K8sReaderAll', 'id': '37c0d0142e44487c9e85af6d2d10d5ca'}, {'name': 'K8sSystemOperator', 'id': '7b81f96b42244e0c84490fc058913be9'}, {'name': 'ManageAllAccResource', 'id': '26e43868c9f24d5694833fc37f44226a'}, {'name': 'ManageAllApplication', 'id': 'c84544fc327649e78efc4e815e42e396'}, {'name': 'ManageAllCOSG', 'id': 'bda6f5cf0b2c447db5f0a339069e0891'}, {'name': 'ManageAllContainerNetwork', 'id': '232f4036b3ba43368c8d964c4ecadb9c'}, {'name': 'ManageAllEvent', 'id': 'a7b5194354e24d9f841083b5132f8c18'}, {'name': 'ManageAllInArt', 'id': '104c03a268454d08806bbfe68195e804'}, {'name': 'ManageAllKMS', 'id': '0b64f6b3f1b74d708c0defc7ede345c4'}, {'name': 'ManageAllPersistentVolumeClaim', 'id': '770694b5d2e74345bda38e443a4c7a33'}, {'name': 'ReadAllHelmRelease', 'id': 'dcf0b1e0bb8c4b7f92ed52194eea8b12'}, {'name': 'K8sAdmin', 'id': 'b7662a2ef7ef4b969306023cf1f7e72d'}, {'name': 'K8sClusterAdmin', 'id': 'c6be5f569bbc4d278832b9e68f5b17a1'}, {'name': 'ManageAllBlockVolume', 'id': '6357a9b80df54daf866ebfa034bf55e0'}, {'name': 'ManageAllConsumerCertificate', 'id': '4e7d6be95dad46f89724efae18fc04ce'}, {'name': 'ManageAllPaasAlarm', 'id': '5efb9adf8768455c8c0433be365640d7'}, {'name': 'ManageAllProject', 'id': '472f6a10204b40d98945306d347f8f81'}, {'name': 'ManageAllProjectQuota', 'id': '9e531b2231c946848dde6d8ba2ff3bef'}, {'name': 'ManageAllServiceAccount', 'id': '2ecf2c5d20d84e20bd22de001f29815b'}, {'name': 'ManageAllSwrQuotas', 'id': 'a50534a9d67844f592d9b56ddb3f3524'}, {'name': 'ManageAllXlb', 'id': 'b07191b3478348b29c3a88414f491d68'}, {'name': 'ManageAppClusterNodeLabel', 'id': '183cd271aa374367825db55bc4f7d15a'}, {'name': 'ManageApplicationAlign', 'id': 'd9c2100c24f74d76b25995cb8a6864fc'}, {'name': 'ManageCertcenter', 'id': 'd148f5ce0734422788dfecb2440b32eb'}, {'name': 'ManageClusterArt', 'id': '84c624b0fa4243cfa83f4bff1904ab78'}, {'name': 'ManageClusterTopo', 'id': 'a48882e8243c473fbe1fcdc4b6cabfa7'}, {'name': 'ManageCnrm', 'id': '7adb6ca7000e454c9303fbe396673fde'}, {'name': 'ManageComponent', 'id': '20ead1253c634cb3b0d32f19f7e171f9'}, {'name': 'ManageInfraNodeResources', 'id': 'b0abae7483d745bcb97a8fe1e059a502'}, {'name': 'ManageMsb', 'id': '9d289650b95749fd981ea6c9f4612d8d'}, {'name': 'ManageNetworkResource', 'id': '34c4d15d7e9d4e8794f7c6924a02fa25'}, {'name': 'ManageOki', 'id': 'eb38bd8662e04bfc92df57268353e2c7'}, {'name': 'ManagePconf', 'id': '9ae295c302114ce6a07a854c1e7d0d32'}, {'name': 'ManageShareArt', 'id': '6071225587464b0b90f98384c007505e'}, {'name': 'ManageSlb', 'id': 'a7bc78be8c8042e88c0b2933e0261adf'}, {'name': 'ManageStorageClusterResource', 'id': '95806249782d46559e53c04c398b27c2'}, {'name': 'ReadAllPodRCT', 'id': '88ed24c0d98c497bb4453da69a503179'}, {'name': 'ReadNodePerformance', 'id': '13fd39af48624e79ba39b5e87df54051'}, {'name': 'ReadNodeRCT', 'id': 'a56b7fecf66e49cc9e86f579f35e5412'}, {'name': 'ReadOperatorInstance', 'id': 'de04c9f7f6974d5d8a83d66fdb6e7bfe'}, {'name': 'K8sManager', 'id': 'b27d031198a140aba788f3c9ea567018'}, {'name': 'ManageServiceAccount', 'id': '353a81d06e6d4ba1ad8dd941a2eebf6c'}, {'name': 'ManagePaasAlarm', 'id': 'bca6161583c84edabeefe8d462ab622a'}, {'name': 'ReadProjectQuota', 'id': '72105e5d142349c0bf7984281d0beb69'}, {'name': 'ReadSwrQuotas', 'id': '55ba16da21b44e6faa9c1ad38881beed'}, {'name': 'ManageHelmRelease', 'id': '8f965de9d2af4cfb997b3f71c2f096aa'}, {'name': 'ReadOpsMiscellany', 'id': '05b75f0334e14e06a8d70268c8a16a60'}, {'name': 'ReadConfigCenter', 'id': '677d818bd16f44cabdecc373d84c86c7'}, {'name': 'ManageDaisy', 'id': '25ede99644d3415586a3d31b48520ff3'}, {'name': 'ReadOnly', 'id': '1cdcca216998468bb35dfcf7416d43e1'}, {'name': 'ReadHelmRelease', 'id': 'c09017aa8cd64a7795f86dcd1aac5483'}, {'name': 'CreatePersistentVolumeClaim', 'id': '229afd801d774ee98317239b225e4d40'}, {'name': 'DeletePersistentVolumeClaim', 'id': '125fd57d7a0642fb9498639ebfc8ac43'}, {'name': 'ModifyPersistentVolumeClaim', 'id': 'd7979f364ec34468a19729a0df6bc18c'}, {'name': 'DeleteBlockVolume', 'id': '1ce5461d680e4addabb99aabe1fa0a7e'}, {'name': 'CreateBlockVolume', 'id': 'b1b30f3de2fb497eb88369ff04a1eb9f'}, {'name': 'ReadAppCluster', 'id': '9019d1b825a646f0bbc7a0add37adf44'}, {'name': 'ReadAppClusterNode', 'id': '2886b0ceef02492799d0ececf6eea686'}, {'name': 'ReadAllApplication', 'id': '9ae3d05913ff4744918a6739d37da421'}, {'name': 'ReadAllCOSG', 'id': 'ac2ba2660f7f45ada0be141f4c6def6b'}, {'name': 'ReadAllContainerNetwork', 'id': 'aededa2816ad46a0833991bdfeb1d62d'}, {'name': 'ReadAllEvent', 'id': '289918151a4a40a68235dfd886f812aa'}, {'name': 'ReadAllInArt', 'id': 'f8be9b7915124ef68a73082ce6fbc5d1'}, {'name': 'CreateAllPersistentVolumeClaim', 'id': 'bf0fe05101574288868443d05ffb7109'}, {'name': 'DeleteAllPersistentVolumeClaim', 'id': 'e1fab58e8f36414fbd8fb9fb4ab5df07'}, {'name': 'ModifyAllPersistentVolumeClaim', 'id': '02ac29d3d3294d1eb9b46e608aacae7d'}, {'name': 'ReadAllPersistentVolumeClaim', 'id': 'f53cd853488744768b0c9f7d5457a6ed'}, {'name': 'ReadAllBlockVolume', 'id': '4856aff8426544539a7dda89c8df1a38'}, {'name': 'CreateAllBlockVolume', 'id': '2483e11b4f8148fd8bc571a4768fce0f'}, {'name': 'DeleteAllBlockVolume', 'id': '39780eb765574e45ac55cf26872cb4fa'}, {'name': 'ReadAllConsumerCertificate', 'id': '670b287cfcc5443fa8b6a4ba1f2b6ad8'}, {'name': 'ReadAllPaasAlarm', 'id': 'bd5288e4117d44e88622cd93ab83b35b'}, {'name': 'ReadAllProject', 'id': 'eed75165ee124c8699f500242315348f'}, {'name': 'ReadAllProjectQuota', 'id': 'baa2293e4d2c45549a7ecbce23f97adf'}, {'name': 'ReadAllServiceAccount', 'id': '88b7e310222c461b803020786dda33bd'}, {'name': 'ReadAllSwrQuotas', 'id': 'b5ba1e7716584942a20bfd0487672fbf'}, {'name': 'ReadAllXlb', 'id': '0d7638e04891413bab5cddf860d14275'}, {'name': 'ReadClusterTopo', 'id': 'd2eee7a373b34b76b40f8a5c71390b1f'}, {'name': 'ReadInfraNodeResources', 'id': 'f47b0f1dce0645d6b3f967ff00a9d1db'}, {'name': 'ReadMsb', 'id': 'c9a332194f654659b9bf2d78f91695c8'}, {'name': 'ReadOki', 'id': 'd9d8627b0a6040cfb2ced58d86692bad'}, {'name': 'ReadPconf', 'id': '776d084d6d894033917afea076d750ad'}, {'name': 'ReadSlb', 'id': 'd7734d1f00c443d7b5b366e45d734b47'}, {'name': 'CreateStorageClusterResource', 'id': '66b970f7a6d547558fd3b70e61c6a6af'}, {'name': 'DeleteStorageClusterResource', 'id': '9f633a5dd1f24c01848992e358582c88'}, {'name': 'ModifyStorageClusterResource', 'id': '59ea50922ab84dd6b25e17339ee90962'}, {'name': 'ReadServiceAccount', 'id': '357ed82d0cdc4220a35455d7cc10ca16'}, {'name': 'ReadPaasAlarm', 'id': '01ace8be06504f78b31ac6aa634d347e'}], 'expires_at': '2026-12-17T04:38:54.042189Z', 'parent_expires_at': '2026-12-17T04:38:54.042189Z', 'issued_at': '2026-12-17T02:38:54.042189Z', 'audit_ids': ['AmcwqHYzRvWpthE9rP-pDA'], 'methods': ['password']}}
+2026-12-17 10:38:54,057 69560 INFO openstack_dashboard.views:855 User rights is ['admin', 'LicenseMgt', 'HighriskOperationManager', 'member', 'ListProject', 'ManageDomain', 'ReadDomainConfig', 'ManageEndpoint', 'ReadGrant', 'RevokeGrant', 'ManageGroup', 'ManageProject', 'ManageQuota', 'ReadRole', 'ManageService', 'ManageUser', 'security_admin', 'security_auditor', 'ReadIP', 'ReadSSO', 'ReadPasswordBlacklist', 'ReadRadius', 'ViewNetworkElementConfigure', 'ManageNetworkElementConfigure', 'ManageChannelSecurity', 'ManageResPoolPara', 'ViewResPoolPara', 'ManageCloudEnvironment', 'ViewCloudEnvironment', 'ManageNorthConfigure', 'ViewNorthConfigure', 'ManageNorthResource', 'ExportSysLog', 'ViewSysLog', 'ViewLogConfigure', 'ExportEvent', 'ManageEventConfigure', 'ViewAlarmNotificationConvertSettings', 'ManageAlarmNotificationConvertSettings', 'ViewNorthTopoPerformance', 'ViewNorthPerformance', 'ManagePerformance', 'ViewPerformance', 'ExportPerformance', 'ManagePerformanceConfigure', 'ExecuteCollectTask', 'ViewOSService', 'ManageMonitorTask', 'ReadMonitorTask', 'ViewNorthResource', 'ExportSecurityVulLog', 'ViewSecurityVulLog', 'ManageLogConfigure', 'ExportAlarm', 'ManageTenantAlarm', 'ViewAlarmSnmp', 'ManageAlarmSoundSettings', 'ViewPerformanceConfigure', 'ViewService', 'ManageEvent', 'ManageAlarmSnmp', 'ManageAlarmRuleSettings', 'ManageAlarmLevelSettings', 'ViewAlarmLevelSettings', 'ViewAlarmSyslog', 'ManageAlarmSyslog', 'ViewWebhookSettings', 'ViewEvent', 'ViewEventConfigure', 'ViewAlarm', 'ManageShareAlarm', 'ViewAlarmRuleSettings', 'ManageWebhookSettings', 'ViewAlarmCleanup', 'ViewAlarmSoundSettings', 'ManageAlarmCleanup', 'ManageQosAlarmThreshold', 'ViewQosAlarmThreshold', 'ExportQosAlarmThreshold', 'ViewAlarmModuleSettings', 'ManageAlarmModuleSettings', 'ManageHardware', 'ViewHardware', 'PaaSClusterManagement', 'PaaSManagement', 'ManageMiscellany', 'ManageOpsMiscellany', 'ManageEventMiscellany', 'ManageConfigCenter', 'ManageBR', 'ManageNodeConfigController', 'DaisyManagement', 'APICapabilityOpen', 'ReadOverview', 'ManageAPI', 'ManageApp', 'ManageConfiguration', 'reader', 'K8sUser', 'ManageConsumerCertificate', 'ReadAccResource', 'ReadAllAccResource', 'ReadCertcenter', 'ReadInArt', 'ReadShareArt', 'K8sReader', 'ReadConsumerCertificate', 'ManageInArt', 'ReadClusterArt', 'ReadPodRCT', 'ReadContainerNetwork', 'ManageContainerNetwork', 'ManageApplication', 'ReadApplication', 'ReadComponent', 'ReadPersistentVolumeClaim', 'ManagePersistentVolumeClaim', 'ReadStorageClusterResource', 'ReadBlockVolume', 'ManageBlockVolume', 'ReadAllOperator', 'ReadCnrm', 'ReadChart', 'ManageCOSG', 'ReadCOSG', 'ManageKMS', 'ReadKMS', 'RegistrationKMS', 'ReadAllKMSGR', 'ManageAppCluster', 'ManageAppClusterNode', 'ReadDomain', 'ReadEndpoint', 'ReadGroup', 'ReadProject', 'ReadQuota', 'ReadService', 'ReadUser', 'ManageDomainConfig', 'ManageGrant', 'ManageRole', 'ManagePasswordBlacklist', 'ManageSSO', 'ManageRadius', 'ManageSecurityParamConfig', 'ViewSecurityParamConfig', 'ManageSecondAuthorization', 'ViewSecondAuthorization', 'ViewOperationLog', 'ExportSecurityLog', 'ViewSecurityLog', 'ExportOperationLog', 'K8sReaderAll', 'K8sSystemOperator', 'ManageAllAccResource', 'ManageAllApplication', 'ManageAllCOSG', 'ManageAllContainerNetwork', 'ManageAllEvent', 'ManageAllInArt', 'ManageAllKMS', 'ManageAllPersistentVolumeClaim', 'ReadAllHelmRelease', 'K8sAdmin', 'K8sClusterAdmin', 'ManageAllBlockVolume', 'ManageAllConsumerCertificate', 'ManageAllPaasAlarm', 'ManageAllProject', 'ManageAllProjectQuota', 'ManageAllServiceAccount', 'ManageAllSwrQuotas', 'ManageAllXlb', 'ManageAppClusterNodeLabel', 'ManageApplicationAlign', 'ManageCertcenter', 'ManageClusterArt', 'ManageClusterTopo', 'ManageCnrm', 'ManageComponent', 'ManageInfraNodeResources', 'ManageMsb', 'ManageNetworkResource', 'ManageOki', 'ManagePconf', 'ManageShareArt', 'ManageSlb', 'ManageStorageClusterResource', 'ReadAllPodRCT', 'ReadNodePerformance', 'ReadNodeRCT', 'ReadOperatorInstance', 'K8sManager', 'ManageServiceAccount', 'ManagePaasAlarm', 'ReadProjectQuota', 'ReadSwrQuotas', 'ManageHelmRelease', 'ReadOpsMiscellany', 'ReadConfigCenter', 'ManageDaisy', 'ReadOnly', 'ReadHelmRelease', 'CreatePersistentVolumeClaim', 'DeletePersistentVolumeClaim', 'ModifyPersistentVolumeClaim', 'DeleteBlockVolume', 'CreateBlockVolume', 'ReadAppCluster', 'ReadAppClusterNode', 'ReadAllApplication', 'ReadAllCOSG', 'ReadAllContainerNetwork', 'ReadAllEvent', 'ReadAllInArt', 'CreateAllPersistentVolumeClaim', 'DeleteAllPersistentVolumeClaim', 'ModifyAllPersistentVolumeClaim', 'ReadAllPersistentVolumeClaim', 'ReadAllBlockVolume', 'CreateAllBlockVolume', 'DeleteAllBlockVolume', 'ReadAllConsumerCertificate', 'ReadAllPaasAlarm', 'ReadAllProject', 'ReadAllProjectQuota', 'ReadAllServiceAccount', 'ReadAllSwrQuotas', 'ReadAllXlb', 'ReadClusterTopo', 'ReadInfraNodeResources', 'ReadMsb', 'ReadOki', 'ReadPconf', 'ReadSlb', 'CreateStorageClusterResource', 'DeleteStorageClusterResource', 'ModifyStorageClusterResource', 'ReadServiceAccount', 'ReadPaasAlarm']
+2026-12-17 10:38:54,057 69560 INFO openstack_dashboard.views:861 User domain name is Default
+2026-12-17 10:38:54,096 69560 INFO openstack_dashboard.views:646 max session 1, already logged users []
+2026-12-17 10:38:54,280 69560 INFO openstack_dashboard.views:668 get keystone configs success: {'security_compliance': {'password_expires_days': 90, 'password_expires_prompt_days': 10, 'gvcode_required_failure_attempts': 2, 'ip_failure_attempts': 8, 'ip_lockout_duration': 300, 'ip_lockout_duration_doubled': False, 'lockout_failure_attempts': 10, 'lockout_failure_times': 600, 'lockout_duration': 300, 'lockout_duration_doubled': False, 'ip_type': '', 'password_regex': '^(?![a-zA-Z]+$)(?![A-Z0-9]+$)(?![A-Z\\\\W_!@#$%^&*`~()\\-+=]+$)(?![a-z0-9]+$)(?![a-z\\\\W_!@#$%^&*`~()\\-+=]+$)(?![0-9\\\\W_!@#$%^&*`~()\\-+=]+$)[a-zA-Z0-9\\\\W_!@#$%^&*`~()\\-+=]{8,}$', 'password_regex_description': 'Passwords should include at least three of the four categories of numbers, lowercase letters, uppercase letters and special symbols, with a minimum length of 8 bits.', 'password_not_contain_username': True, 'password_not_repeating_chars': False, 'unique_last_password_count': 0, 'repeating_chars_num': 3, 'password_not_continuous_chars': False, 'continuous_chars_num': 3, 'password_not_keyboard_sorting': False, 'keyboard_chars_num': 3, 'invalid_keys_in_string': ['<', '>', '[', ']', '~', '`', '--', '/*', '*/', '&', '|', '=', '(', ')', "'", '#', '@@', '0x', '*'], 'disable_user_account_days_inactive': 0, 'unique_password': False, 'sod_enabled': False, 'gvcode_required': False, 'change_password_upon_lockout_count': 0, 'security_enhance': False, 'enable_password_eye': False}}
+2026-12-17 10:38:54,305 69560 INFO openstack_dashboard.views:470 after user admin login, user_session is {'admin': ['ef53wnggpx7hrplxuw1e4rjmsdl5v5ka']}, user_expiry is {'admin': 1797475134, 'idle_timeout': 3600}
+2026-12-17 10:38:54,306 69560 INFO openstack_dashboard.views:609 admin login success
+2026-12-17 10:38:54,306 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1183 _do_request2 url https://193.101.2.31:19393/v1/add_task
+2026-12-17 10:39:00,398 69560 WARNING openstack_dashboard.dashboards.calla.calla_api.views:1230 remove sensitive msg failed
+2026-12-17 10:39:06,243 69560 INFO openstack_dashboard.api.daisy:80 File=/usr/share/openstack-dashboard/openstack_dashboard/api/daisy.py Line=2302 Function=get_deploy_scenarios Time=5.844448566436768 seconds.
+2026-12-17 10:39:06,362 69560 INFO openstack_dashboard.views:786 record user successfully
+2026-12-17 10:39:06,363 69560 INFO openstack_dashboard.middleware:158 Synced session cookie to legacy name: sessionid
+2026-12-17 10:39:06,363 69560 INFO openstack_dashboard.middleware:182 Synced CSRF cookie to legacy name: csrftoken
+2026-12-17 10:39:06.364 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:06] "POST /dashboard/tecs_keystone HTTP/1.1" 200 34635 12.351083
+2026-12-17 10:39:06.395 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:06] "GET /dashboard/static/angular4/homepage/ HTTP/1.1" 200 1421 0.000551
+2026-12-17 10:39:06.589 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:06] "GET /dashboard/static/angular4/assets/i18n/zh.json HTTP/1.1" 200 299514 0.000867
+2026-12-17 10:39:06.815 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:06] "GET /dashboard/environment/get_login_username HTTP/1.1" 200 305 0.002061
+2026-12-17 10:39:06.817 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:06] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.001326
+2026-12-17 10:39:06,842 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/global_config
+2026-12-17 10:39:06,846 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:39:06.865 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:06] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.001896
+2026-12-17 10:39:06.866 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:06] "GET /dashboard/static/angular4/assets/images/bg_head.png HTTP/1.1" 200 14692 0.000464
+2026-12-17 10:39:06.891 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:06] "GET /dashboard/calla/daisy_proxy/v2/global_config HTTP/1.1" 200 22348 0.065198
+2026-12-17 10:39:06.961 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:06] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.116799
+2026-12-17 10:39:07.368 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:07] "GET /dashboard/environment/overview/get_cluster_list HTTP/1.1" 200 25527 0.468165
+2026-12-17 10:39:09.743 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:09] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.052258
+2026-12-17 10:39:09.773 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:09] "GET /dashboard/environment/overview/get_cluster_list HTTP/1.1" 200 25527 0.078082
+2026-12-17 10:39:09.835 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:09] "GET /dashboard/calla/get_template_config HTTP/1.1" 200 539 0.031300
+2026-12-17 10:39:09,903 69560 INFO openstack_dashboard.wsgi.websocket_proxy:36 websocket_proxy-560 conncted.
+2026-12-17 10:39:10.005 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:10] "GET /dashboard/static/angular4/assets/images/DISCOVERY_EXPANDED.png HTTP/1.1" 200 359 0.000480
+2026-12-17 10:39:10.043 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:10] "GET /dashboard/calla/task_list HTTP/1.1" 200 2745 0.018538
+2026-12-17 10:39:12.412 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:12] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.001475
+2026-12-17 10:39:12,439 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1183 _do_request2 url https://193.101.2.31:19393/v1/cinder_volume_list
+2026-12-17 10:39:12,457 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/global_config
+2026-12-17 10:39:12.464 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:12] "GET /dashboard/calla/calla_proxy/v1/cinder_volume_list HTTP/1.1" 200 227 0.025780
+2026-12-17 10:39:12.475 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:12] "GET /dashboard/calla/daisy_proxy/v2/global_config HTTP/1.1" 200 22348 0.019248
+2026-12-17 10:39:12.485 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:12] "GET /dashboard/calla/cloud_list HTTP/1.1" 200 264 0.042846
+2026-12-17 10:39:12.516 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:12] "GET /dashboard/calla/cloud_list HTTP/1.1" 200 264 0.017571
+2026-12-17 10:39:12,562 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1183 _do_request2 url https://193.101.2.31:19393/v1/storage_device_list
+2026-12-17 10:39:12.580 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:12] "GET /dashboard/calla/calla_proxy/v1/storage_device_list HTTP/1.1" 200 188 0.019333
+2026-12-17 10:39:12,603 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1183 _do_request2 url https://193.101.2.31:19393/v1/cephfs_devices
+2026-12-17 10:39:12,607 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1183 _do_request2 url https://193.101.2.31:19393/v1/storage_devices?device_type=lvm_device
+2026-12-17 10:39:12.631 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:12] "GET /dashboard/calla/calla_proxy/v1/storage_devices?device_type=lvm_device HTTP/1.1" 200 209 0.026290
+2026-12-17 10:39:12.639 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:12] "GET /dashboard/calla/calla_proxy/v1/cephfs_devices HTTP/1.1" 200 209 0.037659
+2026-12-17 10:39:13.510 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:13] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.001470
+2026-12-17 10:39:13,537 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v1/clusters
+2026-12-17 10:39:13.545 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:13] "POST /dashboard/environment/factory_reconfigure/create_reconfig_dir HTTP/1.1" 200 188 0.001650
+2026-12-17 10:39:13,580 69560 INFO openstack_dashboard.dashboards.environment.common.utils:385 display_language: zh, language_code: zh-cn
+2026-12-17 10:39:13,581 69560 INFO openstack_dashboard.dashboards.environment.common.utils:389 language activated in load_i18n_data: zh
+2026-12-17 10:39:13.612 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:13] "GET /dashboard/calla/daisy_proxy/v1/clusters HTTP/1.1" 200 2295 0.076060
+2026-12-17 10:39:13,660 69560 INFO openstack_dashboard.dashboards.environment.cluster.views:632 get current tasks: []
+2026-12-17 10:39:13.661 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:13] "GET /dashboard/environment/cluster/get_current_tasks HTTP/1.1" 200 202 0.114781
+2026-12-17 10:39:14.882 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:14] "POST /dashboard/environment/factory_reconfigure/create_reconfig_dir HTTP/1.1" 200 188 0.001747
+2026-12-17 10:39:14,927 69560 INFO openstack_dashboard.dashboards.environment.common.utils:385 display_language: zh, language_code: zh-cn
+2026-12-17 10:39:14,927 69560 INFO openstack_dashboard.dashboards.environment.common.utils:389 language activated in load_i18n_data: zh
+2026-12-17 10:39:14.998 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:14] "GET /dashboard/environment/overview/get_cluster_list HTTP/1.1" 200 25527 0.112546
+2026-12-17 10:39:14,999 69560 INFO openstack_dashboard.dashboards.environment.cluster.views:632 get current tasks: []
+2026-12-17 10:39:14.999 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:14] "GET /dashboard/environment/cluster/get_current_tasks HTTP/1.1" 200 202 0.116786
+2026-12-17 10:39:15,038 69560 INFO openstack_dashboard.dashboards.environment.common.utils:385 display_language: zh, language_code: zh-cn
+2026-12-17 10:39:15,038 69560 INFO openstack_dashboard.dashboards.environment.common.utils:389 language activated in load_i18n_data: zh
+2026-12-17 10:39:15,095 69560 INFO openstack_dashboard.dashboards.environment.cluster.views:632 get current tasks: []
+2026-12-17 10:39:15.096 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:15] "GET /dashboard/environment/cluster/get_current_tasks HTTP/1.1" 200 202 0.089237
+2026-12-17 10:39:19.834 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:19] "GET /dashboard/environment/factory_reconfigure/download_slb_excel HTTP/1.1" 200 942800 0.443322
+2026-12-17 10:39:36,894 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 42 seconds
+2026-12-17 10:39:36.895 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:36] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.001714
+2026-12-17 10:39:37,069 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 43 seconds
+2026-12-17 10:39:37,069 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:39:37.113 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:39:37] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.045011
+2026-12-17 10:40:06,920 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 72 seconds
+2026-12-17 10:40:06.976 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:40:06] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.056978
+2026-12-17 10:40:07,127 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 73 seconds
+2026-12-17 10:40:07,128 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:40:07.170 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:40:07] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.043264
+2026-12-17 10:40:36,999 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 102 seconds
+2026-12-17 10:40:37.046 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:40:37] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.047357
+2026-12-17 10:40:37,185 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 103 seconds
+2026-12-17 10:40:37,186 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:40:37.222 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:40:37] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.038047
+2026-12-17 10:41:07,071 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 133 seconds
+2026-12-17 10:41:07.115 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:41:07] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.044348
+2026-12-17 10:41:07,235 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 133 seconds
+2026-12-17 10:41:07,235 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:41:07.273 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:41:07] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.038776
+2026-12-17 10:41:37,138 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 163 seconds
+2026-12-17 10:41:37.185 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:41:37] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.047252
+2026-12-17 10:41:37,290 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 163 seconds
+2026-12-17 10:41:37,291 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:41:37.327 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:41:37] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.037569
+2026-12-17 10:42:07,415 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 193 seconds
+2026-12-17 10:42:07,420 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 193 seconds
+2026-12-17 10:42:07,421 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:42:07.459 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:42:07] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039387
+2026-12-17 10:42:07.499 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:42:07] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.084260
+2026-12-17 10:42:38,416 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 224 seconds
+2026-12-17 10:42:38,417 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:42:38,419 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 224 seconds
+2026-12-17 10:42:38.457 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:42:38] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041056
+2026-12-17 10:42:38.464 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:42:38] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.045039
+2026-12-17 10:43:09,419 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 255 seconds
+2026-12-17 10:43:09,419 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:43:09,422 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 255 seconds
+2026-12-17 10:43:09.462 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:43:09] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.043586
+2026-12-17 10:43:09.480 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:43:09] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.058997
+2026-12-17 10:43:40,420 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 286 seconds
+2026-12-17 10:43:40,420 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:43:40,423 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 286 seconds
+2026-12-17 10:43:40.458 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:43:40] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.038517
+2026-12-17 10:43:40.467 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:43:40] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.044164
+2026-12-17 10:44:11,419 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 317 seconds
+2026-12-17 10:44:11,420 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:44:11,431 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 317 seconds
+2026-12-17 10:44:11.472 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:44:11] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.053439
+2026-12-17 10:44:11.509 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:44:11] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.078574
+2026-12-17 10:44:42,425 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 348 seconds
+2026-12-17 10:44:42,425 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:44:42,428 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 348 seconds
+2026-12-17 10:44:42.465 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:44:42] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040569
+2026-12-17 10:44:42.477 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:44:42] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.050025
+2026-12-17 10:45:13,425 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 379 seconds
+2026-12-17 10:45:13,425 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:45:13,428 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 379 seconds
+2026-12-17 10:45:13.462 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:45:13] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.037968
+2026-12-17 10:45:13.475 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:45:13] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.048112
+2026-12-17 10:45:44,428 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 410 seconds
+2026-12-17 10:45:44,429 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:45:44,432 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 410 seconds
+2026-12-17 10:45:44.467 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:45:44] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039689
+2026-12-17 10:45:44.474 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:45:44] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.042769
+2026-12-17 10:46:15,431 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 441 seconds
+2026-12-17 10:46:15,431 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:46:15,434 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 441 seconds
+2026-12-17 10:46:15.472 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:46:15] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.042491
+2026-12-17 10:46:15.479 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:46:15] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.045824
+2026-12-17 10:46:46,432 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 472 seconds
+2026-12-17 10:46:46,432 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:46:46,435 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 472 seconds
+2026-12-17 10:46:46.471 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:46:46] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040612
+2026-12-17 10:46:46.490 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:46:46] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.055702
+2026-12-17 10:47:17,433 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 503 seconds
+2026-12-17 10:47:17,434 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:47:17,436 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 503 seconds
+2026-12-17 10:47:17.477 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:47:17] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.044318
+2026-12-17 10:47:17.490 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:47:17] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.054038
+2026-12-17 10:47:48,437 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 534 seconds
+2026-12-17 10:47:48,438 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:47:48,440 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 534 seconds
+2026-12-17 10:47:48.478 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:47:48] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041276
+2026-12-17 10:47:48.483 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:47:48] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.043638
+2026-12-17 10:48:19,438 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 565 seconds
+2026-12-17 10:48:19,438 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:48:19,441 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 565 seconds
+2026-12-17 10:48:19.478 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:48:19] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041494
+2026-12-17 10:48:19.494 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:48:19] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.053237
+2026-12-17 10:48:40,955 69560 INFO openstack_dashboard.middleware:253 admin session still in use, will update, request is /environment/factory_reconfigure/download_slb_excel
+2026-12-17 10:48:40,955 69560 INFO openstack_dashboard.middleware:218 user expiry is {'admin': 1797475720, 'idle_timeout': 3600} after update
+2026-12-17 10:48:41.432 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:48:41] "GET /dashboard/environment/factory_reconfigure/download_slb_excel HTTP/1.1" 200 942805 0.478058
+2026-12-17 10:48:49,506 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:48:49.563 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:48:49] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.046350
+2026-12-17 10:48:49.595 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:48:49] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.090693
+2026-12-17 10:49:19,588 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 39 seconds
+2026-12-17 10:49:19,618 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 39 seconds
+2026-12-17 10:49:19,619 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:49:19.628 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:49:19] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.041121
+2026-12-17 10:49:19.656 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:49:19] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.038448
+2026-12-17 10:49:50,441 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 70 seconds
+2026-12-17 10:49:50,445 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 70 seconds
+2026-12-17 10:49:50,446 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:49:50.484 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:49:50] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039850
+2026-12-17 10:49:50.492 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:49:50] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.052207
+2026-12-17 10:50:21,460 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 101 seconds
+2026-12-17 10:50:21,460 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:50:21,463 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 101 seconds
+2026-12-17 10:50:21.508 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:50:21] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.049590
+2026-12-17 10:50:21.520 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:50:21] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.057244
+2026-12-17 10:50:52,443 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 132 seconds
+2026-12-17 10:50:52,444 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:50:52,446 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 132 seconds
+2026-12-17 10:50:52.483 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:50:52] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040927
+2026-12-17 10:50:52.494 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:50:52] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.048376
+2026-12-17 10:51:23,500 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 163 seconds
+2026-12-17 10:51:23,501 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:51:23,503 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 163 seconds
+2026-12-17 10:51:23.545 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:51:23] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.045079
+2026-12-17 10:51:23.589 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:51:23] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.086154
+2026-12-17 10:51:54,448 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 194 seconds
+2026-12-17 10:51:54,448 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:51:54,451 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 194 seconds
+2026-12-17 10:51:54.484 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:51:54] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.037432
+2026-12-17 10:51:54.498 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:51:54] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.047408
+2026-12-17 10:52:25,885 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 225 seconds
+2026-12-17 10:52:25,886 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:52:25,889 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 225 seconds
+2026-12-17 10:52:25.930 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:52:25] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.044897
+2026-12-17 10:52:25.934 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:52:25] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.045596
+2026-12-17 10:52:56,456 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 256 seconds
+2026-12-17 10:52:56,457 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:52:56,459 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 256 seconds
+2026-12-17 10:52:56.495 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:52:56] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039218
+2026-12-17 10:52:56.510 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:52:56] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.051512
+2026-12-17 10:53:27,474 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 287 seconds
+2026-12-17 10:53:27,475 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:53:27,477 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 287 seconds
+2026-12-17 10:53:27.517 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:53:27] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.043725
+2026-12-17 10:53:27.520 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:53:27] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.043650
+2026-12-17 10:53:58,460 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 318 seconds
+2026-12-17 10:53:58,461 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:53:58,463 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 318 seconds
+2026-12-17 10:53:58.498 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:53:58] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.038599
+2026-12-17 10:53:58.511 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:53:58] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.049007
+2026-12-17 10:54:29,492 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 349 seconds
+2026-12-17 10:54:29,492 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:54:29,495 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 349 seconds
+2026-12-17 10:54:29.529 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:54:29] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.037973
+2026-12-17 10:54:29.545 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:54:29] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.050989
+2026-12-17 10:55:00,456 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 380 seconds
+2026-12-17 10:55:00,457 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:55:00,459 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 380 seconds
+2026-12-17 10:55:00.496 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:55:00] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040454
+2026-12-17 10:55:00.502 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:55:00] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.043241
+2026-12-17 10:55:31,459 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 411 seconds
+2026-12-17 10:55:31,460 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:55:31,463 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 411 seconds
+2026-12-17 10:55:31.498 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:55:31] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039403
+2026-12-17 10:55:31.509 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:55:31] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.046764
+2026-12-17 10:56:02,460 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 442 seconds
+2026-12-17 10:56:02,460 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:56:02,463 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 442 seconds
+2026-12-17 10:56:02.500 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:56:02] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040777
+2026-12-17 10:56:02.511 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:56:02] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.049022
+2026-12-17 10:56:33,461 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 473 seconds
+2026-12-17 10:56:33,462 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:56:33,464 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 473 seconds
+2026-12-17 10:56:33.502 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:56:33] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041556
+2026-12-17 10:56:33.508 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:56:33] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.044481
+2026-12-17 10:57:04,465 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 504 seconds
+2026-12-17 10:57:04,465 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:57:04,468 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 504 seconds
+2026-12-17 10:57:04.503 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:57:04] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.038634
+2026-12-17 10:57:04.512 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:57:04] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.044971
+2026-12-17 10:57:35,470 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 535 seconds
+2026-12-17 10:57:35,471 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:57:35,473 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 535 seconds
+2026-12-17 10:57:35.509 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:57:35] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039117
+2026-12-17 10:57:35.521 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:57:35] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.048023
+2026-12-17 10:58:06,477 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 566 seconds
+2026-12-17 10:58:06,478 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:58:06,481 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 566 seconds
+2026-12-17 10:58:06.514 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:58:06] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.037233
+2026-12-17 10:58:06.578 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:58:06] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.097244
+2026-12-17 10:58:37,473 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 597 seconds
+2026-12-17 10:58:37,474 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:58:37,477 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 597 seconds
+2026-12-17 10:58:37.514 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:58:37] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041863
+2026-12-17 10:58:37.524 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:58:37] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.047759
+2026-12-17 10:59:08,472 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 628 seconds
+2026-12-17 10:59:08,472 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:59:08,475 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 628 seconds
+2026-12-17 10:59:08.528 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:59:08] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.054111
+2026-12-17 10:59:08.567 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:59:08] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.095825
+2026-12-17 10:59:39,473 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 659 seconds
+2026-12-17 10:59:39,477 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 659 seconds
+2026-12-17 10:59:39,478 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 10:59:39.518 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:59:39] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041564
+2026-12-17 10:59:39.524 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 10:59:39] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.052401
+2026-12-17 11:00:10,489 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 690 seconds
+2026-12-17 11:00:10,489 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:00:10,492 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 690 seconds
+2026-12-17 11:00:10.527 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:00:10] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.038962
+2026-12-17 11:00:10.534 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:00:10] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.042310
+2026-12-17 11:00:41,476 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 721 seconds
+2026-12-17 11:00:41,477 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:00:41,479 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 721 seconds
+2026-12-17 11:00:41.515 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:00:41] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039274
+2026-12-17 11:00:41.524 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:00:41] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.044974
+2026-12-17 11:01:12,478 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 752 seconds
+2026-12-17 11:01:12,479 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:01:12,481 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 752 seconds
+2026-12-17 11:01:12.517 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:01:12] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039557
+2026-12-17 11:01:12.524 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:01:12] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.043226
+2026-12-17 11:01:43,478 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 783 seconds
+2026-12-17 11:01:43,479 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:01:43,481 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 783 seconds
+2026-12-17 11:01:43.518 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:01:43] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040166
+2026-12-17 11:01:43.527 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:01:43] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.046008
+2026-12-17 11:02:14,486 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 814 seconds
+2026-12-17 11:02:14,487 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:02:14,489 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 814 seconds
+2026-12-17 11:02:14.538 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:02:14] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.053124
+2026-12-17 11:02:14.554 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:02:14] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.064992
+2026-12-17 11:02:45,482 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 845 seconds
+2026-12-17 11:02:45,483 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:02:45,485 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 845 seconds
+2026-12-17 11:02:45.522 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:02:45] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040067
+2026-12-17 11:02:45.527 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:02:45] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.041997
+2026-12-17 11:03:16,486 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 876 seconds
+2026-12-17 11:03:16,486 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:03:16,489 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 876 seconds
+2026-12-17 11:03:16.541 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:03:16] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.056205
+2026-12-17 11:03:16.546 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:03:16] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.057611
+2026-12-17 11:03:47,487 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 907 seconds
+2026-12-17 11:03:47,488 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:03:47,491 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 907 seconds
+2026-12-17 11:03:47.526 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:03:47] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039773
+2026-12-17 11:03:47.536 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:03:47] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.046327
+2026-12-17 11:04:18,533 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 938 seconds
+2026-12-17 11:04:18,534 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:04:18,537 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 938 seconds
+2026-12-17 11:04:18.572 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:04:18] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039782
+2026-12-17 11:04:18.586 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:04:18] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.049973
+2026-12-17 11:04:49,497 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 969 seconds
+2026-12-17 11:04:49,498 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:04:49,501 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 969 seconds
+2026-12-17 11:04:49.538 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:04:49] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040969
+2026-12-17 11:04:49.543 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:04:49] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.042466
+2026-12-17 11:05:20,490 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1000 seconds
+2026-12-17 11:05:20,491 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:05:20,493 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1000 seconds
+2026-12-17 11:05:20.531 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:05:20] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041555
+2026-12-17 11:05:20.535 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:05:20] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.042072
+2026-12-17 11:05:51,493 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1031 seconds
+2026-12-17 11:05:51,494 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:05:51,497 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1031 seconds
+2026-12-17 11:05:51.549 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:05:51] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.056200
+2026-12-17 11:05:51.574 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:05:51] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.078097
+2026-12-17 11:06:22,496 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1062 seconds
+2026-12-17 11:06:22,496 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:06:22,499 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1062 seconds
+2026-12-17 11:06:22.539 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:06:22] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.044546
+2026-12-17 11:06:22.555 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:06:22] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.056941
+2026-12-17 11:06:53,506 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1093 seconds
+2026-12-17 11:06:53,507 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:06:53,510 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1093 seconds
+2026-12-17 11:06:53.549 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:06:53] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.043614
+2026-12-17 11:06:53.571 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:06:53] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.062174
+2026-12-17 11:07:24,499 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1124 seconds
+2026-12-17 11:07:24,499 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:07:24,502 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1124 seconds
+2026-12-17 11:07:24.540 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:07:24] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.042159
+2026-12-17 11:07:24.562 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:07:24] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.059872
+2026-12-17 11:07:55,502 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1155 seconds
+2026-12-17 11:07:55,503 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:07:55,505 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1155 seconds
+2026-12-17 11:07:55.542 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:07:55] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040375
+2026-12-17 11:07:55.549 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:07:55] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.044378
+2026-12-17 11:08:26,502 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1186 seconds
+2026-12-17 11:08:26,503 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:08:26,505 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1186 seconds
+2026-12-17 11:08:26.543 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:08:26] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041389
+2026-12-17 11:08:26.557 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:08:26] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.052490
+2026-12-17 11:08:57,533 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1217 seconds
+2026-12-17 11:08:57,534 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:08:57,537 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1217 seconds
+2026-12-17 11:08:57.570 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:08:57] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.037476
+2026-12-17 11:08:57.585 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:08:57] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.048715
+2026-12-17 11:09:28,508 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1248 seconds
+2026-12-17 11:09:28,509 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:09:28,511 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1248 seconds
+2026-12-17 11:09:28.562 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:09:28] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.050905
+2026-12-17 11:09:28.600 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:09:28] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.092484
+2026-12-17 11:09:59,503 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1279 seconds
+2026-12-17 11:09:59,516 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1279 seconds
+2026-12-17 11:09:59,516 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:09:59.554 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:09:59] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.051552
+2026-12-17 11:09:59.554 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:09:59] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039573
+2026-12-17 11:10:30,508 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1310 seconds
+2026-12-17 11:10:30,513 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1310 seconds
+2026-12-17 11:10:30,514 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:10:30.554 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:10:30] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041917
+2026-12-17 11:10:30.557 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:10:30] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.050138
+2026-12-17 11:11:01,510 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1341 seconds
+2026-12-17 11:11:01,511 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:11:01,513 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1341 seconds
+2026-12-17 11:11:01.551 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:11:01] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041154
+2026-12-17 11:11:01.575 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:11:01] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.062509
+2026-12-17 11:11:32,512 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1372 seconds
+2026-12-17 11:11:32,513 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:11:32,516 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1372 seconds
+2026-12-17 11:11:32.555 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:11:32] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.043697
+2026-12-17 11:11:32.576 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:11:32] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.060632
+2026-12-17 11:12:03,514 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1403 seconds
+2026-12-17 11:12:03,514 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:12:03,517 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1403 seconds
+2026-12-17 11:12:03.553 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:12:03] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040052
+2026-12-17 11:12:03.564 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:12:03] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.048260
+2026-12-17 11:12:34,519 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1434 seconds
+2026-12-17 11:12:34,520 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:12:34,522 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1434 seconds
+2026-12-17 11:12:34.568 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:12:34] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.049132
+2026-12-17 11:12:34.576 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:12:34] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.054260
+2026-12-17 11:13:05,522 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1465 seconds
+2026-12-17 11:13:05,523 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:13:05,525 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1465 seconds
+2026-12-17 11:13:05.567 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:13:05] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.045525
+2026-12-17 11:13:05.587 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:13:05] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.062372
+2026-12-17 11:13:36,521 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1496 seconds
+2026-12-17 11:13:36,522 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:13:36,524 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1496 seconds
+2026-12-17 11:13:36.582 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:13:36] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.062067
+2026-12-17 11:13:36.599 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:13:36] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.074728
+2026-12-17 11:14:07,515 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1527 seconds
+2026-12-17 11:14:07,516 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:14:07,528 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1527 seconds
+2026-12-17 11:14:07.556 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:14:07] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041702
+2026-12-17 11:14:07.577 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:14:07] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.049823
+2026-12-17 11:14:38,523 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1558 seconds
+2026-12-17 11:14:38,523 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:14:38,526 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1558 seconds
+2026-12-17 11:14:38.560 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:14:38] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.037608
+2026-12-17 11:14:38.576 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:14:38] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.050596
+2026-12-17 11:15:09,523 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1589 seconds
+2026-12-17 11:15:09,524 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:15:09,526 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1589 seconds
+2026-12-17 11:15:09.571 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:15:09] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.048234
+2026-12-17 11:15:09.577 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:15:09] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.051369
+2026-12-17 11:15:40,523 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1620 seconds
+2026-12-17 11:15:40,524 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:15:40,527 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1620 seconds
+2026-12-17 11:15:40.560 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:15:40] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.037874
+2026-12-17 11:15:40.571 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:15:40] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.044964
+2026-12-17 11:16:11,566 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1651 seconds
+2026-12-17 11:16:11,566 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:16:11,569 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1651 seconds
+2026-12-17 11:16:11.608 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:16:11] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.042509
+2026-12-17 11:16:11.614 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:16:11] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.046089
+2026-12-17 11:16:42,529 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1682 seconds
+2026-12-17 11:16:42,529 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:16:42,532 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1682 seconds
+2026-12-17 11:16:42.568 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:16:42] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040222
+2026-12-17 11:16:42.584 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:16:42] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.053126
+2026-12-17 11:17:13,531 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1713 seconds
+2026-12-17 11:17:13,532 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:17:13,534 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1713 seconds
+2026-12-17 11:17:13.571 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:17:13] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040286
+2026-12-17 11:17:13.576 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:17:13] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.042156
+2026-12-17 11:17:44,532 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1744 seconds
+2026-12-17 11:17:44,533 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:17:44,536 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1744 seconds
+2026-12-17 11:17:44.574 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:17:44] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.042287
+2026-12-17 11:17:44.580 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:17:44] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.044735
+2026-12-17 11:18:15,533 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1775 seconds
+2026-12-17 11:18:15,534 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:18:15,536 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1775 seconds
+2026-12-17 11:18:15.572 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:18:15] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040138
+2026-12-17 11:18:15.581 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:18:15] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.045569
+2026-12-17 11:18:46,536 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1806 seconds
+2026-12-17 11:18:46,536 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:18:46,539 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1806 seconds
+2026-12-17 11:18:46.581 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:18:46] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.046070
+2026-12-17 11:18:46.594 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:18:46] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.055655
+2026-12-17 11:19:17,536 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1837 seconds
+2026-12-17 11:19:17,537 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:19:17,539 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1837 seconds
+2026-12-17 11:19:17.580 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:19:17] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.044666
+2026-12-17 11:19:17.603 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:19:17] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.064686
+2026-12-17 11:19:48,541 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1868 seconds
+2026-12-17 11:19:48,542 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:19:48,544 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1868 seconds
+2026-12-17 11:19:48.588 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:19:48] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.043777
+2026-12-17 11:19:48.631 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:19:48] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.090172
+2026-12-17 11:20:19,545 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1899 seconds
+2026-12-17 11:20:19,550 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1899 seconds
+2026-12-17 11:20:19,550 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:20:19.588 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:20:19] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.038478
+2026-12-17 11:20:19.598 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:20:19] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.054627
+2026-12-17 11:20:50,543 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1930 seconds
+2026-12-17 11:20:50,544 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:20:50,546 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1930 seconds
+2026-12-17 11:20:50.581 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:20:50] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.038474
+2026-12-17 11:20:50.587 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:20:50] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.041117
+2026-12-17 11:21:21,543 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1961 seconds
+2026-12-17 11:21:21,544 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:21:21,546 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1961 seconds
+2026-12-17 11:21:21.583 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:21:21] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040284
+2026-12-17 11:21:21.599 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:21:21] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.053552
+2026-12-17 11:21:52,547 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1992 seconds
+2026-12-17 11:21:52,547 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:21:52,550 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 1992 seconds
+2026-12-17 11:21:52.586 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:21:52] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040625
+2026-12-17 11:21:52.591 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:21:52] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.041710
+2026-12-17 11:22:23,549 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2023 seconds
+2026-12-17 11:22:23,550 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:22:23,553 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2023 seconds
+2026-12-17 11:22:23.590 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:22:23] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041146
+2026-12-17 11:22:23.596 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:22:23] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.043427
+2026-12-17 11:22:54,547 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2054 seconds
+2026-12-17 11:22:54,548 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:22:54,550 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2054 seconds
+2026-12-17 11:22:54.585 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:22:54] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.038432
+2026-12-17 11:22:54.592 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:22:54] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.042429
+2026-12-17 11:23:25,573 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2085 seconds
+2026-12-17 11:23:25,577 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2085 seconds
+2026-12-17 11:23:25,578 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:23:25.628 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:23:25] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.051056
+2026-12-17 11:23:25.648 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:23:25] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.076042
+2026-12-17 11:23:56,552 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2116 seconds
+2026-12-17 11:23:56,553 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:23:56,555 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2116 seconds
+2026-12-17 11:23:56.593 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:23:56] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041638
+2026-12-17 11:23:56.601 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:23:56] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.046404
+2026-12-17 11:24:27,556 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2147 seconds
+2026-12-17 11:24:27,557 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:24:27,559 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2147 seconds
+2026-12-17 11:24:27.632 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:24:27] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.073033
+2026-12-17 11:24:27.641 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:24:27] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.085131
+2026-12-17 11:24:58,557 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2178 seconds
+2026-12-17 11:24:58,562 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2178 seconds
+2026-12-17 11:24:58,562 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:24:58.603 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:24:58] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.042146
+2026-12-17 11:24:58.616 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:24:58] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.059480
+2026-12-17 11:25:29,559 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2209 seconds
+2026-12-17 11:25:29,560 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:25:29,563 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2209 seconds
+2026-12-17 11:25:29.614 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:25:29] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.055707
+2026-12-17 11:25:29.627 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:25:29] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.065374
+2026-12-17 11:26:00,560 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2240 seconds
+2026-12-17 11:26:00,561 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:26:00,563 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2240 seconds
+2026-12-17 11:26:00.624 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:26:00] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.064803
+2026-12-17 11:26:00.655 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:26:00] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.092053
+2026-12-17 11:26:31,560 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2271 seconds
+2026-12-17 11:26:31,561 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:26:31,563 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2271 seconds
+2026-12-17 11:26:31.600 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:26:31] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040731
+2026-12-17 11:26:31.606 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:26:31] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.043587
+2026-12-17 11:27:02,573 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2302 seconds
+2026-12-17 11:27:02,573 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:27:02,577 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2302 seconds
+2026-12-17 11:27:02.614 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:27:02] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.042719
+2026-12-17 11:27:02.619 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:27:02] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.043508
+2026-12-17 11:27:33,563 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2333 seconds
+2026-12-17 11:27:33,564 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:27:33,567 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2333 seconds
+2026-12-17 11:27:33.605 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:27:33] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.042051
+2026-12-17 11:27:33.618 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:27:33] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.051520
+2026-12-17 11:28:04,566 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2364 seconds
+2026-12-17 11:28:04,567 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:28:04,569 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2364 seconds
+2026-12-17 11:28:04.609 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:28:04] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.043901
+2026-12-17 11:28:04.616 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:28:04] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.047603
+2026-12-17 11:28:35,570 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2395 seconds
+2026-12-17 11:28:35,571 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:28:35,573 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2395 seconds
+2026-12-17 11:28:35.609 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:28:35] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039897
+2026-12-17 11:28:35.621 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:28:35] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.048200
+2026-12-17 11:29:06,568 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2426 seconds
+2026-12-17 11:29:06,569 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:29:06,571 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2426 seconds
+2026-12-17 11:29:06.608 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:29:06] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040873
+2026-12-17 11:29:06.613 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:29:06] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.042757
+2026-12-17 11:29:37,572 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2457 seconds
+2026-12-17 11:29:37,573 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:29:37,575 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2457 seconds
+2026-12-17 11:29:37.609 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:29:37] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.038155
+2026-12-17 11:29:37.620 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:29:37] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.044907
+2026-12-17 11:30:08,574 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2488 seconds
+2026-12-17 11:30:08,574 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:30:08,577 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2488 seconds
+2026-12-17 11:30:08.630 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:30:08] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.053443
+2026-12-17 11:30:08.675 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:30:08] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.101841
+2026-12-17 11:30:39,576 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2519 seconds
+2026-12-17 11:30:39,583 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2519 seconds
+2026-12-17 11:30:39,584 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:30:39.622 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:30:39] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039932
+2026-12-17 11:30:39.624 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:30:39] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.049421
+2026-12-17 11:31:10,574 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2550 seconds
+2026-12-17 11:31:10,575 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:31:10,577 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2550 seconds
+2026-12-17 11:31:10.623 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:31:10] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.049715
+2026-12-17 11:31:10.628 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:31:10] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.051056
+2026-12-17 11:31:41,576 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2581 seconds
+2026-12-17 11:31:41,577 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:31:41,579 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2581 seconds
+2026-12-17 11:31:41.617 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:31:41] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040896
+2026-12-17 11:31:41.623 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:31:41] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.044501
+2026-12-17 11:32:12,577 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2612 seconds
+2026-12-17 11:32:12,578 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:32:12,581 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2612 seconds
+2026-12-17 11:32:12.616 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:32:12] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039114
+2026-12-17 11:32:12.627 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:32:12] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.046601
+2026-12-17 11:32:43,581 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2643 seconds
+2026-12-17 11:32:43,582 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:32:43,585 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2643 seconds
+2026-12-17 11:32:43.619 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:32:43] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.038757
+2026-12-17 11:32:43.631 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:32:43] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.046930
+2026-12-17 11:33:14,581 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2674 seconds
+2026-12-17 11:33:14,582 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:33:14,584 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2674 seconds
+2026-12-17 11:33:14.622 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:33:14] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041376
+2026-12-17 11:33:14.636 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:33:14] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.051633
+2026-12-17 11:33:45,583 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2705 seconds
+2026-12-17 11:33:45,584 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:33:45,586 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2705 seconds
+2026-12-17 11:33:45.634 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:33:45] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.051997
+2026-12-17 11:33:45.699 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:33:45] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.114043
+2026-12-17 11:34:16,591 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2736 seconds
+2026-12-17 11:34:16,591 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:34:16,594 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2736 seconds
+2026-12-17 11:34:16.631 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:34:16] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040890
+2026-12-17 11:34:16.650 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:34:16] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.056319
+2026-12-17 11:34:47,591 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2767 seconds
+2026-12-17 11:34:47,591 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:34:47,594 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2767 seconds
+2026-12-17 11:34:47.629 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:34:47] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039122
+2026-12-17 11:34:47.636 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:34:47] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.042677
+2026-12-17 11:35:18,590 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2798 seconds
+2026-12-17 11:35:18,590 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:35:18,593 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2798 seconds
+2026-12-17 11:35:18.630 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:35:18] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041450
+2026-12-17 11:35:18.645 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:35:18] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.052534
+2026-12-17 11:35:49,592 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2829 seconds
+2026-12-17 11:35:49,593 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:35:49,595 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2829 seconds
+2026-12-17 11:35:49.664 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:35:49] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.071964
+2026-12-17 11:35:49.721 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:35:49] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.126377
+2026-12-17 11:36:20,591 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2860 seconds
+2026-12-17 11:36:20,592 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:36:20,595 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2860 seconds
+2026-12-17 11:36:20.629 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:36:20] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.038658
+2026-12-17 11:36:20.637 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:36:20] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.043099
+2026-12-17 11:36:51,597 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2891 seconds
+2026-12-17 11:36:51,598 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:36:51,601 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2891 seconds
+2026-12-17 11:36:51.638 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:36:51] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041528
+2026-12-17 11:36:51.651 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:36:51] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.050653
+2026-12-17 11:37:22,597 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2922 seconds
+2026-12-17 11:37:22,597 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:37:22,600 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2922 seconds
+2026-12-17 11:37:22.642 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:37:22] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.043043
+2026-12-17 11:37:22.649 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:37:22] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.053097
+2026-12-17 11:37:53,599 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2953 seconds
+2026-12-17 11:37:53,603 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2953 seconds
+2026-12-17 11:37:53,604 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:37:53.651 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:37:53] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.047926
+2026-12-17 11:37:53.656 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:37:53] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.057763
+2026-12-17 11:38:24,599 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2984 seconds
+2026-12-17 11:38:24,600 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:38:24,602 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 2984 seconds
+2026-12-17 11:38:24.641 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:38:24] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.042305
+2026-12-17 11:38:24.645 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:38:24] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.043389
+2026-12-17 11:38:55,602 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3015 seconds
+2026-12-17 11:38:55,602 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:38:55,605 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3015 seconds
+2026-12-17 11:38:55.642 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:38:55] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041282
+2026-12-17 11:38:55.653 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:38:55] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.048831
+2026-12-17 11:39:26,601 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3046 seconds
+2026-12-17 11:39:26,602 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:39:26,604 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3046 seconds
+2026-12-17 11:39:26.640 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:39:26] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039504
+2026-12-17 11:39:26.656 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:39:26] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.052259
+2026-12-17 11:39:57,606 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3077 seconds
+2026-12-17 11:39:57,606 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:39:57,609 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3077 seconds
+2026-12-17 11:39:57.654 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:39:57] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.049198
+2026-12-17 11:39:57.681 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:39:57] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.072700
+2026-12-17 11:40:28,607 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3108 seconds
+2026-12-17 11:40:28,608 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:40:28,610 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3108 seconds
+2026-12-17 11:40:28.670 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:40:28] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.060410
+2026-12-17 11:40:28.709 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:40:28] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.103421
+2026-12-17 11:40:59,607 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3139 seconds
+2026-12-17 11:40:59,612 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3139 seconds
+2026-12-17 11:40:59,613 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:40:59.650 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:40:59] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.038324
+2026-12-17 11:40:59.653 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:40:59] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.046379
+2026-12-17 11:41:30,609 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3170 seconds
+2026-12-17 11:41:30,614 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3170 seconds
+2026-12-17 11:41:30,614 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:41:30.653 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:41:30] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040267
+2026-12-17 11:41:30.659 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:41:30] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.050109
+2026-12-17 11:42:01,611 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3201 seconds
+2026-12-17 11:42:01,612 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:42:01,614 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3201 seconds
+2026-12-17 11:42:01.651 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:42:01] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040410
+2026-12-17 11:42:01.656 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:42:01] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.042520
+2026-12-17 11:42:32,616 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3232 seconds
+2026-12-17 11:42:32,616 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:42:32,619 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3232 seconds
+2026-12-17 11:42:32.662 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:42:32] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.047546
+2026-12-17 11:42:32.669 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:42:32] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.050744
+2026-12-17 11:43:03,615 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3263 seconds
+2026-12-17 11:43:03,615 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:43:03,618 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3263 seconds
+2026-12-17 11:43:03.656 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:43:03] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.042226
+2026-12-17 11:43:03.663 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:43:03] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.046092
+2026-12-17 11:43:34,616 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3294 seconds
+2026-12-17 11:43:34,617 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:43:34,619 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3294 seconds
+2026-12-17 11:43:34.656 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:43:34] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040176
+2026-12-17 11:43:34.666 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:43:34] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.048013
+2026-12-17 11:44:05,617 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3325 seconds
+2026-12-17 11:44:05,617 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:44:05,620 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3325 seconds
+2026-12-17 11:44:05.662 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:44:05] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.045835
+2026-12-17 11:44:05.678 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:44:05] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.059278
+2026-12-17 11:44:36,620 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3356 seconds
+2026-12-17 11:44:36,620 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:44:36,623 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3356 seconds
+2026-12-17 11:44:36.661 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:44:36] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.042526
+2026-12-17 11:44:36.668 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:44:36] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.045573
+2026-12-17 11:45:07,624 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3387 seconds
+2026-12-17 11:45:07,625 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:45:07,628 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3387 seconds
+2026-12-17 11:45:07.665 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:45:07] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041822
+2026-12-17 11:45:07.679 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:45:07] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.052375
+2026-12-17 11:45:38,625 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3418 seconds
+2026-12-17 11:45:38,626 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:45:38,628 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3418 seconds
+2026-12-17 11:45:38.666 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:45:38] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.041984
+2026-12-17 11:45:38.670 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:45:38] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.042233
+2026-12-17 11:46:09,625 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3449 seconds
+2026-12-17 11:46:09,625 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:46:09,628 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3449 seconds
+2026-12-17 11:46:09.664 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:46:09] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039704
+2026-12-17 11:46:09.674 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:46:09] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.046519
+2026-12-17 11:46:40,629 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3480 seconds
+2026-12-17 11:46:40,630 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:46:40,632 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3480 seconds
+2026-12-17 11:46:40.666 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:46:40] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.038520
+2026-12-17 11:46:40.674 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:46:40] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.042357
+2026-12-17 11:47:11,629 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3511 seconds
+2026-12-17 11:47:11,630 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:47:11,633 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3511 seconds
+2026-12-17 11:47:11.669 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:47:11] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040760
+2026-12-17 11:47:11.684 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:47:11] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.052154
+2026-12-17 11:47:42,634 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3542 seconds
+2026-12-17 11:47:42,635 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:47:42,638 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3542 seconds
+2026-12-17 11:47:42.673 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:47:42] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.039162
+2026-12-17 11:47:42.682 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:47:42] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.044501
+2026-12-17 11:48:13,635 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3573 seconds
+2026-12-17 11:48:13,636 69560 INFO openstack_dashboard.dashboards.calla.calla_api.views:1064 _do_daisy_request url: https://193.101.2.31:29292/v2/healthz
+2026-12-17 11:48:13,639 69560 INFO openstack_dashboard.middleware:261 admin session is expiring, idle 3573 seconds
+2026-12-17 11:48:13.674 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:48:13] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 200 455 0.040118
+2026-12-17 11:48:13.690 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:48:13] "GET /dashboard/session_time_out HTTP/1.1" 200 188 0.051496
+2026-12-17 11:48:44,632 69560 INFO openstack_dashboard.middleware:238 user admin session expires and will exit, current time is 1797479324, last activity time is 1797475720, idle time is 3604 seconds, idle timeout is 3600 seconds
+2026-12-17 11:48:44,632 69560 INFO openstack_dashboard.views:435 delete session ef53wnggpx7hrplxuw1e4rjmsdl5v5ka
+2026-12-17 11:48:44,634 69560 WARNING django.request:253 Unauthorized: /dashboard/calla/daisy_proxy/v2/healthz
+2026-12-17 11:48:44.634 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:48:44] "GET /dashboard/calla/daisy_proxy/v2/healthz HTTP/1.1" 401 309 0.003029
+2026-12-17 11:48:44,636 69560 INFO openstack_dashboard.views:1031 request not authenticated, session None
+2026-12-17 11:48:44,636 69560 WARNING django.request:253 Unauthorized: /dashboard/session_time_out
+2026-12-17 11:48:44.636 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:48:44] "GET /dashboard/session_time_out HTTP/1.1" 401 313 0.001291
+2026-12-17 11:48:44,661 69560 INFO openstack_dashboard.wsgi.websocket_proxy:41 websocket_proxy-560 closed.
+2026-12-17 11:48:44.662 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:48:44] "GET /calla_ws/chat HTTP/1.1" 200 0 4174.760765
+2026-12-17 11:48:44.683 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:48:44] "GET /dashboard/static/angular4/login/ HTTP/1.1" 200 1421 0.000465
+2026-12-17 11:48:45.248 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:48:45] "GET /dashboard/static/angular4/assets/i18n/zh.json HTTP/1.1" 200 299514 0.000918
+2026-12-17 11:48:45.387 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:48:45] "GET /dashboard/static/angular4/assets/images/logo.png HTTP/1.1" 200 23341 0.000515
+2026-12-17 11:48:45.390 69560 INFO wsgiserver 12 [-] 10.98.81.87,127.0.0.1 - - [17/Dec/2026 11:48:45] "GET /dashboard/static/angular4/login-background.f71d56b9bb615725.png HTTP/1.1" 200 1528957 0.001931
+2026-12-17 13:52:03,034 77252 WARNING openstack_dashboard.wsgi.wsgi_server:403 The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-17 13:52:03,468 77252 INFO openstack_dashboard.wsgi.wsgi_server:246 Starting single process server
+2026-12-17 13:52:03.468 77252 INFO wsgiserver 12 [-] (77252) wsgi starting up on https://127.0.0.1:18080

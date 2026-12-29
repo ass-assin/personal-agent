@@ -1,0 +1,19 @@
+{
+  "id": "wzs-37f3c283b1a811f18c45c364b6425de4-pg-unavailable-timeout",
+  "title": "一键式回退任务超时，task_info 接口 SSL 握手超时",
+  "category": "fault_localization",
+  "fixture": "wzs-37f3c283b1a811f18c45c364b6425de4-pg-unavailable-timeout",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-37f3c283b1a811f18c45c364b6425de4-pg-unavailable-timeout.json",
+  "gold": "gold/wzs-37f3c283b1a811f18c45c364b6425de4-pg-unavailable-timeout.json",
+  "prompt": "场景2：2026-09-16，一键式回退 common_service 回退阶段失败：访问 `https://193.240.12.31:29292/v2/task_info` 接口报错 `_ssl.c:495: The handshake operation timed out`，从 10:45:43 持续到 12:30:07，回退任务最终超时（7200s）。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

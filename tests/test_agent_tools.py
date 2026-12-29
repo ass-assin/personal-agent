@@ -61,16 +61,17 @@ def test_agent_tools_are_registered_with_schemas_and_dependencies() -> None:
         assert tool.spec["function"]["parameters"]["additionalProperties"] is False
         assert not tool.concurrency_safe({})
     spawn_schema = tools.TOOL_REGISTRY["spawn_agent"].spec["function"]["parameters"]
-    assert spawn_schema["required"] == ["prompt"]
+    assert spawn_schema["required"] == []
     assert set(spawn_schema["properties"]) == {
-        "prompt", "name", "max_steps", "max_seconds", "output_schema",
+        "prompt", "prompt_path", "name", "max_steps", "max_seconds", "output_schema",
         "preset", "model", "base_url", "temperature",
         "max_output_tokens", "allowed_tools", "permission_mode",
+        "checkpoint_fraction", "checkpoint_artifact",
     }
     assert spawn_schema["properties"]["max_steps"]["minimum"] == 0
     assert spawn_schema["properties"]["max_seconds"]["minimum"] == 0
     wait_schema = tools.TOOL_REGISTRY["wait_agent"].spec["function"]["parameters"]
-    assert wait_schema["properties"]["timeout_seconds"]["maximum"] == 600
+    assert "maximum" not in wait_schema["properties"]["timeout_seconds"]
     assert wait_schema["properties"]["timeout_seconds"]["minimum"] == 0.1
 
 

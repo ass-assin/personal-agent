@@ -1,0 +1,13 @@
+2026-12-23 23:24:17.095 change_bind_address.sh Begin to update calla config
+2026-12-23 23:24:17.177 change_bind_address.sh The original bind host of calla-api is 193.101.3.31
+2026-12-23 23:24:17.265 change_bind_address.sh update /etc/calla/calla-api.conf successful
+2026-12-23 23:24:17.278 change_bind_address.sh End to update calla config
+2026-12-23 23:24:17.292 change_bind_address.sh Begin to update daisy config
+2026-12-23 23:24:17.375 change_bind_address.sh The original bind host of daisy-api is 193.101.3.31
+2026-12-23 23:24:17.463 change_bind_address.sh update /etc/daisy/daisy-api.conf successful
+2026-12-23 23:24:17.477 change_bind_address.sh End to update daisy config
+2026-12-23 23:24:17.490 change_bind_address.sh Begin to update horizon config
+2026-12-23 23:24:17.573 change_bind_address.sh The original bind host of horizon is 193.101.3.31
+2026-12-23 23:24:17.662 change_bind_address.sh update /etc/horizon/horizon.conf successful
+2026-12-23 23:24:17.675 change_bind_address.sh End to update horizon config
+2026-12-23 23:24:17.688 change_bind_address.sh bind daisy process to localhost end

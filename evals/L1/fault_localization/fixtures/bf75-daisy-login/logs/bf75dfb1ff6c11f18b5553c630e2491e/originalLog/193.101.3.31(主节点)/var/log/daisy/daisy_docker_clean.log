@@ -1,0 +1,6 @@
+2026-12-23 22:58:56.229 daisy_docker_clean.sh start cleaning docker resources
+2026-12-23 22:58:56.252 daisy_docker_clean.sh found docker images: 
+2026-12-23 22:58:56.253 daisy_docker_clean.sh no images found in docker, skipping container cleaning
+2026-12-23 22:58:56.436 daisy_docker_clean.sh openpalette namespace not found, skipping cleaning
+2026-12-23 22:58:56.447 daisy_docker_clean.sh create.log not exist, skip cleaning daisy init done flag
+2026-12-23 22:58:56.448 daisy_docker_clean.sh daisy container clean successfully

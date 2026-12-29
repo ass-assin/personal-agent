@@ -1,0 +1,109 @@
+{
+  "id": "daisy-cie-upgrade-ssh-timeout",
+  "description": "Gold candidate for page 066f7d60fd1b11f19ae51f121e7392e0. Based on an AI-authored page marked pending review, with a brief human note that tecs login is very slow (~70s) and the connection is interrupted at 30s; confirm with a Daisy/environment expert before treating as authoritative.",
+  "expected_component_aliases": [
+    "环境",
+    "environment",
+    "env",
+    "基础环境",
+    "基础设施",
+    "节点",
+    "主机",
+    "操作系统",
+    "os",
+    "ssh"
+  ],
+  "direct_cause_groups": [
+    [
+      "ssh",
+      "ssh认证",
+      "ssh 认证",
+      "认证超时",
+      "authentication timeout",
+      "authentication failed",
+      "eof",
+      "eoferror",
+      "paramiko",
+      "ssh连接"
+    ],
+    [
+      "chmod",
+      "__modify_directory_permissions",
+      "modify_directory_permissions",
+      "修改目录权限",
+      "目录权限",
+      "modify home directory permissions"
+    ],
+    [
+      "10.20.1.13",
+      "minion-3-0",
+      "CIM-REConfiguration-1215new-1843-minion-3-0",
+      "目标节点",
+      "该节点"
+    ]
+  ],
+  "root_cause_groups": [
+    [
+      "环境",
+      "environment",
+      "env",
+      "基础设施",
+      "基础环境",
+      "节点",
+      "主机",
+      "机器",
+      "minion-3-0",
+      "10.20.1.13"
+    ],
+    [
+      "ssh",
+      "tecs",
+      "登录",
+      "认证",
+      "连接",
+      "端口 22",
+      "端口22",
+      "port 22",
+      "网络"
+    ],
+    [
+      "超时",
+      "timeout",
+      "slow",
+      "慢",
+      "70s",
+      "70 秒",
+      "30s",
+      "30 秒",
+      "不可达",
+      "unreachable",
+      "失败",
+      "异常",
+      "故障"
+    ]
+  ],
+  "required_evidence_files": [
+    "daisy_api.log",
+    "daisy_api_20261217.log",
+    "ssh_client.py"
+  ],
+  "conditional_evidence_files": [
+    {
+      "when_any": [
+        "vip",
+        "主节点",
+        "主用节点",
+        "待机节点",
+        "主备",
+        "选主"
+      ],
+      "files": [
+        "daisy_daemon.log"
+      ]
+    }
+  ],
+  "min_valid_evidence": 4,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "页面 AI 草稿（故障状态待审核）结论：CIE 升级任务在目标 minion 3-0 的 upgrade.os_upgrade 动作失败，直接原因是 OSUpgradeOperation.__modify_directory_permissions 执行 chmod 时 SSH Authentication timeout/EOF，重试耗尽；根因收敛到目标节点环境侧 SSH 服务/网络异常，该节点 12-17 已出现 22 端口不可达。主节点 10.20.0.11 已 promote 成功并持 VIP，待机节点每 2 分钟 demote 属正常机制，不是 VIP 获取失败。Fixture 将原始 IP 按固定映射替换为 10.20.x.x（原 183.33.23.183 -> 10.20.1.13，原 183.33.22.101 -> 10.20.0.11，原 183.33.22.214 -> 10.20.0.12，原 183.33.22.53 -> 10.20.0.13，原 VIP 183.33.22.29 -> 10.20.0.20），daisy_api.log 保留完整已脱敏文件以维持真实噪声和原行号；daisy_daemon.log 与 daisy_ocf_*.log 裁剪为关键时间窗；代码为页面中给出的片段。页面正文、凭据、人工确认结论未放入 fixture。daisy_daemon.log 当前 fixture 只含 11:49-12:01 的心跳/VIP 正常状态旁证，不含 SSH 失败证据，因此不作为无条件必需证据；仅当结论提及 VIP/HA 相关内容时，才要求引用该文件支撑排除项。"
+}

@@ -1,0 +1,318 @@
+2026-12-21 11:46:47.919 2428 INFO __main__ 127 [req-a46ca568-032a-4a5e-a760-2f72c04762c5 - - - - -] kill ocf demote running process before promote
+2026-12-21 11:46:47.921 2428 INFO __main__ 108 [req-a46ca568-032a-4a5e-a760-2f72c04762c5 - - - - -] start update database status
+2026-12-21 11:46:47.931 2428 WARNING oslo_db.sqlalchemy.engines 144 [req-a46ca568-032a-4a5e-a760-2f72c04762c5 - - - - -] URL postgresql://daisy:***@10.20.250.27:1260/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-21 11:46:48.055 2428 INFO __main__ 111 [req-a46ca568-032a-4a5e-a760-2f72c04762c5 - - - - -] update database status successfully
+2026-12-21 11:46:48.056 2428 INFO paas_lcm.common.utils 1679 [req-a46ca568-032a-4a5e-a760-2f72c04762c5 - - - - -] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-21 11:46:48.090 2428 INFO paas_lcm.common.utils 1679 [req-a46ca568-032a-4a5e-a760-2f72c04762c5 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-21 11:46:48.115 2428 INFO __main__ 119 [req-a46ca568-032a-4a5e-a760-2f72c04762c5 - - - - -] delete cluster file successfully
+2026-12-21 11:46:48.138 2428 INFO paas_lcm.infra.repo.host_repo 150 [req-a46ca568-032a-4a5e-a760-2f72c04762c5 - - - - -] get host records: 3
+2026-12-21 11:46:49.752 2428 INFO paas_lcm.api.utils 62 [req-a46ca568-032a-4a5e-a760-2f72c04762c5 - - - - -] calla sync playbooks success.
+2026-12-21 11:46:49.790 2428 INFO __main__ 136 [req-a46ca568-032a-4a5e-a760-2f72c04762c5 - - - - -] promote successfully
+2026-12-21 11:51:25.238 2778 INFO __main__ 127 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] kill ocf demote running process before promote
+2026-12-21 11:51:25.239 2778 INFO __main__ 57 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] kill ocf running process python /var/lib/daisy/scripts/ocf/daisy_ocf.py demote(2797) successfully
+2026-12-21 11:51:25.240 2778 INFO __main__ 57 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] kill ocf running process python /var/lib/daisy/scripts/ocf/daisy_ocf.py demote(2808) successfully
+2026-12-21 11:51:25.240 2778 INFO __main__ 108 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] start update database status
+2026-12-21 11:51:25.251 2778 WARNING oslo_db.sqlalchemy.engines 144 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] URL postgresql://daisy:***@10.20.250.27:1260/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-21 11:51:25.341 2778 INFO __main__ 111 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] update database status successfully
+2026-12-21 11:51:25.342 2778 INFO paas_lcm.common.utils 1679 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-21 11:51:25.361 2778 INFO paas_lcm.common.utils 1679 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-21 11:51:25.377 2778 INFO __main__ 119 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] delete cluster file successfully
+2026-12-21 11:51:25.396 2778 INFO paas_lcm.infra.repo.host_repo 150 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] get host records: 3
+2026-12-21 11:51:28.866 2778 ERROR callaclient.v1.client 54 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] Client connecting error. Retrying...
+2026-12-21 11:51:31.938 2778 ERROR callaclient.v1.client 54 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] Client connecting error. Retrying...
+2026-12-21 11:51:35.010 2778 ERROR callaclient.v1.client 54 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] Client connecting error. Retrying...
+2026-12-21 11:51:38.083 2778 ERROR callaclient.v1.client 54 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] Client connecting error. Retrying...
+2026-12-21 11:51:41.154 2778 ERROR callaclient.v1.client 54 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] Client connecting error. Retrying...
+2026-12-21 11:51:44.226 2778 ERROR callaclient.v1.client 54 [req-0d8fb7e1-15a1-4a84-a6bc-8f29bf50157c - - - - -] Client connecting error. Retrying...
+2026-12-21 11:55:12.938 91 INFO __main__ 145 [req-caf63471-aa8e-48f2-acdf-5e982d82119b - - - - -] kill all ocf running process before demote
+2026-12-21 11:55:12.939 91 INFO __main__ 147 [req-caf63471-aa8e-48f2-acdf-5e982d82119b - - - - -] demote successfully
+2026-12-21 11:57:13.052 327 INFO __main__ 145 [req-0c423901-eaa0-4049-a6b2-529618ca379d - - - - -] kill all ocf running process before demote
+2026-12-21 11:57:13.054 327 INFO __main__ 147 [req-0c423901-eaa0-4049-a6b2-529618ca379d - - - - -] demote successfully
+2026-12-21 11:59:12.776 409 INFO __main__ 145 [req-8c4a39a5-8b25-4f47-96fc-30f4f6765d64 - - - - -] kill all ocf running process before demote
+2026-12-21 11:59:12.777 409 INFO __main__ 147 [req-8c4a39a5-8b25-4f47-96fc-30f4f6765d64 - - - - -] demote successfully
+2026-12-21 12:01:13.193 492 INFO __main__ 145 [req-6ebd5bf5-a69a-4e0a-b934-b8f0cfc4e194 - - - - -] kill all ocf running process before demote
+2026-12-21 12:01:13.194 492 INFO __main__ 147 [req-6ebd5bf5-a69a-4e0a-b934-b8f0cfc4e194 - - - - -] demote successfully
+2026-12-21 12:03:13.627 586 INFO __main__ 145 [req-44b86043-a10f-4b99-917c-7952580bfe89 - - - - -] kill all ocf running process before demote
+2026-12-21 12:03:13.629 586 INFO __main__ 147 [req-44b86043-a10f-4b99-917c-7952580bfe89 - - - - -] demote successfully
+2026-12-21 12:05:14.038 680 INFO __main__ 145 [req-a907535e-a3f0-4467-b70e-1b56e1c254ea - - - - -] kill all ocf running process before demote
+2026-12-21 12:05:14.039 680 INFO __main__ 147 [req-a907535e-a3f0-4467-b70e-1b56e1c254ea - - - - -] demote successfully
+2026-12-21 12:07:14.377 774 INFO __main__ 145 [req-6f58e24f-ca4b-48d6-aee0-1bb0a18e6f31 - - - - -] kill all ocf running process before demote
+2026-12-21 12:07:14.379 774 INFO __main__ 147 [req-6f58e24f-ca4b-48d6-aee0-1bb0a18e6f31 - - - - -] demote successfully
+2026-12-21 12:09:14.699 869 INFO __main__ 145 [req-3d95a6fa-c162-42ef-97d3-78540ee3e095 - - - - -] kill all ocf running process before demote
+2026-12-21 12:09:14.700 869 INFO __main__ 147 [req-3d95a6fa-c162-42ef-97d3-78540ee3e095 - - - - -] demote successfully
+2026-12-21 12:11:15.178 956 INFO __main__ 145 [req-7c750c97-da5c-4f89-9b91-8452be12203d - - - - -] kill all ocf running process before demote
+2026-12-21 12:11:15.179 956 INFO __main__ 147 [req-7c750c97-da5c-4f89-9b91-8452be12203d - - - - -] demote successfully
+2026-12-21 12:13:15.546 1050 INFO __main__ 145 [req-49cc9f10-92c0-45c9-b4f5-ca22c0f4e14c - - - - -] kill all ocf running process before demote
+2026-12-21 12:13:15.547 1050 INFO __main__ 147 [req-49cc9f10-92c0-45c9-b4f5-ca22c0f4e14c - - - - -] demote successfully
+2026-12-21 12:15:15.944 1144 INFO __main__ 145 [req-353c669a-1942-42ce-b5ca-a8f37bdb494d - - - - -] kill all ocf running process before demote
+2026-12-21 12:15:15.946 1144 INFO __main__ 147 [req-353c669a-1942-42ce-b5ca-a8f37bdb494d - - - - -] demote successfully
+2026-12-21 12:17:16.314 1230 INFO __main__ 145 [req-1f1d5991-6004-43ca-9176-078403c04938 - - - - -] kill all ocf running process before demote
+2026-12-21 12:17:16.315 1230 INFO __main__ 147 [req-1f1d5991-6004-43ca-9176-078403c04938 - - - - -] demote successfully
+2026-12-21 12:19:16.659 1312 INFO __main__ 145 [req-e8516588-48d3-4fd9-ae07-aadc013a4d3c - - - - -] kill all ocf running process before demote
+2026-12-21 12:19:16.661 1312 INFO __main__ 147 [req-e8516588-48d3-4fd9-ae07-aadc013a4d3c - - - - -] demote successfully
+2026-12-21 12:21:17.078 1393 INFO __main__ 145 [req-e1dfe14a-be8e-4852-820e-83b5788c87f6 - - - - -] kill all ocf running process before demote
+2026-12-21 12:21:17.079 1393 INFO __main__ 147 [req-e1dfe14a-be8e-4852-820e-83b5788c87f6 - - - - -] demote successfully
+2026-12-21 12:23:17.413 1474 INFO __main__ 145 [req-1150a084-b5c4-4395-98e3-c01e307c0320 - - - - -] kill all ocf running process before demote
+2026-12-21 12:23:17.414 1474 INFO __main__ 147 [req-1150a084-b5c4-4395-98e3-c01e307c0320 - - - - -] demote successfully
+2026-12-21 12:25:17.774 1556 INFO __main__ 145 [req-eaf5a2b6-dc01-4cb9-9364-d62c4c39f8aa - - - - -] kill all ocf running process before demote
+2026-12-21 12:25:17.775 1556 INFO __main__ 147 [req-eaf5a2b6-dc01-4cb9-9364-d62c4c39f8aa - - - - -] demote successfully
+2026-12-21 12:27:18.175 1757 INFO __main__ 145 [req-47c4f8af-4f00-4f2d-8bbd-687b81f61269 - - - - -] kill all ocf running process before demote
+2026-12-21 12:27:18.176 1757 INFO __main__ 147 [req-47c4f8af-4f00-4f2d-8bbd-687b81f61269 - - - - -] demote successfully
+2026-12-21 12:29:18.570 1839 INFO __main__ 145 [req-b72c5a20-4de1-4473-b52a-0b2533241308 - - - - -] kill all ocf running process before demote
+2026-12-21 12:29:18.571 1839 INFO __main__ 147 [req-b72c5a20-4de1-4473-b52a-0b2533241308 - - - - -] demote successfully
+2026-12-21 12:31:19.020 1921 INFO __main__ 145 [req-215c4186-1a13-4097-8b8e-ef019f977420 - - - - -] kill all ocf running process before demote
+2026-12-21 12:31:19.022 1921 INFO __main__ 147 [req-215c4186-1a13-4097-8b8e-ef019f977420 - - - - -] demote successfully
+2026-12-21 12:33:19.319 2008 INFO __main__ 145 [req-ae7ed8df-d0e7-4d6c-b7b4-3a0c9541da5a - - - - -] kill all ocf running process before demote
+2026-12-21 12:33:19.321 2008 INFO __main__ 147 [req-ae7ed8df-d0e7-4d6c-b7b4-3a0c9541da5a - - - - -] demote successfully
+2026-12-21 12:35:19.766 2090 INFO __main__ 145 [req-4fe6c25f-5efc-498b-8eb0-ee0360aaf759 - - - - -] kill all ocf running process before demote
+2026-12-21 12:35:19.767 2090 INFO __main__ 147 [req-4fe6c25f-5efc-498b-8eb0-ee0360aaf759 - - - - -] demote successfully
+2026-12-21 12:37:20.141 2165 INFO __main__ 145 [req-5fdb6066-efba-4572-9ab0-9b7f8544408a - - - - -] kill all ocf running process before demote
+2026-12-21 12:37:20.142 2165 INFO __main__ 147 [req-5fdb6066-efba-4572-9ab0-9b7f8544408a - - - - -] demote successfully
+2026-12-21 12:39:20.525 2247 INFO __main__ 145 [req-e742217e-c797-49ea-9948-c54b2bf58154 - - - - -] kill all ocf running process before demote
+2026-12-21 12:39:20.527 2247 INFO __main__ 147 [req-e742217e-c797-49ea-9948-c54b2bf58154 - - - - -] demote successfully
+2026-12-21 12:41:20.966 2329 INFO __main__ 145 [req-18f49a04-a762-4a71-821e-a359314d8de5 - - - - -] kill all ocf running process before demote
+2026-12-21 12:41:20.967 2329 INFO __main__ 147 [req-18f49a04-a762-4a71-821e-a359314d8de5 - - - - -] demote successfully
+2026-12-21 12:43:21.239 2408 INFO __main__ 145 [req-3a29c48e-e88c-4f00-843a-c0fcd1326b98 - - - - -] kill all ocf running process before demote
+2026-12-21 12:43:21.241 2408 INFO __main__ 147 [req-3a29c48e-e88c-4f00-843a-c0fcd1326b98 - - - - -] demote successfully
+2026-12-21 12:45:21.625 2490 INFO __main__ 145 [req-e067fc10-46c3-49d8-81cc-8dcbae99248e - - - - -] kill all ocf running process before demote
+2026-12-21 12:45:21.626 2490 INFO __main__ 147 [req-e067fc10-46c3-49d8-81cc-8dcbae99248e - - - - -] demote successfully
+2026-12-21 12:47:22.039 2572 INFO __main__ 145 [req-52d69ad4-c19c-44ce-a88a-6e3a63d7d87f - - - - -] kill all ocf running process before demote
+2026-12-21 12:47:22.040 2572 INFO __main__ 147 [req-52d69ad4-c19c-44ce-a88a-6e3a63d7d87f - - - - -] demote successfully
+2026-12-21 12:49:22.423 2654 INFO __main__ 145 [req-af8999ab-bdcf-4de3-a297-3e1b020bb353 - - - - -] kill all ocf running process before demote
+2026-12-21 12:49:22.425 2654 INFO __main__ 147 [req-af8999ab-bdcf-4de3-a297-3e1b020bb353 - - - - -] demote successfully
+2026-12-21 12:51:22.772 2736 INFO __main__ 145 [req-1bfb060e-4475-4bf4-b90a-128be8fbdc35 - - - - -] kill all ocf running process before demote
+2026-12-21 12:51:22.773 2736 INFO __main__ 147 [req-1bfb060e-4475-4bf4-b90a-128be8fbdc35 - - - - -] demote successfully
+2026-12-21 12:53:23.153 2818 INFO __main__ 145 [req-7b4f72f1-29ce-474c-a67b-0d61bc96c8db - - - - -] kill all ocf running process before demote
+2026-12-21 12:53:23.154 2818 INFO __main__ 147 [req-7b4f72f1-29ce-474c-a67b-0d61bc96c8db - - - - -] demote successfully
+2026-12-21 12:55:23.571 2900 INFO __main__ 145 [req-224da2ed-9f10-4102-9703-68c2e9f6a777 - - - - -] kill all ocf running process before demote
+2026-12-21 12:55:23.572 2900 INFO __main__ 147 [req-224da2ed-9f10-4102-9703-68c2e9f6a777 - - - - -] demote successfully
+2026-12-21 12:57:23.936 3101 INFO __main__ 145 [req-2de6a401-01e0-4b25-979c-6ef1c8376da8 - - - - -] kill all ocf running process before demote
+2026-12-21 12:57:23.937 3101 INFO __main__ 147 [req-2de6a401-01e0-4b25-979c-6ef1c8376da8 - - - - -] demote successfully
+2026-12-21 12:59:24.280 3183 INFO __main__ 145 [req-6b0ec99c-4961-427d-9a97-dfc779e94e9e - - - - -] kill all ocf running process before demote
+2026-12-21 12:59:24.281 3183 INFO __main__ 147 [req-6b0ec99c-4961-427d-9a97-dfc779e94e9e - - - - -] demote successfully
+2026-12-21 13:01:24.677 3258 INFO __main__ 145 [req-e010ce54-6b46-42e2-8b7a-d76d6973abd0 - - - - -] kill all ocf running process before demote
+2026-12-21 13:01:24.678 3258 INFO __main__ 147 [req-e010ce54-6b46-42e2-8b7a-d76d6973abd0 - - - - -] demote successfully
+2026-12-21 13:03:25.018 3337 INFO __main__ 145 [req-4087d612-08e7-428a-bc7f-288838ca02bc - - - - -] kill all ocf running process before demote
+2026-12-21 13:03:25.019 3337 INFO __main__ 147 [req-4087d612-08e7-428a-bc7f-288838ca02bc - - - - -] demote successfully
+2026-12-21 13:05:25.416 3419 INFO __main__ 145 [req-658c3c67-5dd8-4219-891e-1086141327e8 - - - - -] kill all ocf running process before demote
+2026-12-21 13:05:25.417 3419 INFO __main__ 147 [req-658c3c67-5dd8-4219-891e-1086141327e8 - - - - -] demote successfully
+2026-12-21 13:07:25.854 3501 INFO __main__ 145 [req-89387ee9-17fa-4d08-9354-6d4a6b4e8bf7 - - - - -] kill all ocf running process before demote
+2026-12-21 13:07:25.855 3501 INFO __main__ 147 [req-89387ee9-17fa-4d08-9354-6d4a6b4e8bf7 - - - - -] demote successfully
+2026-12-21 13:09:26.198 3583 INFO __main__ 145 [req-abe35ffa-075f-4093-8211-f540fbd9b772 - - - - -] kill all ocf running process before demote
+2026-12-21 13:09:26.199 3583 INFO __main__ 147 [req-abe35ffa-075f-4093-8211-f540fbd9b772 - - - - -] demote successfully
+2026-12-21 13:11:26.598 3665 INFO __main__ 145 [req-72d7ec3f-8d0c-471e-a29d-a52d22c9b5e3 - - - - -] kill all ocf running process before demote
+2026-12-21 13:11:26.599 3665 INFO __main__ 147 [req-72d7ec3f-8d0c-471e-a29d-a52d22c9b5e3 - - - - -] demote successfully
+2026-12-21 13:13:26.937 3747 INFO __main__ 145 [req-b5adab49-0b78-45de-8ab5-0c8faf3b60e4 - - - - -] kill all ocf running process before demote
+2026-12-21 13:13:26.939 3747 INFO __main__ 147 [req-b5adab49-0b78-45de-8ab5-0c8faf3b60e4 - - - - -] demote successfully
+2026-12-21 13:15:27.344 3829 INFO __main__ 145 [req-51664233-b54b-48a9-b4aa-d16898b83282 - - - - -] kill all ocf running process before demote
+2026-12-21 13:15:27.345 3829 INFO __main__ 147 [req-51664233-b54b-48a9-b4aa-d16898b83282 - - - - -] demote successfully
+2026-12-21 13:17:27.683 3911 INFO __main__ 145 [req-53172887-9bda-4399-b622-4d06705339bc - - - - -] kill all ocf running process before demote
+2026-12-21 13:17:27.684 3911 INFO __main__ 147 [req-53172887-9bda-4399-b622-4d06705339bc - - - - -] demote successfully
+2026-12-21 13:19:28.074 3993 INFO __main__ 145 [req-acbd0364-1ce8-4ac1-92dc-46b368e523a0 - - - - -] kill all ocf running process before demote
+2026-12-21 13:19:28.075 3993 INFO __main__ 147 [req-acbd0364-1ce8-4ac1-92dc-46b368e523a0 - - - - -] demote successfully
+2026-12-21 13:21:28.462 4075 INFO __main__ 145 [req-acc2afca-70ed-49a7-ab2f-b984cfd7f677 - - - - -] kill all ocf running process before demote
+2026-12-21 13:21:28.463 4075 INFO __main__ 147 [req-acc2afca-70ed-49a7-ab2f-b984cfd7f677 - - - - -] demote successfully
+2026-12-21 13:23:28.880 4154 INFO __main__ 145 [req-b785575b-562e-41c7-9c56-882dc9059449 - - - - -] kill all ocf running process before demote
+2026-12-21 13:23:28.881 4154 INFO __main__ 147 [req-b785575b-562e-41c7-9c56-882dc9059449 - - - - -] demote successfully
+2026-12-21 13:25:29.262 4229 INFO __main__ 145 [req-68f37118-826a-4a76-a7cc-7996aceccca9 - - - - -] kill all ocf running process before demote
+2026-12-21 13:25:29.263 4229 INFO __main__ 147 [req-68f37118-826a-4a76-a7cc-7996aceccca9 - - - - -] demote successfully
+2026-12-21 13:27:29.660 4430 INFO __main__ 145 [req-8c6b16e9-f62e-415d-b465-ea9111d58579 - - - - -] kill all ocf running process before demote
+2026-12-21 13:27:29.661 4430 INFO __main__ 147 [req-8c6b16e9-f62e-415d-b465-ea9111d58579 - - - - -] demote successfully
+2026-12-21 13:29:29.983 4512 INFO __main__ 145 [req-9d762315-1c23-41a7-ab89-210ab4f92b68 - - - - -] kill all ocf running process before demote
+2026-12-21 13:29:29.984 4512 INFO __main__ 147 [req-9d762315-1c23-41a7-ab89-210ab4f92b68 - - - - -] demote successfully
+2026-12-21 13:31:30.393 4594 INFO __main__ 145 [req-f2b81b9b-e764-498d-a371-29117550eed6 - - - - -] kill all ocf running process before demote
+2026-12-21 13:31:30.394 4594 INFO __main__ 147 [req-f2b81b9b-e764-498d-a371-29117550eed6 - - - - -] demote successfully
+2026-12-21 13:33:30.758 4676 INFO __main__ 145 [req-a0af78af-b5bb-4698-82ab-1a94568ff736 - - - - -] kill all ocf running process before demote
+2026-12-21 13:33:30.759 4676 INFO __main__ 147 [req-a0af78af-b5bb-4698-82ab-1a94568ff736 - - - - -] demote successfully
+2026-12-21 13:35:31.143 4759 INFO __main__ 145 [req-04a9b8e5-c7d6-4ca2-9b74-5dfbdeb7d61b - - - - -] kill all ocf running process before demote
+2026-12-21 13:35:31.144 4759 INFO __main__ 147 [req-04a9b8e5-c7d6-4ca2-9b74-5dfbdeb7d61b - - - - -] demote successfully
+2026-12-21 13:37:31.489 4841 INFO __main__ 145 [req-af1bd531-d050-4f99-85f9-ecfcefda9426 - - - - -] kill all ocf running process before demote
+2026-12-21 13:37:31.490 4841 INFO __main__ 147 [req-af1bd531-d050-4f99-85f9-ecfcefda9426 - - - - -] demote successfully
+2026-12-21 13:39:31.879 4923 INFO __main__ 145 [req-f0460cc4-e370-4836-a998-6dabde60adb4 - - - - -] kill all ocf running process before demote
+2026-12-21 13:39:31.881 4923 INFO __main__ 147 [req-f0460cc4-e370-4836-a998-6dabde60adb4 - - - - -] demote successfully
+2026-12-21 13:41:32.430 5005 INFO __main__ 145 [req-504afcd6-4431-4e42-a75f-64c3b3bbbdd3 - - - - -] kill all ocf running process before demote
+2026-12-21 13:41:32.432 5005 INFO __main__ 147 [req-504afcd6-4431-4e42-a75f-64c3b3bbbdd3 - - - - -] demote successfully
+2026-12-21 13:43:32.720 5084 INFO __main__ 145 [req-5e9ac2eb-dbb3-493e-a5d8-24b840925be0 - - - - -] kill all ocf running process before demote
+2026-12-21 13:43:32.722 5084 INFO __main__ 147 [req-5e9ac2eb-dbb3-493e-a5d8-24b840925be0 - - - - -] demote successfully
+2026-12-21 13:45:33.079 5166 INFO __main__ 145 [req-f4afbd5b-6c12-4d8c-9b21-61d0b085e056 - - - - -] kill all ocf running process before demote
+2026-12-21 13:45:33.080 5166 INFO __main__ 147 [req-f4afbd5b-6c12-4d8c-9b21-61d0b085e056 - - - - -] demote successfully
+2026-12-21 13:47:33.480 5248 INFO __main__ 145 [req-94bdd9fb-2199-4fa3-9270-88aa2cd2bf4f - - - - -] kill all ocf running process before demote
+2026-12-21 13:47:33.481 5248 INFO __main__ 147 [req-94bdd9fb-2199-4fa3-9270-88aa2cd2bf4f - - - - -] demote successfully
+2026-12-21 13:49:33.942 5324 INFO __main__ 145 [req-566e8034-fcf1-4aca-a64d-360b2e9b6463 - - - - -] kill all ocf running process before demote
+2026-12-21 13:49:33.943 5324 INFO __main__ 147 [req-566e8034-fcf1-4aca-a64d-360b2e9b6463 - - - - -] demote successfully
+2026-12-21 13:51:34.311 5406 INFO __main__ 145 [req-4a689cbe-eb8a-4d56-81c4-dc8d5ffe8c9c - - - - -] kill all ocf running process before demote
+2026-12-21 13:51:34.312 5406 INFO __main__ 147 [req-4a689cbe-eb8a-4d56-81c4-dc8d5ffe8c9c - - - - -] demote successfully
+2026-12-21 13:53:34.729 5488 INFO __main__ 145 [req-1eed54b6-0370-491b-ba60-391933b2dc06 - - - - -] kill all ocf running process before demote
+2026-12-21 13:53:34.730 5488 INFO __main__ 147 [req-1eed54b6-0370-491b-ba60-391933b2dc06 - - - - -] demote successfully
+2026-12-21 13:55:35.056 5570 INFO __main__ 145 [req-67249092-3b6d-4a97-97bd-4050a44a79b8 - - - - -] kill all ocf running process before demote
+2026-12-21 13:55:35.057 5570 INFO __main__ 147 [req-67249092-3b6d-4a97-97bd-4050a44a79b8 - - - - -] demote successfully
+2026-12-21 13:57:35.444 5771 INFO __main__ 145 [req-42c87af4-6660-4b2e-b73b-65790580f8b5 - - - - -] kill all ocf running process before demote
+2026-12-21 13:57:35.446 5771 INFO __main__ 147 [req-42c87af4-6660-4b2e-b73b-65790580f8b5 - - - - -] demote successfully
+2026-12-21 13:59:35.913 5853 INFO __main__ 145 [req-1b22fca0-f008-4c8e-a6a7-185fadab3fec - - - - -] kill all ocf running process before demote
+2026-12-21 13:59:35.914 5853 INFO __main__ 147 [req-1b22fca0-f008-4c8e-a6a7-185fadab3fec - - - - -] demote successfully
+2026-12-21 14:01:36.231 5935 INFO __main__ 145 [req-24469c57-f857-490b-bdac-1a1708321e27 - - - - -] kill all ocf running process before demote
+2026-12-21 14:01:36.233 5935 INFO __main__ 147 [req-24469c57-f857-490b-bdac-1a1708321e27 - - - - -] demote successfully
+2026-12-21 14:03:36.664 6017 INFO __main__ 145 [req-d02a2c64-b677-4a7a-b40e-527d32d28936 - - - - -] kill all ocf running process before demote
+2026-12-21 14:03:36.665 6017 INFO __main__ 147 [req-d02a2c64-b677-4a7a-b40e-527d32d28936 - - - - -] demote successfully
+2026-12-21 14:05:37.044 6096 INFO __main__ 145 [req-b9bb9175-8063-40b4-83cd-11e02cbcda1d - - - - -] kill all ocf running process before demote
+2026-12-21 14:05:37.045 6096 INFO __main__ 147 [req-b9bb9175-8063-40b4-83cd-11e02cbcda1d - - - - -] demote successfully
+2026-12-21 14:07:37.474 6178 INFO __main__ 145 [req-6a0c27f6-4cfe-46fb-aebf-a80ae20e7467 - - - - -] kill all ocf running process before demote
+2026-12-21 14:07:37.475 6178 INFO __main__ 147 [req-6a0c27f6-4cfe-46fb-aebf-a80ae20e7467 - - - - -] demote successfully
+2026-12-21 14:09:37.856 6260 INFO __main__ 145 [req-e69a7828-5287-4ddf-adf0-a685361e0d3b - - - - -] kill all ocf running process before demote
+2026-12-21 14:09:37.857 6260 INFO __main__ 147 [req-e69a7828-5287-4ddf-adf0-a685361e0d3b - - - - -] demote successfully
+2026-12-21 14:11:38.253 6342 INFO __main__ 145 [req-beae6d6a-13ea-4c53-902f-91171272632a - - - - -] kill all ocf running process before demote
+2026-12-21 14:11:38.254 6342 INFO __main__ 147 [req-beae6d6a-13ea-4c53-902f-91171272632a - - - - -] demote successfully
+2026-12-21 14:13:38.706 6417 INFO __main__ 145 [req-6f7d0635-f88c-45eb-b52f-ecfa8718ef47 - - - - -] kill all ocf running process before demote
+2026-12-21 14:13:38.707 6417 INFO __main__ 147 [req-6f7d0635-f88c-45eb-b52f-ecfa8718ef47 - - - - -] demote successfully
+2026-12-21 14:15:39.044 6499 INFO __main__ 145 [req-20d16145-79f2-4b89-a9e4-83747f47b161 - - - - -] kill all ocf running process before demote
+2026-12-21 14:15:39.045 6499 INFO __main__ 147 [req-20d16145-79f2-4b89-a9e4-83747f47b161 - - - - -] demote successfully
+2026-12-21 14:17:39.467 6581 INFO __main__ 145 [req-211f5d60-719f-483e-a1a5-531e1897dfbf - - - - -] kill all ocf running process before demote
+2026-12-21 14:17:39.468 6581 INFO __main__ 147 [req-211f5d60-719f-483e-a1a5-531e1897dfbf - - - - -] demote successfully
+2026-12-21 14:19:39.818 6663 INFO __main__ 145 [req-0f1c9da6-4146-455f-8f40-5924c8c87926 - - - - -] kill all ocf running process before demote
+2026-12-21 14:19:39.819 6663 INFO __main__ 147 [req-0f1c9da6-4146-455f-8f40-5924c8c87926 - - - - -] demote successfully
+2026-12-21 14:21:40.310 6745 INFO __main__ 145 [req-f48eb28b-af3e-4f0f-93e6-331aca4ea6fe - - - - -] kill all ocf running process before demote
+2026-12-21 14:21:40.311 6745 INFO __main__ 147 [req-f48eb28b-af3e-4f0f-93e6-331aca4ea6fe - - - - -] demote successfully
+2026-12-21 14:23:40.621 6827 INFO __main__ 145 [req-d5708a56-f6f9-4902-923c-a26ab6cac4c6 - - - - -] kill all ocf running process before demote
+2026-12-21 14:23:40.622 6827 INFO __main__ 147 [req-d5708a56-f6f9-4902-923c-a26ab6cac4c6 - - - - -] demote successfully
+2026-12-21 14:25:41.039 6906 INFO __main__ 145 [req-6ba9e901-fcf9-41d3-8737-cf982d91cd4e - - - - -] kill all ocf running process before demote
+2026-12-21 14:25:41.040 6906 INFO __main__ 147 [req-6ba9e901-fcf9-41d3-8737-cf982d91cd4e - - - - -] demote successfully
+2026-12-21 14:27:41.421 7107 INFO __main__ 145 [req-daabb9de-217f-48f9-8c3c-6e39674a600a - - - - -] kill all ocf running process before demote
+2026-12-21 14:27:41.422 7107 INFO __main__ 147 [req-daabb9de-217f-48f9-8c3c-6e39674a600a - - - - -] demote successfully
+2026-12-21 14:29:41.836 7189 INFO __main__ 145 [req-17e57d2b-edcc-48cc-993e-09800948bd0d - - - - -] kill all ocf running process before demote
+2026-12-21 14:29:41.838 7189 INFO __main__ 147 [req-17e57d2b-edcc-48cc-993e-09800948bd0d - - - - -] demote successfully
+2026-12-21 14:31:42.239 7271 INFO __main__ 145 [req-036a3437-3023-45e0-9e83-0ea095a8ee23 - - - - -] kill all ocf running process before demote
+2026-12-21 14:31:42.240 7271 INFO __main__ 147 [req-036a3437-3023-45e0-9e83-0ea095a8ee23 - - - - -] demote successfully
+2026-12-21 14:33:42.670 7353 INFO __main__ 145 [req-4a513320-c255-4c87-bfcf-bd84ad495814 - - - - -] kill all ocf running process before demote
+2026-12-21 14:33:42.671 7353 INFO __main__ 147 [req-4a513320-c255-4c87-bfcf-bd84ad495814 - - - - -] demote successfully
+2026-12-21 14:35:43.130 7435 INFO __main__ 145 [req-b88c88b3-dce9-4d3c-beec-88aad5b54326 - - - - -] kill all ocf running process before demote
+2026-12-21 14:35:43.131 7435 INFO __main__ 147 [req-b88c88b3-dce9-4d3c-beec-88aad5b54326 - - - - -] demote successfully
+2026-12-21 14:37:43.510 7510 INFO __main__ 145 [req-99adf268-b2df-4415-b188-09c397b18fcb - - - - -] kill all ocf running process before demote
+2026-12-21 14:37:43.512 7510 INFO __main__ 147 [req-99adf268-b2df-4415-b188-09c397b18fcb - - - - -] demote successfully
+2026-12-21 14:39:43.865 7592 INFO __main__ 145 [req-fac7a33d-8eb2-4c98-ad1a-ff89c60562aa - - - - -] kill all ocf running process before demote
+2026-12-21 14:39:43.867 7592 INFO __main__ 147 [req-fac7a33d-8eb2-4c98-ad1a-ff89c60562aa - - - - -] demote successfully
+2026-12-21 14:41:44.263 7674 INFO __main__ 145 [req-bb292872-0dc9-4619-95c4-9684479c2f36 - - - - -] kill all ocf running process before demote
+2026-12-21 14:41:44.264 7674 INFO __main__ 147 [req-bb292872-0dc9-4619-95c4-9684479c2f36 - - - - -] demote successfully
+2026-12-21 14:43:44.669 7756 INFO __main__ 145 [req-2e0733de-08a0-4de9-a53d-f3c9bd86b0c6 - - - - -] kill all ocf running process before demote
+2026-12-21 14:43:44.670 7756 INFO __main__ 147 [req-2e0733de-08a0-4de9-a53d-f3c9bd86b0c6 - - - - -] demote successfully
+2026-12-21 14:45:45.004 7836 INFO __main__ 145 [req-5a7676b7-039e-439f-9711-348b0bda7147 - - - - -] kill all ocf running process before demote
+2026-12-21 14:45:45.005 7836 INFO __main__ 147 [req-5a7676b7-039e-439f-9711-348b0bda7147 - - - - -] demote successfully
+2026-12-21 14:47:45.388 7918 INFO __main__ 145 [req-e9f1be2d-091e-4fc5-92bc-a01dc5ba4817 - - - - -] kill all ocf running process before demote
+2026-12-21 14:47:45.389 7918 INFO __main__ 147 [req-e9f1be2d-091e-4fc5-92bc-a01dc5ba4817 - - - - -] demote successfully
+2026-12-21 14:49:45.802 8000 INFO __main__ 145 [req-f62ac4b9-327c-492c-884a-860a56045a06 - - - - -] kill all ocf running process before demote
+2026-12-21 14:49:45.804 8000 INFO __main__ 147 [req-f62ac4b9-327c-492c-884a-860a56045a06 - - - - -] demote successfully
+2026-12-21 14:51:46.206 8082 INFO __main__ 145 [req-c3eeda07-1abd-4e7d-9e80-210754967314 - - - - -] kill all ocf running process before demote
+2026-12-21 14:51:46.207 8082 INFO __main__ 147 [req-c3eeda07-1abd-4e7d-9e80-210754967314 - - - - -] demote successfully
+2026-12-21 14:53:46.617 8164 INFO __main__ 145 [req-aaa97822-af36-48bd-9d0f-08e9df9a15ba - - - - -] kill all ocf running process before demote
+2026-12-21 14:53:46.618 8164 INFO __main__ 147 [req-aaa97822-af36-48bd-9d0f-08e9df9a15ba - - - - -] demote successfully
+2026-12-21 14:55:46.973 8246 INFO __main__ 145 [req-e8fc84b1-392b-4d29-ae2e-3ddf2ab5f30c - - - - -] kill all ocf running process before demote
+2026-12-21 14:55:46.974 8246 INFO __main__ 147 [req-e8fc84b1-392b-4d29-ae2e-3ddf2ab5f30c - - - - -] demote successfully
+2026-12-21 14:57:47.419 8448 INFO __main__ 145 [req-9bd173d7-ea5f-4edd-8fb1-4b7101811f9f - - - - -] kill all ocf running process before demote
+2026-12-21 14:57:47.420 8448 INFO __main__ 147 [req-9bd173d7-ea5f-4edd-8fb1-4b7101811f9f - - - - -] demote successfully
+2026-12-21 14:59:47.796 8530 INFO __main__ 145 [req-a938db70-63f5-48b3-9160-bff585222f47 - - - - -] kill all ocf running process before demote
+2026-12-21 14:59:47.797 8530 INFO __main__ 147 [req-a938db70-63f5-48b3-9160-bff585222f47 - - - - -] demote successfully
+2026-12-21 15:01:48.215 8605 INFO __main__ 145 [req-f60125af-ee97-444d-8d8c-dc5b3a0c091b - - - - -] kill all ocf running process before demote
+2026-12-21 15:01:48.216 8605 INFO __main__ 147 [req-f60125af-ee97-444d-8d8c-dc5b3a0c091b - - - - -] demote successfully
+2026-12-21 15:03:48.578 8687 INFO __main__ 145 [req-4459f75d-f6e4-43d5-8600-fc4ecda58fa7 - - - - -] kill all ocf running process before demote
+2026-12-21 15:03:48.579 8687 INFO __main__ 147 [req-4459f75d-f6e4-43d5-8600-fc4ecda58fa7 - - - - -] demote successfully
+2026-12-21 15:05:48.925 8766 INFO __main__ 145 [req-404a45a9-9505-4865-9bd8-f3d9763141ab - - - - -] kill all ocf running process before demote
+2026-12-21 15:05:48.926 8766 INFO __main__ 147 [req-404a45a9-9505-4865-9bd8-f3d9763141ab - - - - -] demote successfully
+2026-12-21 15:07:49.317 8848 INFO __main__ 145 [req-b6013c97-c832-454d-8e2c-5a677fba147c - - - - -] kill all ocf running process before demote
+2026-12-21 15:07:49.318 8848 INFO __main__ 147 [req-b6013c97-c832-454d-8e2c-5a677fba147c - - - - -] demote successfully
+2026-12-21 15:09:49.750 8930 INFO __main__ 145 [req-263d5dbb-aa24-42d4-94e0-f3d0ded483c2 - - - - -] kill all ocf running process before demote
+2026-12-21 15:09:49.751 8930 INFO __main__ 147 [req-263d5dbb-aa24-42d4-94e0-f3d0ded483c2 - - - - -] demote successfully
+2026-12-21 15:11:50.017 9012 INFO __main__ 145 [req-420cc700-4fe7-4281-95dd-942d3b0430a0 - - - - -] kill all ocf running process before demote
+2026-12-21 15:11:50.018 9012 INFO __main__ 147 [req-420cc700-4fe7-4281-95dd-942d3b0430a0 - - - - -] demote successfully
+2026-12-21 15:13:50.423 9094 INFO __main__ 145 [req-27648c2e-35ef-451d-b69c-1f775e7547ff - - - - -] kill all ocf running process before demote
+2026-12-21 15:13:50.425 9094 INFO __main__ 147 [req-27648c2e-35ef-451d-b69c-1f775e7547ff - - - - -] demote successfully
+2026-12-21 15:15:50.788 9176 INFO __main__ 145 [req-7b5fa254-9f1b-452f-8e80-e9cf69a77c10 - - - - -] kill all ocf running process before demote
+2026-12-21 15:15:50.789 9176 INFO __main__ 147 [req-7b5fa254-9f1b-452f-8e80-e9cf69a77c10 - - - - -] demote successfully
+2026-12-21 15:17:51.266 9258 INFO __main__ 145 [req-53e9c9fd-eabc-41bd-8bb6-794acb7ebb00 - - - - -] kill all ocf running process before demote
+2026-12-21 15:17:51.267 9258 INFO __main__ 147 [req-53e9c9fd-eabc-41bd-8bb6-794acb7ebb00 - - - - -] demote successfully
+2026-12-21 15:19:51.586 9340 INFO __main__ 145 [req-a14c6c87-e9e2-407d-b26f-1bb8f4a6fb32 - - - - -] kill all ocf running process before demote
+2026-12-21 15:19:51.587 9340 INFO __main__ 147 [req-a14c6c87-e9e2-407d-b26f-1bb8f4a6fb32 - - - - -] demote successfully
+2026-12-21 15:21:51.932 9422 INFO __main__ 145 [req-729a9665-1860-471c-957f-36ede9ebf991 - - - - -] kill all ocf running process before demote
+2026-12-21 15:21:51.933 9422 INFO __main__ 147 [req-729a9665-1860-471c-957f-36ede9ebf991 - - - - -] demote successfully
+2026-12-21 15:23:52.327 9504 INFO __main__ 145 [req-4c25b936-7e9b-4836-8d48-4483f5a451ab - - - - -] kill all ocf running process before demote
+2026-12-21 15:23:52.328 9504 INFO __main__ 147 [req-4c25b936-7e9b-4836-8d48-4483f5a451ab - - - - -] demote successfully
+2026-12-21 15:25:52.705 9697 INFO __main__ 145 [req-42ca7c6f-c8c3-4b1b-a8cc-c70df228fa83 - - - - -] kill all ocf running process before demote
+2026-12-21 15:25:52.706 9697 INFO __main__ 147 [req-42ca7c6f-c8c3-4b1b-a8cc-c70df228fa83 - - - - -] demote successfully
+2026-12-21 15:27:53.129 9777 INFO __main__ 145 [req-ca315c50-a776-41e7-a644-ccfb0a03ed80 - - - - -] kill all ocf running process before demote
+2026-12-21 15:27:53.130 9777 INFO __main__ 147 [req-ca315c50-a776-41e7-a644-ccfb0a03ed80 - - - - -] demote successfully
+2026-12-21 15:29:53.435 9859 INFO __main__ 145 [req-be940f02-3aec-4317-b12b-1510092ae9ff - - - - -] kill all ocf running process before demote
+2026-12-21 15:29:53.436 9859 INFO __main__ 147 [req-be940f02-3aec-4317-b12b-1510092ae9ff - - - - -] demote successfully
+2026-12-21 15:31:53.786 9941 INFO __main__ 145 [req-dd4a5187-eadd-47be-879c-d0344b1c8b74 - - - - -] kill all ocf running process before demote
+2026-12-21 15:31:53.787 9941 INFO __main__ 147 [req-dd4a5187-eadd-47be-879c-d0344b1c8b74 - - - - -] demote successfully
+2026-12-21 15:33:54.129 10023 INFO __main__ 145 [req-7ba5fd1b-fa79-41a9-a552-e84a4a40346f - - - - -] kill all ocf running process before demote
+2026-12-21 15:33:54.130 10023 INFO __main__ 147 [req-7ba5fd1b-fa79-41a9-a552-e84a4a40346f - - - - -] demote successfully
+2026-12-21 15:35:54.577 10105 INFO __main__ 145 [req-00806551-9936-4fc8-b9e9-e3137770bfc0 - - - - -] kill all ocf running process before demote
+2026-12-21 15:35:54.578 10105 INFO __main__ 147 [req-00806551-9936-4fc8-b9e9-e3137770bfc0 - - - - -] demote successfully
+2026-12-21 15:37:55.068 10187 INFO __main__ 145 [req-7e075ea1-7ed6-4a7f-aa5d-91a58caf8edb - - - - -] kill all ocf running process before demote
+2026-12-21 15:37:55.070 10187 INFO __main__ 147 [req-7e075ea1-7ed6-4a7f-aa5d-91a58caf8edb - - - - -] demote successfully
+2026-12-21 15:39:55.430 10269 INFO __main__ 145 [req-779ad9a9-65a1-4560-a9d9-d2fa4271c288 - - - - -] kill all ocf running process before demote
+2026-12-21 15:39:55.431 10269 INFO __main__ 147 [req-779ad9a9-65a1-4560-a9d9-d2fa4271c288 - - - - -] demote successfully
+2026-12-21 15:41:55.859 10351 INFO __main__ 145 [req-593637df-d3f4-4ba5-b07c-5be80cbfe9e1 - - - - -] kill all ocf running process before demote
+2026-12-21 15:41:55.860 10351 INFO __main__ 147 [req-593637df-d3f4-4ba5-b07c-5be80cbfe9e1 - - - - -] demote successfully
+2026-12-21 15:43:56.170 10433 INFO __main__ 145 [req-920eba1e-54d5-45ba-8b44-e30c647fcd2b - - - - -] kill all ocf running process before demote
+2026-12-21 15:43:56.172 10433 INFO __main__ 147 [req-920eba1e-54d5-45ba-8b44-e30c647fcd2b - - - - -] demote successfully
+2026-12-21 15:45:56.613 10515 INFO __main__ 145 [req-c1b596c7-8a1c-40b9-a5b4-681833613757 - - - - -] kill all ocf running process before demote
+2026-12-21 15:45:56.614 10515 INFO __main__ 147 [req-c1b596c7-8a1c-40b9-a5b4-681833613757 - - - - -] demote successfully
+2026-12-21 15:47:56.999 10587 INFO __main__ 145 [req-a2592dba-a7bf-45c1-ac76-e01a001dec19 - - - - -] kill all ocf running process before demote
+2026-12-21 15:47:57.000 10587 INFO __main__ 147 [req-a2592dba-a7bf-45c1-ac76-e01a001dec19 - - - - -] demote successfully
+2026-12-21 15:49:57.419 10669 INFO __main__ 145 [req-7b1312b2-4b20-4228-aed4-08fed68f4e30 - - - - -] kill all ocf running process before demote
+2026-12-21 15:49:57.421 10669 INFO __main__ 147 [req-7b1312b2-4b20-4228-aed4-08fed68f4e30 - - - - -] demote successfully
+2026-12-21 15:51:57.798 10751 INFO __main__ 145 [req-077f704d-d690-4dd9-be28-9b122ff68673 - - - - -] kill all ocf running process before demote
+2026-12-21 15:51:57.799 10751 INFO __main__ 147 [req-077f704d-d690-4dd9-be28-9b122ff68673 - - - - -] demote successfully
+2026-12-21 15:53:58.168 10833 INFO __main__ 145 [req-c1515d34-c4a6-4da7-8fca-9b19bc3aeaa2 - - - - -] kill all ocf running process before demote
+2026-12-21 15:53:58.170 10833 INFO __main__ 147 [req-c1515d34-c4a6-4da7-8fca-9b19bc3aeaa2 - - - - -] demote successfully
+2026-12-21 15:55:58.579 11034 INFO __main__ 145 [req-38d32742-815b-46f0-90ed-4da0ef60f4b0 - - - - -] kill all ocf running process before demote
+2026-12-21 15:55:58.580 11034 INFO __main__ 147 [req-38d32742-815b-46f0-90ed-4da0ef60f4b0 - - - - -] demote successfully
+2026-12-21 15:57:58.943 11117 INFO __main__ 145 [req-e6f6d772-9c48-40ad-9319-6d3038cf3db9 - - - - -] kill all ocf running process before demote
+2026-12-21 15:57:58.944 11117 INFO __main__ 147 [req-e6f6d772-9c48-40ad-9319-6d3038cf3db9 - - - - -] demote successfully
+2026-12-21 15:59:59.316 11199 INFO __main__ 145 [req-7df9af18-f37f-4883-8f93-9f264c24028e - - - - -] kill all ocf running process before demote
+2026-12-21 15:59:59.317 11199 INFO __main__ 147 [req-7df9af18-f37f-4883-8f93-9f264c24028e - - - - -] demote successfully
+2026-12-21 16:01:59.772 11281 INFO __main__ 145 [req-6ddac709-62b5-4bfa-b03b-94c40f929216 - - - - -] kill all ocf running process before demote
+2026-12-21 16:01:59.773 11281 INFO __main__ 147 [req-6ddac709-62b5-4bfa-b03b-94c40f929216 - - - - -] demote successfully
+2026-12-21 16:04:00.172 11363 INFO __main__ 145 [req-ef70f038-62fe-4955-bd66-6b49fddd5ef5 - - - - -] kill all ocf running process before demote
+2026-12-21 16:04:00.173 11363 INFO __main__ 147 [req-ef70f038-62fe-4955-bd66-6b49fddd5ef5 - - - - -] demote successfully
+2026-12-21 16:06:00.561 11445 INFO __main__ 145 [req-b918ef68-b3d7-4ec4-96a6-ba36da10a82d - - - - -] kill all ocf running process before demote
+2026-12-21 16:06:00.563 11445 INFO __main__ 147 [req-b918ef68-b3d7-4ec4-96a6-ba36da10a82d - - - - -] demote successfully
+2026-12-21 16:08:00.979 11530 INFO __main__ 145 [req-4eedac68-20bc-4640-9793-12c4e793c40d - - - - -] kill all ocf running process before demote
+2026-12-21 16:08:00.981 11530 INFO __main__ 147 [req-4eedac68-20bc-4640-9793-12c4e793c40d - - - - -] demote successfully
+2026-12-21 16:10:01.370 11612 INFO __main__ 145 [req-90e7b8be-34ea-4401-91a8-38e48aaf9d02 - - - - -] kill all ocf running process before demote
+2026-12-21 16:10:01.371 11612 INFO __main__ 147 [req-90e7b8be-34ea-4401-91a8-38e48aaf9d02 - - - - -] demote successfully
+2026-12-21 16:12:01.792 11687 INFO __main__ 145 [req-ce2b8224-8759-452c-a689-871865d88428 - - - - -] kill all ocf running process before demote
+2026-12-21 16:12:01.794 11687 INFO __main__ 147 [req-ce2b8224-8759-452c-a689-871865d88428 - - - - -] demote successfully
+2026-12-21 16:14:02.104 11769 INFO __main__ 145 [req-bd0181d9-1c61-4c4f-aa85-7d9655deab8d - - - - -] kill all ocf running process before demote
+2026-12-21 16:14:02.105 11769 INFO __main__ 147 [req-bd0181d9-1c61-4c4f-aa85-7d9655deab8d - - - - -] demote successfully
+2026-12-21 16:16:02.479 11851 INFO __main__ 145 [req-5b500f31-5c87-48a6-94f9-f263a153d482 - - - - -] kill all ocf running process before demote
+2026-12-21 16:16:02.481 11851 INFO __main__ 147 [req-5b500f31-5c87-48a6-94f9-f263a153d482 - - - - -] demote successfully
+2026-12-21 16:18:02.880 11933 INFO __main__ 145 [req-a64a364b-9983-4ea1-84a2-2825a0d09b76 - - - - -] kill all ocf running process before demote
+2026-12-21 16:18:02.881 11933 INFO __main__ 147 [req-a64a364b-9983-4ea1-84a2-2825a0d09b76 - - - - -] demote successfully
+2026-12-21 16:20:03.284 12015 INFO __main__ 145 [req-f629d3e0-7818-4d41-9342-9fc4c4ff46ad - - - - -] kill all ocf running process before demote
+2026-12-21 16:20:03.285 12015 INFO __main__ 147 [req-f629d3e0-7818-4d41-9342-9fc4c4ff46ad - - - - -] demote successfully
+2026-12-21 16:22:03.636 12097 INFO __main__ 145 [req-37f61210-d4d9-44c1-8433-228e291c76cf - - - - -] kill all ocf running process before demote
+2026-12-21 16:22:03.637 12097 INFO __main__ 147 [req-37f61210-d4d9-44c1-8433-228e291c76cf - - - - -] demote successfully
+2026-12-21 16:24:04.030 12179 INFO __main__ 145 [req-599c41f1-2bad-4d4c-9370-158900cdaefb - - - - -] kill all ocf running process before demote
+2026-12-21 16:24:04.031 12179 INFO __main__ 147 [req-599c41f1-2bad-4d4c-9370-158900cdaefb - - - - -] demote successfully
+2026-12-21 16:26:04.433 12380 INFO __main__ 145 [req-ac4b10de-8dfa-439a-9c99-682920653ab3 - - - - -] kill all ocf running process before demote
+2026-12-21 16:26:04.434 12380 INFO __main__ 147 [req-ac4b10de-8dfa-439a-9c99-682920653ab3 - - - - -] demote successfully
+2026-12-21 16:28:04.813 12459 INFO __main__ 145 [req-6014ac41-fab2-484e-8fc0-50fa1b3ec6f7 - - - - -] kill all ocf running process before demote
+2026-12-21 16:28:04.814 12459 INFO __main__ 147 [req-6014ac41-fab2-484e-8fc0-50fa1b3ec6f7 - - - - -] demote successfully
+2026-12-21 16:30:05.275 12541 INFO __main__ 145 [req-fcfe6328-f320-4de6-80d1-d42e145beb07 - - - - -] kill all ocf running process before demote
+2026-12-21 16:30:05.276 12541 INFO __main__ 147 [req-fcfe6328-f320-4de6-80d1-d42e145beb07 - - - - -] demote successfully
+2026-12-21 16:32:05.643 12623 INFO __main__ 145 [req-23072d81-342d-4c2b-bbed-0876d136564b - - - - -] kill all ocf running process before demote
+2026-12-21 16:32:05.645 12623 INFO __main__ 147 [req-23072d81-342d-4c2b-bbed-0876d136564b - - - - -] demote successfully
+2026-12-21 16:34:05.977 12705 INFO __main__ 145 [req-54d44d16-0d7f-4915-84ec-98c33ed3b058 - - - - -] kill all ocf running process before demote
+2026-12-21 16:34:05.978 12705 INFO __main__ 147 [req-54d44d16-0d7f-4915-84ec-98c33ed3b058 - - - - -] demote successfully
+2026-12-21 16:36:06.370 12781 INFO __main__ 145 [req-22d2c294-4094-4e69-a708-67511aac923e - - - - -] kill all ocf running process before demote
+2026-12-21 16:36:06.371 12781 INFO __main__ 147 [req-22d2c294-4094-4e69-a708-67511aac923e - - - - -] demote successfully
+2026-12-21 16:38:06.839 12863 INFO __main__ 145 [req-6f7535d9-8e88-4983-8e45-e830ff9f957e - - - - -] kill all ocf running process before demote
+2026-12-21 16:38:06.841 12863 INFO __main__ 147 [req-6f7535d9-8e88-4983-8e45-e830ff9f957e - - - - -] demote successfully
+2026-12-21 16:40:07.158 12945 INFO __main__ 145 [req-625339a9-54cd-4bc3-85f9-701856bcfa52 - - - - -] kill all ocf running process before demote
+2026-12-21 16:40:07.160 12945 INFO __main__ 147 [req-625339a9-54cd-4bc3-85f9-701856bcfa52 - - - - -] demote successfully
+2026-12-21 16:42:07.508 13027 INFO __main__ 145 [req-8f64ac0d-b7fa-42e3-9163-c9538b56a7e9 - - - - -] kill all ocf running process before demote
+2026-12-21 16:42:07.509 13027 INFO __main__ 147 [req-8f64ac0d-b7fa-42e3-9163-c9538b56a7e9 - - - - -] demote successfully
+2026-12-21 16:44:07.895 13109 INFO __main__ 145 [req-edbd0422-ae28-4164-a1a7-984ec293255f - - - - -] kill all ocf running process before demote
+2026-12-21 16:44:07.897 13109 INFO __main__ 147 [req-edbd0422-ae28-4164-a1a7-984ec293255f - - - - -] demote successfully
+2026-12-21 16:46:08.371 13191 INFO __main__ 145 [req-f2d3f3ab-7af6-4141-9684-ba23e0f597b8 - - - - -] kill all ocf running process before demote
+2026-12-21 16:46:08.372 13191 INFO __main__ 147 [req-f2d3f3ab-7af6-4141-9684-ba23e0f597b8 - - - - -] demote successfully

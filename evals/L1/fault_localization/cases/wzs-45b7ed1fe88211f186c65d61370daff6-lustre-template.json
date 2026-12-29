@@ -1,0 +1,19 @@
+{
+  "id": "wzs-45b7ed1fe88211f186c65d61370daff6-lustre-template",
+  "title": "场景2 一键式扩容前检查 PaaS lustre storage config check 失败",
+  "category": "fault_localization",
+  "fixture": "wzs-45b7ed1fe88211f186c65d61370daff6-lustre-template",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-45b7ed1fe88211f186c65d61370daff6-lustre-template.json",
+  "gold": "gold/wzs-45b7ed1fe88211f186c65d61370daff6-lustre-template.json",
+  "prompt": "场景2：2026-11-25 一键式扩容任务 one_click_scale_out（任务 ID a19da300-1ac2-4518-a269-51e8d8442e11，模板 scale.xlsm）在扩容前检查阶段失败，动作 pre_scale_out_prepare.template_check 置为 operate-failed。检查项 PaaS lustre storage config check 返回 6 条错误，指出 sheet: nodes 的 item: lustre_storage_templates 存在多个 lv_template 或 bare_disk template，且部分 lustre_storage_templates 引用的名称不存在于 storage_templates 中。该现象在 06:20、10:41、11:13 三次重试中重复出现。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点和根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

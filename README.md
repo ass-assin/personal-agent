@@ -136,6 +136,14 @@ bwrap-agent/
 `bwrap_agent/` 内的每个文件都只负责一件事：`app/cli.py` 只接线、`loop/` 只跑一轮、
 `llm/__init__.py` 只管一次请求、`app/chat.py` 只管交互；单文件里的函数都不超过 50 行。
 
+## daisy 专用扩展（仓库根）
+
+故障定界相关的 daisy 专用工具放在仓库根目录，不放进 `bwrap_agent` 原包：
+
+- `log_collection/`：用户提供信息后，用 `python3 -m log_collection init-case --tcf-scene ... --ip ... --username ... --password ... --root-password ... [--run]` 由脚本自动生成 case（默认写入该问题目录 `work/<issue_id>/faults/case.json`，权限 600），也可用 `python3 -m log_collection --case <case.json>` 直接采集；结果清洗到 `raw/`、`delivery/`、`cleaned/` 并生成 `manifest.json`。`password` 是 SSH 登录密码，`--root-password` 是 `su -` 的 root 密码，两者不要混用；缺少 root 提权密码时询问用户，认证失败后不要用候选密码重试。`issue_id` 可自动生成，`use_sudo` 默认 `true` 无需填写，每个问题使用独立目录避免覆盖。输入字段与清洗规则见 `log_collection/README.md`，示例见 `log_collection/case.example.json`；重复运行会保护已有结果，需要覆盖时显式加 `--overwrite`。
+- `daisy_fault_localization/`：`python3 -m daisy_fault_localization prepare`、`git-scan`、`validate-report`，负责故障定界任务的确定性校验、prompt 渲染、Git 证据和报告校验。
+- `.dsh/presets/`：项目级 worker preset（仅影响子 agent），与 `.dsh/skills/` 一起作为可选的仓库级配置，不改变 `standard` preset 或 `bwrap_agent` 代码。
+
 ## 为什么这样切
 
 内核只能关住 **agent 启动的子进程**，关不住 agent 自己手里的 `open()`。
@@ -573,11 +581,11 @@ max-tokens / concluded」三种正常收口），所以这里的定位是：**�
 100 步预算能合法跑五十分钟——期间墙钟预算负责兜底。
 
 ```bash
-python3 agent.py --max-seconds 600 "查三个仓库并写总结"   # 最多 10 分钟
+python3 agent.py --max-seconds 1800 "查三个仓库并写总结"  # 最多 30 分钟
 python3 agent.py --max-seconds 0 "慢慢来"                  # 关闭墙钟限制
 ```
 
-默认建议保留非零值（600s），`--max-seconds 0` 只作为显式 opt-in：步数预算不限制
+默认建议保留非零值（1800s），`--max-seconds 0` 只作为显式 opt-in：步数预算不限制
 单步耗时，100 步任务在极端情况下可以合法运行很久。父 agent 有墙钟预算时，
 子 agent 的墙钟、空闲唤醒与 `wait_agent` 等待都会截断到父本轮剩余时间，
 父已耗尽则拒绝启动新子 agent / 唤醒，避免子任务越过父预算无限运行。
@@ -591,7 +599,7 @@ python3 agent.py --max-seconds 0 "慢慢来"                  # 关闭墙钟限�
 
 到点后是**收口**而不是硬截断：先写 `turn_timeout` 事件，再发一次不带工具的
 请求；有回答就记 `turn/end.reason=completed(fallback)`，没回答才记 `timeout`。
-环境变量 `AGENT_MAX_SECONDS` 给默认值（默认 600 秒），`--max-seconds` 覆盖它；
+环境变量 `AGENT_MAX_SECONDS` 给默认值（默认 1800 秒），`--max-seconds` 覆盖它；
 `--max-seconds 0` 表示不限制。
 
 ## 工具并发
@@ -663,7 +671,8 @@ python3 agent.py "跑 seq 1 3000，然后告诉我第 1500 行是什么"
 
 覆盖范围：`run_shell` 的全量输出、任何工具结果（含 MCP）超过行内上限的兜底，
 以及 `grep` / `glob` 的主动落盘。阈值用 `AGENT_SPILL_INLINE_CHARS` 调（默认 6000），
-单份落盘上限 8MB。
+单份落盘上限 8MB。例外是 `skill` 工具：技能正文就是 agent 接下来要执行的规则，
+必须完整进入上下文，不经过 spill。
 
 ### read_file 的读取窗口
 
@@ -832,9 +841,11 @@ preset，同 id 时项目定义覆盖内置。preset 只在新建子 agent 时�
                待办 1 / 进行中 1 / 已完成 1
 ```
 
-- 只活在**本轮内存**里（`TurnRunner.todos`），跨轮不保留；
+- 状态写入会话事件 `todo/write`，跨 turn / resume 从最新快照恢复到
+  `TurnRunner.todos`，并在下一轮开始时注入一次；
 - 清单变了才注入一次上下文（按 digest 比，和 AGENTS.md / MEMORY.md 同一套做法）；
-- 工具结果里已经打印一份，所以不再重复打印；`logview` 里是 `todo` 事件（青色）；
+- 工具结果里已经打印一份，所以不再重复打印；`logview` 里是 `todo/write`
+  事件（显示清单、状态计数与原因）；
 - 校验：最多 20 项、单项 ≤200 字符、内容不重复、同时只能有一项 `in_progress`（并行场景用 `AGENT_TODO_PARALLEL=1` 放开）；
 - 末行给三档计数（待办/进行中/已完成），人、模型、`stats` 都不用自己数；
 - 权限位是 `read`，read-only 模式也能用（它是会话状态，不是文件写）。
@@ -990,7 +1001,7 @@ Prompt 变体套件位于 `evals/L1/prompts/`：按内容类型作为 L1 的子�
 | `mcp/client.py` | `dsh-mcp-client/src/transport.ts`（stdio JSON-RPC） |
 | `core/runtime/spill.py`（大输出落盘） | 无直接对应物；DSH 用 `read_file` 的 offset 分段读，这里补一层「先落盘再分段」 |
 | `core/runtime/budget.py`（墙钟预算） | `dsh-agent-loop` 无墙钟闸门（只有 max-tokens 与工具中止） |
-| `todo_write` | DSH 的同名工具（`dsh-tool-todo`），这里只做内存版、注入方式相同 |
+| `todo_write` | DSH 的同名工具（`dsh-tool-todo`）；这里把快照接入会话事件 `todo/write`，跨轮恢复，注入方式相同 |
 | `ask_user` | DSH 的 `dsh-tool-ask-user`（问题 + 选项 + 多选）；非交互环境返回 `unavailable` |
 | `commands/usage.py` | DSH 的用量面板（按会话/模型聚合；这里只按天/会话，单价靠环境变量） |
 | `core/runtime/jobs.py` + `job_start`/`job_poll`/`job_kill` | `dsh-tool-background`（`JobRegistry`/`start`/`poll`/`kill`）+ `dsh-tool-bash` 的后台分支 |
@@ -1023,7 +1034,8 @@ DSH 的围栏**只覆盖变更**（write/edit/patch/delete/move），读取不�
 - 落盘阈值固定 6000 字符（`AGENT_SPILL_INLINE_CHARS` 可调）：小输出直接进上下文更省事，
   落盘本身也要一次 `read_file` 才能读回中间段；
 - 墙钟到点会**多花一次请求**（收口请求），最坏耗时是「预算 + 一次 `REQUEST_TIMEOUT`」；
-- 待办清单只在本轮内存里：跨轮不保留（要跨轮就写进 `work/` 或 MEMORY.md）；
+- 待办清单随会话事件 `todo/write` 跨轮保留；目标同样随事件保留，但不自动开始
+  下一轮（需要显式继续或 resume）；
 - `usage` 的价格是**手动给的**：不同渠道/缓存命中价差别大，硬编码会误导；
 - MCP 工具**绕过 bwrap 与路径 fence**：它在宿主上起子进程、由服务器自己决定连哪台机器；
   只支持 stdio，只支持 tools；服务器重启后工具列表变化不会热更新（重开 agent 才生效）。
@@ -1087,6 +1099,10 @@ DSH 的围栏**只覆盖变更**（write/edit/patch/delete/move），读取不�
 - 参数 JSON 不合法时直接回
   `错误：工具参数不是合法 JSON（常见于响应被 max_tokens 截断）…本次调用未执行`，
   不再执行工具，也不再计入「连续被拒」熔断。
+- 响应 `finish_reason=length` 且带有工具调用时，不管 JSON 是否还能解析，
+  都不执行本次调用、不把这条 assistant 消息写入历史，只记 `output_truncated`，
+  并注入提示让模型分块重试；大文件可用 `write_file` 首次写入，后续传 `append=true`
+  分多次追加，避免单次长 `content` 吃掉输出预算。
 
 ### 排错：只看到思考、没有最终回答
 
@@ -1251,6 +1267,10 @@ AGENT_PRICE_IN=2 AGENT_PRICE_OUT=8 \
   KV 缓存可能命中，模型看到的也是原文而不是拍平稿；指令明确要求「已有
   `[上下文压缩摘要]` 块时，那是 PRIOR checkpoint：保留仍成立的、丢掉过时的、合并成一份」，
   所以**多次压缩是合并而不是摘要的摘要**；
+- **摘要字段按任务模式区分**：通用模式只要求与任务无关的 checkpoint（目标/约束/进度、
+  精确关键事实、修改与工作区、已排除项、未完成事项与下一步）；`investigate`
+  模式再追加范围与时间基准、证据索引与候选假设及状态。自检清单同步区分，
+  通用任务不会被迫填写调查专用字段；
 - **摘要失败就不折**：空回答/调用失败时记一条 `compaction_failed`，上下文保持原样，
   绝不拿「摘要生成失败」这种空壳替换真实历史；
 - **摘要质量自检**：摘要成功后追加一次无工具的模型自检，检查目标/进度、关键事实、
@@ -1313,6 +1333,47 @@ python3 -m bwrap_agent.commands.stats --limit 30
 python3 -m bwrap_agent.commands.stats --session 1                  # 最近一个会话的每轮明细
 python3 -m bwrap_agent.commands.stats --json | jq '.[0]'           # 机器可读
 ```
+
+消耗台账（一个故障定界或 fault_fix 结束后自动记录，不依赖人工整理日志）：
+
+```bash
+python3 -m bwrap_agent.commands.consumption show                    # 查看默认台账
+python3 -m bwrap_agent.commands.consumption show --json             # 机器可读
+python3 -m bwrap_agent.commands.consumption record \
+  --session-log logs/sessions/xxx.jsonl --kind fault-localization \
+  --task-id ISSUE-1 --status ok --output-dir work/ISSUE-1
+```
+
+默认写入 `work/usage_ledger.jsonl` 和同名的 `.md`（可用 `--ledger` 或
+`BWRAP_USAGE_LEDGER` 覆盖），每个任务另外在自己的 `output_dir/consumption.json`
+落一份。记录包含角色/会话的步数、工具调用、耗时、输入/输出 token、预算与结束原因；
+同一 `root_id` 的子会话会聚合。`run_shell` 启动的子进程会注入
+`BWRAP_SESSION_LOG`，Daisy `finalize` 用它自动归集；fault_fix 结束时会话落盘的
+`agent_session.jsonl` 也会自动归集。手动按会话记录可直接用上面的 `record` 子命令。
+
+任务完成后的复盘记录（默认在消耗台账写入后自动执行）：
+
+```bash
+python3 -m bwrap_agent.commands.task_review show              # 查看复盘台账
+python3 -m bwrap_agent.commands.task_review show --json       # 机器可读
+python3 -m bwrap_agent.commands.task_review baseline --kind fault-localization
+python3 -m bwrap_agent.commands.task_review review \
+  --kind fault-localization --task-id ISSUE-1 \
+  --session-log logs/sessions/xxx.jsonl --status ok --output-dir work/ISSUE-1
+```
+
+顺序固定为：采集 `RunRecord` → 追加按 `task_type` 分组的历史运行 → 按同任务类型
+（优先同质量层级）计算历史最优/最差/平均/中位/P90 → 轻量只读复盘 Agent 输出
+`findings`/`improvement_suggestions` → 写入每个任务的 `run_record.json`、
+`review.json` 和全局 `task_runs.jsonl`、`task_reviews.jsonl`、`task_reviews.md`
+→ **复盘落盘后**才清理旧 Agent 运行日志。历史对比由程序确定性计算，Agent 只解释
+差异；Agent 不能调用工具或修改文件，失败时回退为确定性摘要。
+
+可用 `BWRAP_REVIEW_ENABLED=0` 关闭自动复盘（测试用），
+`BWRAP_REVIEW_TIMEOUT=<秒>` 覆盖复盘 Agent 超时（默认 90s），
+`BWRAP_LOG_RETENTION_DAYS=<天数>` 覆盖自动清理保留天数（默认 4 天）。
+自动清理只处理 `sessions/`、`spill/`、`jobs/` 下的日期目录，不清理故障证据日志；
+如需保留更多历史，可把该变量设大，或关闭自动清理后用 `retention` 干跑确认。
 
 清理旧日志（按天目录，默认保留 4 天、默认干跑）：
 

@@ -22,13 +22,15 @@ PRESET_DIR = Path(".dsh") / "presets"
 _ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 _TOP_KEYS = frozenset({
     "id", "description", "prompt", "model", "tool_scope", "output_schema",
+    "validators", "budget",
 })
-_PROMPT_KEYS = frozenset({"base", "suffix"})
+_PROMPT_KEYS = frozenset({"base", "suffix", "task_mode"})
 _MODEL_KEYS = frozenset({
     "base_url", "model", "temperature", "max_output_tokens",
     "request_timeout", "retries", "backoff", "stream_include_usage",
 })
 _SCOPE_KEYS = frozenset({"permission_mode", "allowed_tools"})
+_BUDGET_KEYS = frozenset({"max_steps", "max_seconds"})
 
 
 class PresetError(ValueError):
@@ -39,6 +41,7 @@ class PresetError(ValueError):
 class PresetPrompt:
     base: str | None = None
     suffix: str | None = None
+    task_mode: str | None = None
 
 
 @dataclass(frozen=True)
@@ -76,6 +79,12 @@ class PresetToolScope:
 
 
 @dataclass(frozen=True)
+class PresetBudget:
+    max_steps: int | None = None
+    max_seconds: float | None = None
+
+
+@dataclass(frozen=True)
 class Preset:
     id: str
     description: str = ""
@@ -83,6 +92,8 @@ class Preset:
     model: PresetModel | None = None
     tool_scope: PresetToolScope | None = None
     output_schema: dict | None = None
+    validators: list[dict] | None = None
+    budget: PresetBudget | None = None
     source: str = "builtin"
 
 
@@ -93,6 +104,8 @@ class ResolvedPreset:
     prompt: Any
     tool_scope: Any
     output_schema: dict | None
+    validators: list[dict] | None = None
+    budget: PresetBudget | None = None
 
 
 def _reject_unknown(data: dict, allowed: frozenset[str], label: str) -> None:
@@ -111,13 +124,22 @@ def _parse_prompt(value: object, label: str) -> PresetPrompt | None:
     _reject_unknown(value, _PROMPT_KEYS, f"{label}.prompt")
     base = value.get("base")
     suffix = value.get("suffix")
+    task_mode = value.get("task_mode")
     if base is not None and (not isinstance(base, str) or not base.strip()):
         raise PresetError(f"{label}.prompt.base 必须是非空字符串")
     if suffix is not None and not isinstance(suffix, str):
         raise PresetError(f"{label}.prompt.suffix 必须是字符串")
-    if base is None and suffix is None:
-        raise PresetError(f"{label}.prompt 至少提供 base 或 suffix")
-    return PresetPrompt(base=base, suffix=suffix)
+    if task_mode is not None:
+        if not isinstance(task_mode, str):
+            raise PresetError(f"{label}.prompt.task_mode 必须是字符串")
+        from ...llm.prompts import normalize_task_mode
+        try:
+            task_mode = normalize_task_mode(task_mode)
+        except ValueError as exc:
+            raise PresetError(f"{label}.prompt.task_mode 不合法：{exc}") from exc
+    if base is None and suffix is None and task_mode is None:
+        raise PresetError(f"{label}.prompt 至少提供 base、suffix 或 task_mode")
+    return PresetPrompt(base=base, suffix=suffix, task_mode=task_mode)
 
 
 def _number(value: object) -> bool:
@@ -203,6 +225,29 @@ def _parse_tool_scope(value: object, label: str) -> PresetToolScope | None:
     return PresetToolScope(permission_mode=mode, allowed_names=allowed)
 
 
+def _parse_budget(value: object, label: str) -> PresetBudget | None:
+    if value is None:
+        return None
+    if not isinstance(value, dict):
+        raise PresetError(f"{label}.budget 必须是对象")
+    _reject_unknown(value, _BUDGET_KEYS, f"{label}.budget")
+    if not value:
+        raise PresetError(f"{label}.budget 至少包含一个字段")
+    max_steps = value.get("max_steps")
+    max_seconds = value.get("max_seconds")
+    if max_steps is not None:
+        if (not isinstance(max_steps, int) or isinstance(max_steps, bool)
+                or max_steps < 0):
+            raise PresetError(
+                f"{label}.budget.max_steps 必须是非负整数（0 表示不限制）")
+    if max_seconds is not None:
+        if not _number(max_seconds) or float(max_seconds) < 0:
+            raise PresetError(
+                f"{label}.budget.max_seconds 必须是非负数（0 表示不限制）")
+        max_seconds = float(max_seconds)
+    return PresetBudget(max_steps=max_steps, max_seconds=max_seconds)
+
+
 def _parse_output_schema(value: object, label: str) -> dict | None:
     if value is None:
         return None
@@ -217,6 +262,18 @@ def _parse_output_schema(value: object, label: str) -> dict | None:
     except ValueError as exc:
         raise PresetError(f"{label}.output_schema 不合法：{exc}") from exc
     return copy.deepcopy(value)
+
+
+def _parse_validators(validators: object, label: str) -> list[dict] | None:
+    """校验 preset 的 validators 列表。"""
+    from .validators import normalize_validators
+
+    if validators is None:
+        return None
+    try:
+        return normalize_validators(validators, label=label)
+    except ValueError as exc:
+        raise PresetError(str(exc)) from exc
 
 
 def _parse_preset(path: Path) -> Preset:
@@ -239,6 +296,7 @@ def _parse_preset(path: Path) -> Preset:
     description = data.get("description", "")
     if not isinstance(description, str):
         raise PresetError(f"{label}.description 必须是字符串")
+    validators = _parse_validators(data.get("validators"), label)
     return Preset(
         id=preset_id,
         description=description,
@@ -246,6 +304,8 @@ def _parse_preset(path: Path) -> Preset:
         model=_parse_model(data.get("model"), label),
         tool_scope=_parse_tool_scope(data.get("tool_scope"), label),
         output_schema=_parse_output_schema(data.get("output_schema"), label),
+        validators=validators,
+        budget=_parse_budget(data.get("budget"), label),
         source=label,
     )
 
@@ -336,7 +396,10 @@ def resolve_preset(
         suffix = (preset.prompt.suffix if preset.prompt.suffix is not None
                   else (parent.prompt.suffix if parent.prompt is not None
                         else defaults.suffix))
-        prompt = PromptSpec(base=base, suffix=suffix)
+        task_mode = (preset.prompt.task_mode if preset.prompt.task_mode is not None
+                     else (parent.prompt.task_mode if parent.prompt is not None
+                           else defaults.task_mode))
+        prompt = PromptSpec(base=base, suffix=suffix, task_mode=task_mode)
 
     model = parent.model
     if preset.model is not None:
@@ -378,10 +441,14 @@ def resolve_preset(
 
     output_schema = (copy.deepcopy(preset.output_schema)
                      if preset.output_schema is not None else None)
+    validators = (copy.deepcopy(preset.validators)
+                  if preset.validators is not None else None)
     return ResolvedPreset(
         preset=preset,
         model=model,
         prompt=prompt,
         tool_scope=scope,
         output_schema=output_schema,
+        validators=validators,
+        budget=preset.budget,
     )

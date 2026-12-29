@@ -1,0 +1,33 @@
+2026-12-12 08:06:31,516 148 WARNING openstack_dashboard.wsgi.wsgi_server:403 The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-12 08:06:31,929 148 INFO openstack_dashboard.wsgi.wsgi_server:246 Starting single process server
+2026-12-12 08:06:31.930 148 INFO wsgiserver 12 [-] (148) wsgi starting up on https://193.168.0.1:18080
+2026-12-14 08:07:30,580 154 WARNING openstack_dashboard.wsgi.wsgi_server:403 The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-14 08:07:30,939 154 INFO openstack_dashboard.wsgi.wsgi_server:246 Starting single process server
+2026-12-14 08:07:30.940 154 INFO wsgiserver 12 [-] (154) wsgi starting up on https://193.168.0.1:18080
+2026-12-14 23:59:33.430 154 INFO wsgiserver 12 [-] 10.226.222.83,193.168.1.11 - - [14/Dec/2026 23:59:33] "GET /dashboard/ HTTP/1.1" 302 229 0.619339
+2026-12-14 23:59:37.924 154 INFO wsgiserver 12 [-] 10.226.222.83,193.168.1.11 - - [14/Dec/2026 23:59:37] "GET /dashboard/ HTTP/1.1" 302 229 0.002762
+2026-12-14 23:59:42.414 154 INFO wsgiserver 12 [-] 10.226.222.83,193.168.1.11 - - [14/Dec/2026 23:59:42] "GET /dashboard/ HTTP/1.1" 302 229 0.001158
+2026-12-14 23:59:42.453 154 INFO wsgiserver 12 [-] 10.226.222.83,193.168.1.11 - - [14/Dec/2026 23:59:42] "GET /dashboard/ HTTP/1.1" 302 229 0.001215
+2026-12-14 23:59:42,572 154 WARNING django.request:253 Not Found: /dashboard/login.cgi
+2026-12-14 23:59:42.573 154 INFO wsgiserver 12 [-] 10.226.222.83,193.168.1.11 - - [14/Dec/2026 23:59:42] "GET /dashboard/login.cgi HTTP/1.1" 404 379 0.044842
+2026-12-14 23:59:42.618 154 INFO wsgiserver 12 [-] 10.226.222.83,193.168.1.11 - - [14/Dec/2026 23:59:42] "GET /dashboard/ HTTP/1.1" 302 229 0.001202
+2026-12-14 23:59:42,620 154 WARNING django.request:253 Not Found: /dashboard/login.html
+2026-12-14 23:59:42.620 154 INFO wsgiserver 12 [-] 10.226.222.83,193.168.1.11 - - [14/Dec/2026 23:59:42] "GET /dashboard/login.html HTTP/1.1" 404 379 0.001286
+2026-12-14 23:59:42,641 154 WARNING django.request:253 Not Found: /dashboard/cacti/
+2026-12-14 23:59:42.641 154 INFO wsgiserver 12 [-] 10.226.222.83,193.168.1.11 - - [14/Dec/2026 23:59:42] "GET /dashboard/cacti/ HTTP/1.1" 404 379 0.001794
+2026-12-14 23:59:42,643 154 WARNING django.request:253 Not Found: /dashboard/__bes/__ejb
+2026-12-15 00:17:44,397 154 WARNING django.request:253 Not Found: /dashboard/portal/
+2026-12-15 00:17:44.398 154 INFO wsgiserver 12 [-] 10.226.222.60,193.168.0.1 - - [15/Dec/2026 00:17:44] "GET /dashboard/portal/ HTTP/1.1" 404 379 0.000907
+2026-12-15 00:17:44,399 154 WARNING django.request:253 Not Found: /dashboard/setup/index.jsp
+2026-12-15 00:17:44.399 154 INFO wsgiserver 12 [-] 10.226.222.60,193.168.0.1 - - [15/Dec/2026 00:17:44] "GET /dashboard/setup/index.jsp HTTP/1.1" 404 379 0.000925
+2026-12-15 00:17:44,400 154 WARNING django.request:253 Not Found: /dashboard/BesEJB/spark
+2026-12-15 00:17:44.400 154 INFO wsgiserver 12 [-] 10.226.222.60,193.168.0.1 - - [15/Dec/2026 00:17:44] "GET /dashboard/BesEJB/spark HTTP/1.1" 404 379 0.000903
+2026-12-15 00:17:44.401 154 INFO wsgiserver 12 [-] 10.226.222.60,193.168.0.1 - - [15/Dec/2026 00:17:44] "GET /dashboard/ HTTP/1.1" 302 229 0.000552
+2026-12-15 00:17:44,408 154 WARNING django.request:253 Not Found: /dashboard/phpPgAdmin/
+2026-12-15 00:17:44.408 154 INFO wsgiserver 12 [-] 10.226.222.60,193.168.0.1 - - [15/Dec/2026 00:17:44] "GET /dashboard/phpPgAdmin/ HTTP/1.1" 404 379 0.001133
+2026-12-15 00:17:44,420 154 WARNING django.request:253 Not Found: /dashboard/esign-web/
+2026-12-15 00:17:44.420 154 INFO wsgiserver 12 [-] 10.226.222.60,193.168.0.1 - - [15/Dec/2026 00:17:44] "GET /dashboard/esign-web/ HTTP/1.1" 404 379 0.002188
+2026-12-15 00:17:44,439 154 WARNING django.request:253 Not Found: /dashboard/favicon.svg
+2026-12-15 00:17:44.439 154 INFO wsgiserver 12 [-] 10.226.222.60,193.168.0.1 - - [15/Dec/2026 00:17:44] "GET /dashboard/favicon.svg HTTP/1.1" 404 379 0.001406
+2026-12-15 00:17:44,459 154 WARNING django.request:253 Not Found: /dashboard/esign-web/static/js/sysConfig.js
+2026-12-15 00:17:44.459 154 INFO wsgiserver 12 [-] 10.226.222.60,193.168.0.1 - - [15/Dec/2026 00:17:44] "GET /dashboard/esign-web/static/js/sysConfig.js HTTP/1.1" 404 379 0.001488

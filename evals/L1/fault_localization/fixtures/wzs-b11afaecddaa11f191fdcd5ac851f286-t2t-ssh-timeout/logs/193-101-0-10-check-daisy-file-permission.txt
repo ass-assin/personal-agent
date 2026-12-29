@@ -1,0 +1,22 @@
+========================================
+T2T-Checker Failure Result
+========================================
+
+Check Item: Check daisy file permission
+Status: FAILURE
+Check time: 2026-11-11 03:06:35
+
+========================================
+Failure Details:
+========================================
+Command 'ssh ubuntu@193.101.0.10 'sudo test -e /home/daisyData/sshkey && echo yes || echo no'' timed out after 10 seconds
+
+========================================
+Solution Strategy:
+========================================
+Fix Script Available: No
+
+Manual Steps:
+1. Please contact TCF support team for assistance.
+
+If you have any questions, please contact the TCF support team for assistance.

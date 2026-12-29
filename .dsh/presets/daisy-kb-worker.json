@@ -1,0 +1,18 @@
+{
+  "description": "daisy 故障定界：知识库 worker（只读源码/知识库，只写指定 artifacts）",
+  "budget": {
+    "max_steps": 45,
+    "max_seconds": 720
+  },
+  "model": {
+    "max_output_tokens": 16384
+  },
+  "tool_scope": {
+    "permission_mode": "workspace-write",
+    "allowed_tools": [
+      "read_file",
+      "write_file",
+      "edit_file"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "wzs-b0e02f0ee7a811f1ba0ab5d99f177d0e-minion-ssh-unreachable",
+  "title": "场景3 部署准备阶段失败",
+  "category": "fault_localization",
+  "fixture": "wzs-b0e02f0ee7a811f1ba0ab5d99f177d0e-minion-ssh-unreachable",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-b0e02f0ee7a811f1ba0ab5d99f177d0e-minion-ssh-unreachable.json",
+  "gold": "gold/wzs-b0e02f0ee7a811f1ba0ab5d99f177d0e-minion-ssh-unreachable.json",
+  "prompt": "场景3：2026-11-24 09:41 左右，TCF 场景3（embedded-TCF）部署任务在准备阶段失败并中止，页面显示部署失败。请只根据 work/logs 中的日志完成故障定界：判断归属组件、直接失败点和根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

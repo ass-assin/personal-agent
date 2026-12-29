@@ -1,0 +1,19 @@
+{
+  "id": "wzs-217adf29d65911f18ff8938c584f034d-dns-failure",
+  "title": "场景14 Daisy 自升级 post hook 阶段失败",
+  "category": "fault_localization",
+  "fixture": "wzs-217adf29d65911f18ff8938c584f034d-dns-failure",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-217adf29d65911f18ff8938c584f034d-dns-failure.json",
+  "gold": "gold/wzs-217adf29d65911f18ff8938c584f034d-dns-failure.json",
+  "prompt": "场景14：2026-11-02 04:53，通过 Daisy 升级 Daisy 自身失败，升级任务 4c6114c7-7a30-4ca0-ba0f-6175f7ad9362 报错 `80% upgrade daisy failed with error: post hook execution failed`。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

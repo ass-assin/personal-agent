@@ -48,7 +48,7 @@ def _color_for_kind(event: dict) -> str:
         return CYAN
     if kind in ("instructions_baseline", "instructions_refresh",
                 "memory_baseline", "memory_refresh", "memory_write",
-                "skill_load", "skill_load_failed"):
+                "skill_load", "skill_load_failed", "todo/write"):
         return CYAN
     if kind == "tool/intent":
         return CYAN
@@ -63,7 +63,7 @@ def _color_for_kind(event: dict) -> str:
                 "retry_warning", "invalid_args_warning",
                 "same_error_warning", "time_warning", "turn_timeout"):
         return YELLOW
-    if kind in ("parallel_batch", "todo"):
+    if kind == "parallel_batch":
         return CYAN
     if kind in ("breaker", "turn_stuck", "turn_same_error"):
         return MAGENTA
@@ -318,11 +318,6 @@ def _detail_time_warning(event: dict, palette: Palette) -> list[str]:
     return [palette.paint(f"剩余 {event.get('left_s')}s / 预算 {event.get('max_seconds')}s", DIM)]
 
 
-def _detail_todo(event: dict, palette: Palette) -> list[str]:
-    lines = [line for line in str(event.get("rendered") or "").splitlines() if line]
-    return [palette.paint(line, CYAN) for line in lines[:21]]
-
-
 def _detail_stuck(event: dict, palette: Palette) -> list[str]:
     return [f"tool={event.get('tool')} repeats={event.get('repeats')}"]
 
@@ -384,6 +379,28 @@ def _detail_memory(event: dict, palette: Palette) -> list[str]:
         f"{event.get('entries', 0)} 条 {event.get('bytes', 0)} 字节{extra}", DIM)]
 
 
+def _detail_todo_write(event: dict, palette: Palette) -> list[str]:
+    items = [item for item in (event.get("items") or [])
+             if isinstance(item, dict)]
+    counts = {"pending": 0, "in_progress": 0, "completed": 0}
+    for item in items:
+        status = item.get("status")
+        if status in counts:
+            counts[status] += 1
+    head = (f"step={event.get('step')} 待办 {len(items)} 项 "
+            f"待办 {counts['pending']} / 进行中 {counts['in_progress']} / "
+            f"已完成 {counts['completed']}")
+    if event.get("reason"):
+        head += f" reason={event.get('reason')}"
+    out = [palette.paint(head, DIM)]
+    marks = {"completed": "[x]", "in_progress": "[~]", "pending": "[ ]"}
+    for index, item in enumerate(items, 1):
+        mark = marks.get(str(item.get("status")), "[?]")
+        out.append(palette.paint(
+            f"  {mark} {index}. {item.get('content', '')}", DIM))
+    return out
+
+
 def _detail_parallel_batch(event: dict, palette: Palette) -> list[str]:
     names = ", ".join(event.get("tools") or [])
     return [palette.paint(f"{event.get('size')} 个并发 {event.get('elapsed_s')}s: {names}", DIM)]
@@ -429,7 +446,6 @@ _DETAIL_RENDERERS = {
     "skill_load_failed": _detail_skill_load_failed,
     "time_warning": _detail_time_warning,
     "turn_timeout": _detail_time_warning,
-    "todo": _detail_todo,
     "parallel_batch": _detail_parallel_batch,
     "mcp_loaded": _detail_mcp_loaded,
     "instructions_baseline": _detail_instructions,
@@ -437,6 +453,7 @@ _DETAIL_RENDERERS = {
     "memory_baseline": _detail_memory,
     "memory_refresh": _detail_memory,
     "memory_write": _detail_memory,
+    "todo/write": _detail_todo_write,
     "tool/intent": _detail_tool_intent,
     "tool/verify": _detail_tool_verify,
 }

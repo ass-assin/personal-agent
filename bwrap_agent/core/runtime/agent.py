@@ -23,6 +23,7 @@ from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
 from .schema import validate_output_schema
+from .validators import normalize_validators
 
 if TYPE_CHECKING:
     from ...config.settings import ModelSettings
@@ -84,13 +85,14 @@ def _prompt_from_fields(data: object) -> "PromptSpec | None":
         return None
     if not isinstance(data, dict):
         raise ValueError("prompt 配置必须是 dict")
-    from ...llm.prompts import PromptSpec
+    from ...llm.prompts import PromptSpec, normalize_task_mode
 
     base = data.get("base")
     suffix = data.get("suffix", "")
+    task_mode = normalize_task_mode(data.get("task_mode", ""))
     if not isinstance(base, str) or not isinstance(suffix, str):
         raise ValueError("prompt.base/suffix 必须是字符串")
-    return PromptSpec(base=base, suffix=suffix)
+    return PromptSpec(base=base, suffix=suffix, task_mode=task_mode)
 
 
 def _scope_from_fields(data: object) -> "ToolScope | None":
@@ -174,6 +176,7 @@ class AgentDescriptor:
     tool_scope: ToolScope | None = None
     policy: Policy | None = None
     output_schema: dict | None = None
+    validators: list[dict] | None = None
     preset: str | None = None
 
     def __post_init__(self) -> None:
@@ -197,6 +200,11 @@ class AgentDescriptor:
             validate_output_schema(self.output_schema)
             # dict 字段在 frozen dataclass 里仍可被外部修改，复制一份避免共享状态。
             object.__setattr__(self, "output_schema", copy.deepcopy(self.output_schema))
+        if self.validators is not None:
+            object.__setattr__(
+                self, "validators",
+                copy.deepcopy(normalize_validators(self.validators,
+                                                   label="validators")))
 
         if self.parent_id is None:
             if self.depth != 0:
@@ -228,13 +236,15 @@ class AgentDescriptor:
              tool_scope: ToolScope | None = None,
              policy: Policy | None = None,
              output_schema: dict | None = None,
+             validators: list[dict] | None = None,
              preset: str | None = None) -> "AgentDescriptor":
         """创建根 agent；默认 ``agent_id = session_id``（无 session 时生成 id）。"""
         aid = agent_id or session_id or new_agent_id("root")
         return cls(agent_id=aid, parent_id=None, root_id=aid, name=name,
                    depth=0, session_id=session_id, model=model, prompt=prompt,
                    tool_scope=tool_scope, policy=policy,
-                   output_schema=output_schema, preset=preset)
+                   output_schema=output_schema,
+                   validators=validators, preset=preset)
 
     @classmethod
     def child(cls, parent: "AgentDescriptor", *, name: str,
@@ -244,11 +254,14 @@ class AgentDescriptor:
               tool_scope: ToolScope | None = None,
               policy: Policy | None = None,
               output_schema: dict | None = None,
+              validators: list[dict] | None = None,
               preset: str | None = None) -> "AgentDescriptor":
         """从父 descriptor 创建子 agent，默认继承父的配置对象。"""
         if not isinstance(parent, AgentDescriptor):
             raise TypeError("parent 必须是 AgentDescriptor")
         _require_text(name, "name")
+        child_validators = (parent.validators
+                            if validators is None else validators)
         return cls(
             agent_id=agent_id or new_agent_id("agent"),
             parent_id=parent.agent_id,
@@ -261,6 +274,7 @@ class AgentDescriptor:
             tool_scope=parent.tool_scope if tool_scope is None else tool_scope,
             policy=parent.policy if policy is None else policy,
             output_schema=output_schema,
+            validators=child_validators,
             preset=parent.preset if preset is None else preset,
         )
 
@@ -286,13 +300,16 @@ class AgentDescriptor:
         }
         if self.output_schema is not None:
             fields["output_schema"] = copy.deepcopy(self.output_schema)
+        if self.validators is not None:
+            fields["validators"] = copy.deepcopy(self.validators)
         if self.preset is not None:
             fields["preset"] = self.preset
         if self.model is not None:
             fields["model"] = _model_fields(self.model)
         if self.prompt is not None:
             fields["prompt"] = {"base": self.prompt.base,
-                                "suffix": self.prompt.suffix}
+                                "suffix": self.prompt.suffix,
+                                "task_mode": self.prompt.task_mode}
         if self.tool_scope is not None:
             fields["tool_scope"] = {
                 "permission_mode": self.tool_scope.permission_mode,
@@ -322,6 +339,7 @@ class AgentDescriptor:
             depth=data.get("depth", 0),
             session_id=data.get("session_id", session_id),
             output_schema=data.get("output_schema"),
+            validators=data.get("validators"),
             preset=data.get("preset"),
             model=_model_from_fields(data.get("model")),
             prompt=_prompt_from_fields(data.get("prompt")),

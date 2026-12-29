@@ -1,0 +1,29 @@
+2026-12-18 04:03:01.383 90699 INFO paas_lcm.api.backends.openpalette.paasclient 146 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] paas request GET /dbtools/v1/tenants/admin/backup HTTPS 200
+2026-12-18 04:03:01.384 90699 INFO daisy.api.v1.backup_restore 363 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] get backup db result {'jobDn': 'dbtools_daisy_193_168_0_1', 'component': 'daisy', 'progress': 1, 'state': 1, 'fileSize': 131.67412, 'execTime': 3, 'detail': 'Backup success'}
+2026-12-18 04:03:01.384 90699 INFO daisy.api.v1.backup_restore 367 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] backup dbtools_daisy_193_168_0_1 successfully.
+2026-12-18 04:03:01.384 90699 INFO daisy.api.v1.backup_restore 191 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] get backup db result: complete
+2026-12-18 04:03:01.385 90699 INFO daisy.api.v1.backup_restore 193 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] get complete from dbtools
+2026-12-18 04:03:01.385 90699 INFO paas_lcm.common.utils 1679 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] Execute command 'cp /var/lib/daisy/backup/dbtools_daisy_193_168_0_1/daisy/daisy.sql /var/lib/daisy/backup/br_backup/daisy_tmp/daisy.sql'
+2026-12-18 04:03:01.389 90699 INFO paas_lcm.common.utils 1679 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] Execute command 'sudo rm -rf /var/lib/daisy/backup/dbtools_daisy_193_168_0_1'
+2026-12-18 04:03:01.546 90699 INFO daisy.api.v1.backup_restore 251 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] backup daisy db successfully
+2026-12-18 04:03:01.547 90699 INFO daisy.api.v1.backup_restore 207 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] start to backup db calla
+2026-12-18 04:03:01.561 90699 INFO paas_lcm.api.backends.openpalette.paasclient 146 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] paas request POST /dbtools/v1/tenants/admin/backup HTTPS 200
+2026-12-18 04:03:01.563 90699 INFO daisy.api.v1.backup_restore 213 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] backup db post request success
+2026-12-18 04:03:01.577 90699 INFO paas_lcm.api.backends.openpalette.paasclient 146 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] paas request GET /dbtools/v1/tenants/admin/backup HTTPS 200
+2026-12-18 04:03:01.578 90699 INFO daisy.api.v1.backup_restore 363 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] get backup db result {'jobDn': 'dbtools_calla_193_168_0_1', 'component': 'calla', 'progress': 0, 'state': 0, 'fileSize': 0, 'execTime': 0, 'detail': 'Backuping'}
+2026-12-18 04:03:01.578 90699 INFO daisy.api.v1.backup_restore 191 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] get backup db result: operating
+2026-12-18 04:03:01.578 90699 INFO daisy.api.v1.backup_restore 198 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] get operating from dbtools
+2026-12-18 04:03:06.594 90699 INFO paas_lcm.api.backends.openpalette.paasclient 146 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] paas request GET /dbtools/v1/tenants/admin/backup HTTPS 200
+2026-12-18 04:03:06.595 90699 INFO daisy.api.v1.backup_restore 363 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] get backup db result {'jobDn': 'dbtools_calla_193_168_0_1', 'component': 'calla', 'progress': 1, 'state': 1, 'fileSize': 131.67412, 'execTime': 2, 'detail': 'Backup success'}
+2026-12-18 04:03:06.596 90699 INFO daisy.api.v1.backup_restore 367 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] backup dbtools_calla_193_168_0_1 successfully.
+2026-12-18 04:03:06.596 90699 INFO daisy.api.v1.backup_restore 191 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] get backup db result: complete
+2026-12-18 04:03:06.596 90699 INFO daisy.api.v1.backup_restore 193 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] get complete from dbtools
+2026-12-18 04:03:06.596 90699 INFO paas_lcm.common.utils 1679 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] Execute command 'cp /var/lib/daisy/backup/dbtools_calla_193_168_0_1/calla/calla.sql /var/lib/daisy/backup/br_backup/daisy_tmp/calla.sql'
+2026-12-18 04:03:06.599 90699 INFO paas_lcm.common.utils 1679 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] Execute command 'sudo rm -rf /var/lib/daisy/backup/dbtools_calla_193_168_0_1'
+2026-12-18 04:03:06.758 90699 INFO daisy.api.v1.backup_restore 251 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] backup calla db successfully
+2026-12-18 04:03:06.759 90699 INFO daisy.api.v1.backup_restore 400 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] finish backup db with tcf_scenario 3 postgresql
+2026-12-18 04:03:06.811 90699 INFO paas_lcm.infra.repo.host_repo 142 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] get host records: 1
+2026-12-18 04:03:07.090 90699 INFO paas_lcm.infra.repo.host_repo 142 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] get host records: 1
+2026-12-18 04:03:07.112 90699 INFO daisy.api.v2.backup_restore 780 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] gen backup info [{'backup_name': '20261218-040000-daisy.tar.gz', 'backup_date': '2026-12-18 04:03:06.861154', 'backup_files': [], 'backup_mysql': '/var/lib/daisy/backup/br_backup/20261218-040000-daisy.tar.gz', 'backup_version': 'daisy-2020.7.25.40-8.1.12399.zncgsl6.x86_64', 'upload_info': [{'path': '/var/lib/daisy/backup/br_backup', 'name': '20261218-040000-daisy.tar.gz', 'progress': 100}], 'upload_msg': 'successfully', 'upload_status': 'success', 'host_mgnt_ip': '193.168.0.1', 'daisy_hosts_mgnt_ip': ['193.168.0.1'], 'tcf_scenario_id': '3', 'is_old_fusionized_scenario': False}] successfully
+2026-12-18 04:03:07.112 90699 INFO daisy.api.v2.backup_restore 742 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] backup_local_node success
+2026-12-18 04:03:07.112 90699 INFO daisy.common.third_server 718 [req-557f7536-08a8-4dea-abbb-dbf48ee1420a - - - - -] Release process lock.

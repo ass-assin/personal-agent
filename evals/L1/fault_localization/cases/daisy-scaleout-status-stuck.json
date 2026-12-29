@@ -1,0 +1,19 @@
+{
+  "id": "daisy-scaleout-status-stuck",
+  "title": "场景3 扩容任务实际成功但状态长期停留在 processing",
+  "category": "fault_localization",
+  "fixture": "daisy-scaleout-status-stuck",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/daisy-scaleout-status-stuck.json",
+  "gold": "gold/daisy-scaleout-status-stuck.json",
+  "prompt": "场景3：2026-12-17 创建的扩容任务 Paas_scale_out_4 到 2026-12-21 仍显示 processing。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

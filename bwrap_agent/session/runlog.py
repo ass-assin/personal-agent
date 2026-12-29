@@ -27,6 +27,7 @@ v2.3 起不再有「固定 agent.log + 1MB 轮转」。一次运行创建一个�
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 import re
@@ -69,9 +70,10 @@ def _truncate_field(text: str, limit: int = MAX_FIELD_CHARS) -> str:
 #
 # 日志是磁盘上的长期文件，工具输出/命令/assistant 消息里经常夹带凭据
 # （coclaw_token=...、password: ...、Authorization: Bearer ... 等）。
-# 模型里只靠「记得自己 mask」不可靠：这里在 append 边界统一做一次递归脱敏，
-# 落盘和内存事件链都拿不到明文。占位符（${EDW_TOKEN}）和计数类字段
-# （prompt_tokens / max_tokens / tokens_in）保持原样。
+# 默认保留事件原文：会话日志同时承担 --resume 的历史恢复职责，脱敏会让
+# 用户提供的密码等值变成 ***，后续无法继续使用。需要时可通过
+# `RunLog(..., redact=True)` 显式启用递归脱敏。占位符（${EDW_TOKEN}）和
+# 计数类字段（prompt_tokens / max_tokens / tokens_in）保持原样。
 
 REDACTED = "***"
 
@@ -187,10 +189,12 @@ class RunLog:
     """写 JSONL；path=None 时只记内存（测试用）。"""
 
     def __init__(self, path: Path | str | None = None, *,
-                 version: int = SCHEMA_VERSION, fsync: bool = True):
+                 version: int = SCHEMA_VERSION, fsync: bool = True,
+                 redact: bool = False):
         self.path = Path(path) if path else None
         self.version = version
         self.fsync = fsync
+        self.redact = redact
         self.records: list[dict] = []
         self._fh = None
         self.session_id: str | None = None
@@ -208,6 +212,7 @@ class RunLog:
     @classmethod
     def create(cls, log_dir: Path | str, *, session_id: str | None = None,
                fsync: bool = True,
+               redact: bool = False,
                agent: AgentDescriptor | None = None) -> "RunLog":
         """在 <log_dir>/sessions/ 下原子创建一个新会话文件并写 header。"""
         log_dir = Path(log_dir)
@@ -241,7 +246,7 @@ class RunLog:
                 continue
             tmp.unlink(missing_ok=True)
             _update_latest(log_dir, path)
-            log = cls(path, fsync=fsync)
+            log = cls(path, fsync=fsync, redact=redact)
             log.session_id = sid
             log.header = header
             log.agent_id = header.get("agent_id")
@@ -250,6 +255,7 @@ class RunLog:
 
     @classmethod
     def create_at(cls, path: Path | str, *, fsync: bool = True,
+                  redact: bool = False,
                   agent: AgentDescriptor | None = None) -> "RunLog":
         """在指定路径原子创建会话文件（--log 显式指定路径时用）。"""
         path = Path(path)
@@ -277,19 +283,20 @@ class RunLog:
             raise FileExistsError(f"会话文件已存在：{path}（续跑请用 --resume）")
         tmp.unlink(missing_ok=True)
         _touch_latest(path)
-        log = cls(path, fsync=fsync)
+        log = cls(path, fsync=fsync, redact=redact)
         log.session_id = sid
         log.header = header
         log.agent_id = header.get("agent_id")
         return log
 
     @classmethod
-    def open(cls, path: Path | str, *, fsync: bool = True) -> "RunLog":
+    def open(cls, path: Path | str, *, fsync: bool = True,
+             redact: bool = False) -> "RunLog":
         """打开已有会话继续追加。"""
         path = Path(path)
         if not path.exists():
             raise FileNotFoundError(path)
-        log = cls(path, fsync=fsync)
+        log = cls(path, fsync=fsync, redact=redact)
         header = log.header or _read_header_record(path)
         log.header = header
         sid = header.get("session_id") if header else None
@@ -313,10 +320,10 @@ class RunLog:
     def append(self, record: dict):
         """追加一条事件（恢复时补的合成事件也走这里）。
 
-        先复制并脱敏再入内存和落盘：调用方手里的原对象（比如刚发给模型的
-        tool 结果）不受影响；日志文件与内存事件链都只保留掩码后的值。
+        默认保留原文，先复制再入内存和落盘，调用方手里的原对象不受影响。
+        显式 `redact=True` 时才先递归脱敏再保存。
         """
-        record = _redact_record(record)
+        record = _redact_record(record) if self.redact else copy.deepcopy(record)
         record.setdefault("ts", time.strftime("%Y-%m-%dT%H:%M:%S"))
         record.setdefault("v", self.version)
         if (self.agent_id

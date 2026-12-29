@@ -1,0 +1,1100 @@
+Dec 02 10:00:03  DaisydockerManage(daisy_docker_manage_res)[3863397]:    INFO: {daisy} docker monitor begin.
+Dec 02 10:00:03  DaisydockerManage(daisy_docker_manage_res)[3863397]:    INFO: {daisy} current node is slave, skip tianzhu JSON files validation.
+Dec 02 10:00:03  DaisydockerManage(daisy_docker_manage_res)[3863397]:    INFO: {daisy} setting ownership and permissions for tianzhu JSON files.
+Dec 02 10:00:03  DaisydockerManage(daisy_docker_manage_res)[3863397]:    INFO: {daisy} change_log_owner_and_permission begin.
+Dec 02 10:00:04  DaisydockerManage(daisy_docker_manage_res)[3863397]:    INFO: {daisy} change_log_owner_and_permission end.
+Dec 02 10:00:04  DaisydockerManage(daisy_docker_manage_res)[3863397]:    INFO: {daisy} check_docker_status begin.
+Dec 02 10:00:04  DaisydockerManage(daisy_docker_manage_res)[3863397]:    INFO: {daisy} container_is_running begin.
+Dec 02 10:00:04  DaisydockerManage(daisy_docker_manage_res)[3863397]:    INFO: {daisy} daisy8112360 running
+Dec 02 10:00:04  DaisydockerManage(daisy_docker_manage_res)[3863397]:    INFO: {daisy} container_is_running end.
+Dec 02 10:00:04.364 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-22351-13-ZXHApW): Operation not permitted (1)
+Dec 02 10:00:04.364 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-22351-13-ZXHApW): Operation not permitted (1)
+Dec 02 10:00:04  DaisydockerManage(daisy_docker_manage_res)[3863397]:    INFO: {daisy} docker monitor output rc: 0
+Dec 02 10:00:04  IPaddr2(router_vip)[3862142]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:00:04  IPaddr2(router_vip)[3862142]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:00:04  IPaddr2(router_vip)[3862142]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:00:04  IPaddr2(router_vip)[3862142]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:00:04.853 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3864558-10-QIXWJo): Operation not permitted (1)
+Dec 02 10:00:04.962 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3864638-13-NrWIAk): Operation not permitted (1)
+Dec 02 10:00:04.962 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3864638-13-NrWIAk): Operation not permitted (1)
+Dec 02 10:00:04.970 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3864638-10-bBexqs): Operation not permitted (1)
+Dec 02 10:00:05  IPaddr2(router_vip)[3862142]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:00:05  IPaddr2(router_vip)[3862142]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:00:05  IPaddr2(router_vip)[3862142]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:00:05  IPaddr2(router_vip)[3862142]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:00:06  Daisysyncthing(daisy_syncthing)[3866023]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:00:06.347 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3866041-13-eibm0r): Operation not permitted (1)
+Dec 02 10:00:06.347 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3866041-13-eibm0r): Operation not permitted (1)
+Dec 02 10:00:06  Daisysyncthing(daisy_syncthing)[3866023]:    INFO: {daisy} process_num: 2
+Dec 02 10:00:06.527 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3866202-14-IMHzaz): Operation not permitted (1)
+Dec 02 10:00:06.527 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3866202-14-IMHzaz): Operation not permitted (1)
+Dec 02 10:00:06.533 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3866202-10-YTLVNM): Operation not permitted (1)
+Dec 02 10:00:06.542 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3866228-14-9SxmEl): Operation not permitted (1)
+Dec 02 10:00:06.542 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3866228-14-9SxmEl): Operation not permitted (1)
+Dec 02 10:00:06.593 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3866284-14-nld0Ky): Operation not permitted (1)
+Dec 02 10:00:06.593 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3866284-14-nld0Ky): Operation not permitted (1)
+Dec 02 10:00:06  IPaddr2(apigateway_api_vip)[3864913]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:00:06  IPaddr2(apigateway_api_vip)[3864913]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:00:06  IPaddr2(apigateway_api_vip)[3864913]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:00:06  IPaddr2(apigateway_api_vip)[3864913]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:00:06.785 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3866041-14-ofHJEZ): Operation not permitted (1)
+Dec 02 10:00:06.785 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3866041-14-ofHJEZ): Operation not permitted (1)
+Dec 02 10:00:06.921 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3866589-14-ymDYIv): Operation not permitted (1)
+Dec 02 10:00:06.921 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3866589-14-ymDYIv): Operation not permitted (1)
+Dec 02 10:00:07.056 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3866743-14-y2JViC): Operation not permitted (1)
+Dec 02 10:00:07.056 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3866743-14-y2JViC): Operation not permitted (1)
+Dec 02 10:00:07.213 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3866965-14-1TX5Ct): Operation not permitted (1)
+Dec 02 10:00:07.213 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3866965-14-1TX5Ct): Operation not permitted (1)
+Dec 02 10:00:07.329 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867179-13-T9mXsy): Operation not permitted (1)
+Dec 02 10:00:07.329 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867179-13-T9mXsy): Operation not permitted (1)
+Dec 02 10:00:07.490 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867373-14-0mwbsc): Operation not permitted (1)
+Dec 02 10:00:07.490 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867373-14-0mwbsc): Operation not permitted (1)
+Dec 02 10:00:07  IPaddr2(apigateway_api_vip)[3864913]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:00:07  IPaddr2(apigateway_api_vip)[3864913]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:00:07  IPaddr2(apigateway_api_vip)[3864913]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:00:07  IPaddr2(apigateway_api_vip)[3864913]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:00:07.662 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867563-15-lPvfgF): Operation not permitted (1)
+Dec 02 10:00:07.662 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867563-15-lPvfgF): Operation not permitted (1)
+Dec 02 10:00:07.736 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3867179-14-w0jC5U): Operation not permitted (1)
+Dec 02 10:00:07.736 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3867179-14-w0jC5U): Operation not permitted (1)
+Dec 02 10:00:07.826 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867711-13-pRgzrJ): Operation not permitted (1)
+Dec 02 10:00:07.826 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867711-13-pRgzrJ): Operation not permitted (1)
+Dec 02 10:00:07.849 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867724-13-rWe1MR): Operation not permitted (1)
+Dec 02 10:00:07.849 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867724-13-rWe1MR): Operation not permitted (1)
+Dec 02 10:00:07.882 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867729-13-If31p9): Operation not permitted (1)
+Dec 02 10:00:07.882 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867729-13-If31p9): Operation not permitted (1)
+Dec 02 10:00:07.916 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867755-13-kPpC57): Operation not permitted (1)
+Dec 02 10:00:07.916 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867755-13-kPpC57): Operation not permitted (1)
+Dec 02 10:00:07.950 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3867373-14-SdRiBA): Operation not permitted (1)
+Dec 02 10:00:07.950 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3867373-14-SdRiBA): Operation not permitted (1)
+Dec 02 10:00:08.050 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867842-13-8uz6bS): Operation not permitted (1)
+Dec 02 10:00:08.050 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867842-13-8uz6bS): Operation not permitted (1)
+Dec 02 10:00:08.056 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3867563-14-X6EvVW): Operation not permitted (1)
+Dec 02 10:00:08.056 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3867563-14-X6EvVW): Operation not permitted (1)
+Dec 02 10:00:08.082 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867871-13-GFvGgr): Operation not permitted (1)
+Dec 02 10:00:08.082 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867871-13-GFvGgr): Operation not permitted (1)
+Dec 02 10:00:08.111 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867888-13-9XJVhX): Operation not permitted (1)
+Dec 02 10:00:08.111 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867888-13-9XJVhX): Operation not permitted (1)
+Dec 02 10:00:08.139 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867902-13-qE3cRS): Operation not permitted (1)
+Dec 02 10:00:08.139 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867902-13-qE3cRS): Operation not permitted (1)
+Dec 02 10:00:08.142 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867904-14-wUDtah): Operation not permitted (1)
+Dec 02 10:00:08.142 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867904-14-wUDtah): Operation not permitted (1)
+Dec 02 10:00:08.164 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867905-13-dlISSq): Operation not permitted (1)
+Dec 02 10:00:08.164 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867905-13-dlISSq): Operation not permitted (1)
+Dec 02 10:00:08.185 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867912-13-1Ec8id): Operation not permitted (1)
+Dec 02 10:00:08.185 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867912-13-1Ec8id): Operation not permitted (1)
+Dec 02 10:00:08.218 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867936-13-hDa8tN): Operation not permitted (1)
+Dec 02 10:00:08.218 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3867936-13-hDa8tN): Operation not permitted (1)
+Dec 02 10:00:08  IPaddr2(plat_external_ips_0)[3867946]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:00:08  IPaddr2(plat_external_ips_0)[3867946]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:00:08  IPaddr2(plat_external_ips_0)[3867946]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:00:08  IPaddr2(plat_external_ips_0)[3867946]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:00:09  IPaddr2(plat_external_ips_0)[3867946]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:00:09  IPaddr2(plat_external_ips_0)[3867946]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:00:09  IPaddr2(plat_external_ips_0)[3867946]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:00:09  IPaddr2(plat_external_ips_0)[3867946]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:00:09.445 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3869512-10-SHRNlH): Operation not permitted (1)
+Dec 02 10:00:09.536 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3869570-13-hO2Uir): Operation not permitted (1)
+Dec 02 10:00:09.536 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3869570-13-hO2Uir): Operation not permitted (1)
+Dec 02 10:00:10.476 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3870103-13-BF5K1W): Operation not permitted (1)
+Dec 02 10:00:10.476 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3870103-13-BF5K1W): Operation not permitted (1)
+Dec 02 10:00:10.711 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3870235-10-sT7ngO): Operation not permitted (1)
+Dec 02 10:00:10.888 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3870103-14-CxVLNn): Operation not permitted (1)
+Dec 02 10:00:10.888 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3870103-14-CxVLNn): Operation not permitted (1)
+Dec 02 10:00:10.967 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3870459-13-wOMYo7): Operation not permitted (1)
+Dec 02 10:00:10.967 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3870459-13-wOMYo7): Operation not permitted (1)
+Dec 02 10:00:11.037 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3870512-14-CthLhz): Operation not permitted (1)
+Dec 02 10:00:11.037 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3870512-14-CthLhz): Operation not permitted (1)
+Dec 02 10:00:11.257 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3870689-13-pqtNiD): Operation not permitted (1)
+Dec 02 10:00:11.257 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3870689-13-pqtNiD): Operation not permitted (1)
+Dec 02 10:00:11  Daisysyncthing(daisy_syncthing)[3870906]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:00:11  Daisysyncthing(daisy_syncthing)[3870906]:    INFO: {daisy} process_num: 2
+Dec 02 10:00:11.966 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3871175-14-iKBz28): Operation not permitted (1)
+Dec 02 10:00:11.966 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3871175-14-iKBz28): Operation not permitted (1)
+Dec 02 10:00:11.988 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3871194-14-cxBQNi): Operation not permitted (1)
+Dec 02 10:00:11.988 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3871194-14-cxBQNi): Operation not permitted (1)
+Dec 02 10:00:12.019 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3871221-13-03SOo3): Operation not permitted (1)
+Dec 02 10:00:12.019 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3871221-13-03SOo3): Operation not permitted (1)
+Dec 02 10:00:12.507 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3871221-14-she1Kl): Operation not permitted (1)
+Dec 02 10:00:12.507 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3871221-14-she1Kl): Operation not permitted (1)
+Dec 02 10:00:12.599 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3871644-14-nPI9fr): Operation not permitted (1)
+Dec 02 10:00:12.599 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3871644-14-nPI9fr): Operation not permitted (1)
+Dec 02 10:00:12.629 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3871685-14-jNSIzt): Operation not permitted (1)
+Dec 02 10:00:12.629 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3871685-14-jNSIzt): Operation not permitted (1)
+Dec 02 10:00:12.787 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3871870-14-lnlkjE): Operation not permitted (1)
+Dec 02 10:00:12.787 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3871870-14-lnlkjE): Operation not permitted (1)
+Dec 02 10:00:12.929 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3872107-14-eFOKcZ): Operation not permitted (1)
+Dec 02 10:00:12.929 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3872107-14-eFOKcZ): Operation not permitted (1)
+Dec 02 10:00:13.215 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3872525-13-PWsFh4): Operation not permitted (1)
+Dec 02 10:00:13.215 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3872525-13-PWsFh4): Operation not permitted (1)
+Dec 02 10:00:13.364 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-22351-10-T5PcLb): Operation not permitted (1)
+Dec 02 10:00:14.953 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3873602-10-8DtMOQ): Operation not permitted (1)
+Dec 02 10:00:15.019 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3873712-14-TYQfeH): Operation not permitted (1)
+Dec 02 10:00:15.019 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3873712-14-TYQfeH): Operation not permitted (1)
+Dec 02 10:00:15  IPaddr2(nfs_vip)[3867572]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:00:15  IPaddr2(nfs_vip)[3867572]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:00:15  IPaddr2(nfs_vip)[3867572]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:00:15  IPaddr2(nfs_vip)[3867572]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:00:15.246 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3874027-14-2URWeU): Operation not permitted (1)
+Dec 02 10:00:15.246 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3874027-14-2URWeU): Operation not permitted (1)
+Dec 02 10:00:15.353 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3874174-14-bVEwWj): Operation not permitted (1)
+Dec 02 10:00:15.353 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3874174-14-bVEwWj): Operation not permitted (1)
+Dec 02 10:00:15.479 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3874341-13-U284Ra): Operation not permitted (1)
+Dec 02 10:00:15.479 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3874341-13-U284Ra): Operation not permitted (1)
+Dec 02 10:00:15.692 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3874871-14-u0zdb1): Operation not permitted (1)
+Dec 02 10:00:15.692 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3874871-14-u0zdb1): Operation not permitted (1)
+Dec 02 10:00:15.764 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3874977-15-vGG6xz): Operation not permitted (1)
+Dec 02 10:00:15.764 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3874977-15-vGG6xz): Operation not permitted (1)
+Dec 02 10:00:15.896 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3874341-14-YnmbEL): Operation not permitted (1)
+Dec 02 10:00:15.896 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3874341-14-YnmbEL): Operation not permitted (1)
+Dec 02 10:00:15  IPaddr2(new_nwmonitor_vip)[3868185]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:00:15  IPaddr2(new_nwmonitor_vip)[3868185]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:00:15.969 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875349-13-aqNbS5): Operation not permitted (1)
+Dec 02 10:00:15.969 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875349-13-aqNbS5): Operation not permitted (1)
+Dec 02 10:00:15  IPaddr2(new_nwmonitor_vip)[3868185]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:00:15.991 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875406-13-TYM185): Operation not permitted (1)
+Dec 02 10:00:15.991 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875406-13-TYM185): Operation not permitted (1)
+Dec 02 10:00:15  IPaddr2(nfs_vip)[3867572]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:00:16  IPaddr2(nfs_vip)[3867572]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:00:16.012 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875479-13-tJ2O5s): Operation not permitted (1)
+Dec 02 10:00:16.012 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875479-13-tJ2O5s): Operation not permitted (1)
+Dec 02 10:00:16  IPaddr2(new_nwmonitor_vip)[3868185]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:00:16  IPaddr2(nfs_vip)[3867572]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:00:16  IPaddr2(nfs_vip)[3867572]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:00:16.045 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875554-13-qhMaKa): Operation not permitted (1)
+Dec 02 10:00:16.045 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875554-13-qhMaKa): Operation not permitted (1)
+Dec 02 10:00:16.156 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3874977-14-PSVJmU): Operation not permitted (1)
+Dec 02 10:00:16.156 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3874977-14-PSVJmU): Operation not permitted (1)
+Dec 02 10:00:16.171 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3874871-14-2H8Onj): Operation not permitted (1)
+Dec 02 10:00:16.171 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3874871-14-2H8Onj): Operation not permitted (1)
+Dec 02 10:00:16.244 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875960-13-jSucHe): Operation not permitted (1)
+Dec 02 10:00:16.244 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875960-13-jSucHe): Operation not permitted (1)
+Dec 02 10:00:16.261 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875966-13-tRiSzE): Operation not permitted (1)
+Dec 02 10:00:16.261 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875966-13-tRiSzE): Operation not permitted (1)
+Dec 02 10:00:16.273 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875993-13-dIbRoT): Operation not permitted (1)
+Dec 02 10:00:16.273 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875993-13-dIbRoT): Operation not permitted (1)
+Dec 02 10:00:16.275 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875987-14-znerN2): Operation not permitted (1)
+Dec 02 10:00:16.275 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3875987-14-znerN2): Operation not permitted (1)
+Dec 02 10:00:16.280 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3875993-10-PgQWtF): Operation not permitted (1)
+Dec 02 10:00:16.291 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876005-13-fOUynD): Operation not permitted (1)
+Dec 02 10:00:16.291 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876005-13-fOUynD): Operation not permitted (1)
+Dec 02 10:00:16.302 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876025-13-d7P8RH): Operation not permitted (1)
+Dec 02 10:00:16.302 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876025-13-d7P8RH): Operation not permitted (1)
+Dec 02 10:00:16.319 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876048-13-tMpiqP): Operation not permitted (1)
+Dec 02 10:00:16.319 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876048-13-tMpiqP): Operation not permitted (1)
+Dec 02 10:00:16.329 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876063-13-g1eREF): Operation not permitted (1)
+Dec 02 10:00:16.329 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876063-13-g1eREF): Operation not permitted (1)
+Dec 02 10:00:16.344 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876075-13-3lnEFc): Operation not permitted (1)
+Dec 02 10:00:16.344 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876075-13-3lnEFc): Operation not permitted (1)
+Dec 02 10:00:16.363 paas-controller1 pacemaker-schedulerd[22403] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22403-22351-8-i5rfwW): Operation not permitted (1)
+Dec 02 10:00:16.363 paas-controller1 pacemaker-schedulerd[22403] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22403-22351-8-i5rfwW): Operation not permitted (1)
+Dec 02 10:00:16  Daisysyncthing(daisy_syncthing)[3876347]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:00:16  IPaddr2(new_nwmonitor_vip)[3868185]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:00:16  Daisysyncthing(daisy_syncthing)[3876347]:    INFO: {daisy} process_num: 2
+Dec 02 10:00:16  IPaddr2(new_nwmonitor_vip)[3868185]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:00:16  IPaddr2(new_nwmonitor_vip)[3868185]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:00:16  IPaddr2(new_nwmonitor_vip)[3868185]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:00:16.880 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876579-13-zVZR5R): Operation not permitted (1)
+Dec 02 10:00:16.880 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876579-13-zVZR5R): Operation not permitted (1)
+Dec 02 10:00:17.134 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3876731-14-N0NZOC): Operation not permitted (1)
+Dec 02 10:00:17.134 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3876731-14-N0NZOC): Operation not permitted (1)
+Dec 02 10:00:17.179 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876757-14-Vc7ifJ): Operation not permitted (1)
+Dec 02 10:00:17.179 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876757-14-Vc7ifJ): Operation not permitted (1)
+Dec 02 10:00:17.247 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3876579-14-yJFjwP): Operation not permitted (1)
+Dec 02 10:00:17.247 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3876579-14-yJFjwP): Operation not permitted (1)
+Dec 02 10:00:17.298 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876817-13-25CakR): Operation not permitted (1)
+Dec 02 10:00:17.298 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3876817-13-25CakR): Operation not permitted (1)
+Dec 02 10:00:17.309 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3876817-10-P9pboJ): Operation not permitted (1)
+Dec 02 10:00:19.363 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-22351-14-TQgK6k): Operation not permitted (1)
+Dec 02 10:00:19.363 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-22351-14-TQgK6k): Operation not permitted (1)
+Dec 02 10:00:19.645 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3877982-13-6OKqoO): Operation not permitted (1)
+Dec 02 10:00:19.645 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3877982-13-6OKqoO): Operation not permitted (1)
+Dec 02 10:00:19  IPaddr2(plat_external_ips_0)[3877787]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:00:19  IPaddr2(plat_external_ips_0)[3877787]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:00:19  IPaddr2(plat_external_ips_0)[3877787]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:00:19  IPaddr2(plat_external_ips_0)[3877787]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:00:19.953 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3878247-10-Mm9Bm2): Operation not permitted (1)
+Dec 02 10:00:20  IPaddr2(plat_external_ips_0)[3877787]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:00:20  IPaddr2(plat_external_ips_0)[3877787]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:00:20  IPaddr2(plat_external_ips_0)[3877787]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:00:20  IPaddr2(plat_external_ips_0)[3877787]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:00:21.077 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3879236-10-7fvksN): Operation not permitted (1)
+Dec 02 10:00:21.165 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3879345-13-WUKhOr): Operation not permitted (1)
+Dec 02 10:00:21.165 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3879345-13-WUKhOr): Operation not permitted (1)
+Dec 02 10:00:21.691 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3879707-13-a8OZUx): Operation not permitted (1)
+Dec 02 10:00:21.691 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3879707-13-a8OZUx): Operation not permitted (1)
+Dec 02 10:00:21  Daisysyncthing(daisy_syncthing)[3879738]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:00:21  Daisysyncthing(daisy_syncthing)[3879738]:    INFO: {daisy} process_num: 2
+Dec 02 10:00:22.104 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3879707-14-vQdUoY): Operation not permitted (1)
+Dec 02 10:00:22.104 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3879707-14-vQdUoY): Operation not permitted (1)
+Dec 02 10:00:22.231 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3880022-14-3JSRiq): Operation not permitted (1)
+Dec 02 10:00:22.231 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3880022-14-3JSRiq): Operation not permitted (1)
+Dec 02 10:00:22.364 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-22351-13-JS9EQk): Operation not permitted (1)
+Dec 02 10:00:22.364 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-22351-13-JS9EQk): Operation not permitted (1)
+Dec 02 10:00:22.436 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3880254-13-5CnSuB): Operation not permitted (1)
+Dec 02 10:00:22.436 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3880254-13-5CnSuB): Operation not permitted (1)
+Dec 02 10:00:23.154 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3880571-14-p1xdY9): Operation not permitted (1)
+Dec 02 10:00:23.154 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3880571-14-p1xdY9): Operation not permitted (1)
+Dec 02 10:00:23.435 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3880952-14-evWJpt): Operation not permitted (1)
+Dec 02 10:00:23.435 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3880952-14-evWJpt): Operation not permitted (1)
+Dec 02 10:00:23.454 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3880973-14-lgz28G): Operation not permitted (1)
+Dec 02 10:00:23.454 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3880973-14-lgz28G): Operation not permitted (1)
+Dec 02 10:00:23.502 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881041-13-vwgVkB): Operation not permitted (1)
+Dec 02 10:00:23.502 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881041-13-vwgVkB): Operation not permitted (1)
+Dec 02 10:00:23.582 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881110-13-nQYydK): Operation not permitted (1)
+Dec 02 10:00:23.582 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881110-13-nQYydK): Operation not permitted (1)
+Dec 02 10:00:23.865 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881352-14-CrxDtA): Operation not permitted (1)
+Dec 02 10:00:23.865 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881352-14-CrxDtA): Operation not permitted (1)
+Dec 02 10:00:23.935 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881362-15-sRaMcv): Operation not permitted (1)
+Dec 02 10:00:23.935 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881362-15-sRaMcv): Operation not permitted (1)
+Dec 02 10:00:23.951 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3881110-14-FI5Mh1): Operation not permitted (1)
+Dec 02 10:00:23.951 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3881110-14-FI5Mh1): Operation not permitted (1)
+Dec 02 10:00:24.041 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881454-13-DDvyu0): Operation not permitted (1)
+Dec 02 10:00:24.041 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881454-13-DDvyu0): Operation not permitted (1)
+Dec 02 10:00:24.073 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881460-13-VpoGt4): Operation not permitted (1)
+Dec 02 10:00:24.073 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881460-13-VpoGt4): Operation not permitted (1)
+Dec 02 10:00:24.104 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881481-13-pAZwKc): Operation not permitted (1)
+Dec 02 10:00:24.104 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881481-13-pAZwKc): Operation not permitted (1)
+Dec 02 10:00:24.139 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881499-13-E06pUJ): Operation not permitted (1)
+Dec 02 10:00:24.139 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881499-13-E06pUJ): Operation not permitted (1)
+Dec 02 10:00:24.219 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3881352-14-qDOZ6V): Operation not permitted (1)
+Dec 02 10:00:24.219 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3881352-14-qDOZ6V): Operation not permitted (1)
+Dec 02 10:00:24.292 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881590-13-Vktul0): Operation not permitted (1)
+Dec 02 10:00:24.292 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881590-13-Vktul0): Operation not permitted (1)
+Dec 02 10:00:24.305 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3881362-14-4uExn1): Operation not permitted (1)
+Dec 02 10:00:24.305 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3881362-14-4uExn1): Operation not permitted (1)
+Dec 02 10:00:24.307 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881613-13-fQL4L1): Operation not permitted (1)
+Dec 02 10:00:24.307 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881613-13-fQL4L1): Operation not permitted (1)
+Dec 02 10:00:24.333 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881631-13-DKvdLZ): Operation not permitted (1)
+Dec 02 10:00:24.333 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881631-13-DKvdLZ): Operation not permitted (1)
+Dec 02 10:00:24.363 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881653-13-u8ih7G): Operation not permitted (1)
+Dec 02 10:00:24.363 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881653-13-u8ih7G): Operation not permitted (1)
+Dec 02 10:00:24.395 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881713-13-3zwbjM): Operation not permitted (1)
+Dec 02 10:00:24.395 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881713-13-3zwbjM): Operation not permitted (1)
+Dec 02 10:00:24.425 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881750-13-SZ26Do): Operation not permitted (1)
+Dec 02 10:00:24.425 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881750-13-SZ26Do): Operation not permitted (1)
+Dec 02 10:00:24.444 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881780-13-LkHG5q): Operation not permitted (1)
+Dec 02 10:00:24.444 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881780-13-LkHG5q): Operation not permitted (1)
+Dec 02 10:00:24.475 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881799-13-Q5oQMw): Operation not permitted (1)
+Dec 02 10:00:24.475 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3881799-13-Q5oQMw): Operation not permitted (1)
+Dec 02 10:00:24  IPaddr2(rabbitmq_vip)[3875631]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:00:24  IPaddr2(rabbitmq_vip)[3875631]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:00:24  IPaddr2(rabbitmq_vip)[3875631]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:00:24  IPaddr2(rabbitmq_vip)[3875631]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:00:25.045 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3882381-10-Er3hax): Operation not permitted (1)
+Dec 02 10:00:25  IPaddr2(rabbitmq_vip)[3875631]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:00:25  IPaddr2(rabbitmq_vip)[3875631]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:00:25  IPaddr2(rabbitmq_vip)[3875631]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:00:25  IPaddr2(rabbitmq_vip)[3875631]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:00:26  Daisysyncthing(daisy_syncthing)[3884548]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:00:27  Daisysyncthing(daisy_syncthing)[3884548]:    INFO: {daisy} process_num: 2
+Dec 02 10:00:27.336 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3884881-13-8azjql): Operation not permitted (1)
+Dec 02 10:00:27.336 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3884881-13-8azjql): Operation not permitted (1)
+Dec 02 10:00:27.603 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3885760-14-Ld2Cta): Operation not permitted (1)
+Dec 02 10:00:27.603 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3885760-14-Ld2Cta): Operation not permitted (1)
+Dec 02 10:00:27.606 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3885760-10-G32WbK): Operation not permitted (1)
+Dec 02 10:00:27.684 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3885828-14-dsSJYx): Operation not permitted (1)
+Dec 02 10:00:27.684 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3885828-14-dsSJYx): Operation not permitted (1)
+Dec 02 10:00:27.736 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3885896-14-Je7Ali): Operation not permitted (1)
+Dec 02 10:00:27.736 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3885896-14-Je7Ali): Operation not permitted (1)
+Dec 02 10:00:27.753 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3884881-14-jpUVg4): Operation not permitted (1)
+Dec 02 10:00:27.753 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3884881-14-jpUVg4): Operation not permitted (1)
+Dec 02 10:00:28.045 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3886205-13-EwWFqS): Operation not permitted (1)
+Dec 02 10:00:28.045 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3886205-13-EwWFqS): Operation not permitted (1)
+Dec 02 10:00:28.052 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3886205-10-B9gZeY): Operation not permitted (1)
+Dec 02 10:00:29.783 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3887649-13-yyJr9J): Operation not permitted (1)
+Dec 02 10:00:29.783 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3887649-13-yyJr9J): Operation not permitted (1)
+Dec 02 10:00:30.455 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3888216-10-GPCGgW): Operation not permitted (1)
+Dec 02 10:00:30  IPaddr2(plat_external_ips_0)[3888348]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:00:30  IPaddr2(plat_external_ips_0)[3888348]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:00:30  IPaddr2(plat_external_ips_0)[3888348]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:00:31  IPaddr2(plat_external_ips_0)[3888348]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:00:31.247 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3888944-14-Yp5G6N): Operation not permitted (1)
+Dec 02 10:00:31.247 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3888944-14-Yp5G6N): Operation not permitted (1)
+Dec 02 10:00:31.361 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3889136-13-vCeeg9): Operation not permitted (1)
+Dec 02 10:00:31.361 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3889136-13-vCeeg9): Operation not permitted (1)
+Dec 02 10:00:31.364 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-22351-10-GpaQED): Operation not permitted (1)
+Dec 02 10:00:31.375 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3889203-10-h8o3qF): Operation not permitted (1)
+Dec 02 10:00:31.448 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3889461-14-N7bStk): Operation not permitted (1)
+Dec 02 10:00:31.448 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3889461-14-N7bStk): Operation not permitted (1)
+Dec 02 10:00:31.573 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3889640-14-Okr2mZ): Operation not permitted (1)
+Dec 02 10:00:31.573 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3889640-14-Okr2mZ): Operation not permitted (1)
+Dec 02 10:00:31.603 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3889667-13-RNw5SV): Operation not permitted (1)
+Dec 02 10:00:31.603 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3889667-13-RNw5SV): Operation not permitted (1)
+Dec 02 10:00:31.683 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3889827-14-6SFCc3): Operation not permitted (1)
+Dec 02 10:00:31.683 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3889827-14-6SFCc3): Operation not permitted (1)
+Dec 02 10:00:31  IPaddr2(plat_external_ips_0)[3888348]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:00:31  IPaddr2(plat_external_ips_0)[3888348]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:00:31  IPaddr2(plat_external_ips_0)[3888348]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:00:31  IPaddr2(plat_external_ips_0)[3888348]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:00:31.837 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890070-14-8VSD2f): Operation not permitted (1)
+Dec 02 10:00:31.837 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890070-14-8VSD2f): Operation not permitted (1)
+Dec 02 10:00:31.853 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3890104-14-qB6QPz): Operation not permitted (1)
+Dec 02 10:00:31.853 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3890104-14-qB6QPz): Operation not permitted (1)
+Dec 02 10:00:31.856 paas-controller1 pacemaker-controld  [22406] (handle_ping) 	notice: Current ping state: S_IDLE
+Dec 02 10:00:31.856 paas-controller1 pacemaker-controld  [22406] (handle_ping) 	notice: Current ping state: S_IDLE
+Dec 02 10:00:31.928 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890153-15-eMLzWN): Operation not permitted (1)
+Dec 02 10:00:31.928 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890153-15-eMLzWN): Operation not permitted (1)
+Dec 02 10:00:31.936 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3890153-10-IfAudq): Operation not permitted (1)
+Dec 02 10:00:31.961 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890198-15-NasEnB): Operation not permitted (1)
+Dec 02 10:00:31.961 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890198-15-NasEnB): Operation not permitted (1)
+Dec 02 10:00:32.020 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3889667-14-RGVGQg): Operation not permitted (1)
+Dec 02 10:00:32.020 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3889667-14-RGVGQg): Operation not permitted (1)
+Dec 02 10:00:32  Daisysyncthing(daisy_syncthing)[3890309]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:00:32.140 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890379-13-hFcwTh): Operation not permitted (1)
+Dec 02 10:00:32.140 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890379-13-hFcwTh): Operation not permitted (1)
+Dec 02 10:00:32.174 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890387-13-1gAC7i): Operation not permitted (1)
+Dec 02 10:00:32.174 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890387-13-1gAC7i): Operation not permitted (1)
+Dec 02 10:00:32.201 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890414-13-fUlpbB): Operation not permitted (1)
+Dec 02 10:00:32.201 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890414-13-fUlpbB): Operation not permitted (1)
+Dec 02 10:00:32.239 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890441-13-5oTMk2): Operation not permitted (1)
+Dec 02 10:00:32.239 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890441-13-5oTMk2): Operation not permitted (1)
+Dec 02 10:00:32  Daisysyncthing(daisy_syncthing)[3890309]:    INFO: {daisy} process_num: 2
+Dec 02 10:00:32.430 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3890070-14-JgR9Zm): Operation not permitted (1)
+Dec 02 10:00:32.430 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3890070-14-JgR9Zm): Operation not permitted (1)
+Dec 02 10:00:32.491 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3890198-14-axmdoM): Operation not permitted (1)
+Dec 02 10:00:32.491 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3890198-14-axmdoM): Operation not permitted (1)
+Dec 02 10:00:32.547 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890728-13-gYAT0l): Operation not permitted (1)
+Dec 02 10:00:32.547 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890728-13-gYAT0l): Operation not permitted (1)
+Dec 02 10:00:32.575 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890743-13-zYiPXA): Operation not permitted (1)
+Dec 02 10:00:32.575 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890743-13-zYiPXA): Operation not permitted (1)
+Dec 02 10:00:32.603 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890751-13-BOk6OV): Operation not permitted (1)
+Dec 02 10:00:32.603 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890751-13-BOk6OV): Operation not permitted (1)
+Dec 02 10:00:32.616 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890782-13-PbseoM): Operation not permitted (1)
+Dec 02 10:00:32.616 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890782-13-PbseoM): Operation not permitted (1)
+Dec 02 10:00:32.627 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890803-13-dmigy7): Operation not permitted (1)
+Dec 02 10:00:32.627 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890803-13-dmigy7): Operation not permitted (1)
+Dec 02 10:00:32.647 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890818-13-SmWDyU): Operation not permitted (1)
+Dec 02 10:00:32.647 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890818-13-SmWDyU): Operation not permitted (1)
+Dec 02 10:00:32.653 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890829-14-oFYOrv): Operation not permitted (1)
+Dec 02 10:00:32.653 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890829-14-oFYOrv): Operation not permitted (1)
+Dec 02 10:00:32.688 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890848-13-UCkfT2): Operation not permitted (1)
+Dec 02 10:00:32.688 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3890848-13-UCkfT2): Operation not permitted (1)
+Dec 02 10:00:32.952 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3891023-13-oNzD14): Operation not permitted (1)
+Dec 02 10:00:32.952 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3891023-13-oNzD14): Operation not permitted (1)
+Dec 02 10:00:33.127 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891144-14-PRroPA): Operation not permitted (1)
+Dec 02 10:00:33.127 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891144-14-PRroPA): Operation not permitted (1)
+Dec 02 10:00:33.151 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891159-14-9J8oUY): Operation not permitted (1)
+Dec 02 10:00:33.151 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891159-14-9J8oUY): Operation not permitted (1)
+Dec 02 10:00:33.201 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3891170-14-LhkkDf): Operation not permitted (1)
+Dec 02 10:00:33.201 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3891170-14-LhkkDf): Operation not permitted (1)
+Dec 02 10:00:33.503 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891023-14-g0ROqX): Operation not permitted (1)
+Dec 02 10:00:33.503 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891023-14-g0ROqX): Operation not permitted (1)
+Dec 02 10:00:33.687 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891456-14-7qdYR6): Operation not permitted (1)
+Dec 02 10:00:33.687 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891456-14-7qdYR6): Operation not permitted (1)
+Dec 02 10:00:33.725 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891170-14-TkguKV): Operation not permitted (1)
+Dec 02 10:00:33.725 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891170-14-TkguKV): Operation not permitted (1)
+Dec 02 10:00:33.794 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3891560-13-R66cOY): Operation not permitted (1)
+Dec 02 10:00:33.794 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3891560-13-R66cOY): Operation not permitted (1)
+Dec 02 10:00:33.818 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891587-14-FiqZuY): Operation not permitted (1)
+Dec 02 10:00:33.818 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891587-14-FiqZuY): Operation not permitted (1)
+Dec 02 10:00:33.845 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891614-14-mwsW4D): Operation not permitted (1)
+Dec 02 10:00:33.845 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891614-14-mwsW4D): Operation not permitted (1)
+Dec 02 10:00:33.905 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3891681-13-I3o6mm): Operation not permitted (1)
+Dec 02 10:00:33.905 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3891681-13-I3o6mm): Operation not permitted (1)
+Dec 02 10:00:34.021 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891794-14-y13VwZ): Operation not permitted (1)
+Dec 02 10:00:34.021 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891794-14-y13VwZ): Operation not permitted (1)
+Dec 02 10:00:34.186 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891901-14-NUnjZL): Operation not permitted (1)
+Dec 02 10:00:34.186 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3891901-14-NUnjZL): Operation not permitted (1)
+Dec 02 10:00:34.363 paas-controller1 pacemaker-schedulerd[22403] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22403-22351-8-zdbjzb): Operation not permitted (1)
+Dec 02 10:00:34.363 paas-controller1 pacemaker-schedulerd[22403] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22403-22351-8-zdbjzb): Operation not permitted (1)
+Dec 02 10:00:35.155 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3892541-10-sA572E): Operation not permitted (1)
+Dec 02 10:00:37.034 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3893688-13-zxpXpR): Operation not permitted (1)
+Dec 02 10:00:37.034 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3893688-13-zxpXpR): Operation not permitted (1)
+Dec 02 10:00:37  Daisysyncthing(daisy_syncthing)[3893841]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:00:37.363 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-22351-14-KQX6GX): Operation not permitted (1)
+Dec 02 10:00:37.363 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-22351-14-KQX6GX): Operation not permitted (1)
+Dec 02 10:00:37  Daisysyncthing(daisy_syncthing)[3893841]:    INFO: {daisy} process_num: 2
+Dec 02 10:00:37.848 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3894266-13-eL3qTT): Operation not permitted (1)
+Dec 02 10:00:37.848 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3894266-13-eL3qTT): Operation not permitted (1)
+Dec 02 10:00:38.224 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3894518-14-LQoECB): Operation not permitted (1)
+Dec 02 10:00:38.224 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3894518-14-LQoECB): Operation not permitted (1)
+Dec 02 10:00:38.279 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3894557-14-AOHP93): Operation not permitted (1)
+Dec 02 10:00:38.279 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3894557-14-AOHP93): Operation not permitted (1)
+Dec 02 10:00:38.321 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3894266-14-i8X5jr): Operation not permitted (1)
+Dec 02 10:00:38.321 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3894266-14-i8X5jr): Operation not permitted (1)
+Dec 02 10:00:38.881 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3894923-13-jCFvcM): Operation not permitted (1)
+Dec 02 10:00:38.881 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3894923-13-jCFvcM): Operation not permitted (1)
+Dec 02 10:00:38.888 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3894923-10-AbJFmn): Operation not permitted (1)
+Dec 02 10:00:39.007 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3894993-13-VEtK4u): Operation not permitted (1)
+Dec 02 10:00:39.007 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3894993-13-VEtK4u): Operation not permitted (1)
+Dec 02 10:00:39.015 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3894993-10-O9UNwZ): Operation not permitted (1)
+Dec 02 10:00:39.359 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3895147-14-G4rmId): Operation not permitted (1)
+Dec 02 10:00:39.359 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3895147-14-G4rmId): Operation not permitted (1)
+Dec 02 10:00:39.773 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3895422-14-zYcBNY): Operation not permitted (1)
+Dec 02 10:00:39.773 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3895422-14-zYcBNY): Operation not permitted (1)
+Dec 02 10:00:39.812 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3895462-14-i1IdcF): Operation not permitted (1)
+Dec 02 10:00:39.812 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3895462-14-i1IdcF): Operation not permitted (1)
+Dec 02 10:00:39.847 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3895490-13-cXzO5g): Operation not permitted (1)
+Dec 02 10:00:39.847 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3895490-13-cXzO5g): Operation not permitted (1)
+Dec 02 10:00:39.926 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3895577-14-viJAQ1): Operation not permitted (1)
+Dec 02 10:00:39.926 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3895577-14-viJAQ1): Operation not permitted (1)
+Dec 02 10:00:40.233 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3895977-14-aothrd): Operation not permitted (1)
+Dec 02 10:00:40.233 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3895977-14-aothrd): Operation not permitted (1)
+Dec 02 10:00:40.298 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3895996-15-wVF4an): Operation not permitted (1)
+Dec 02 10:00:40.298 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3895996-15-wVF4an): Operation not permitted (1)
+Dec 02 10:00:40.338 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3895490-14-ZjroyE): Operation not permitted (1)
+Dec 02 10:00:40.338 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3895490-14-ZjroyE): Operation not permitted (1)
+Dec 02 10:00:40.363 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-22351-13-Bsn4ny): Operation not permitted (1)
+Dec 02 10:00:40.363 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-22351-13-Bsn4ny): Operation not permitted (1)
+Dec 02 10:00:40.459 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896203-13-8Pg4dO): Operation not permitted (1)
+Dec 02 10:00:40.459 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896203-13-8Pg4dO): Operation not permitted (1)
+Dec 02 10:00:40.485 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896239-13-Lpq0Gr): Operation not permitted (1)
+Dec 02 10:00:40.485 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896239-13-Lpq0Gr): Operation not permitted (1)
+Dec 02 10:00:40.530 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896290-13-V7zR1T): Operation not permitted (1)
+Dec 02 10:00:40.530 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896290-13-V7zR1T): Operation not permitted (1)
+Dec 02 10:00:40.554 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896338-13-aqexIA): Operation not permitted (1)
+Dec 02 10:00:40.554 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896338-13-aqexIA): Operation not permitted (1)
+Dec 02 10:00:40.740 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3895977-14-urX85b): Operation not permitted (1)
+Dec 02 10:00:40.740 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3895977-14-urX85b): Operation not permitted (1)
+Dec 02 10:00:40.760 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3895996-14-qcQNwK): Operation not permitted (1)
+Dec 02 10:00:40.760 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3895996-14-qcQNwK): Operation not permitted (1)
+Dec 02 10:00:40.849 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896533-13-P1WLlS): Operation not permitted (1)
+Dec 02 10:00:40.849 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896533-13-P1WLlS): Operation not permitted (1)
+Dec 02 10:00:40.880 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896545-13-jJ7BtC): Operation not permitted (1)
+Dec 02 10:00:40.880 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896545-13-jJ7BtC): Operation not permitted (1)
+Dec 02 10:00:40.884 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896544-14-Rk7zjz): Operation not permitted (1)
+Dec 02 10:00:40.884 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896544-14-Rk7zjz): Operation not permitted (1)
+Dec 02 10:00:40.908 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896570-13-xiMPSx): Operation not permitted (1)
+Dec 02 10:00:40.908 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896570-13-xiMPSx): Operation not permitted (1)
+Dec 02 10:00:40.914 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896573-14-TCiZPJ): Operation not permitted (1)
+Dec 02 10:00:40.914 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896573-14-TCiZPJ): Operation not permitted (1)
+Dec 02 10:00:40.941 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896591-13-fHPsHa): Operation not permitted (1)
+Dec 02 10:00:40.941 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896591-13-fHPsHa): Operation not permitted (1)
+Dec 02 10:00:40.946 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896594-14-KGyKiF): Operation not permitted (1)
+Dec 02 10:00:40.946 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896594-14-KGyKiF): Operation not permitted (1)
+Dec 02 10:00:40.973 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896599-13-yVvpDT): Operation not permitted (1)
+Dec 02 10:00:40.973 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896599-13-yVvpDT): Operation not permitted (1)
+Dec 02 10:00:41.058 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3896639-10-sfaST2): Operation not permitted (1)
+Dec 02 10:00:41.557 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896877-13-5nfiYK): Operation not permitted (1)
+Dec 02 10:00:41.557 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3896877-13-5nfiYK): Operation not permitted (1)
+Dec 02 10:00:41.674 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3896995-10-lBtnVP): Operation not permitted (1)
+Dec 02 10:00:42  IPaddr2(plat_external_ips_0)[3897220]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:00:42  IPaddr2(plat_external_ips_0)[3897220]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:00:42  IPaddr2(plat_external_ips_0)[3897220]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:00:42  IPaddr2(plat_external_ips_0)[3897220]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:00:42  Daisysyncthing(daisy_syncthing)[3897861]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:00:42  Daisysyncthing(daisy_syncthing)[3897861]:    INFO: {daisy} process_num: 2
+Dec 02 10:00:43  IPaddr2(plat_external_ips_0)[3897220]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:00:43  IPaddr2(plat_external_ips_0)[3897220]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:00:43  IPaddr2(plat_external_ips_0)[3897220]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:00:43  IPaddr2(plat_external_ips_0)[3897220]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:00:44.080 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3899156-13-8trR7O): Operation not permitted (1)
+Dec 02 10:00:44.080 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3899156-13-8trR7O): Operation not permitted (1)
+Dec 02 10:00:44  IPaddr2(apigateway_api_vip)[3894087]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:00:44  IPaddr2(apigateway_api_vip)[3894087]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:00:44  IPaddr2(apigateway_api_vip)[3894087]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:00:44  IPaddr2(apigateway_api_vip)[3894087]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:00:44.395 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3899648-13-aPQSu8): Operation not permitted (1)
+Dec 02 10:00:44.395 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3899648-13-aPQSu8): Operation not permitted (1)
+Dec 02 10:00:44.780 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3899648-14-iDjQCM): Operation not permitted (1)
+Dec 02 10:00:44.780 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3899648-14-iDjQCM): Operation not permitted (1)
+Dec 02 10:00:44  IPaddr2(apigateway_api_vip)[3894087]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:00:44.934 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3900619-14-He2LOf): Operation not permitted (1)
+Dec 02 10:00:44.934 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3900619-14-He2LOf): Operation not permitted (1)
+Dec 02 10:00:44  IPaddr2(apigateway_api_vip)[3894087]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:00:44  IPaddr2(apigateway_api_vip)[3894087]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:00:44  IPaddr2(apigateway_api_vip)[3894087]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:00:45.139 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3900921-13-UHcEac): Operation not permitted (1)
+Dec 02 10:00:45.139 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3900921-13-UHcEac): Operation not permitted (1)
+Dec 02 10:00:45.257 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3900991-10-kiucL4): Operation not permitted (1)
+Dec 02 10:00:45  IPaddr2(router_vip)[3892761]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:00:45  IPaddr2(router_vip)[3892761]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:00:45  IPaddr2(router_vip)[3892761]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:00:45  IPaddr2(router_vip)[3892761]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:00:46  IPaddr2(router_vip)[3892761]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:00:46  IPaddr2(router_vip)[3892761]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:00:46  IPaddr2(router_vip)[3892761]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:00:46  IPaddr2(router_vip)[3892761]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:00:46.967 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3902670-13-f9Dmx8): Operation not permitted (1)
+Dec 02 10:00:46.967 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3902670-13-f9Dmx8): Operation not permitted (1)
+Dec 02 10:00:47.649 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3903200-14-7wz6Rp): Operation not permitted (1)
+Dec 02 10:00:47.649 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3903200-14-7wz6Rp): Operation not permitted (1)
+Dec 02 10:00:47  Daisysyncthing(daisy_syncthing)[3903204]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:00:47  Daisysyncthing(daisy_syncthing)[3903204]:    INFO: {daisy} process_num: 2
+Dec 02 10:00:48.054 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3903597-14-KoPQTs): Operation not permitted (1)
+Dec 02 10:00:48.054 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3903597-14-KoPQTs): Operation not permitted (1)
+Dec 02 10:00:48.062 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3903618-14-kotxOJ): Operation not permitted (1)
+Dec 02 10:00:48.062 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3903618-14-kotxOJ): Operation not permitted (1)
+Dec 02 10:00:48.068 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3903612-13-GiqUJJ): Operation not permitted (1)
+Dec 02 10:00:48.068 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3903612-13-GiqUJJ): Operation not permitted (1)
+Dec 02 10:00:48.437 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904049-14-vE0Lbk): Operation not permitted (1)
+Dec 02 10:00:48.437 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904049-14-vE0Lbk): Operation not permitted (1)
+Dec 02 10:00:48.441 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904056-15-DZ7BjV): Operation not permitted (1)
+Dec 02 10:00:48.441 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904056-15-DZ7BjV): Operation not permitted (1)
+Dec 02 10:00:48.443 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3903612-14-W7kuCu): Operation not permitted (1)
+Dec 02 10:00:48.443 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3903612-14-W7kuCu): Operation not permitted (1)
+Dec 02 10:00:48.509 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904060-16-GPnDxZ): Operation not permitted (1)
+Dec 02 10:00:48.509 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904060-16-GPnDxZ): Operation not permitted (1)
+Dec 02 10:00:48.578 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904095-13-3RKrbO): Operation not permitted (1)
+Dec 02 10:00:48.578 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904095-13-3RKrbO): Operation not permitted (1)
+Dec 02 10:00:48.645 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904141-13-rltTmd): Operation not permitted (1)
+Dec 02 10:00:48.645 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904141-13-rltTmd): Operation not permitted (1)
+Dec 02 10:00:48.669 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904143-13-VFnO9O): Operation not permitted (1)
+Dec 02 10:00:48.669 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904143-13-VFnO9O): Operation not permitted (1)
+Dec 02 10:00:48.693 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904158-13-Y35mX8): Operation not permitted (1)
+Dec 02 10:00:48.693 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904158-13-Y35mX8): Operation not permitted (1)
+Dec 02 10:00:48.787 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3904049-14-M8ZLTS): Operation not permitted (1)
+Dec 02 10:00:48.787 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3904049-14-M8ZLTS): Operation not permitted (1)
+Dec 02 10:00:48.875 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3904056-14-cKQ7WF): Operation not permitted (1)
+Dec 02 10:00:48.875 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3904056-14-cKQ7WF): Operation not permitted (1)
+Dec 02 10:00:48.877 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904275-13-ElzyqT): Operation not permitted (1)
+Dec 02 10:00:48.877 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904275-13-ElzyqT): Operation not permitted (1)
+Dec 02 10:00:48.879 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3904276-14-v0DFwY): Operation not permitted (1)
+Dec 02 10:00:48.879 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3904276-14-v0DFwY): Operation not permitted (1)
+Dec 02 10:00:48.898 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904295-13-kO3MxQ): Operation not permitted (1)
+Dec 02 10:00:48.898 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904295-13-kO3MxQ): Operation not permitted (1)
+Dec 02 10:00:48.922 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904310-13-EsOjMh): Operation not permitted (1)
+Dec 02 10:00:48.922 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904310-13-EsOjMh): Operation not permitted (1)
+Dec 02 10:00:48.976 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3904060-14-ol1vFt): Operation not permitted (1)
+Dec 02 10:00:48.976 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3904060-14-ol1vFt): Operation not permitted (1)
+Dec 02 10:00:48.991 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904317-14-U7ILg8): Operation not permitted (1)
+Dec 02 10:00:48.991 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904317-14-U7ILg8): Operation not permitted (1)
+Dec 02 10:00:48.993 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904323-15-eCfr6O): Operation not permitted (1)
+Dec 02 10:00:48.993 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904323-15-eCfr6O): Operation not permitted (1)
+Dec 02 10:00:49.024 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904377-14-30cS0B): Operation not permitted (1)
+Dec 02 10:00:49.024 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904377-14-30cS0B): Operation not permitted (1)
+Dec 02 10:00:49.031 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904386-14-E5Cjaj): Operation not permitted (1)
+Dec 02 10:00:49.031 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904386-14-E5Cjaj): Operation not permitted (1)
+Dec 02 10:00:49.048 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904405-14-8obC2P): Operation not permitted (1)
+Dec 02 10:00:49.048 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904405-14-8obC2P): Operation not permitted (1)
+Dec 02 10:00:49.085 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904417-14-MQ3oQN): Operation not permitted (1)
+Dec 02 10:00:49.085 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904417-14-MQ3oQN): Operation not permitted (1)
+Dec 02 10:00:49.205 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904538-14-GTLdKL): Operation not permitted (1)
+Dec 02 10:00:49.205 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904538-14-GTLdKL): Operation not permitted (1)
+Dec 02 10:00:49.363 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-22351-10-CteBye): Operation not permitted (1)
+Dec 02 10:00:49.600 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904825-13-OfeYdT): Operation not permitted (1)
+Dec 02 10:00:49.600 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904825-13-OfeYdT): Operation not permitted (1)
+Dec 02 10:00:49.606 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3904825-10-4y1yJ3): Operation not permitted (1)
+Dec 02 10:00:49.634 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3904538-14-mhQTun): Operation not permitted (1)
+Dec 02 10:00:49.634 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3904538-14-mhQTun): Operation not permitted (1)
+Dec 02 10:00:49.656 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3904866-14-Hlz6DS): Operation not permitted (1)
+Dec 02 10:00:49.656 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3904866-14-Hlz6DS): Operation not permitted (1)
+Dec 02 10:00:49.671 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904870-13-xAyWiY): Operation not permitted (1)
+Dec 02 10:00:49.671 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904870-13-xAyWiY): Operation not permitted (1)
+Dec 02 10:00:49.687 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904882-13-MfR0Ai): Operation not permitted (1)
+Dec 02 10:00:49.687 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904882-13-MfR0Ai): Operation not permitted (1)
+Dec 02 10:00:49.691 paas-controller1 pacemaker-based     [22399] (forward_request) 	info: Forwarding cib_query operation for section //primitive[@id='op-pcmk-alarm'] to 113.101.0.11 (origin=113.101.0.10/_3904882_cibadmin_9535_python/3)
+Dec 02 10:00:49.691 paas-controller1 pacemaker-based     [22399] (forward_request) 	info: Forwarding cib_query operation for section //primitive[@id='op-pcmk-alarm'] to 113.101.0.11 (origin=113.101.0.10/_3904882_cibadmin_9535_python/3)
+Dec 02 10:00:49.724 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904901-13-PhSIkL): Operation not permitted (1)
+Dec 02 10:00:49.724 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3904901-13-PhSIkL): Operation not permitted (1)
+Dec 02 10:00:49.729 paas-controller1 pacemaker-based     [22399] (forward_request) 	info: Forwarding cib_query operation for section //primitive[@id='op-pcmk-alarm'] to 113.101.0.12 (origin=113.101.0.10/_3904901_cibadmin_9535_python/3)
+Dec 02 10:00:49.729 paas-controller1 pacemaker-based     [22399] (forward_request) 	info: Forwarding cib_query operation for section //primitive[@id='op-pcmk-alarm'] to 113.101.0.12 (origin=113.101.0.10/_3904901_cibadmin_9535_python/3)
+Dec 02 10:00:50.054 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3905032-13-ohaOEZ): Operation not permitted (1)
+Dec 02 10:00:50.054 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3905032-13-ohaOEZ): Operation not permitted (1)
+Dec 02 10:00:50.294 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3905155-13-57QDp3): Operation not permitted (1)
+Dec 02 10:00:50.294 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3905155-13-57QDp3): Operation not permitted (1)
+Dec 02 10:00:50.302 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3905155-10-WVUWTk): Operation not permitted (1)
+Dec 02 10:00:50  IPaddr2(nfs_vip)[3901690]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:00:50  IPaddr2(nfs_vip)[3901690]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:00:50  IPaddr2(nfs_vip)[3901690]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:00:50  IPaddr2(nfs_vip)[3901690]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:00:51  IPaddr2(nfs_vip)[3901690]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:00:51  IPaddr2(nfs_vip)[3901690]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:00:51  IPaddr2(nfs_vip)[3901690]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:00:51  IPaddr2(nfs_vip)[3901690]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:00:51.534 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3906182-10-OJXmId): Operation not permitted (1)
+Dec 02 10:00:51.790 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3906280-13-BR0EYU): Operation not permitted (1)
+Dec 02 10:00:51.790 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3906280-13-BR0EYU): Operation not permitted (1)
+Dec 02 10:00:52.077 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3906588-10-Q5G6e8): Operation not permitted (1)
+Dec 02 10:00:52.364 paas-controller1 pacemaker-schedulerd[22403] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22403-22351-8-dkiLO6): Operation not permitted (1)
+Dec 02 10:00:52.364 paas-controller1 pacemaker-schedulerd[22403] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22403-22351-8-dkiLO6): Operation not permitted (1)
+Dec 02 10:00:52  Daisysyncthing(daisy_syncthing)[3907222]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:00:52  Daisysyncthing(daisy_syncthing)[3907222]:    INFO: {daisy} process_num: 2
+Dec 02 10:00:53  IPaddr2(new_nwmonitor_vip)[3902476]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:00:53  IPaddr2(new_nwmonitor_vip)[3902476]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:00:53  IPaddr2(new_nwmonitor_vip)[3902476]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:00:53  IPaddr2(new_nwmonitor_vip)[3902476]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:00:53  IPaddr2(plat_external_ips_0)[3907451]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:00:53  IPaddr2(plat_external_ips_0)[3907451]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:00:53  IPaddr2(plat_external_ips_0)[3907451]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:00:53  IPaddr2(plat_external_ips_0)[3907451]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:00:54  IPaddr2(new_nwmonitor_vip)[3902476]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:00:54  IPaddr2(new_nwmonitor_vip)[3902476]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:00:54  IPaddr2(new_nwmonitor_vip)[3902476]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:00:54  IPaddr2(new_nwmonitor_vip)[3902476]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:00:54  IPaddr2(plat_external_ips_0)[3907451]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:00:54  IPaddr2(plat_external_ips_0)[3907451]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:00:54  IPaddr2(plat_external_ips_0)[3907451]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:00:54  IPaddr2(plat_external_ips_0)[3907451]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:00:54.351 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3909514-13-iJROP3): Operation not permitted (1)
+Dec 02 10:00:54.351 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3909514-13-iJROP3): Operation not permitted (1)
+Dec 02 10:00:54.398 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3909570-14-WDOlaP): Operation not permitted (1)
+Dec 02 10:00:54.398 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3909570-14-WDOlaP): Operation not permitted (1)
+Dec 02 10:00:54.417 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3909608-14-iidHzA): Operation not permitted (1)
+Dec 02 10:00:54.417 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3909608-14-iidHzA): Operation not permitted (1)
+Dec 02 10:00:54.456 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3909631-13-tkzTIm): Operation not permitted (1)
+Dec 02 10:00:54.456 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3909631-13-tkzTIm): Operation not permitted (1)
+Dec 02 10:00:54.802 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3909631-14-mXE7XG): Operation not permitted (1)
+Dec 02 10:00:54.802 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3909631-14-mXE7XG): Operation not permitted (1)
+Dec 02 10:00:54.886 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3909830-14-y2Ik19): Operation not permitted (1)
+Dec 02 10:00:54.886 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3909830-14-y2Ik19): Operation not permitted (1)
+Dec 02 10:00:54.906 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3909859-14-8GCtW3): Operation not permitted (1)
+Dec 02 10:00:54.906 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3909859-14-8GCtW3): Operation not permitted (1)
+Dec 02 10:00:55.042 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3909943-14-Smyyop): Operation not permitted (1)
+Dec 02 10:00:55.042 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3909943-14-Smyyop): Operation not permitted (1)
+Dec 02 10:00:55.180 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3910017-14-4juWnr): Operation not permitted (1)
+Dec 02 10:00:55.180 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3910017-14-4juWnr): Operation not permitted (1)
+Dec 02 10:00:55.342 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3910194-10-8zTUzt): Operation not permitted (1)
+Dec 02 10:00:55.363 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-22351-14-S11iIs): Operation not permitted (1)
+Dec 02 10:00:55.363 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-22351-14-S11iIs): Operation not permitted (1)
+Dec 02 10:00:55.626 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3910437-13-OLI72S): Operation not permitted (1)
+Dec 02 10:00:55.626 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3910437-13-OLI72S): Operation not permitted (1)
+Dec 02 10:00:55.809 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3910550-14-Ns1lCS): Operation not permitted (1)
+Dec 02 10:00:55.809 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3910550-14-Ns1lCS): Operation not permitted (1)
+Dec 02 10:00:55.968 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3910437-14-96WP2G): Operation not permitted (1)
+Dec 02 10:00:55.968 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3910437-14-96WP2G): Operation not permitted (1)
+Dec 02 10:00:56.108 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3910872-14-C9BeMP): Operation not permitted (1)
+Dec 02 10:00:56.108 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3910872-14-C9BeMP): Operation not permitted (1)
+Dec 02 10:00:56.140 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3910929-14-HsjB3e): Operation not permitted (1)
+Dec 02 10:00:56.140 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3910929-14-HsjB3e): Operation not permitted (1)
+Dec 02 10:00:56.168 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3911021-14-wDB1SC): Operation not permitted (1)
+Dec 02 10:00:56.168 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3911021-14-wDB1SC): Operation not permitted (1)
+Dec 02 10:00:56.195 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911119-13-8D2IMB): Operation not permitted (1)
+Dec 02 10:00:56.195 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911119-13-8D2IMB): Operation not permitted (1)
+Dec 02 10:00:56.267 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911181-14-fQDYKS): Operation not permitted (1)
+Dec 02 10:00:56.267 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911181-14-fQDYKS): Operation not permitted (1)
+Dec 02 10:00:56.327 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911314-15-JNleAf): Operation not permitted (1)
+Dec 02 10:00:56.327 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911314-15-JNleAf): Operation not permitted (1)
+Dec 02 10:00:56.541 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911561-15-U9Uq15): Operation not permitted (1)
+Dec 02 10:00:56.541 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911561-15-U9Uq15): Operation not permitted (1)
+Dec 02 10:00:56.568 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3911119-14-DNpDXS): Operation not permitted (1)
+Dec 02 10:00:56.568 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3911119-14-DNpDXS): Operation not permitted (1)
+Dec 02 10:00:56.610 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911567-16-axPkjz): Operation not permitted (1)
+Dec 02 10:00:56.610 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911567-16-axPkjz): Operation not permitted (1)
+Dec 02 10:00:56.665 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911639-13-5aZ3gf): Operation not permitted (1)
+Dec 02 10:00:56.665 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911639-13-5aZ3gf): Operation not permitted (1)
+Dec 02 10:00:56.682 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3911181-14-tiFhVG): Operation not permitted (1)
+Dec 02 10:00:56.682 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3911181-14-tiFhVG): Operation not permitted (1)
+Dec 02 10:00:56.694 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911667-13-Ocva07): Operation not permitted (1)
+Dec 02 10:00:56.694 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911667-13-Ocva07): Operation not permitted (1)
+Dec 02 10:00:56.724 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911688-13-newb1y): Operation not permitted (1)
+Dec 02 10:00:56.724 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911688-13-newb1y): Operation not permitted (1)
+Dec 02 10:00:56.760 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911713-13-S5parA): Operation not permitted (1)
+Dec 02 10:00:56.760 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911713-13-S5parA): Operation not permitted (1)
+Dec 02 10:00:56.921 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3911561-14-riMWqO): Operation not permitted (1)
+Dec 02 10:00:56.921 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3911561-14-riMWqO): Operation not permitted (1)
+Dec 02 10:00:56.991 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911936-13-FtaZoA): Operation not permitted (1)
+Dec 02 10:00:56.991 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911936-13-FtaZoA): Operation not permitted (1)
+Dec 02 10:00:57.005 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3911567-14-NnP7nW): Operation not permitted (1)
+Dec 02 10:00:57.005 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3911567-14-NnP7nW): Operation not permitted (1)
+Dec 02 10:00:57.008 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911955-13-0LkdMR): Operation not permitted (1)
+Dec 02 10:00:57.008 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911955-13-0LkdMR): Operation not permitted (1)
+Dec 02 10:00:57.040 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911965-13-Joi7go): Operation not permitted (1)
+Dec 02 10:00:57.040 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911965-13-Joi7go): Operation not permitted (1)
+Dec 02 10:00:57.074 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911973-13-bpzHRs): Operation not permitted (1)
+Dec 02 10:00:57.074 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911973-13-bpzHRs): Operation not permitted (1)
+Dec 02 10:00:57.083 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911986-14-wnoOYT): Operation not permitted (1)
+Dec 02 10:00:57.083 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3911986-14-wnoOYT): Operation not permitted (1)
+Dec 02 10:00:57.110 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3912005-13-7wuXA0): Operation not permitted (1)
+Dec 02 10:00:57.110 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3912005-13-7wuXA0): Operation not permitted (1)
+Dec 02 10:00:57.137 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3912044-13-NrG3nQ): Operation not permitted (1)
+Dec 02 10:00:57.137 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3912044-13-NrG3nQ): Operation not permitted (1)
+Dec 02 10:00:57.178 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3912092-13-vMSl9d): Operation not permitted (1)
+Dec 02 10:00:57.178 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3912092-13-vMSl9d): Operation not permitted (1)
+Dec 02 10:00:57.533 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3912889-13-LWOgtZ): Operation not permitted (1)
+Dec 02 10:00:57.533 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3912889-13-LWOgtZ): Operation not permitted (1)
+Dec 02 10:00:57.921 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3912889-14-LzW6BZ): Operation not permitted (1)
+Dec 02 10:00:57.921 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3912889-14-LzW6BZ): Operation not permitted (1)
+Dec 02 10:00:58  Daisysyncthing(daisy_syncthing)[3913079]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:00:58  Daisysyncthing(daisy_syncthing)[3913079]:    INFO: {daisy} process_num: 2
+Dec 02 10:00:58.364 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-22351-13-2X2pue): Operation not permitted (1)
+Dec 02 10:00:58.364 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-22351-13-2X2pue): Operation not permitted (1)
+Dec 02 10:00:58.393 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3913268-13-vGomZs): Operation not permitted (1)
+Dec 02 10:00:58.393 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3913268-13-vGomZs): Operation not permitted (1)
+Dec 02 10:00:59.068 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3913632-13-P5hbmL): Operation not permitted (1)
+Dec 02 10:00:59.068 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3913632-13-P5hbmL): Operation not permitted (1)
+Dec 02 10:00:59.417 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3913832-14-PgtdD7): Operation not permitted (1)
+Dec 02 10:00:59.417 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3913832-14-PgtdD7): Operation not permitted (1)
+Dec 02 10:00:59.459 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3913632-14-VvJoAE): Operation not permitted (1)
+Dec 02 10:00:59.459 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3913632-14-VvJoAE): Operation not permitted (1)
+Dec 02 10:00:59.461 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3913864-14-pO483I): Operation not permitted (1)
+Dec 02 10:00:59.461 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3913864-14-pO483I): Operation not permitted (1)
+Dec 02 10:01:00.167 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3914324-13-1SgUAW): Operation not permitted (1)
+Dec 02 10:01:00.167 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3914324-13-1SgUAW): Operation not permitted (1)
+Dec 02 10:01:00.342 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3914492-13-bzefuk): Operation not permitted (1)
+Dec 02 10:01:00.342 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3914492-13-bzefuk): Operation not permitted (1)
+Dec 02 10:01:00.351 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3914492-10-lkDjWC): Operation not permitted (1)
+Dec 02 10:01:01.638 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3915437-13-M2OnVH): Operation not permitted (1)
+Dec 02 10:01:01.638 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3915437-13-M2OnVH): Operation not permitted (1)
+Dec 02 10:01:01.644 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3915437-10-fdDewI): Operation not permitted (1)
+Dec 02 10:01:01  IPaddr2(rabbitmq_vip)[3910314]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:01:01  IPaddr2(rabbitmq_vip)[3910314]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:01:01  IPaddr2(rabbitmq_vip)[3910314]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:01:01.955 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3915703-10-RYgtm0): Operation not permitted (1)
+Dec 02 10:01:01.965 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3915716-13-Ql6EFa): Operation not permitted (1)
+Dec 02 10:01:01.965 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3915716-13-Ql6EFa): Operation not permitted (1)
+Dec 02 10:01:01  IPaddr2(rabbitmq_vip)[3910314]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:01:02.391 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3916346-10-JAZolf): Operation not permitted (1)
+Dec 02 10:01:02.676 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3916718-13-Sr2CSC): Operation not permitted (1)
+Dec 02 10:01:02.676 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3916718-13-Sr2CSC): Operation not permitted (1)
+Dec 02 10:01:02  IPaddr2(rabbitmq_vip)[3910314]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:01:02  IPaddr2(rabbitmq_vip)[3910314]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:01:02  IPaddr2(rabbitmq_vip)[3910314]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:01:02  IPaddr2(rabbitmq_vip)[3910314]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:01:03.105 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3916718-14-3luhAy): Operation not permitted (1)
+Dec 02 10:01:03.105 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3916718-14-3luhAy): Operation not permitted (1)
+Dec 02 10:01:03  Daisysyncthing(daisy_syncthing)[3916987]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:01:03  Daisysyncthing(daisy_syncthing)[3916987]:    INFO: {daisy} process_num: 2
+Dec 02 10:01:03.870 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3917438-14-yjJ2IZ): Operation not permitted (1)
+Dec 02 10:01:03.870 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3917438-14-yjJ2IZ): Operation not permitted (1)
+Dec 02 10:01:04.178 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3917756-14-lD8CIG): Operation not permitted (1)
+Dec 02 10:01:04.178 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3917756-14-lD8CIG): Operation not permitted (1)
+Dec 02 10:01:04.295 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3917851-14-WHscHG): Operation not permitted (1)
+Dec 02 10:01:04.295 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3917851-14-WHscHG): Operation not permitted (1)
+Dec 02 10:01:04.306 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3917860-13-HZ508E): Operation not permitted (1)
+Dec 02 10:01:04.306 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3917860-13-HZ508E): Operation not permitted (1)
+Dec 02 10:01:04  IPaddr2(plat_external_ips_0)[3917836]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:01:04  IPaddr2(plat_external_ips_0)[3917836]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:01:04.600 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918284-14-RTYbTu): Operation not permitted (1)
+Dec 02 10:01:04.600 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918284-14-RTYbTu): Operation not permitted (1)
+Dec 02 10:01:04  IPaddr2(plat_external_ips_0)[3917836]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:01:04  IPaddr2(plat_external_ips_0)[3917836]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:01:04.668 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918355-15-bqDgqM): Operation not permitted (1)
+Dec 02 10:01:04.668 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918355-15-bqDgqM): Operation not permitted (1)
+Dec 02 10:01:04.724 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3917860-14-KFacMN): Operation not permitted (1)
+Dec 02 10:01:04.724 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3917860-14-KFacMN): Operation not permitted (1)
+Dec 02 10:01:04.727 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918436-15-y26uEe): Operation not permitted (1)
+Dec 02 10:01:04.727 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918436-15-y26uEe): Operation not permitted (1)
+Dec 02 10:01:04.808 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918521-16-zjw8m3): Operation not permitted (1)
+Dec 02 10:01:04.808 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918521-16-zjw8m3): Operation not permitted (1)
+Dec 02 10:01:04.835 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918555-13-pfNNJW): Operation not permitted (1)
+Dec 02 10:01:04.835 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918555-13-pfNNJW): Operation not permitted (1)
+Dec 02 10:01:04.867 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918574-13-xpsb8z): Operation not permitted (1)
+Dec 02 10:01:04.867 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918574-13-xpsb8z): Operation not permitted (1)
+Dec 02 10:01:04.896 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918609-13-A89ude): Operation not permitted (1)
+Dec 02 10:01:04.896 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918609-13-A89ude): Operation not permitted (1)
+Dec 02 10:01:04.999 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3918284-14-0DsuhM): Operation not permitted (1)
+Dec 02 10:01:04.999 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3918284-14-0DsuhM): Operation not permitted (1)
+Dec 02 10:01:05.073 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918763-13-lcDhAZ): Operation not permitted (1)
+Dec 02 10:01:05.073 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918763-13-lcDhAZ): Operation not permitted (1)
+Dec 02 10:01:05.104 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918784-13-Xuldw2): Operation not permitted (1)
+Dec 02 10:01:05.104 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918784-13-Xuldw2): Operation not permitted (1)
+Dec 02 10:01:05.115 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3918436-14-7jwU0G): Operation not permitted (1)
+Dec 02 10:01:05.115 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3918436-14-7jwU0G): Operation not permitted (1)
+Dec 02 10:01:05.137 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918828-13-Cplc0P): Operation not permitted (1)
+Dec 02 10:01:05.137 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918828-13-Cplc0P): Operation not permitted (1)
+Dec 02 10:01:05.157 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918857-13-fTTabl): Operation not permitted (1)
+Dec 02 10:01:05.157 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918857-13-fTTabl): Operation not permitted (1)
+Dec 02 10:01:05.196 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918883-13-Yhvmw3): Operation not permitted (1)
+Dec 02 10:01:05.196 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918883-13-Yhvmw3): Operation not permitted (1)
+Dec 02 10:01:05.222 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918921-13-MlAgzb): Operation not permitted (1)
+Dec 02 10:01:05.222 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918921-13-MlAgzb): Operation not permitted (1)
+Dec 02 10:01:05.248 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918939-13-rr88Pg): Operation not permitted (1)
+Dec 02 10:01:05.248 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918939-13-rr88Pg): Operation not permitted (1)
+Dec 02 10:01:05.273 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918961-13-TeKBYW): Operation not permitted (1)
+Dec 02 10:01:05.273 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3918961-13-TeKBYW): Operation not permitted (1)
+Dec 02 10:01:05  IPaddr2(plat_external_ips_0)[3917836]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:01:05  IPaddr2(plat_external_ips_0)[3917836]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:01:05.437 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3919106-10-wZEreM): Operation not permitted (1)
+Dec 02 10:01:05  IPaddr2(plat_external_ips_0)[3917836]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:01:05  IPaddr2(plat_external_ips_0)[3917836]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:01:06.799 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3920180-13-ukNpyB): Operation not permitted (1)
+Dec 02 10:01:06.799 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3920180-13-ukNpyB): Operation not permitted (1)
+Dec 02 10:01:07.187 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3920180-14-jdHxzH): Operation not permitted (1)
+Dec 02 10:01:07.187 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3920180-14-jdHxzH): Operation not permitted (1)
+Dec 02 10:01:07.310 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3920606-14-unT69o): Operation not permitted (1)
+Dec 02 10:01:07.310 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3920606-14-unT69o): Operation not permitted (1)
+Dec 02 10:01:07.363 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-22351-10-fU541d): Operation not permitted (1)
+Dec 02 10:01:07.481 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3920834-13-tp8y7a): Operation not permitted (1)
+Dec 02 10:01:07.481 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3920834-13-tp8y7a): Operation not permitted (1)
+Dec 02 10:01:08  Daisysyncthing(daisy_syncthing)[3921276]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:01:08  Daisysyncthing(daisy_syncthing)[3921276]:    INFO: {daisy} process_num: 2
+Dec 02 10:01:09.551 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3921869-13-EAKFGj): Operation not permitted (1)
+Dec 02 10:01:09.551 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3921869-13-EAKFGj): Operation not permitted (1)
+Dec 02 10:01:09.865 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3921869-14-d15ic4): Operation not permitted (1)
+Dec 02 10:01:09.865 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3921869-14-d15ic4): Operation not permitted (1)
+Dec 02 10:01:10.021 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3922052-14-XqryPC): Operation not permitted (1)
+Dec 02 10:01:10.021 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3922052-14-XqryPC): Operation not permitted (1)
+Dec 02 10:01:10.061 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3922087-13-uvOylY): Operation not permitted (1)
+Dec 02 10:01:10.061 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3922087-13-uvOylY): Operation not permitted (1)
+Dec 02 10:01:10.279 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3922266-14-duKChA): Operation not permitted (1)
+Dec 02 10:01:10.279 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3922266-14-duKChA): Operation not permitted (1)
+Dec 02 10:01:10.364 paas-controller1 pacemaker-schedulerd[22403] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22403-22351-8-a8QDRI): Operation not permitted (1)
+Dec 02 10:01:10.364 paas-controller1 pacemaker-schedulerd[22403] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22403-22351-8-a8QDRI): Operation not permitted (1)
+Dec 02 10:01:11.029 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3922845-13-pQMREg): Operation not permitted (1)
+Dec 02 10:01:11.029 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3922845-13-pQMREg): Operation not permitted (1)
+Dec 02 10:01:11.035 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3922845-10-3czRGg): Operation not permitted (1)
+Dec 02 10:01:12.005 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3923418-14-b41QeB): Operation not permitted (1)
+Dec 02 10:01:12.005 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3923418-14-b41QeB): Operation not permitted (1)
+Dec 02 10:01:12.161 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3923607-13-ec0Nnq): Operation not permitted (1)
+Dec 02 10:01:12.161 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3923607-13-ec0Nnq): Operation not permitted (1)
+Dec 02 10:01:12.288 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3923747-14-MSzyfc): Operation not permitted (1)
+Dec 02 10:01:12.288 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3923747-14-MSzyfc): Operation not permitted (1)
+Dec 02 10:01:12.373 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3923835-14-GJtVN9): Operation not permitted (1)
+Dec 02 10:01:12.373 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3923835-14-GJtVN9): Operation not permitted (1)
+Dec 02 10:01:12.384 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3923839-13-cMSFbs): Operation not permitted (1)
+Dec 02 10:01:12.384 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3923839-13-cMSFbs): Operation not permitted (1)
+Dec 02 10:01:12.613 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3924205-10-D3qTRt): Operation not permitted (1)
+Dec 02 10:01:12.714 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3924299-10-6f8qOQ): Operation not permitted (1)
+Dec 02 10:01:12.771 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924356-14-eh4exH): Operation not permitted (1)
+Dec 02 10:01:12.771 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924356-14-eh4exH): Operation not permitted (1)
+Dec 02 10:01:12.786 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3923839-14-1nHw1E): Operation not permitted (1)
+Dec 02 10:01:12.786 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3923839-14-1nHw1E): Operation not permitted (1)
+Dec 02 10:01:12.857 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924417-15-vGckrV): Operation not permitted (1)
+Dec 02 10:01:12.857 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924417-15-vGckrV): Operation not permitted (1)
+Dec 02 10:01:12.923 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924444-13-e5M0Rg): Operation not permitted (1)
+Dec 02 10:01:12.923 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924444-13-e5M0Rg): Operation not permitted (1)
+Dec 02 10:01:12.956 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924485-13-eDBDvK): Operation not permitted (1)
+Dec 02 10:01:12.956 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924485-13-eDBDvK): Operation not permitted (1)
+Dec 02 10:01:12.961 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3924485-10-WSR1sy): Operation not permitted (1)
+Dec 02 10:01:12.962 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924482-16-7wMHD6): Operation not permitted (1)
+Dec 02 10:01:12.962 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924482-16-7wMHD6): Operation not permitted (1)
+Dec 02 10:01:12.984 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924515-13-TuoTPJ): Operation not permitted (1)
+Dec 02 10:01:12.984 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924515-13-TuoTPJ): Operation not permitted (1)
+Dec 02 10:01:13.018 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924549-13-rRE00A): Operation not permitted (1)
+Dec 02 10:01:13.018 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924549-13-rRE00A): Operation not permitted (1)
+Dec 02 10:01:13.221 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3924356-14-NxgFny): Operation not permitted (1)
+Dec 02 10:01:13.221 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3924356-14-NxgFny): Operation not permitted (1)
+Dec 02 10:01:13.322 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924835-13-2CkHMd): Operation not permitted (1)
+Dec 02 10:01:13.322 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924835-13-2CkHMd): Operation not permitted (1)
+Dec 02 10:01:13.354 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924866-13-MElqiz): Operation not permitted (1)
+Dec 02 10:01:13.354 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924866-13-MElqiz): Operation not permitted (1)
+Dec 02 10:01:13.363 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-22351-14-KufA0G): Operation not permitted (1)
+Dec 02 10:01:13.363 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-22351-14-KufA0G): Operation not permitted (1)
+Dec 02 10:01:13.382 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3924417-14-LbDDGs): Operation not permitted (1)
+Dec 02 10:01:13.382 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3924417-14-LbDDGs): Operation not permitted (1)
+Dec 02 10:01:13.387 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924887-13-l4ZUdS): Operation not permitted (1)
+Dec 02 10:01:13.387 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924887-13-l4ZUdS): Operation not permitted (1)
+Dec 02 10:01:13.419 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924946-13-dG7k4w): Operation not permitted (1)
+Dec 02 10:01:13.419 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3924946-13-dG7k4w): Operation not permitted (1)
+Dec 02 10:01:13  Daisysyncthing(daisy_syncthing)[3925024]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:01:13.514 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3925072-13-Nx2vyv): Operation not permitted (1)
+Dec 02 10:01:13.514 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3925072-13-Nx2vyv): Operation not permitted (1)
+Dec 02 10:01:13.541 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3925097-13-sVDyE3): Operation not permitted (1)
+Dec 02 10:01:13.541 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3925097-13-sVDyE3): Operation not permitted (1)
+Dec 02 10:01:13.577 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3925123-13-xh8tty): Operation not permitted (1)
+Dec 02 10:01:13.577 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3925123-13-xh8tty): Operation not permitted (1)
+Dec 02 10:01:13.607 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3925167-13-VpvzWA): Operation not permitted (1)
+Dec 02 10:01:13.607 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3925167-13-VpvzWA): Operation not permitted (1)
+Dec 02 10:01:13  Daisysyncthing(daisy_syncthing)[3925024]:    INFO: {daisy} process_num: 2
+Dec 02 10:01:14.902 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3925968-13-3qSW4f): Operation not permitted (1)
+Dec 02 10:01:14.902 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3925968-13-3qSW4f): Operation not permitted (1)
+Dec 02 10:01:15.376 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3926297-14-tQcroY): Operation not permitted (1)
+Dec 02 10:01:15.376 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3926297-14-tQcroY): Operation not permitted (1)
+Dec 02 10:01:15.401 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3926316-14-wPWVYF): Operation not permitted (1)
+Dec 02 10:01:15.401 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3926316-14-wPWVYF): Operation not permitted (1)
+Dec 02 10:01:15.448 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3926339-13-4OuyEb): Operation not permitted (1)
+Dec 02 10:01:15.448 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3926339-13-4OuyEb): Operation not permitted (1)
+Dec 02 10:01:15.525 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3926399-10-WXjvv0): Operation not permitted (1)
+Dec 02 10:01:15  IPaddr2(plat_external_ips_0)[3926355]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:01:15  IPaddr2(plat_external_ips_0)[3926355]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:01:15  IPaddr2(plat_external_ips_0)[3926355]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:01:15.844 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3926339-14-ZQRRMp): Operation not permitted (1)
+Dec 02 10:01:15.844 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3926339-14-ZQRRMp): Operation not permitted (1)
+Dec 02 10:01:15  IPaddr2(plat_external_ips_0)[3926355]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:01:15.953 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3926864-14-pYEfby): Operation not permitted (1)
+Dec 02 10:01:15.953 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3926864-14-pYEfby): Operation not permitted (1)
+Dec 02 10:01:15.987 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3926915-14-oNRosb): Operation not permitted (1)
+Dec 02 10:01:15.987 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3926915-14-oNRosb): Operation not permitted (1)
+Dec 02 10:01:16.153 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3927136-14-sSN83C): Operation not permitted (1)
+Dec 02 10:01:16.153 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3927136-14-sSN83C): Operation not permitted (1)
+Dec 02 10:01:16.321 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3927330-14-9u3237): Operation not permitted (1)
+Dec 02 10:01:16.321 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3927330-14-9u3237): Operation not permitted (1)
+Dec 02 10:01:16.367 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-22351-13-7rw3Gf): Operation not permitted (1)
+Dec 02 10:01:16.367 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-22351-13-7rw3Gf): Operation not permitted (1)
+Dec 02 10:01:16  IPaddr2(apigateway_api_vip)[3926039]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:01:16  IPaddr2(apigateway_api_vip)[3926039]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:01:16  IPaddr2(apigateway_api_vip)[3926039]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:01:16  IPaddr2(apigateway_api_vip)[3926039]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:01:16  IPaddr2(plat_external_ips_0)[3926355]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:01:16  IPaddr2(plat_external_ips_0)[3926355]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:01:16  IPaddr2(plat_external_ips_0)[3926355]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:01:16  IPaddr2(plat_external_ips_0)[3926355]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:01:17  IPaddr2(apigateway_api_vip)[3926039]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:01:17  IPaddr2(apigateway_api_vip)[3926039]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:01:17  IPaddr2(apigateway_api_vip)[3926039]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:01:17  IPaddr2(apigateway_api_vip)[3926039]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:01:17.947 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3929505-13-68NL2q): Operation not permitted (1)
+Dec 02 10:01:17.947 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3929505-13-68NL2q): Operation not permitted (1)
+Dec 02 10:01:18.395 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3929505-14-CWlVhr): Operation not permitted (1)
+Dec 02 10:01:18.395 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3929505-14-CWlVhr): Operation not permitted (1)
+Dec 02 10:01:18.584 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3929879-14-51nm9s): Operation not permitted (1)
+Dec 02 10:01:18.584 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3929879-14-51nm9s): Operation not permitted (1)
+Dec 02 10:01:18  Daisysyncthing(daisy_syncthing)[3929967]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:01:18  Daisysyncthing(daisy_syncthing)[3929967]:    INFO: {daisy} process_num: 2
+Dec 02 10:01:18.807 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3930076-13-1LdcDL): Operation not permitted (1)
+Dec 02 10:01:18.807 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3930076-13-1LdcDL): Operation not permitted (1)
+Dec 02 10:01:19.948 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3930737-13-vEccuZ): Operation not permitted (1)
+Dec 02 10:01:19.948 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3930737-13-vEccuZ): Operation not permitted (1)
+Dec 02 10:01:20.138 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3930864-14-fGqDGi): Operation not permitted (1)
+Dec 02 10:01:20.138 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3930864-14-fGqDGi): Operation not permitted (1)
+Dec 02 10:01:20.367 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3930737-14-bRV1cS): Operation not permitted (1)
+Dec 02 10:01:20.367 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3930737-14-bRV1cS): Operation not permitted (1)
+Dec 02 10:01:20.388 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931050-13-WsQDnB): Operation not permitted (1)
+Dec 02 10:01:20.388 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931050-13-WsQDnB): Operation not permitted (1)
+Dec 02 10:01:20.525 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3931145-14-8j1MBU): Operation not permitted (1)
+Dec 02 10:01:20.525 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3931145-14-8j1MBU): Operation not permitted (1)
+Dec 02 10:01:20.572 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931194-13-opP8nc): Operation not permitted (1)
+Dec 02 10:01:20.572 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931194-13-opP8nc): Operation not permitted (1)
+Dec 02 10:01:20.590 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3931231-14-eQmB2Y): Operation not permitted (1)
+Dec 02 10:01:20.590 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3931231-14-eQmB2Y): Operation not permitted (1)
+Dec 02 10:01:20.670 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931285-14-eSqjnd): Operation not permitted (1)
+Dec 02 10:01:20.670 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931285-14-eSqjnd): Operation not permitted (1)
+Dec 02 10:01:20.715 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3931436-14-cG2VQl): Operation not permitted (1)
+Dec 02 10:01:20.715 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3931436-14-cG2VQl): Operation not permitted (1)
+Dec 02 10:01:20.933 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931816-15-p9As8M): Operation not permitted (1)
+Dec 02 10:01:20.933 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931816-15-p9As8M): Operation not permitted (1)
+Dec 02 10:01:21.008 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3931194-14-8AZJOn): Operation not permitted (1)
+Dec 02 10:01:21.008 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3931194-14-8AZJOn): Operation not permitted (1)
+Dec 02 10:01:21.120 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931944-13-JoIZgk): Operation not permitted (1)
+Dec 02 10:01:21.120 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931944-13-JoIZgk): Operation not permitted (1)
+Dec 02 10:01:21.124 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931925-16-ATiLK0): Operation not permitted (1)
+Dec 02 10:01:21.124 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931925-16-ATiLK0): Operation not permitted (1)
+Dec 02 10:01:21.198 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931952-17-5HxYKE): Operation not permitted (1)
+Dec 02 10:01:21.198 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931952-17-5HxYKE): Operation not permitted (1)
+Dec 02 10:01:21.217 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931989-13-cA8gsH): Operation not permitted (1)
+Dec 02 10:01:21.217 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3931989-13-cA8gsH): Operation not permitted (1)
+Dec 02 10:01:21.237 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932000-13-74RhVD): Operation not permitted (1)
+Dec 02 10:01:21.237 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932000-13-74RhVD): Operation not permitted (1)
+Dec 02 10:01:21.345 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3931816-14-81Rzsu): Operation not permitted (1)
+Dec 02 10:01:21.345 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3931816-14-81Rzsu): Operation not permitted (1)
+Dec 02 10:01:21.461 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932179-13-TyAwBu): Operation not permitted (1)
+Dec 02 10:01:21.461 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932179-13-TyAwBu): Operation not permitted (1)
+Dec 02 10:01:21.487 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932202-13-T8CVBy): Operation not permitted (1)
+Dec 02 10:01:21.487 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932202-13-T8CVBy): Operation not permitted (1)
+Dec 02 10:01:21.520 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932244-13-6wgPid): Operation not permitted (1)
+Dec 02 10:01:21.520 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932244-13-6wgPid): Operation not permitted (1)
+Dec 02 10:01:21.562 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932275-13-0Mdrko): Operation not permitted (1)
+Dec 02 10:01:21.562 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932275-13-0Mdrko): Operation not permitted (1)
+Dec 02 10:01:21.601 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3931925-14-dA5F1A): Operation not permitted (1)
+Dec 02 10:01:21.601 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3931925-14-dA5F1A): Operation not permitted (1)
+Dec 02 10:01:21.718 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932373-13-abALmH): Operation not permitted (1)
+Dec 02 10:01:21.718 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932373-13-abALmH): Operation not permitted (1)
+Dec 02 10:01:21.753 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932386-13-uImu4H): Operation not permitted (1)
+Dec 02 10:01:21.753 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932386-13-uImu4H): Operation not permitted (1)
+Dec 02 10:01:21.780 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932400-13-SVOUZB): Operation not permitted (1)
+Dec 02 10:01:21.780 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932400-13-SVOUZB): Operation not permitted (1)
+Dec 02 10:01:21.805 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932429-13-WEowZ4): Operation not permitted (1)
+Dec 02 10:01:21.805 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932429-13-WEowZ4): Operation not permitted (1)
+Dec 02 10:01:21.843 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932460-13-o0Ebdt): Operation not permitted (1)
+Dec 02 10:01:21.843 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932460-13-o0Ebdt): Operation not permitted (1)
+Dec 02 10:01:21.850 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3932460-10-5zw1im): Operation not permitted (1)
+Dec 02 10:01:22.353 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932725-13-gNQWSA): Operation not permitted (1)
+Dec 02 10:01:22.353 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3932725-13-gNQWSA): Operation not permitted (1)
+Dec 02 10:01:23.184 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3933417-10-lBAjov): Operation not permitted (1)
+Dec 02 10:01:23.243 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3933486-10-ZvxxZX): Operation not permitted (1)
+Dec 02 10:01:23  Daisysyncthing(daisy_syncthing)[3933778]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:01:23  Daisysyncthing(daisy_syncthing)[3933778]:    INFO: {daisy} process_num: 2
+Dec 02 10:01:24.331 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3934025-13-491igZ): Operation not permitted (1)
+Dec 02 10:01:24.331 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3934025-13-491igZ): Operation not permitted (1)
+Dec 02 10:01:24.336 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3934025-10-vhP4FJ): Operation not permitted (1)
+Dec 02 10:01:25.225 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3934482-13-XnyurW): Operation not permitted (1)
+Dec 02 10:01:25.225 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3934482-13-XnyurW): Operation not permitted (1)
+Dec 02 10:01:25.363 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-22351-10-9f9MM7): Operation not permitted (1)
+Dec 02 10:01:25.612 paas-controller1 pacemaker-attrd     [22402] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22402-3934729-10-w9K2Tv): Operation not permitted (1)
+Dec 02 10:01:25  IPaddr2(nfs_vip)[3932170]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:01:25  IPaddr2(nfs_vip)[3932170]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:01:25  IPaddr2(nfs_vip)[3932170]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:01:25  IPaddr2(nfs_vip)[3932170]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:01:26  IPaddr2(router_vip)[3928422]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:01:26  IPaddr2(router_vip)[3928422]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:01:26  IPaddr2(router_vip)[3928422]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:01:26  IPaddr2(router_vip)[3928422]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:01:26  IPaddr2(new_nwmonitor_vip)[3933892]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:01:26  IPaddr2(new_nwmonitor_vip)[3933892]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:01:26  IPaddr2(new_nwmonitor_vip)[3933892]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:01:26  IPaddr2(new_nwmonitor_vip)[3933892]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:01:26  IPaddr2(nfs_vip)[3932170]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:01:26  IPaddr2(nfs_vip)[3932170]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:01:26  IPaddr2(nfs_vip)[3932170]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:01:26  IPaddr2(nfs_vip)[3932170]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:01:27  IPaddr2(plat_external_ips_0)[3936548]:    INFO: Physical NIC eth0 state: up
+Dec 02 10:01:27  IPaddr2(plat_external_ips_0)[3936548]:    INFO: Physical NIC eth1 state: up
+Dec 02 10:01:27  IPaddr2(plat_external_ips_0)[3936548]:    INFO: Physical NIC eth2 state: up
+Dec 02 10:01:27  IPaddr2(plat_external_ips_0)[3936548]:    INFO: Physical NIC eth3 state: up
+Dec 02 10:01:27  IPaddr2(router_vip)[3928422]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:01:27  IPaddr2(router_vip)[3928422]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:01:27  IPaddr2(router_vip)[3928422]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:01:27  IPaddr2(router_vip)[3928422]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:01:27  IPaddr2(new_nwmonitor_vip)[3933892]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:01:27  IPaddr2(new_nwmonitor_vip)[3933892]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:01:27  IPaddr2(new_nwmonitor_vip)[3933892]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:01:27  IPaddr2(new_nwmonitor_vip)[3933892]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:01:28  IPaddr2(plat_external_ips_0)[3936548]:    INFO: Down interfaces unchanged: ''
+Dec 02 10:01:28  IPaddr2(plat_external_ips_0)[3936548]:    INFO: No ping fail file exists, skipping ping check.
+Dec 02 10:01:28  IPaddr2(plat_external_ips_0)[3936548]:    INFO: Physical NIC status check completed successfully
+Dec 02 10:01:28  IPaddr2(plat_external_ips_0)[3936548]:    INFO: vip connectivity check: status file valid, skip ping
+Dec 02 10:01:28.352 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3939531-14-mlhnsH): Operation not permitted (1)
+Dec 02 10:01:28.352 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3939531-14-mlhnsH): Operation not permitted (1)
+Dec 02 10:01:28.363 paas-controller1 pacemaker-schedulerd[22403] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22403-22351-8-84iweo): Operation not permitted (1)
+Dec 02 10:01:28.363 paas-controller1 pacemaker-schedulerd[22403] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22403-22351-8-84iweo): Operation not permitted (1)
+Dec 02 10:01:28.669 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3939823-14-tfj3f0): Operation not permitted (1)
+Dec 02 10:01:28.669 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3939823-14-tfj3f0): Operation not permitted (1)
+Dec 02 10:01:28.793 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3939982-13-537uav): Operation not permitted (1)
+Dec 02 10:01:28.793 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3939982-13-537uav): Operation not permitted (1)
+Dec 02 10:01:28.934 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3940181-14-eQvIK8): Operation not permitted (1)
+Dec 02 10:01:28.934 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3940181-14-eQvIK8): Operation not permitted (1)
+Dec 02 10:01:29  Daisysyncthing(daisy_syncthing)[3940253]:    INFO: {daisy} syncthing_monitor begin.
+Dec 02 10:01:29.160 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3940404-14-mXgwLL): Operation not permitted (1)
+Dec 02 10:01:29.160 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3940404-14-mXgwLL): Operation not permitted (1)
+Dec 02 10:01:29  Daisysyncthing(daisy_syncthing)[3940253]:    INFO: {daisy} process_num: 2
+Dec 02 10:01:29.240 paas-controller1 pacemaker-controld  [22406] (crm_timer_popped) 	info: Cluster Recheck Timer just popped | input=I_PE_CALC time=300000ms
+Dec 02 10:01:29.240 paas-controller1 pacemaker-controld  [22406] (crm_timer_popped) 	info: Cluster Recheck Timer just popped | input=I_PE_CALC time=300000ms
+Dec 02 10:01:29.240 paas-controller1 pacemaker-controld  [22406] (do_state_transition) 	notice: State transition S_IDLE -> S_POLICY_ENGINE | input=I_PE_CALC cause=C_TIMER_POPPED origin=crm_timer_popped
+Dec 02 10:01:29.240 paas-controller1 pacemaker-controld  [22406] (do_state_transition) 	notice: State transition S_IDLE -> S_POLICY_ENGINE | input=I_PE_CALC cause=C_TIMER_POPPED origin=crm_timer_popped
+Dec 02 10:01:29.240 paas-controller1 pacemaker-controld  [22406] (do_state_transition) 	info: Progressed to state S_POLICY_ENGINE after C_TIMER_POPPED
+Dec 02 10:01:29.240 paas-controller1 pacemaker-controld  [22406] (do_state_transition) 	info: Progressed to state S_POLICY_ENGINE after C_TIMER_POPPED
+Dec 02 10:01:29.245 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3939982-14-fzV75Y): Operation not permitted (1)
+Dec 02 10:01:29.245 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3939982-14-fzV75Y): Operation not permitted (1)
+Dec 02 10:01:29.376 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3940571-13-XalzqO): Operation not permitted (1)
+Dec 02 10:01:29.376 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3940571-13-XalzqO): Operation not permitted (1)
+Dec 02 10:01:29.382 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3940569-15-wE11dE): Operation not permitted (1)
+Dec 02 10:01:29.382 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3940569-15-wE11dE): Operation not permitted (1)
+Dec 02 10:01:29.455 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3940590-16-VefzLn): Operation not permitted (1)
+Dec 02 10:01:29.455 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3940590-16-VefzLn): Operation not permitted (1)
+Dec 02 10:01:29.457 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3940595-13-B3VJr0): Operation not permitted (1)
+Dec 02 10:01:29.457 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3940595-13-B3VJr0): Operation not permitted (1)
+Dec 02 10:01:29.550 paas-controller1 pacemaker-schedulerd[22403] (update_validation) 	info: Transformed the configuration from pacemaker-2.10 to pacemaker-3.9
+Dec 02 10:01:29.550 paas-controller1 pacemaker-schedulerd[22403] (update_validation) 	info: Transformed the configuration from pacemaker-2.10 to pacemaker-3.9
+Dec 02 10:01:29.552 paas-controller1 pacemaker-schedulerd[22403] (cli_config_update) 	info: Configuration with schema pacemaker-2.10 was internally upgraded to latest version pacemaker-3.9
+Dec 02 10:01:29.552 paas-controller1 pacemaker-schedulerd[22403] (cli_config_update) 	info: Configuration with schema pacemaker-2.10 was internally upgraded to latest version pacemaker-3.9
+Dec 02 10:01:29.561 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3940688-16-8BTt9u): Operation not permitted (1)
+Dec 02 10:01:29.561 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3940688-16-8BTt9u): Operation not permitted (1)
+Dec 02 10:01:29.562 paas-controller1 pacemaker-schedulerd[22403] (determine_online_status) 	info: 113.101.0.10 is online
+Dec 02 10:01:29.562 paas-controller1 pacemaker-schedulerd[22403] (determine_online_status) 	info: 113.101.0.10 is online
+Dec 02 10:01:29.562 paas-controller1 pacemaker-schedulerd[22403] (determine_online_status) 	info: 113.101.0.12 is online
+Dec 02 10:01:29.562 paas-controller1 pacemaker-schedulerd[22403] (determine_online_status) 	info: 113.101.0.12 is online
+Dec 02 10:01:29.562 paas-controller1 pacemaker-schedulerd[22403] (determine_online_status) 	info: 113.101.0.11 is online
+Dec 02 10:01:29.562 paas-controller1 pacemaker-schedulerd[22403] (determine_online_status) 	info: 113.101.0.11 is online
+Dec 02 10:01:29.567 paas-controller1 pacemaker-schedulerd[22403] (process_expired_result) 	notice: Ignoring resource history entry op-psd-provider-cpaas_last_failure_0 for monitor of op-psd-provider-cpaas:0 on 113.101.0.10: Expired failure
+Dec 02 10:01:29.567 paas-controller1 pacemaker-schedulerd[22403] (process_expired_result) 	notice: Ignoring resource history entry op-psd-provider-cpaas_last_failure_0 for monitor of op-psd-provider-cpaas:0 on 113.101.0.10: Expired failure
+Dec 02 10:01:29.580 paas-controller1 pacemaker-schedulerd[22403] (process_expired_result) 	notice: Ignoring resource history entry op-psd-provider-cpaas_last_failure_0 for monitor of op-psd-provider-cpaas:1 on 113.101.0.12: Expired failure
+Dec 02 10:01:29.580 paas-controller1 pacemaker-schedulerd[22403] (process_expired_result) 	notice: Ignoring resource history entry op-psd-provider-cpaas_last_failure_0 for monitor of op-psd-provider-cpaas:1 on 113.101.0.12: Expired failure
+Dec 02 10:01:29.594 paas-controller1 pacemaker-schedulerd[22403] (process_expired_result) 	notice: Ignoring resource history entry op-psd-provider-cpaas_last_failure_0 for monitor of op-psd-provider-cpaas:2 on 113.101.0.11: Expired failure
+Dec 02 10:01:29.594 paas-controller1 pacemaker-schedulerd[22403] (process_expired_result) 	notice: Ignoring resource history entry op-psd-provider-cpaas_last_failure_0 for monitor of op-psd-provider-cpaas:2 on 113.101.0.11: Expired failure
+Dec 02 10:01:29.598 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3940715-16-jNnAyi): Operation not permitted (1)
+Dec 02 10:01:29.598 paas-controller1 pacemaker-based     [22399] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22399-3940715-16-jNnAyi): Operation not permitted (1)
+Dec 02 10:01:29.602 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3940404-14-eFftdX): Operation not permitted (1)
+Dec 02 10:01:29.602 paas-controller1 pacemaker-controld  [22406] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-22406-3940404-14-eFftdX): Operation not permitted (1)
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning postgresql:2
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning postgresql:2
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning postgresql:0
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning postgresql:0
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning postgresql:1
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning postgresql:1
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (set_instance_role) 	info: Choosing postgresql:2 (Master) on 113.101.0.11 for promotion
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (set_instance_role) 	info: Choosing postgresql:2 (Master) on 113.101.0.11 for promotion
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__set_instance_roles) 	info: ms_postgresql: Promoted 1 instances of a possible 1
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__set_instance_roles) 	info: ms_postgresql: Promoted 1 instances of a possible 1
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning provider-pg:2
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning provider-pg:2
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning provider-pg:0
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning provider-pg:0
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning provider-pg:1
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning provider-pg:1
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (set_instance_role) 	info: Choosing provider-pg:2 (Master) on 113.101.0.11 for promotion
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (set_instance_role) 	info: Choosing provider-pg:2 (Master) on 113.101.0.11 for promotion
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__set_instance_roles) 	info: ms_provider-pg: Promoted 1 instances of a possible 1
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__set_instance_roles) 	info: ms_provider-pg: Promoted 1 instances of a possible 1
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning op-ubs-daisy-pg:2
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning op-ubs-daisy-pg:2
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning op-ubs-daisy-pg:0
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning op-ubs-daisy-pg:0
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning op-ubs-daisy-pg:1
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning op-ubs-daisy-pg:1
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (set_instance_role) 	info: Choosing op-ubs-daisy-pg:2 (Master) on 113.101.0.11 for promotion
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (set_instance_role) 	info: Choosing op-ubs-daisy-pg:2 (Master) on 113.101.0.11 for promotion
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__set_instance_roles) 	info: ms_op-ubs-daisy-pg: Promoted 1 instances of a possible 1
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__set_instance_roles) 	info: ms_op-ubs-daisy-pg: Promoted 1 instances of a possible 1
+Dec 02 10:01:29.630 paas-controller1 pacemaker-schedulerd[22403] (pcmk__unassign_resource) 	info: Unassigning sdclient_vip

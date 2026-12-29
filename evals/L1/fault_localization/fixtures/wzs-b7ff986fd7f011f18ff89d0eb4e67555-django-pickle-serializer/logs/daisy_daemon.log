@@ -1,0 +1,25 @@
+2026-11-04 03:28:32.124 162 INFO daisy.cmd.heartbeat 89 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] all checkers final result: healthy, 
+2026-11-04 03:28:32.136 162 INFO paas_lcm.infra.repo.host_repo 138 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] get host records: 3
+2026-11-04 03:28:35.134 162 INFO paas_lcm.domain.task_monitor.daemon 177 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] retry 4 times, time_now: 2026-11-03 19:28:35.134040, updated_at: 2026-11-03 18:56:19.085535, duration: 1936.048505
+2026-11-04 03:28:35.135 162 INFO paas_lcm.domain.task_monitor.daemon 143 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] task 4febb705-1c5f-4b51-b18c-0fd198d347c0 is timeout for 1800 seconds
+2026-11-04 03:28:35.135 162 INFO paas_lcm.domain.task_monitor.daemon 148 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] start recycle task Upgrade_daisy_0, func is <function default_recycle_func at 0x7f7e1614a840>
+2026-11-04 03:28:35.163 162 INFO paas_lcm.domain.task_monitor.register 25 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] recycle task Upgrade_daisy_0
+2026-11-04 03:28:38.258 162 INFO paas_lcm.domain.task_monitor.daemon 113 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] update calla process success
+2026-11-04 03:28:44.073 162 INFO paas_lcm.infra.repo.host_repo 138 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] get host records: 3
+2026-11-04 03:28:48.579 162 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] aggregated logs have been removed
+2026-11-04 04:01:24.988 162 INFO paas_lcm.infra.repo.host_repo 138 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] get host records: 3
+2026-11-04 04:01:26.516 162 INFO paas_lcm.domain.task_monitor.daemon 177 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] retry 4 times, time_now: 2026-11-03 20:01:26.516482, updated_at: 2026-11-03 19:28:35.165496, duration: 1971.350986
+2026-11-04 04:01:26.517 162 INFO paas_lcm.domain.task_monitor.daemon 143 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] task 4febb705-1c5f-4b51-b18c-0fd198d347c0 is timeout for 1800 seconds
+2026-11-04 04:01:26.518 162 INFO paas_lcm.domain.task_monitor.daemon 148 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] start recycle task Upgrade_daisy_0, func is <function default_recycle_func at 0x7f7e1614a840>
+2026-11-04 04:01:26.539 162 INFO paas_lcm.domain.task_monitor.register 25 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] recycle task Upgrade_daisy_0
+2026-11-04 04:01:30.497 162 INFO paas_lcm.domain.task_monitor.daemon 113 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] update calla process success
+2026-11-04 04:01:54.658 162 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] aggregated logs have been removed
+2026-11-04 04:01:55.069 162 INFO daisy.cmd.heartbeat 40 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] checkers already initialized
+2026-11-04 08:23:52.640 162 INFO daisy.cmd.heartbeat 89 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] all checkers final result: healthy, 
+2026-11-04 08:23:52.652 162 INFO paas_lcm.infra.repo.host_repo 138 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] get host records: 3
+2026-11-04 08:24:03.125 162 INFO paas_lcm.domain.task_monitor.daemon 177 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] retry 4 times, time_now: 2026-11-04 00:24:03.125575, updated_at: 2026-11-03 23:51:14.165954, duration: 1968.959621
+2026-11-04 08:24:03.126 162 INFO paas_lcm.domain.task_monitor.daemon 143 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] task 4febb705-1c5f-4b51-b18c-0fd198d347c0 is timeout for 1800 seconds
+2026-11-04 08:24:03.127 162 INFO paas_lcm.domain.task_monitor.daemon 148 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] start recycle task Upgrade_daisy_0, func is <function default_recycle_func at 0x7f7e1614a840>
+2026-11-04 08:24:03.140 162 INFO paas_lcm.domain.task_monitor.register 25 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] recycle task Upgrade_daisy_0
+2026-11-04 08:24:06.489 162 INFO paas_lcm.domain.task_monitor.daemon 113 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] update calla process success
+2026-11-04 08:24:11.936 162 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-7ba17ba8-29ac-4f5e-9085-5ae62f323e3b fake_user - - - -] aggregated logs have been removed

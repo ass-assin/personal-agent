@@ -12,11 +12,14 @@ from .agent_tools import (
     structured_output, wait_agent,
 )
 from .job_tools import job_kill, job_poll, job_start
+from .schedule_tools import (
+    schedule_create, schedule_edit, schedule_list, schedule_view,
+)
 from ..isolation.policy import MODE_PERMISSIONS, Mode, Policy
 from .runtime import TOOL_DEPENDENCIES
 from .session_tools import ask_user, memory_add, skill_load, todo_write
 from .shell_tools import run_shell
-from .specs import _SPECS_BY_NAME
+from .specs import _SPECS_BY_NAME, guidance_of, model_spec
 from .web_tools import web_fetch, web_search
 
 
@@ -78,6 +81,9 @@ class Tool:
     #     impl(policy, **{dep: value for dep in dependencies}, **args)
     # 可选值见 TOOL_DEPENDENCIES；不声明就只接收 policy + 模型参数。
     dependencies: tuple[str, ...] = ()
+    # 仅根 agent 可见且可调用（例如会话级定时任务管理）。子 agent 的
+    # ToolScope 可以从父级继承，但这类工具仍按 agent 身份单独过滤。
+    root_only: bool = False
 
     def __post_init__(self) -> None:
         if not isinstance(self.dependencies, tuple):
@@ -131,6 +137,11 @@ class Tool:
         """这个工具 + 这组参数能否与相邻调用同时跑。默认：不能。"""
         return False
 
+    @property
+    def guidance(self) -> str:
+        """工具定义自带的跨工具使用要点；空串表示没有额外说明。"""
+        return guidance_of(self.spec)
+
 
 class ReadOnlyTool(Tool):
     """只读、无副作用（对应 DSH 的 `isConcurrencySafe: () => true`）。
@@ -145,10 +156,11 @@ class ReadOnlyTool(Tool):
 
 def _register_tool(cls: type[Tool], name: str, permission: str,
           impl: Callable[..., str], *,
-          dependencies: tuple[str, ...] = ()) -> Tool:
+          dependencies: tuple[str, ...] = (),
+          root_only: bool = False) -> Tool:
     """按名字取 schema 合同，声明里只写「类别 + 权限 + 实现 + 依赖」。"""
     return cls(name, permission, impl, _SPECS_BY_NAME[name],
-               dependencies=dependencies)
+               dependencies=dependencies, root_only=root_only)
 
 
 TOOL_REGISTRY: dict[str, Tool] = {tool.name: tool for tool in (
@@ -158,7 +170,7 @@ TOOL_REGISTRY: dict[str, Tool] = {tool.name: tool for tool in (
     _register_tool(Tool, "write_file", "write", write_file),
     _register_tool(Tool, "edit_file", "write", edit_file),
     _register_tool(Tool, "run_shell", "exec", run_shell,
-                   dependencies=("shell_jobs",)),
+                   dependencies=("shell_jobs", "session_env")),
     _register_tool(ReadOnlyTool, "web_search", "net", web_search),
     _register_tool(ReadOnlyTool, "web_fetch", "net", web_fetch),
     _register_tool(Tool, "memory_add", "write", memory_add),
@@ -167,6 +179,15 @@ TOOL_REGISTRY: dict[str, Tool] = {tool.name: tool for tool in (
     # 待办是会话状态，不是文件写入：放在 read 档，read-only 模式也能用
     _register_tool(Tool, "todo_write", "read", todo_write,
                    dependencies=("state",)),
+    # 定时任务属于会话/调度状态，不是文件写入；read-only 也能管理。
+    _register_tool(Tool, "schedule_create", "read", schedule_create,
+                   dependencies=("scheduler", "session"), root_only=True),
+    _register_tool(ReadOnlyTool, "schedule_list", "read", schedule_list,
+                   dependencies=("scheduler",), root_only=True),
+    _register_tool(ReadOnlyTool, "schedule_view", "read", schedule_view,
+                   dependencies=("scheduler",), root_only=True),
+    _register_tool(Tool, "schedule_edit", "read", schedule_edit,
+                   dependencies=("scheduler", "session"), root_only=True),
     # 提问要独占终端（非并发）：注册成普通 Tool，权限放 read 让 read-only 也能问
     _register_tool(Tool, "ask_user", "read", ask_user,
                    dependencies=("ask_handler",)),
@@ -214,22 +235,49 @@ def unregister_tool(name: str) -> None:
 
 def specs_for_granted(granted: frozenset[str]) -> list[dict]:
     """只把已授予权限的工具暴露给模型（未授予的连 schema 都不给）。"""
-    return [s for s in TOOL_SPECS if TOOL_PERMISSIONS[s["function"]["name"]] in granted]
+    return [model_spec(s) for s in TOOL_SPECS
+            if TOOL_PERMISSIONS[s["function"]["name"]] in granted]
 
 
-def specs_for_scope(scope: ToolScope) -> list[dict]:
-    """按一个 agent 的 ToolScope 过滤暴露给模型的工具 schema（保持注册顺序）。"""
+def _visible_specs(scope: ToolScope, *, is_root: bool = True) -> list[dict]:
+    """按 ToolScope 返回可见工具的原始定义（含 prompt 元数据，保持注册顺序）。
+
+    这是 scope 可见性的**唯一判定点**：模型 schema 和工具 guidance 都从这里
+    取，避免权限档/白名单规则变化时两处逻辑漂移。
+    """
     specs: list[dict] = []
     for spec in TOOL_SPECS:
         name = spec["function"]["name"]
         permission = TOOL_PERMISSIONS.get(name)
+        tool = TOOL_REGISTRY.get(name)
+        if tool is not None and tool.root_only and not is_root:
+            continue
         if permission is not None and scope.allows(name, permission):
             specs.append(spec)
     return specs
 
 
+def specs_for_scope(scope: ToolScope, *, is_root: bool = True) -> list[dict]:
+    """按一个 agent 的 ToolScope 过滤暴露给模型的工具 schema（保持注册顺序）。"""
+    return [model_spec(spec) for spec in _visible_specs(scope, is_root=is_root)]
+
+
+def guidance_for_scope(scope: ToolScope, *, is_root: bool = True) -> list[str]:
+    """当前 scope 可见工具自带的使用要点（保持注册顺序、去重）。
+
+    与 ``specs_for_scope`` 共享 ``_visible_specs`` 的可见性判定：工具被权限档、
+    白名单排除或动态卸载后，它的 guidance 也不会再进 prompt。
+    """
+    lines: list[str] = []
+    for spec in _visible_specs(scope, is_root=is_root):
+        text = guidance_of(spec)
+        if text and text not in lines:
+            lines.append(text)
+    return lines
+
+
 __all__ = [
     "Tool", "ReadOnlyTool", "ToolScope", "TOOL_REGISTRY", "TOOL_SPECS",
     "TOOL_PERMISSIONS", "register_tool", "unregister_tool",
-    "specs_for_granted", "specs_for_scope",
+    "specs_for_granted", "specs_for_scope", "guidance_for_scope",
 ]

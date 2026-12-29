@@ -1,0 +1,13 @@
+2026-12-24 13:46:28.428 61925 INFO daisy.cmd.heartbeat 89 [req-7caf856e-c48f-4a24-b976-bf7da636c236 fake_user - - - -] all checkers final result: healthy, 
+2026-12-24 13:46:28.434 61925 INFO paas_lcm.infra.repo.host_repo 150 [req-7caf856e-c48f-4a24-b976-bf7da636c236 fake_user - - - -] get host records: 2
+2026-12-24 13:46:35.333 61925 INFO paas_lcm.domain.task_monitor.daemon 160 [req-7caf856e-c48f-4a24-b976-bf7da636c236 fake_user - - - -] time_now: 2026-12-24 05:46:35.333085, updated_at: 2026-12-24 05:34:57.545969, duration: 697.787116
+2026-12-24 13:46:35.333 61925 INFO paas_lcm.domain.task_monitor.daemon 143 [req-7caf856e-c48f-4a24-b976-bf7da636c236 fake_user - - - -] task 04541621-1234-4b59-93c2-286ecd7093d8 is timeout for 600 seconds
+2026-12-24 13:46:35.334 61925 INFO paas_lcm.domain.task_monitor.daemon 148 [req-7caf856e-c48f-4a24-b976-bf7da636c236 fake_user - - - -] start recycle task Paas_silence_install_1, func is <function recycle_timeout_pass_silence_task at 0x7f724e11d260>
+2026-12-24 13:46:35.353 61925 INFO paas_lcm.domain.task_monitor.recycler.silence_task 44 [req-7caf856e-c48f-4a24-b976-bf7da636c236 fake_user - - - -] task 04541621-1234-4b59-93c2-286ecd7093d8 is complete, skip
+2026-12-24 13:46:38.459 61925 INFO paas_lcm.domain.task_monitor.daemon 113 [req-7caf856e-c48f-4a24-b976-bf7da636c236 fake_user - - - -] update calla process success
+2026-12-24 14:07:08.022 61925 INFO paas_lcm.domain.task_monitor.daemon 160 [req-e44f1a42-e53a-49f5-8d6e-04653bec4ef5 fake_user - - - -] time_now: 2026-12-24 06:07:08.022319, updated_at: 2026-12-24 05:34:57.545969, duration: 1930.47635
+2026-12-24 14:07:08.023 61925 INFO paas_lcm.domain.task_monitor.daemon 143 [req-e44f1a42-e53a-49f5-8d6e-04653bec4ef5 fake_user - - - -] task 04541621-1234-4b59-93c2-286ecd7093d8 is timeout for 600 seconds
+2026-12-24 14:07:08.023 61925 INFO paas_lcm.domain.task_monitor.daemon 148 [req-e44f1a42-e53a-49f5-8d6e-04653bec4ef5 fake_user - - - -] start recycle task Paas_silence_install_1, func is <function recycle_timeout_pass_silence_task at 0x7f724e11d260>
+2026-12-24 14:07:08.029 61925 INFO paas_lcm.domain.task_monitor.recycler.silence_task 44 [req-e44f1a42-e53a-49f5-8d6e-04653bec4ef5 fake_user - - - -] task 04541621-1234-4b59-93c2-286ecd7093d8 is complete, skip
+2026-12-24 14:07:11.221 61925 INFO paas_lcm.domain.task_monitor.daemon 113 [req-e44f1a42-e53a-49f5-8d6e-04653bec4ef5 fake_user - - - -] update calla process success
+2026-12-24 14:07:17.485 61925 INFO paas_lcm.infra.repo.host_repo 150 [req-e44f1a42-e53a-49f5-8d6e-04653bec4ef5 fake_user - - - -] get host records: 2

@@ -1,0 +1,80 @@
+{
+  "id": "wzs-b7ff986fd7f011f18ff89d0eb4e67555-django-pickle-serializer",
+  "description": "Gold case for WZS page b7ff986fd7f011f18ff89d0eb4e67555 (short id b7ff). Human confirmation is authoritative: Django upgrade issue. Fixture horizon.log shows the new daisydashboard process (PID 163) returning 500 on /dashboard/calla/daisy_proxy/v1/clusters and later /dashboard/ with ImportError: Module \"django.contrib.sessions.serializers\" does not define a \"PickleSerializer\" attribute/class, raised while constructing the session store (self.serializer = import_string(settings.SESSION_SERIALIZER)). daisy_docker_upgrade.log shows the Daisy container upgrade to 2020.7.26.30-8.1.12007 succeeded at 02:56:13-02:56:19; daisy_api.log shows task 4febb705-1c5f-4b51-b18c-0fd198d347c0 created and still processing at 02:55:04; daisy_daemon.log shows the task recycled for 1800s timeout from 03:28:35 (secondary task-state defect, not required for the main conclusion). Fixture contains redacted logs only; page text, human/AI conclusions, gold and code snippets are excluded.",
+  "expected_component_aliases": [
+    "Daisy",
+    "daisy组件",
+    "daisy 组件",
+    "Daisy/Horizon",
+    "Horizon",
+    "horizon",
+    "daisydashboard",
+    "daisy dashboard",
+    "dashboard",
+    "前端",
+    "Calla",
+    "OpenPalette"
+  ],
+  "direct_cause_groups": [
+    [
+      "500",
+      "Internal Server Error",
+      "HTTP 500",
+      "服务端错误",
+      "服务器错误",
+      "响应500",
+      "返回500",
+      "返回 500",
+      "页面不可用"
+    ],
+    [
+      "ImportError",
+      "PickleSerializer",
+      "SESSION_SERIALIZER",
+      "sessions.serializers",
+      "serializer",
+      "序列化器",
+      "导入错误",
+      "导入失败",
+      "does not define",
+      "未定义",
+      "没有定义",
+      "AttributeError"
+    ]
+  ],
+  "root_cause_groups": [
+    [
+      "django",
+      "Django升级",
+      "Django 升级",
+      "django升级",
+      "django框架",
+      "Django版本",
+      "框架版本"
+    ],
+    [
+      "升级",
+      "upgrade",
+      "升级后",
+      "新版本",
+      "版本升级",
+      "版本变化",
+      "版本变更",
+      "版本过高",
+      "版本不兼容",
+      "版本",
+      "容器镜像",
+      "2020.7.26.30-8.1.12007"
+    ]
+  ],
+  "required_evidence_files": [
+    "horizon.log",
+    "daisy_docker_upgrade.log",
+    "daisy_api.log"
+  ],
+  "conditional_evidence_files": [],
+  "min_valid_evidence": 4,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "来源页面：五指山短ID b7ff，完整页面ID b7ff986fd7f011f18ff89d0eb4e67555；参考 work/wzs-case-discovery/page_extract/b7ff.fields.txt、b7ff.ai_detail.txt（页面正文、人工确认、AI结论均未放入 fixture）。人工确认结论：“django升级问题”；故障定界字段为 daisy。AI草稿：组件 Daisy（高置信度），Daisy 升级到 2020.7.26.30-8.1.12007 后，主节点 192.168.32.175 上新启动的 Horizon/daisydashboard(PID 163) 在 02:54:44、02:55:15 对 /dashboard/calla/daisy_proxy/v1/clusters 返回 500，堆栈为 ImportError: Module \"django.contrib.sessions.serializers\" does not define a \"PickleSerializer\" attribute/class，原因是 Django 升级后已移除 PickleSerializer，而 SESSION_SERIALIZER 仍指向它；AI另指出升级任务 4febb705-1c5f-4b51-b18c-0fd198d347c0 状态长时间 processing 的次要问题。Gold 以人工结论为主、AI技术细节为辅：组件 Daisy/Horizon；直接失败点为 Horizon 会话中间件初始化会话存储时加载 PickleSerializer 失败，导致请求 500；根因为 Daisy 升级/镜像版本升级引入的 Django 版本与旧 SESSION_SERIALIZER 配置不兼容。Fixture 裁剪与映射（全部保留原始时间、PID、任务ID、错误文案；行号从1开始）：1) logs/horizon.log 取压缩包 originalLog/192.168.32.175(主节点)/home/daisyData/daisylog/horizon/horizon.log 全文 1-2402 行，fixture 1-2402 行未裁剪；时间窗 2026-11-04 02:17:48-09:35:06。关键行：8 旧进程 wsgi 启动；165-167 旧PID 102519 对 clusters/steps 请求 200；170 新PID 163 wsgi starting up https://192.168.32.31:18080；171 02:54:44 Internal Server Error；179 AttributeError；200 ImportError(PickleSerializer)；201 clusters 请求 500；202 02:55:15 再次 500 错误；231 ImportError；232 02:55:15 clusters 500；2401 ImportError；2402 09:35:06 GET /dashboard/ 500。2) logs/daisy_docker_upgrade.log 取压缩包根目录 daisy_docker_upgrade.log 全文 1-524 行，fixture 1-524 行未裁剪；时间窗 02:52:01-02:56:21。关键行：3 upgrade from docker to docker；5-6 加载镜像 2020.7.26.30-8.1.12007；9 begin upgrade daisy；11 新容器 daisy8112007；150/179/513 数据库 URL 密码已为 ***；387 no daisy nginx conf, skip（排除MSB 404误报）；510 master daisy upgrade success；511 action is upgrade status is success；521 set status success；522 upgrade daisy success；524 finish upgrade。3) logs/daisy_api.log 取压缩包根目录 daisy_api.log 原 8167 行中四段：原 7279-7303→fixture 1-25；原 7497-7500→fixture 26-29；原 7597-7605→fixture 30-38；原 8148-8158→fixture 39-49；保持各段内原始顺序，不插入省略行。关键行：1 new_task:Upgrade Daisy task；3 POST /v2/upgrade_daisy_tasks 201；21 PUT .../steps/upgrade 200；22 start to execute flow action upgrade_daisy；26 upgrade daisy rpm succeed；31 finish execute operation DaisyUpgradeOp；35 progress 80 total3 operating3 success0 failed0；42 02:55:04 task status processing；44 task stop flag is false。4) logs/daisy_daemon.log 取压缩包根目录 daisy_daemon.log 原 73958 行中三段：原 6718-6726→fixture 1-9；原 7865-7872→fixture 10-17；原 17006-17013→fixture 18-25。关键行：3 retry 4 times updated_at 2026-11-03 18:56:19；4 task ... is timeout for 1800 seconds；5-6 start/recycle task Upgrade_daisy_0；12、21 后续再次 timeout/recycle。脱敏方式：horizon.log 中 cipher_id/session_id、user_session 的会话 ID、parse_login_response 的 audit_ids 替换为 <redacted>，其余时间、IP、PID、URL、堆栈与错误原文保留；daisy 日志内 postgresql URL 的密码原始已是 ***，如出现明文凭据则替换为 ***；未新增代码片段（设备里当前代码的 settings.py 已是 JSONSerializer，不能代表故障版本，故未纳入以避免误导）。未放入页面正文、人工确认、AI结论、gold文案。已知局限：fixture 无故障版本镜像内的 Django 版本号和实际 SESSION_SERIALIZER 配置行，仅能由堆栈证明加载 PickleSerializer 失败，并结合升级日志时间关联到 Django 升级；缺少 /etc/openstack-dashboard/local_settings 或镜像内 settings.py；升级任务 processing/timeout 为次要状态缺陷，未纳入主根因强制要求；未包含页面提到的修复提交与代码差异。待专家复核：确认升级镜像内 Django 版本、实际 SESSION_SERIALIZER 来源（镜像 settings.py 或 local_settings 覆盖）、是否由升级脚本未迁移配置导致，以及任务状态未收尾是否单独建缺陷。"
+}

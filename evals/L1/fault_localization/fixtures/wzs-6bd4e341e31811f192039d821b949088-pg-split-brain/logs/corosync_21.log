@@ -1,0 +1,76 @@
+Nov 18 12:22:50.812 paas-controller-1 pacemaker-attrd     [14822] (node_left) 	info: Group attrd event 1: 111.111.73.22 (node 2 pid 13477) left via cluster exit
+Nov 18 12:22:50.812 paas-controller-1 pacemaker-attrd     [14822] (crm_update_peer_proc) 	info: node_left: Node 111.111.73.22[2] - corosync-cpg is now offline
+Nov 18 12:22:50.812 paas-controller-1 pacemaker-attrd     [14822] (attrd_remove_voter) 	notice: Lost attribute writer 111.111.73.22
+Nov 18 12:22:50.812 paas-controller-1 pacemaker-attrd     [14822] (attrd_start_election_if_needed) 	info: Starting an election to determine the writer
+Nov 18 12:22:50.812 paas-controller-1 pacemaker-based     [14819] (node_left) 	info: Group cib event 1: 111.111.73.22 (node 2 pid 13474) left via cluster exit
+Nov 18 12:22:50.812 paas-controller-1 pacemaker-based     [14819] (node_left) 	info: Group cib event 1: 111.111.73.22 (node 2 pid 13474) left via cluster exit
+Nov 18 12:22:50.812 paas-controller-1 pacemaker-based     [14819] (crm_update_peer_proc) 	info: node_left: Node 111.111.73.22[2] - corosync-cpg is now offline
+Nov 18 12:22:50.812 paas-controller-1 pacemaker-based     [14819] (crm_update_peer_proc) 	info: node_left: Node 111.111.73.22[2] - corosync-cpg is now offline
+Nov 18 12:22:50.812 paas-controller-1 pacemaker-based     [14819] (update_peer_state_iter) 	notice: Node 111.111.73.22 state is now lost | nodeid=2 previous=member source=crm_update_peer_proc
+Nov 18 12:22:50.812 paas-controller-1 pacemaker-based     [14819] (update_peer_state_iter) 	notice: Node 111.111.73.22 state is now lost | nodeid=2 previous=member source=crm_update_peer_proc
+Nov 18 12:22:50 [11069] paas-controller-1 corosync notice  [QUORUM] quorum_api_set_quorum This node is within the non-primary component and will NOT provide any services.
+Nov 18 12:22:50.812 paas-controller-1 pacemaker-fenced    [14820] (node_left) 	info: Group stonith-ng event 1: 111.111.73.22 (node 2 pid 13475) left via cluster exit
+Nov 18 12:22:50.813 paas-controller-1 pacemaker-controld  [14824] (update_dc) 	info: Unset DC (was 111.111.73.22)
+Nov 18 12:22:50.813 paas-controller-1 pacemaker-controld  [14824] (update_dc) 	info: Unset DC (was 111.111.73.22)
+Nov 18 12:22:50.813 paas-controller-1 pacemaker-controld  [14824] (quorum_notification_cb) 	warning: Quorum lost | membership=30 members=1
+Nov 18 12:22:50.813 paas-controller-1 pacemaker-controld  [14824] (quorum_notification_cb) 	warning: Quorum lost | membership=30 members=1
+Nov 18 12:22:50.813 paas-controller-1 pacemaker-controld  [14824] (update_peer_state_iter) 	notice: Node 111.111.73.22 state is now lost | nodeid=2 previous=member source=pcmk__reap_unseen_nodes
+Nov 18 12:22:50.921 paas-controller-1 pacemaker-based     [14819] (cib_process_request) 	info: Completed cib_commit_transact operation for section 'all': OK (rc=0, origin=111.111.73.21/crmd/55, version=0.420.67)
+Nov 18 12:22:50.922 paas-controller-1 pacemaker-controld  [14824] (do_state_transition) 	info: State transition S_FINALIZE_JOIN -> S_POLICY_ENGINE | input=I_FINALIZED cause=C_FSA_INTERNAL origin=check_join_state
+Nov 18 12:22:50.922 paas-controller-1 pacemaker-controld  [14824] (do_state_transition) 	info: State transition S_FINALIZE_JOIN -> S_POLICY_ENGINE | input=I_FINALIZED cause=C_FSA_INTERNAL origin=check_join_state
+Nov 18 12:22:50.922 paas-controller-1 pacemaker-controld  [14824] (abort_transition_graph) 	info: Transition -1 aborted: Quorum lost | source=crm_update_quorum:460 complete=true
+Nov 18 12:22:50.922 paas-controller-1 pacemaker-controld  [14824] (abort_transition_graph) 	info: Transition -1 aborted: Quorum lost | source=crm_update_quorum:460 complete=true
+Nov 18 12:22:50.922 paas-controller-1 pacemaker-controld  [14824] (abort_transition_graph) 	info: Transition -1 aborted: Peer Cancelled | source=do_te_invoke:113 complete=true
+Nov 18 12:22:50.922 paas-controller-1 pacemaker-controld  [14824] (abort_transition_graph) 	info: Transition -1 aborted: Peer Cancelled | source=do_te_invoke:113 complete=true
+Nov 18 12:22:50.922 paas-controller-1 pacemaker-fenced    [14820] (update_cib_cache_cb) 	notice: [cib_diff_notify] Patch aborted: Application of update diff failed, requesting full refresh (-207)
+Nov 18 12:22:51.007 paas-controller-1 pacemaker-schedulerd[14823] (unpack_config) 	warning: Blind faith: not fencing unseen nodes
+Nov 18 12:22:51.007 paas-controller-1 pacemaker-schedulerd[14823] (determine_online_status) 	info: 111.111.73.21 is online
+Nov 18 12:22:51.007 paas-controller-1 pacemaker-schedulerd[14823] (determine_online_status) 	info: 111.111.73.21 is online
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (pcmk__unassign_resource) 	info: Unassigning op-ubs-daisy-pg_ip
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (pcmk__unassign_resource) 	info: Unassigning op-ubs-daisy-pg_ip
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (pcmk__unassign_resource) 	info: Unassigning router_vip
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (pcmk__unassign_resource) 	info: Unassigning router_vip
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (pcmk__unassign_resource) 	info: Unassigning apigateway_vip
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (pcmk__unassign_resource) 	info: Unassigning apigateway_vip
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (pcmk__unassign_resource) 	info: Unassigning sdclient_vip
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (pcmk__unassign_resource) 	info: Unassigning sdclient_vip
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (pcmk__unassign_resource) 	info: Unassigning op-pcmk-alarm:0
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (pcmk__unassign_resource) 	info: Unassigning op-pcmk-alarm:0
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (pcmk__unassign_resource) 	info: Unassigning op-pcmk-alarm:1
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (pcmk__unassign_resource) 	info: Unassigning op-pcmk-alarm:1
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (pcmk__primitive_assign) 	info: Resource op-pcmk-alarm:1 cannot run anywhere
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (pcmk__primitive_assign) 	info: Resource op-pcmk-alarm:1 cannot run anywhere
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (update_resource_action_runnable) 	warning: op-ubs-daisy-pg_ip_monitor_5000 on 111.111.73.22 is unrunnable (node is offline)
+Nov 18 12:22:51.009 paas-controller-1 pacemaker-schedulerd[14823] (update_resource_action_runnable) 	warning: op-ubs-daisy-pg_ip_monitor_5000 on 111.111.73.22 is unrunnable (node is offline)
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (recurring_op_for_active) 	info: Start 10s-interval monitor for router_vip on 111.111.73.21
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (recurring_op_for_active) 	info: Start 10s-interval monitor for router_vip on 111.111.73.21
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (cancel_if_running) 	info: Cancelling 5s-interval monitor action for router_vip on 111.111.73.21 because configured for Stopped role (not Started)
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (cancel_if_running) 	info: Cancelling 5s-interval monitor action for router_vip on 111.111.73.21 because configured for Stopped role (not Started)
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (update_resource_action_runnable) 	warning: router_vip_monitor_5000 on 111.111.73.22 is unrunnable (node is offline)
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (update_resource_action_runnable) 	warning: router_vip_monitor_5000 on 111.111.73.22 is unrunnable (node is offline)
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (update_resource_action_runnable) 	warning: apigateway_vip_monitor_5000 on 111.111.73.22 is unrunnable (node is offline)
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (update_resource_action_runnable) 	warning: apigateway_vip_monitor_5000 on 111.111.73.22 is unrunnable (node is offline)
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (recurring_op_for_active) 	info: Start 10s-interval monitor for sdclient_vip on 111.111.73.21
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (recurring_op_for_active) 	info: Start 10s-interval monitor for sdclient_vip on 111.111.73.21
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (cancel_if_running) 	info: Cancelling 5s-interval monitor action for sdclient_vip on 111.111.73.21 because configured for Stopped role (not Started)
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (cancel_if_running) 	info: Cancelling 5s-interval monitor action for sdclient_vip on 111.111.73.21 because configured for Stopped role (not Started)
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (update_resource_action_runnable) 	warning: sdclient_vip_monitor_5000 on 111.111.73.22 is unrunnable (node is offline)
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (update_resource_action_runnable) 	warning: sdclient_vip_monitor_5000 on 111.111.73.22 is unrunnable (node is offline)
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (rsc_action_default) 	info: Leave   op-ubs-daisy-pg_ip	(Started 111.111.73.21)
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (rsc_action_default) 	info: Leave   op-ubs-daisy-pg_ip	(Started 111.111.73.21)
+Nov 18 12:22:51.010 paas-controller-1 pacemaker-schedulerd[14823] (log_list_item) 	notice: Actions: Start      router_vip     ( 111.111.73.21 )
+Nov 18 12:23:23.843 paas-controller-1 pacemaker-attrd     [14822] (pcmk_cpg_membership) 	info: Group attrd event 2: 111.111.73.21 (node 1 pid 14822) is member
+Nov 18 12:23:23.844 paas-controller-1 pacemaker-fenced    [14820] (pcmk_cpg_membership) 	info: Group stonith-ng event 2: node 2 pid 13475 joined via cluster join
+Nov 18 12:23:23.844 paas-controller-1 pacemaker-fenced    [14820] (pcmk_cpg_membership) 	info: Group stonith-ng event 2: 111.111.73.21 (node 1 pid 14820) is member
+Nov 18 12:23:23  IPaddr2(apigateway_vip)[243554]:    INFO: Physical NIC enp7s0 state: up
+Nov 18 12:23:23 [11069] paas-controller-1 corosync notice  [QUORUM] quorum_api_set_quorum This node is within the primary component and will provide service.
+Nov 18 12:23:23 [11069] paas-controller-1 corosync notice  [QUORUM] log_view_list Members[2]: 1 2
+Nov 18 12:23:23 [11069] paas-controller-1 corosync notice  [MAIN  ] corosync_sync_completed Completed service synchronization, ready to provide service.
+Nov 18 12:23:23.860 paas-controller-1 pacemaker-based     [14819] (pcmk__get_peer) 	info: Created entry 1ebc1555-df39-40da-a26b-a4c1d3adc9b3/0x55e3e5d788c0 for node 111.111.73.22/2 (2 total)
+Nov 18 12:23:23.860 paas-controller-1 pacemaker-based     [14819] (pcmk__get_peer) 	info: Created entry 1ebc1555-df39-40da-a26b-a4c1d3adc9b3/0x55e3e5d788c0 for node 111.111.73.22/2 (2 total)
+Nov 18 12:23:23.861 paas-controller-1 pacemaker-based     [14819] (pcmk__get_peer) 	info: Node 2 is now known as 111.111.73.22
+Nov 18 12:23:23.880 paas-controller-1 pacemaker-controld  [14824] (quorum_notification_cb) 	notice: Quorum acquired | membership=34 members=2
+Nov 18 12:23:23.880 paas-controller-1 pacemaker-controld  [14824] (quorum_notification_cb) 	notice: Quorum acquired | membership=34 members=2
+Nov 18 12:23:23.880 paas-controller-1 pacemaker-controld  [14824] (update_peer_state_iter) 	notice: Node 111.111.73.22 state is now member | nodeid=2 previous=lost source=quorum_notification_cb
+Nov 18 12:23:23.880 paas-controller-1 pacemaker-controld  [14824] (update_peer_state_iter) 	notice: Node 111.111.73.22 state is now member | nodeid=2 previous=lost source=quorum_notification_cb
+Nov 18 12:23:23.880 paas-controller-1 pacemaker-controld  [14824] (peer_update_callback) 	info: Cluster node 111.111.73.22 is now member (was lost)

@@ -69,6 +69,7 @@ class RunConfig:
     compaction: CompactionSettings
     instructions_max_bytes: int
     memory_budget_bytes: int
+    validators: list[dict] | None = None
 
     @classmethod
     def from_env(cls) -> "RunConfig":

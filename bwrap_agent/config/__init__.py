@@ -27,9 +27,9 @@ def _read_env_int(name: str, default: int) -> int:
 TEMPERATURE = 0.0
 REQUEST_TIMEOUT = 120
 MAX_STEPS = 100           # 步数预算：0 表示不限制（见 loop.TurnRunner）
-# 墙钟预算（秒）：默认 10 分钟；0 表示不限制。步数管「做几步」，它管「最多多久」
+# 墙钟预算（秒）：默认 30 分钟；0 表示不限制。步数管「做几步」，它管「最多多久」
 # （core/runtime/budget.py）。默认非零，避免长安装/轮询把一步任务拖成无限等待。
-MAX_SECONDS = _read_env_int("AGENT_MAX_SECONDS", 600)
+MAX_SECONDS = _read_env_int("AGENT_MAX_SECONDS", 1800)
 MAX_DENIALS = 3
 # 单次响应的输出上限。reasoning 模型的 reasoning_content 也计入
 # completion_tokens：2000 时模型「想完就没钱写正文」，最终回答会是空串。

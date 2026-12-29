@@ -1,0 +1,125 @@
+{
+  "id": "wzs-217adf29d65911f18ff8938c584f034d-dns-failure",
+  "description": "Gold candidate for page 217adf29d65911f18ff8938c584f034d (scenario 14). Human-confirmed final conclusion on the 五指山 page is 域名解析不了 (DNS resolution failure). Pending MSB/DNS expert review before treating as authoritative.",
+  "expected_component_aliases": [
+    "msb",
+    "MSB组件",
+    "MSB 组件",
+    "dns",
+    "DNS服务",
+    "DNS 服务",
+    "域名解析",
+    "域名服务",
+    "CoreDNS",
+    "coredns",
+    "kube-dns",
+    "服务发现",
+    "Kubernetes DNS",
+    "k8s dns"
+  ],
+  "direct_cause_groups": [
+    [
+      "post hook",
+      "post-hook",
+      "post钩子",
+      "后置钩子",
+      "post hook execution failed",
+      "post hook exec failed",
+      "post hook 执行失败",
+      "Post hook execution failed"
+    ],
+    [
+      "assembler-apiserver.admin.svc",
+      "assembler-apiserver",
+      "assembler",
+      "sync_daisy_version_to_confcenter",
+      "sync_confcenter",
+      "配置中心",
+      "confcenter"
+    ],
+    [
+      "Name or service not known",
+      "域名解析失败",
+      "DNS解析",
+      "DNS 解析",
+      "无法解析",
+      "解析失败",
+      "gaierror",
+      "getaddrinfo",
+      "域名无法解析",
+      "域名解析不了",
+      "dns failure",
+      "dns resolution"
+    ]
+  ],
+  "root_cause_groups": [
+    [
+      "dns",
+      "域名解析",
+      "域名解析失败",
+      "域名解析不了",
+      "解析不了",
+      "DNS服务",
+      "域名服务",
+      "coredns",
+      "kube-dns",
+      "服务发现",
+      "name resolution",
+      "域名解析异常",
+      "dns解析",
+      "dns 解析"
+    ],
+    [
+      "assembler-apiserver.admin.svc",
+      "assembler-apiserver",
+      "assembler",
+      "配置中心",
+      "confcenter",
+      "集群服务域名",
+      "service 域名",
+      "服务域名"
+    ]
+  ],
+  "required_evidence_files": [
+    "daisy_docker_upgrade.log",
+    "daisy_api.log",
+    "sync_confcenter.py",
+    "assemblerclient.py"
+  ],
+  "conditional_evidence_files": [
+    {
+      "when_any": [
+        "300",
+        "300秒",
+        "300 秒",
+        "timeout",
+        "超时",
+        "重试",
+        "retry",
+        "post.py"
+      ],
+      "files": [
+        "post.py"
+      ]
+    },
+    {
+      "when_any": [
+        "103",
+        "退出码",
+        "exit code",
+        "包装",
+        "映射",
+        "wrapper",
+        "execute_post_hook",
+        "daisy_docker_upgrade.sh"
+      ],
+      "files": [
+        "daisy_docker_upgrade.sh"
+      ]
+    }
+  ],
+  "min_valid_evidence": 4,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "Page id 217adf29d65911f18ff8938c584f034d, scenario 14. Human-confirmed final conclusion: 域名解析不了. Direct failure: scenario 2 post hook 的 sync_daisy_version_to_confcenter 调 assembler-apiserver.admin.svc:2509 时持续 [Errno -2] Name or service not known，post.py 300 秒超时后抛 post hook exec failed，daisy_docker_upgrade.sh 退出码 103 包装为 post hook execution failed；daisy_api 记录 progress=80 status=operate-failed。Root cause: 平台 DNS/服务发现无法解析 assembler-apiserver.admin.svc，按页面规则归属 MSB。Fixture: daisy_docker_upgrade.log 保留完整 1037 行关键日志；daisy_api.log 仅裁剪至 04:48-04:53 失败窗口、01:47 早期 DNS/keystone 异常与 04:50-04:53 任务状态窗口；代码为页面分析摘录。已去除页面中的现场账号密码/地址描述，日志保留时间戳、任务/请求 ID 和关键错误字符串。Pending expert review."
+}

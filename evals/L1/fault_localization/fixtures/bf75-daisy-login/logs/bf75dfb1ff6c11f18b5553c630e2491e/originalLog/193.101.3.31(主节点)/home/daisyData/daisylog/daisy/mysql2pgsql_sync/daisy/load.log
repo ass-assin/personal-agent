@@ -1,0 +1,496 @@
+ignore copy error count 0 each table
+-- Adding table: assigned_networks
+-- Adding table: backup_encryption_strategy
+-- Adding table: backup_server
+-- Adding table: cinder_volumes
+-- Adding table: cluster_config
+-- Adding table: cluster_hosts
+-- Adding table: cluster_networks
+-- Adding table: cluster_versions
+-- Adding table: clusters
+-- Adding table: component_config
+-- Adding table: components
+-- Adding table: compute_enhanced_configs
+-- Adding table: computer_autoscale_model
+-- Adding table: config_files
+-- Adding table: config_historys
+-- Adding table: config_service
+-- Adding table: config_set_items
+-- Adding table: config_sets
+-- Adding table: configs
+-- Adding table: discover_hosts
+-- Adding table: dispatch_version_status
+-- Adding table: dns_nameservers
+-- Adding table: external_static_routes
+-- Adding table: float_ip_ranges
+-- Adding table: global_config
+-- Adding table: group_hosts
+-- Adding table: group_roles
+-- Adding table: groups
+-- Adding table: heart_beat
+-- Adding table: host_extra_info
+-- Adding table: host_interface_ips
+-- Adding table: host_interfaces
+-- Adding table: host_patch_history
+-- Adding table: host_resource_zone
+-- Adding table: host_roles
+-- Adding table: host_templates
+-- Adding table: host_version_history
+-- Adding table: host_versions
+-- Adding table: hosts
+-- Adding table: hosts_config
+-- Adding table: hwm
+-- Adding table: ip_ranges
+-- Adding table: ironic_switch
+-- Adding table: logic_networks
+-- Adding table: logical_volume
+-- Adding table: networks
+-- Adding table: neutron_backend
+-- Adding table: operation_patch
+-- Adding table: optical_switchs
+-- Adding table: paas_node
+-- Adding table: patch_system_version
+-- Adding table: plugins
+-- Adding table: repositorys
+-- Adding table: resource_zone
+-- Adding table: roles
+-- Adding table: routers
+-- Adding table: service_disks
+-- Adding table: service_roles
+-- Adding table: services
+-- Adding table: silence_task
+-- Adding table: skipped_abnormal_hosts
+-- Adding table: subcription
+-- Adding table: subnets
+-- Adding table: system_config
+-- Adding table: target_status
+-- Adding table: targets
+-- Adding table: targets_data
+-- Adding table: task_host
+-- Adding table: task_infos
+-- Adding table: tasks
+-- Adding table: template
+-- Adding table: template_config
+-- Adding table: template_config_roles
+-- Adding table: template_func
+-- Adding table: template_func_configs
+-- Adding table: template_service
+-- Adding table: users
+-- Adding table: version_config
+-- Adding table: version_patchs
+-- Adding table: versions
+-- Adding table: vips
+-- Adding table: vm_backup
+Starting data sync
+Query to get source data for target table assigned_networks: select * from `daisy`.`assigned_networks` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS assigned_networks (id text, mac text, network_id text, interface_id text, ip text, vswitch_type text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, dvs_nic_form text, enable_hw_offload int4);
+
+thread 0 migrate task 0 table daisy.assigned_networks 6 rows complete, time cost 5.712 ms
+Query to get source data for target table backup_encryption_strategy: select * from `daisy`.`backup_encryption_strategy` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS backup_encryption_strategy (id text, enable int4, passwd text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 1 table daisy.backup_encryption_strategy 0 rows complete, time cost 1.499 ms
+Query to get source data for target table backup_server: select * from `daisy`.`backup_server` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS backup_server (id text, server_name text, user text, passwd text, transmission_mode text, server_address text, server_port text, path text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 2 table daisy.backup_server 0 rows complete, time cost 1.066 ms
+Query to get source data for target table cinder_volumes: select * from `daisy`.`cinder_volumes` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS cinder_volumes (id text, user_name text, user_pwd text, management_ips text, pools text, volume_driver text, volume_type text, backend_index text, role_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, data_ips text, root_pwd text, resource_pools text, dell_sc_ssn text, dell_sc_server_folder text, dell_sc_volume_folder text, availability_zone text, ceph_node_ip text, ceph_node_user text, ceph_node_password text, ceph_cluster_name text, ceph_client_name text, ceph_web_ip text, cinder_user_to_ceph text);
+
+thread 0 migrate task 3 table daisy.cinder_volumes 0 rows complete, time cost 1.489 ms
+Query to get source data for target table cluster_config: select * from `daisy`.`cluster_config` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS cluster_config (id text, cluster_id text, key text, value text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 4 table daisy.cluster_config 2 rows complete, time cost 6.425 ms
+Query to get source data for target table cluster_hosts: select * from `daisy`.`cluster_hosts` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS cluster_hosts (id text, cluster_id text, host_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 5 table daisy.cluster_hosts 3 rows complete, time cost 6.609 ms
+Query to get source data for target table cluster_networks: select * from `daisy`.`cluster_networks` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS cluster_networks (id text, cluster_id text, network_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 6 table daisy.cluster_networks 6 rows complete, time cost 3.498 ms
+Query to get source data for target table cluster_versions: select * from `daisy`.`cluster_versions` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS cluster_versions (id text, cluster_id text, version_id text, target_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, patch_id text);
+
+thread 0 migrate task 7 table daisy.cluster_versions 0 rows complete, time cost 1.821 ms
+Query to get source data for target table clusters: select * from `daisy`.`clusters` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS clusters (id text, name text, owner text, description text, net_l23_provider text, base_mac text, gre_id_start int4, gre_id_end int4, vlan_start int4, vlan_end int4, vni_start int8, vni_end int8, public_vip text, segmentation_type text, auto_scale int4, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, use_dns int4, hwm_ip text, target_systems text, tecs_version_id text, use_provider_ha int4, network_scenarios text, threshold_value_of_bt int4, force_enable_bt int4, components_pwd text, type text, scale_id text, deploy_attribute text, create_status text, progress int4, message text, vm_hosts text, image_id text, port int4, cluster_host_type text);
+
+thread 0 migrate task 8 table daisy.clusters 2 rows complete, time cost 3.496 ms
+Query to get source data for target table component_config: select * from `daisy`.`component_config` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS component_config (id text, component_id text, cluster_id text, enable int4, updated_at timestamp, deleted_at timestamp, created_at timestamp, deleted int4);
+
+thread 0 migrate task 9 table daisy.component_config 0 rows complete, time cost 1.474 ms
+Query to get source data for target table components: select * from `daisy`.`components` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS components (id text, name text, description text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 10 table daisy.components 25 rows complete, time cost 3.812 ms
+Query to get source data for target table compute_enhanced_configs: select * from `daisy`.`compute_enhanced_configs` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS compute_enhanced_configs (id text, host_id text, target_name text, hugepages_config text, node_hugepages_config text, memory_reserved int4, node_memory_reserved text, allocated_cpus text, isolcpus text, component_configs text, other_kernel_configs text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, type text);
+
+thread 0 migrate task 11 table daisy.compute_enhanced_configs 0 rows complete, time cost 0.947 ms
+Query to get source data for target table computer_autoscale_model: select * from `daisy`.`computer_autoscale_model` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS computer_autoscale_model (id text, host_id text, model_id text, task_id text, updated_at timestamp, deleted_at timestamp, created_at timestamp, deleted int4, ip_info text);
+
+thread 0 migrate task 12 table daisy.computer_autoscale_model 0 rows complete, time cost 1.152 ms
+Query to get source data for target table config_files: select * from `daisy`.`config_files` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS config_files (id text, name text, description text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 13 table daisy.config_files 3 rows complete, time cost 3.484 ms
+Query to get source data for target table config_historys: select * from `daisy`.`config_historys` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS config_historys (id text, config_id text, value text, version int4, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 14 table daisy.config_historys 0 rows complete, time cost 1.261 ms
+Query to get source data for target table config_service: select * from `daisy`.`config_service` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS config_service (id text, config_id text, service_id text, updated_at timestamp, deleted_at timestamp, created_at timestamp, deleted int4);
+
+thread 0 migrate task 15 table daisy.config_service 17 rows complete, time cost 3.568 ms
+Query to get source data for target table config_set_items: select * from `daisy`.`config_set_items` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS config_set_items (id text, config_set_id text, config_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 16 table daisy.config_set_items 0 rows complete, time cost 1.501 ms
+Query to get source data for target table config_sets: select * from `daisy`.`config_sets` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS config_sets (id text, name text, description text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 17 table daisy.config_sets 0 rows complete, time cost 1.225 ms
+Query to get source data for target table configs: select * from `daisy`.`configs` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS configs (id text, section text, key text, value text, config_file_id text, config_version int4, running_version int4, description text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, template_config_id text);
+
+thread 0 migrate task 18 table daisy.configs 0 rows complete, time cost 1.533 ms
+Query to get source data for target table discover_hosts: select * from `daisy`.`discover_hosts` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS discover_hosts (id text, ip text, user text, passwd text, status text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, message text, host_id text, cluster_id text, mac text, ipmi_addr text, hwm_id text, hwm_ip text, discover_mode text, position text, nova_instance_id text, owner text, node_uuid text, hwm_name text, neo_slot_id text, ipmi_user text, ipmi_passwd text, hostname text);
+
+thread 0 migrate task 19 table daisy.discover_hosts 2 rows complete, time cost 5.218 ms
+Query to get source data for target table dispatch_version_status: select * from `daisy`.`dispatch_version_status` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS dispatch_version_status (id text, version_id text, host_id text, status text, progress int4, messages text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, add_info text);
+
+thread 0 migrate task 20 table daisy.dispatch_version_status 0 rows complete, time cost 1.043 ms
+Query to get source data for target table dns_nameservers: select * from `daisy`.`dns_nameservers` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS dns_nameservers (id text, dns text, subnet_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 21 table daisy.dns_nameservers 0 rows complete, time cost 1.074 ms
+Query to get source data for target table external_static_routes: select * from `daisy`.`external_static_routes` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS external_static_routes (id text, name text, cidr text, gateway text, metric int4, master_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, net_type text, network_id text);
+
+thread 0 migrate task 22 table daisy.external_static_routes 0 rows complete, time cost 1.274 ms
+Query to get source data for target table float_ip_ranges: select * from `daisy`.`float_ip_ranges` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS float_ip_ranges (id text, start text, end text, subnet_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 23 table daisy.float_ip_ranges 0 rows complete, time cost 1.169 ms
+Query to get source data for target table global_config: select * from `daisy`.`global_config` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS global_config (id text, tcf_scenario text, service_set text, scale_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, tcf_scenario_id text, menu_config text, config_items text, hwinfo_change_counter int4);
+
+thread 0 migrate task 24 table daisy.global_config 1 rows complete, time cost 4.826 ms
+Query to get source data for target table group_hosts: select * from `daisy`.`group_hosts` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS group_hosts (id text, group_id text, host_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 25 table daisy.group_hosts 0 rows complete, time cost 1.095 ms
+Query to get source data for target table group_roles: select * from `daisy`.`group_roles` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS group_roles (id text, group_id text, role_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 26 table daisy.group_roles 0 rows complete, time cost 1.032 ms
+Query to get source data for target table groups: select * from `daisy`.`groups` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS groups (id text, name text, description text, type text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, group_type text, cluster_id text);
+
+thread 0 migrate task 27 table daisy.groups 1 rows complete, time cost 2.671 ms
+Query to get source data for target table heart_beat: select * from `daisy`.`heart_beat` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS heart_beat (id text, host_id text, host_ip text, status text, messages text, timestamp timestamp, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, detail text);
+
+thread 0 migrate task 28 table daisy.heart_beat 1 rows complete, time cost 2.346 ms
+Query to get source data for target table host_extra_info: select * from `daisy`.`host_extra_info` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_extra_info (id text, host_id text, identity_id text, version_info text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 29 table daisy.host_extra_info 0 rows complete, time cost 1.028 ms
+Query to get source data for target table host_interface_ips: select * from `daisy`.`host_interface_ips` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_interface_ips (id text, interface_id text, ip text, netmask text, updated_at timestamp, deleted_at timestamp, created_at timestamp, deleted int4, is_exist int4, gateway text);
+
+thread 0 migrate task 30 table daisy.host_interface_ips 5 rows complete, time cost 2.165 ms
+Query to get source data for target table host_interfaces: select * from `daisy`.`host_interfaces` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_interfaces (id text, host_id text, name text, ip text, netmask text, gateway text, mac text, pci text, type text, slave1 text, slave2 text, mode text, is_deployment int4, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, is_support_vf int4, is_vf int4, parent_id text, vf_index int4, bond_type text, state text, max_speed text, current_speed text, vf_num int4, support_max_vf int4, slaves text, hw_info text, bridge_info text, trunk_enabled int4);
+
+thread 0 migrate task 31 table daisy.host_interfaces 26 rows complete, time cost 2.495 ms
+Query to get source data for target table host_patch_history: select * from `daisy`.`host_patch_history` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_patch_history (id text, host_id text, type text, version_id text, patch_name text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, target_patch_id text);
+
+thread 0 migrate task 32 table daisy.host_patch_history 0 rows complete, time cost 1.384 ms
+Query to get source data for target table host_resource_zone: select * from `daisy`.`host_resource_zone` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_resource_zone (id text, host_id text, resource_zone_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 33 table daisy.host_resource_zone 0 rows complete, time cost 1.433 ms
+Query to get source data for target table host_roles: select * from `daisy`.`host_roles` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_roles (id text, host_id text, role_id text, status text, progress int4, messages text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 34 table daisy.host_roles 0 rows complete, time cost 1.245 ms
+Query to get source data for target table host_templates: select * from `daisy`.`host_templates` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_templates (id text, cluster_name text, hosts text, updated_at timestamp, deleted_at timestamp, created_at timestamp, deleted int4);
+
+thread 0 migrate task 35 table daisy.host_templates 0 rows complete, time cost 1.420 ms
+Query to get source data for target table host_version_history: select * from `daisy`.`host_version_history` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_version_history (id text, host_id text, type text, version_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, target_version_id text, version_name text, has_rollback int4);
+
+thread 0 migrate task 36 table daisy.host_version_history 0 rows complete, time cost 1.190 ms
+Query to get source data for target table host_versions: select * from `daisy`.`host_versions` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_versions (id text, host_id text, version_id text, patch_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 37 table daisy.host_versions 3 rows complete, time cost 2.332 ms
+Query to get source data for target table hosts: select * from `daisy`.`hosts` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS hosts (id text, dmi_uuid text, name text, description text, resource_type text, ipmi_user text, ipmi_passwd text, ipmi_addr text, status text, root_disk text, root_lv_size int4, swap_lv_size int4, root_pwd text, isolcpus text, os_version_id text, os_version_file text, os_progress int4, os_status text, messages text, hugepagesize text, hugepages int4, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, hwm_id text, hwm_ip text, vcpu_pin_set text, dvs_high_cpuset text, pci_high_cpuset text, os_cpus text, dvs_cpus text, config_set_id text, version_patch_id text, group_list text, tecs_version_id text, dvs_config_type text, dvsc_cpus text, dvsp_cpus text, dvsv_cpus text, dvsblank_cpus text, flow_mode text, virtio_queue_size text, dvs_config_desc text, discover_mode text, system text, cpu text, memory text, disks text, devices text, pci text, tecs_patch_id text, fc_port text, position text, root_user text, tecs_daisy_host int4, enable_dhcp int4, node_type text, mark_replace int4, nova_instance_id text, hugepagesz_2M int4, node_uuid text, partition_info text, host_network_scenarios text, host_type text, host_node text, customize_image_partition text, os_installer text, arch text);
+
+thread 0 migrate task 38 table daisy.hosts 2 rows complete, time cost 3.034 ms
+Query to get source data for target table hosts_config: select * from `daisy`.`hosts_config` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS hosts_config (id text, description text, host_id text, host_interfaces text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, external_routes text, daisy_routes text);
+
+thread 0 migrate task 39 table daisy.hosts_config 2 rows complete, time cost 4.512 ms
+Query to get source data for target table hwm: select * from `daisy`.`hwm` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS hwm (id text, hwm_ip text, description text, updated_at timestamp, deleted_at timestamp, created_at timestamp, deleted int4);
+
+thread 0 migrate task 40 table daisy.hwm 0 rows complete, time cost 5.634 ms
+Query to get source data for target table ip_ranges: select * from `daisy`.`ip_ranges` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS ip_ranges (id text, start text, end text, network_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, cidr text, gateway text, vlan_id text, used_ips text);
+
+thread 0 migrate task 41 table daisy.ip_ranges 8 rows complete, time cost 2.795 ms
+Query to get source data for target table ironic_switch: select * from `daisy`.`ironic_switch` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS ironic_switch (id text, switch_type text, mgnt_ip text, user text, password text, secret text, switch_id text, status_messages text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, port text);
+
+thread 0 migrate task 42 table daisy.ironic_switch 0 rows complete, time cost 1.541 ms
+Query to get source data for target table logic_networks: select * from `daisy`.`logic_networks` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS logic_networks (id text, name text, type text, physnet_name text, cluster_id text, segmentation_id int8, segmentation_type text, shared int4, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 43 table daisy.logic_networks 0 rows complete, time cost 1.515 ms
+Query to get source data for target table logical_volume: select * from `daisy`.`logical_volume` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS logical_volume (id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, name text, size int4, host_id text);
+
+thread 0 migrate task 44 table daisy.logical_volume 0 rows complete, time cost 4.137 ms
+Query to get source data for target table networks: select * from `daisy`.`networks` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS networks (id text, name text, description text, cluster_id text, cidr text, vlan_id text, vlan_start int4, vlan_end int4, ip text, gateway text, type text, ml2_type text, network_type text, physnet_name text, capability text, mtu int4, alias text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, segmentation_type text, vni_start int8, vni_end int8, gre_id_start int4, gre_id_end int4, custom_name text, svlan_start int4, svlan_end int4, is_default_gw int4, is_aggregate_route int4, svlan_allocate_type text, mirror_svlan_start text, mirror_svlan_end text, mirror_vdp_pkt_vlan text, sdn_manage_vswitch text, ip_version text, is_default_stack int4);
+
+thread 0 migrate task 45 table daisy.networks 17 rows complete, time cost 2.782 ms
+Query to get source data for target table neutron_backend: select * from `daisy`.`neutron_backend` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS neutron_backend (id text, role_id text, user_name text, user_pwd text, controller_ip text, neutron_backends_type text, sdn_type text, port text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 46 table daisy.neutron_backend 0 rows complete, time cost 1.331 ms
+Query to get source data for target table operation_patch: select * from `daisy`.`operation_patch` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS operation_patch (id text, name text, upgrade_type text, rollback_type text, priority int4, status text, context text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 47 table daisy.operation_patch 8 rows complete, time cost 2.872 ms
+Query to get source data for target table optical_switchs: select * from `daisy`.`optical_switchs` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS optical_switchs (id text, user_name text, user_pwd text, switch_ip text, switch_port text, role_id text, fc_driver text, fc_zoneing_policy text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 48 table daisy.optical_switchs 0 rows complete, time cost 1.576 ms
+Query to get source data for target table paas_node: select * from `daisy`.`paas_node` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS paas_node (id text, host_id text, node_uuid text, labels text, kubernetes_cluster text, node_bearer_type text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 49 table daisy.paas_node 2 rows complete, time cost 2.423 ms
+Query to get source data for target table patch_system_version: select * from `daisy`.`patch_system_version` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS patch_system_version (id text, patch_id text, version_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 50 table daisy.patch_system_version 0 rows complete, time cost 1.187 ms
+Query to get source data for target table plugins: select * from `daisy`.`plugins` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS plugins (id text, name text, plugin_file_name text, description text, status text, updated_at timestamp, deleted_at timestamp, created_at timestamp, deleted int4);
+
+thread 0 migrate task 51 table daisy.plugins 0 rows complete, time cost 1.046 ms
+Query to get source data for target table repositorys: select * from `daisy`.`repositorys` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS repositorys (id text, url text, description text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 52 table daisy.repositorys 0 rows complete, time cost 0.994 ms
+Query to get source data for target table resource_zone: select * from `daisy`.`resource_zone` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS resource_zone (id text, type text, cpu text, memory text, disks text, system text, devices text, pci text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 53 table daisy.resource_zone 0 rows complete, time cost 1.083 ms
+Query to get source data for target table roles: select * from `daisy`.`roles` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS roles (id text, name text, status text, progress int4, config_set_id text, description text, cluster_id text, type text, vip text, messages text, db_lv_size int4, glance_lv_size int4, nova_lv_size int4, disk_location text, deployment_backend text, config_set_update_progress int4, ntp_server text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, role_type text, public_vip text, db_vip text, glance_vip text, mongodb_vip text, outband_vip text, provider_public_vip text, docker_vg_size int4, tecsclient_vip text, provider_mgnt_vip text, optional int4, instance text, public_vip_domain_name text, tecsclient_vip_domain_name text);
+
+thread 0 migrate task 54 table daisy.roles 2 rows complete, time cost 2.132 ms
+Query to get source data for target table routers: select * from `daisy`.`routers` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS routers (id text, name text, description text, cluster_id text, external_logic_network text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 55 table daisy.routers 0 rows complete, time cost 1.182 ms
+Query to get source data for target table service_disks: select * from `daisy`.`service_disks` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS service_disks (id text, service text, role_id text, disk_location text, lun int4, data_ips text, size int4, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, protocol_type text);
+
+thread 0 migrate task 56 table daisy.service_disks 0 rows complete, time cost 1.256 ms
+Query to get source data for target table service_roles: select * from `daisy`.`service_roles` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS service_roles (id text, role_id text, service_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 57 table daisy.service_roles 0 rows complete, time cost 1.003 ms
+Query to get source data for target table services: select * from `daisy`.`services` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS services (id text, name text, component_id text, description text, backup_type text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 58 table daisy.services 54 rows complete, time cost 3.490 ms
+Query to get source data for target table silence_task: select * from `daisy`.`silence_task` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS silence_task (id text, task_id text, key text, value text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 59 table daisy.silence_task 7 rows complete, time cost 5.621 ms
+Query to get source data for target table skipped_abnormal_hosts: select * from `daisy`.`skipped_abnormal_hosts` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS skipped_abnormal_hosts (id text, host_id text, skipped_step text, reason text, extra text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 60 table daisy.skipped_abnormal_hosts 0 rows complete, time cost 1.051 ms
+Query to get source data for target table subcription: select * from `daisy`.`subcription` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS subcription (id text, nfvoid text, username text, password text, identityuri text, subtype text, vimid text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 61 table daisy.subcription 0 rows complete, time cost 1.007 ms
+Query to get source data for target table subnets: select * from `daisy`.`subnets` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS subnets (id text, cidr text, gateway text, logic_network_id text, name text, router_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 62 table daisy.subnets 0 rows complete, time cost 0.988 ms
+Query to get source data for target table system_config: select * from `daisy`.`system_config` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS system_config (id text, name text, config text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 63 table daisy.system_config 5 rows complete, time cost 1.948 ms
+Query to get source data for target table target_status: select * from `daisy`.`target_status` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS target_status (id text, host_id text, target_id text, type text, status text, sub_status text, last_status text, progress int4, messages text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, add_info text);
+
+thread 0 migrate task 64 table daisy.target_status 7 rows complete, time cost 1.976 ms
+Query to get source data for target table targets: select * from `daisy`.`targets` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS targets (id text, name text, description text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, label text, target_version int4);
+
+thread 0 migrate task 65 table daisy.targets 136 rows complete, time cost 3.395 ms
+Query to get source data for target table targets_data: select * from `daisy`.`targets_data` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS targets_data (id text, target_name text, target_data text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 66 table daisy.targets_data 0 rows complete, time cost 1.083 ms
+Query to get source data for target table task_host: select * from `daisy`.`task_host` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS task_host (id text, task_id text, host_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, current_step text, progress text, batch text, versions text, rollback_versions text);
+
+thread 0 migrate task 67 table daisy.task_host 0 rows complete, time cost 0.848 ms
+Query to get source data for target table task_infos: select * from `daisy`.`task_infos` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS task_infos (id text, task_id text, targets text, hosts text, messages text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, versions text, silence_status text, add_info text, progress text);
+
+thread 0 migrate task 68 table daisy.task_infos 1 rows complete, time cost 2.009 ms
+Query to get source data for target table tasks: select * from `daisy`.`tasks` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS tasks (id text, name text, type text, cur_step text, expires_at timestamp, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, cluster_id text, targets text, status text);
+
+thread 0 migrate task 69 table daisy.tasks 1 rows complete, time cost 1.915 ms
+Query to get source data for target table template: select * from `daisy`.`template` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS template (id text, name text, description text, type text, hosts text, content text, updated_at timestamp, deleted_at timestamp, created_at timestamp, deleted int4);
+
+thread 0 migrate task 70 table daisy.template 0 rows complete, time cost 1.242 ms
+Query to get source data for target table template_config: select * from `daisy`.`template_config` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS template_config (id text, name text, section_name text, ch_desc text, en_desc text, data_type text, default_value text, length int4, suggested_range text, config_file text, data_check_script text, updated_at timestamp, deleted_at timestamp, created_at timestamp, deleted int4);
+
+thread 0 migrate task 71 table daisy.template_config 28 rows complete, time cost 3.315 ms
+Query to get source data for target table template_config_roles: select * from `daisy`.`template_config_roles` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS template_config_roles (id text, config_id text, role_name text, updated_at timestamp, deleted_at timestamp, created_at timestamp, deleted int4);
+
+thread 0 migrate task 72 table daisy.template_config_roles 47 rows complete, time cost 3.208 ms
+Query to get source data for target table template_func: select * from `daisy`.`template_func` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS template_func (id text, name text, ch_desc text, en_desc text, data_check_script text, updated_at timestamp, deleted_at timestamp, created_at timestamp, deleted int4, config_type text, excute_script text);
+
+thread 0 migrate task 73 table daisy.template_func 25 rows complete, time cost 3.392 ms
+Query to get source data for target table template_func_configs: select * from `daisy`.`template_func_configs` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS template_func_configs (id text, func_id text, config_id text, updated_at timestamp, deleted_at timestamp, created_at timestamp, deleted int4);
+
+thread 0 migrate task 74 table daisy.template_func_configs 48 rows complete, time cost 3.769 ms
+Query to get source data for target table template_service: select * from `daisy`.`template_service` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS template_service (id text, service_name text, force_type text, updated_at timestamp, deleted_at timestamp, created_at timestamp, deleted int4);
+
+thread 0 migrate task 75 table daisy.template_service 17 rows complete, time cost 3.509 ms
+Query to get source data for target table users: select * from `daisy`.`users` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS users (id text, name text, password text, email text, phone text, address text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 76 table daisy.users 0 rows complete, time cost 1.051 ms
+Query to get source data for target table version_config: select * from `daisy`.`version_config` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS version_config (id text, target_id text, file_type text, dispatch_toggle int4, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, upgrade_order text, rollback_order text);
+
+thread 0 migrate task 77 table daisy.version_config 34 rows complete, time cost 3.347 ms
+Query to get source data for target table version_patchs: select * from `daisy`.`version_patchs` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS version_patchs (id text, name text, version_id text, size int8, checksum text, status text, description text, updated_at timestamp, deleted_at timestamp, created_at timestamp, deleted int4, algorithm text, is_reboot int4, patch_type text, patch_version text, tcf_release_json text, version text);
+
+thread 0 migrate task 78 table daisy.version_patchs 0 rows complete, time cost 0.902 ms
+Query to get source data for target table versions: select * from `daisy`.`versions` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS versions (id text, name text, size int8, status text, checksum text, owner text, version text, type text, description text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, target_id text, algorithm text, image_id text, tcf_release_json text);
+
+thread 0 migrate task 79 table daisy.versions 4 rows complete, time cost 3.332 ms
+Query to get source data for target table vips: select * from `daisy`.`vips` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS vips (id text, role_id text, network_id text, vip text, domain_name text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 80 table daisy.vips 0 rows complete, time cost 0.839 ms
+Query to get source data for target table vm_backup: select * from `daisy`.`vm_backup` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS vm_backup (id text, host_id text, storage_host_id text, storage_path text, status text, messages text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 81 table daisy.vm_backup 0 rows complete, time cost 0.981 ms
+Number of rows migrated: 0 (number of source tables' rows: 558) 
+Data sync time cost 240.134 ms

@@ -1,0 +1,135 @@
+2026-11-11 03:05:01.106 29520 INFO daisy.cmd.heartbeat 40 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] checkers already initialized
+2026-11-11 03:05:01.106 29520 INFO daisy.cmd.heartbeat 49 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] it's time to execute checkers
+2026-11-11 03:05:01.107 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute container checkers
+2026-11-11 03:05:01.107 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute ContainerChecker
+2026-11-11 03:05:01.107 29520 INFO paas_lcm.common.utils 1670 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''
+2026-11-11 03:05:01.328 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 82 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker-ContainerChecker success
+2026-11-11 03:05:01.329 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 90 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] end execute container checkers
+2026-11-11 03:05:01.329 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker finished, result: True, message: 
+2026-11-11 03:05:01.336 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:05:01.352 29520 INFO paas_lcm.domain.model.heratbeat.checkers.dir_checker 22 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Starting directory check on host 193.101.0.10
+2026-11-11 03:05:06.065 29520 INFO paas_lcm.domain.task_monitor.daemon 113 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] update calla process success
+2026-11-11 03:05:08.954 29520 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] aggregated logs have been removed
+2026-11-11 03:05:22.404 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed DirChecker finished, result: True, message: 
+2026-11-11 03:05:22.405 29520 INFO daisy.cmd.heartbeat 87 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}}
+2026-11-11 03:05:22.405 29520 INFO daisy.cmd.heartbeat 89 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] all checkers final result: healthy, 
+2026-11-11 03:05:22.411 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:05:39.041 29520 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] aggregated logs have been removed
+2026-11-11 03:05:52.432 29520 INFO daisy.cmd.heartbeat 40 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] checkers already initialized
+2026-11-11 03:05:52.433 29520 INFO daisy.cmd.heartbeat 49 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] it's time to execute checkers
+2026-11-11 03:05:52.434 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute container checkers
+2026-11-11 03:05:52.434 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute ContainerChecker
+2026-11-11 03:05:52.435 29520 INFO paas_lcm.common.utils 1670 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''
+2026-11-11 03:05:52.701 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 82 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker-ContainerChecker success
+2026-11-11 03:05:52.702 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 90 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] end execute container checkers
+2026-11-11 03:05:52.702 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker finished, result: True, message: 
+2026-11-11 03:05:52.709 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:05:52.724 29520 INFO paas_lcm.domain.model.heratbeat.checkers.dir_checker 22 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Starting directory check on host 193.101.0.10
+2026-11-11 03:06:09.117 29520 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] aggregated logs have been removed
+2026-11-11 03:06:13.772 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed DirChecker finished, result: True, message: 
+2026-11-11 03:06:13.773 29520 INFO daisy.cmd.heartbeat 87 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}}
+2026-11-11 03:06:13.773 29520 INFO daisy.cmd.heartbeat 89 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] all checkers final result: healthy, 
+2026-11-11 03:06:13.781 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:06:39.295 29520 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] aggregated logs have been removed
+2026-11-11 03:06:43.803 29520 INFO daisy.cmd.heartbeat 40 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] checkers already initialized
+2026-11-11 03:06:43.804 29520 INFO daisy.cmd.heartbeat 49 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] it's time to execute checkers
+2026-11-11 03:06:43.806 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute container checkers
+2026-11-11 03:06:43.806 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute ContainerChecker
+2026-11-11 03:06:43.807 29520 INFO paas_lcm.common.utils 1670 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''
+2026-11-11 03:06:44.267 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 82 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker-ContainerChecker success
+2026-11-11 03:06:44.267 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 90 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] end execute container checkers
+2026-11-11 03:06:44.268 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker finished, result: True, message: 
+2026-11-11 03:06:44.279 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:06:44.317 29520 INFO paas_lcm.domain.model.heratbeat.checkers.dir_checker 22 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Starting directory check on host 193.101.0.10
+2026-11-11 03:06:50.388 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:07:08.900 29520 INFO paas_lcm.domain.task_monitor.daemon 113 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] update calla process success
+2026-11-11 03:07:09.396 29520 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] aggregated logs have been removed
+2026-11-11 03:07:10.015 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed DirChecker finished, result: True, message: 
+2026-11-11 03:07:10.016 29520 INFO daisy.cmd.heartbeat 87 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}}
+2026-11-11 03:07:10.017 29520 INFO daisy.cmd.heartbeat 89 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] all checkers final result: healthy, 
+2026-11-11 03:07:10.031 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:07:39.476 29520 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] aggregated logs have been removed
+2026-11-11 03:07:40.083 29520 INFO daisy.cmd.heartbeat 40 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] checkers already initialized
+2026-11-11 03:07:40.084 29520 INFO daisy.cmd.heartbeat 49 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] it's time to execute checkers
+2026-11-11 03:07:40.085 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute container checkers
+2026-11-11 03:07:40.085 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute ContainerChecker
+2026-11-11 03:07:40.086 29520 INFO paas_lcm.common.utils 1670 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''
+2026-11-11 03:07:40.349 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 82 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker-ContainerChecker success
+2026-11-11 03:07:40.350 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 90 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] end execute container checkers
+2026-11-11 03:07:40.350 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker finished, result: True, message: 
+2026-11-11 03:07:40.356 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:07:40.372 29520 INFO paas_lcm.domain.model.heratbeat.checkers.dir_checker 22 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Starting directory check on host 193.101.0.10
+2026-11-11 03:08:01.900 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed DirChecker finished, result: True, message: 
+2026-11-11 03:08:01.900 29520 INFO daisy.cmd.heartbeat 87 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}}
+2026-11-11 03:08:01.901 29520 INFO daisy.cmd.heartbeat 89 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] all checkers final result: healthy, 
+2026-11-11 03:08:01.907 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:08:09.557 29520 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] aggregated logs have been removed
+2026-11-11 03:08:31.933 29520 INFO daisy.cmd.heartbeat 40 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] checkers already initialized
+2026-11-11 03:08:31.933 29520 INFO daisy.cmd.heartbeat 49 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] it's time to execute checkers
+2026-11-11 03:08:31.934 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute container checkers
+2026-11-11 03:08:31.934 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute ContainerChecker
+2026-11-11 03:08:31.934 29520 INFO paas_lcm.common.utils 1670 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''
+2026-11-11 03:08:32.164 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 82 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker-ContainerChecker success
+2026-11-11 03:08:32.165 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 90 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] end execute container checkers
+2026-11-11 03:08:32.165 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker finished, result: True, message: 
+2026-11-11 03:08:32.170 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:08:32.183 29520 INFO paas_lcm.domain.model.heratbeat.checkers.dir_checker 22 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Starting directory check on host 193.101.0.10
+2026-11-11 03:08:39.628 29520 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] aggregated logs have been removed
+2026-11-11 03:08:50.422 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:08:54.420 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed DirChecker finished, result: True, message: 
+2026-11-11 03:08:54.420 29520 INFO daisy.cmd.heartbeat 87 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}}
+2026-11-11 03:08:54.420 29520 INFO daisy.cmd.heartbeat 89 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] all checkers final result: healthy, 
+2026-11-11 03:08:54.426 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:09:08.930 29520 INFO paas_lcm.domain.task_monitor.daemon 160 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] time_now: 2026-11-10 19:09:08.929989, updated_at: 2026-11-10 19:09:05.245261, duration: 3.684728
+2026-11-11 03:09:09.747 29520 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] aggregated logs have been removed
+2026-11-11 03:09:12.159 29520 INFO paas_lcm.domain.task_monitor.daemon 113 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] update calla process success
+2026-11-11 03:09:24.446 29520 INFO daisy.cmd.heartbeat 40 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] checkers already initialized
+2026-11-11 03:09:24.447 29520 INFO daisy.cmd.heartbeat 49 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] it's time to execute checkers
+2026-11-11 03:09:24.447 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute container checkers
+2026-11-11 03:09:24.448 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute ContainerChecker
+2026-11-11 03:09:24.448 29520 INFO paas_lcm.common.utils 1670 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''
+2026-11-11 03:09:24.801 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 82 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker-ContainerChecker success
+2026-11-11 03:09:24.802 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 90 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] end execute container checkers
+2026-11-11 03:09:24.802 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker finished, result: True, message: 
+2026-11-11 03:09:24.809 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:09:24.826 29520 INFO paas_lcm.domain.model.heratbeat.checkers.dir_checker 22 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Starting directory check on host 193.101.0.10
+2026-11-11 03:09:39.840 29520 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] aggregated logs have been removed
+2026-11-11 03:09:54.575 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed DirChecker finished, result: True, message: 
+2026-11-11 03:09:54.575 29520 INFO daisy.cmd.heartbeat 87 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}}
+2026-11-11 03:09:54.576 29520 INFO daisy.cmd.heartbeat 89 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] all checkers final result: healthy, 
+2026-11-11 03:09:54.584 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:10:09.928 29520 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] aggregated logs have been removed
+2026-11-11 03:10:24.610 29520 INFO daisy.cmd.heartbeat 40 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] checkers already initialized
+2026-11-11 03:10:24.611 29520 INFO daisy.cmd.heartbeat 49 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] it's time to execute checkers
+2026-11-11 03:10:24.611 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute container checkers
+2026-11-11 03:10:24.611 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute ContainerChecker
+2026-11-11 03:10:24.612 29520 INFO paas_lcm.common.utils 1670 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''
+2026-11-11 03:10:24.876 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 82 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker-ContainerChecker success
+2026-11-11 03:10:24.876 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 90 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] end execute container checkers
+2026-11-11 03:10:24.876 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker finished, result: True, message: 
+2026-11-11 03:10:24.882 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:10:24.899 29520 INFO paas_lcm.domain.model.heratbeat.checkers.dir_checker 22 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Starting directory check on host 193.101.0.10
+2026-11-11 03:10:40.001 29520 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] aggregated logs have been removed
+2026-11-11 03:10:50.452 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:10:55.026 29520 ERROR paas_lcm.infra.client.ssh_client 558 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] cmd [[ ! -d "/home/daisyData/conf" ] && echo "/home/daisyData/conf" || true; [ ! -d "/home/daisyData/daisylog" ] && echo "/home/daisyData/daisylog" || true; [ ! -d "/home/daisyData/versionfile" ] && echo "/home/daisyData/versionfile" || true], account {'ip': '193.101.0.10', 'username': 'tecs', 'port': 22}, error: SSHException('Timeout opening channel.'), elapsed 30.126s: paramiko.ssh_exception.SSHException: Timeout opening channel.
+2026-11-11 03:11:05.051 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed DirChecker finished, result: True, message: 
+2026-11-11 03:11:05.051 29520 INFO daisy.cmd.heartbeat 87 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}}
+2026-11-11 03:11:05.051 29520 INFO daisy.cmd.heartbeat 89 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] all checkers final result: healthy, 
+2026-11-11 03:11:05.057 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:11:10.084 29520 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] aggregated logs have been removed
+2026-11-11 03:11:12.176 29520 INFO paas_lcm.domain.task_monitor.daemon 160 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] time_now: 2026-11-10 19:11:12.176588, updated_at: 2026-11-10 19:09:37.603865, duration: 94.572723
+2026-11-11 03:11:15.064 29520 INFO paas_lcm.domain.task_monitor.daemon 113 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] update calla process success
+2026-11-11 03:11:35.078 29520 INFO daisy.cmd.heartbeat 40 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] checkers already initialized
+2026-11-11 03:11:35.079 29520 INFO daisy.cmd.heartbeat 49 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] it's time to execute checkers
+2026-11-11 03:11:35.079 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute container checkers
+2026-11-11 03:11:35.079 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] start execute ContainerChecker
+2026-11-11 03:11:35.079 29520 INFO paas_lcm.common.utils 1670 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''
+2026-11-11 03:11:35.318 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 82 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker-ContainerChecker success
+2026-11-11 03:11:35.319 29520 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 90 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] end execute container checkers
+2026-11-11 03:11:35.319 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed ContainerChecker finished, result: True, message: 
+2026-11-11 03:11:35.325 29520 INFO paas_lcm.infra.repo.host_repo 138 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] get host records: 1
+2026-11-11 03:11:35.340 29520 INFO paas_lcm.domain.model.heratbeat.checkers.dir_checker 22 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] Starting directory check on host 193.101.0.10
+2026-11-11 03:11:40.181 29520 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] aggregated logs have been removed
+2026-11-11 03:11:51.469 29520 INFO daisy.cmd.heartbeat 53 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] executed DirChecker finished, result: True, message: 
+2026-11-11 03:11:51.469 29520 INFO daisy.cmd.heartbeat 87 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}}
+2026-11-11 03:11:51.470 29520 INFO daisy.cmd.heartbeat 89 [req-41bf2235-d8b8-4ac2-9831-bf3142107426 fake_user - - - -] all checkers final result: healthy, 

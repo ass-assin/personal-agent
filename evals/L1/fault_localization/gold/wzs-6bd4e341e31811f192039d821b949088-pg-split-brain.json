@@ -1,0 +1,112 @@
+{
+  "id": "wzs-6bd4e341e31811f192039d821b949088-pg-split-brain",
+  "description": "Gold candidate for page 6bd4e341e31811f192039d821b949088. 人工确认结论为“pg 脑裂导致无法从 keystone 获取 token”，页面故障定界为 pg，AI 定位失败；以人工确认结论为准。",
+  "expected_component_aliases": [
+    "pg",
+    "postgres",
+    "postgresql",
+    "pgsql",
+    "op-ubs-daisy-pg_ip",
+    "pg数据库",
+    "pg 数据库",
+    "postgresql数据库"
+  ],
+  "direct_cause_groups": [
+    [
+      "keystone",
+      "token",
+      "令牌",
+      "获取token",
+      "获取 token",
+      "认证",
+      "鉴权",
+      "auth/tokens"
+    ],
+    [
+      "401",
+      "invalid username or password",
+      "invalid username",
+      "unauthorized",
+      "认证失败",
+      "鉴权失败",
+      "notauthenticated",
+      "用户名或密码错误",
+      "密码错误",
+      "无法获取token",
+      "获取token失败",
+      "token获取失败",
+      "无法获取 token",
+      "get token failed",
+      "无法从keystone获取token"
+    ]
+  ],
+  "root_cause_groups": [
+    [
+      "pg",
+      "postgres",
+      "postgresql",
+      "pgsql",
+      "op-ubs-daisy-pg_ip",
+      "pg_ip",
+      "postgres数据库"
+    ],
+    [
+      "脑裂",
+      "split-brain",
+      "split brain",
+      "splitbrain",
+      "双主",
+      "双活",
+      "两节点同时",
+      "两个节点同时",
+      "同时active",
+      "active on 2 nodes",
+      "active on both nodes",
+      "quorum lost",
+      "失去quorum",
+      "quorum丢失",
+      "quorum 丢失",
+      "失去仲裁",
+      "仲裁丢失",
+      "无quorum",
+      "no quorum",
+      "双节点同时",
+      "两边同时",
+      "分别启动",
+      "各自启动",
+      "同时启动",
+      "同时激活",
+      "同时持有",
+      "主备同时",
+      "both nodes active",
+      "two nodes active",
+      "2 nodes active",
+      "non-primary component",
+      "非主分区"
+    ],
+    [
+      "keystone",
+      "token",
+      "令牌",
+      "401",
+      "认证",
+      "鉴权",
+      "无法获取",
+      "获取失败",
+      "invalid username",
+      "用户名或密码",
+      "密码",
+      "auth/tokens"
+    ]
+  ],
+  "required_evidence_files": [
+    "daisyseed.log",
+    "daisy_api.log",
+    "corosync_22.log",
+    "corosync_21.log"
+  ],
+  "min_valid_evidence": 4,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "人工确认：pg 脑裂导致无法从 keystone 获取 token；页面 AI 曾将 401 归因 Daisy 密码配置不一致，人工确认推翻其定界。触发过程：2026-11-18 12:22:50 两节点 corosync 均报告非主分区及 Quorum lost；12:22:52/58 节点 111.111.73.22 启动 op-ubs-daisy-pg_ip 并成功加入 111.111.73.74/24 地址，而节点 111.111.73.21 日志显示 pg_ip 仍为 Started，12:23:24 调度器报 `ocf resource op-ubs-daisy-pg_ip might be active on 2 nodes (attempting recovery)`，证实 pg_ip 资源双节点同时存活/脑裂。随后 daisyseed 自 12:27:31 起对 /v2/group 返回 401 Invalid username or password，12:30:39 报 paas is failed；daisy_api 服务端自 12:30:29 起 keystone POST /v3/auth/tokens 返回 401，与此前 12:24:28 改密成功、12:24:33 安装 Daisy HA 配置及 pg db 信息流程相衔接。Fixture 保留 daisy_api.log 完整日志（6011 行）与 daisyseed.log 完整日志（2892 行，仅将 token=gAAAA... 脱敏为 <REDACTED_TOKEN>，行号不变），并裁剪两节点 corosync 关键时间窗：corosync_22.log 144 行、corosync_21.log 76 行。关键行号：corosync_22.log:5/20/49/51/55/60/70/102/128/142；corosync_21.log:11/15/59/66/72；daisyseed.log:2605/2819/2821/2882；daisy_api.log:3360/3446/4941/4942。未放入页面正文、AI 结论或 gold；日志不含 PG 服务端日志，脑裂结论依据 corosync/pacemaker 的双节点 pg_ip 资源状态。"
+}

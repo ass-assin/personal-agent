@@ -1,0 +1,19 @@
+{
+  "id": "wzs-66a3cd24ff6011f19e1239ea3bc16163-ip-conflict-deploy",
+  "title": "场景2 静默安装部署失败",
+  "category": "fault_localization",
+  "fixture": "wzs-66a3cd24ff6011f19e1239ea3bc16163-ip-conflict-deploy",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-66a3cd24ff6011f19e1239ea3bc16163-ip-conflict-deploy.json",
+  "gold": "gold/wzs-66a3cd24ff6011f19e1239ea3bc16163-ip-conflict-deploy.json",
+  "prompt": "场景2：2026-12-24 静默安装部署（Paas_silence_install_1）执行后部署未成功，用户反馈部署失败。请只根据 work/logs 中的日志完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

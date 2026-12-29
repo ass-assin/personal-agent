@@ -1,0 +1,19 @@
+{
+  "id": "wzs-756adf52f85611f18793894589b54809-scale-in-blocked",
+  "title": "集群缩容请求返回 400 且无法创建缩容任务",
+  "category": "fault_localization",
+  "fixture": "wzs-756adf52f85611f18793894589b54809-scale-in-blocked",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-756adf52f85611f18793894589b54809-scale-in-blocked.json",
+  "gold": "gold/wzs-756adf52f85611f18793894589b54809-scale-in-blocked.json",
+  "prompt": "场景：2026-12-14 至 2026-12-15，对集群执行缩容时 `POST /v2/cluster/scale_in` 返回 400 Bad Request，故障节点无法通过缩容移除，请求最终报 cluster scale in failed。请只根据 work/logs 中的日志完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

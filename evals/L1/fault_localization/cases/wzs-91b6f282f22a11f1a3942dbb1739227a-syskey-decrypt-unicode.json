@@ -1,0 +1,19 @@
+{
+  "id": "wzs-91b6f282f22a11f1a3942dbb1739227a-syskey-decrypt-unicode",
+  "title": "场景3 Daisy 组件自身升级失败",
+  "category": "fault_localization",
+  "fixture": "wzs-91b6f282f22a11f1a3942dbb1739227a-syskey-decrypt-unicode",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-91b6f282f22a11f1a3942dbb1739227a-syskey-decrypt-unicode.json",
+  "gold": "gold/wzs-91b6f282f22a11f1a3942dbb1739227a-syskey-decrypt-unicode.json",
+  "prompt": "场景3：2026-12-07 在五指山环境执行 Daisy 组件自身升级任务 Daisy_upgrade_1（目标版本 daisy-2020.7.24.40-8.1.3812），升级失败，任务无法完成。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点和根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

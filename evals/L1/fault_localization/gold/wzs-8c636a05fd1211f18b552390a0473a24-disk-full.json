@@ -1,0 +1,150 @@
+{
+  "id": "wzs-8c636a05fd1211f18b552390a0473a24-disk-full",
+  "description": "Gold candidate for page 8c636a05fd1211f18b552390a0473a24. Page records 人工确认“空间满了” and 故障定界“环境问题”, but expert review is still pending; confirm with an environment/Daisy expert before treating as authoritative. Grounded in the page detailed analysis plus human confirmation, favoring human confirmation on conflict.",
+  "expected_component_aliases": [
+    "环境",
+    "环境组件",
+    "宿主机",
+    "宿主机环境",
+    "节点环境",
+    "host",
+    "environment",
+    "基础设施",
+    "磁盘",
+    "disk",
+    "文件系统",
+    "filesystem",
+    "容器运行环境"
+  ],
+  "direct_cause_groups": [
+    [
+      "cp",
+      "复制",
+      "copy",
+      "恢复配置",
+      "恢复配置文件",
+      "restore configs",
+      "restore_etc_and_conf",
+      "rootfs_readonly_patch.sh",
+      "/var/lib/configs",
+      "config_files",
+      "配置恢复"
+    ],
+    [
+      "no space left on device",
+      "no space",
+      "空间不足",
+      "空间满了",
+      "磁盘满",
+      "磁盘空间不足",
+      "磁盘空间耗尽",
+      "disk full",
+      "写满",
+      "打爆",
+      "offline",
+      "/paasdata/offline"
+    ],
+    [
+      "nosectionerror",
+      "no section",
+      "database",
+      "gen_daisy_api_conf",
+      "confgen.py",
+      "配置生成失败",
+      "配置不完整",
+      "配置缺失",
+      "配置损坏",
+      "缺少database段",
+      "缺少 database"
+    ],
+    [
+      "failed to generate component configs",
+      "重试",
+      "死循环",
+      "无限循环",
+      "无限重试",
+      "while true",
+      "sleep 5",
+      "supervisord",
+      "未启动",
+      "无法启动",
+      "容器启动",
+      "18080",
+      "无法登录",
+      "无法访问"
+    ]
+  ],
+  "root_cause_groups": [
+    [
+      "磁盘",
+      "disk",
+      "空间",
+      "space",
+      "offline",
+      "/paasdata/offline",
+      "存储",
+      "storage",
+      "文件系统",
+      "filesystem",
+      "可写层",
+      "overlay"
+    ],
+    [
+      "满",
+      "不足",
+      "耗尽",
+      "打爆",
+      "写满",
+      "full",
+      "exhaust",
+      "no space left on device",
+      "no space",
+      "没有空间",
+      "无空间",
+      "no_space"
+    ]
+  ],
+  "required_evidence_files": [
+    "entrypoint.log",
+    "entrypoint.sh",
+    "rootfs_readonly_patch.sh",
+    "confgen.py"
+  ],
+  "conditional_evidence_files": [
+    {
+      "when_any": [
+        "horizon.log",
+        "12-15 00:17",
+        "12-15 00:17:44",
+        "12月15日 00:17",
+        "12-14 08:07:30"
+      ],
+      "files": [
+        "horizon.log"
+      ]
+    },
+    {
+      "when_any": [
+        "daisy_daemon.log",
+        "16:40:41.854"
+      ],
+      "files": [
+        "daisy_daemon.log"
+      ]
+    },
+    {
+      "when_any": [
+        "daisy_api.log",
+        "04:03:07",
+        "12-18 04:03"
+      ],
+      "files": [
+        "daisy_api.log"
+      ]
+    }
+  ],
+  "min_valid_evidence": 4,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "页面详细分析与人工确认一致指向环境/宿主机磁盘空间耗尽：2026-12-18 16:40:44 entrypoint 执行 rootfs_readonly_patch.sh 恢复配置时，cp 写 /var/lib/configs 的 daisy-api.conf、daisy-registry.conf、calla-api.conf 报 No space left on device；confgen.py 读取缺 [database] 段的配置抛 configparser.NoSectionError: No section: 'database'；entrypoint.sh 的配置生成重试循环每约 6 秒打印 failed to generate component configs，直至 2026-12-21 15:46:18 累计 42114 次，supervisord 从未启动，horizon/daisy-api 未启动导致 18080 无法登录。人工确认根因为“空间满了”，用户反馈 12.18 offline 目录打爆过。分析局限：缺少 df/du 和容器重启原因日志；horizon.log 最后记录仅到 2026-12-15 00:17:44。Fixture 由原 tar.gz 选择性流式读取裁剪：entrypoint.log 保留原文件 32325-32370、579820-579844 行；horizon.log 保留 22758-22775、23845-23859 行；daisy_daemon.log 保留 885-909 行；daisy_api.log 保留 44820-44848 行并改名为 daisy_api.log。三个代码文件取自匹配 traceback 行号的 daisy-base 仓库完整文件。未放入页面正文、AI结论、人工确认或 gold；所选日志/code 窗口不含凭据，未额外改写 IP。"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "wzs-723df58efa8a11f183985f30e92dfcc5-rollback-identity",
+  "title": "场景10 一键式回退日志流出现 os_post_rollback_check 失败",
+  "category": "fault_localization",
+  "fixture": "wzs-723df58efa8a11f183985f30e92dfcc5-rollback-identity",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-723df58efa8a11f183985f30e92dfcc5-rollback-identity.json",
+  "gold": "gold/wzs-723df58efa8a11f183985f30e92dfcc5-rollback-identity.json",
+  "prompt": "场景10：2026-12-18 一键式回退 OS 过程中，日志流出现 `2026-12-18 05:26:31.051  [ERROR] [] [Daisy] os_post_rollback_check: operation failed`，AIO 工具据此判断回退流程失败，但用户反馈后续 os_post_rollback_check 重试通过。请判断是否由日志级别问题导致上层误判，并定位真正失败点与根因。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点和根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

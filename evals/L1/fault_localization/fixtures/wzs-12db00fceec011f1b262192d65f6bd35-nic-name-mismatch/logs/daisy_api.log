@@ -1,0 +1,5 @@
+2026-12-02 16:09:07.950 66921 INFO paas_lcm.domain.model.pxe.pxe 161 [req-89dbc73e-0c67-4705-97d5-1e2501da72ef - - - - -] host host paas-controller1(113.101.0.10) stop pxe success
+2026-12-02 16:50:22.512 72585 INFO paas_lcm.domain.model.pxe.pxe 161 [req-5368c280-4b37-46cf-9b5b-dc48ae7b16a6 - - - - -] host host paas-controller1(113.101.0.10) stop pxe success
+2026-12-03 04:02:13.768 105417 WARNING oslo_db.sqlalchemy.engines 144 [req-1477c18c-951b-4e9c-8607-44ac56febffb - - - - -] URL postgresql://daisy:***@113.101.3.119:1227/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-03 04:02:14.106 105417 INFO daisy.api.v2.backup_restore 726 [req-1477c18c-951b-4e9c-8607-44ac56febffb - - - - -] backup_local_node backup_name:20261203-040000-daisy.tar.gz
+2026-12-03 04:02:14.108 105417 INFO daisy.common.third_server 705 [req-1477c18c-951b-4e9c-8607-44ac56febffb - - - - -] Acquire process lock.

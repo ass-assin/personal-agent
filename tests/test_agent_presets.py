@@ -132,6 +132,53 @@ def test_spawn_agent_applies_project_preset(tmp_path: Path) -> None:
     assert seen["policy"].mode == "read-only"
 
 
+def test_spawn_agent_uses_preset_budget_as_upper_bound(tmp_path: Path) -> None:
+    _write_preset(tmp_path, "worker", {
+        "budget": {"max_steps": 12, "max_seconds": 34},
+        "tool_scope": {
+            "permission_mode": "read-only",
+            "allowed_tools": ["read_file"],
+        },
+    })
+    runtime, root, policy, _scope = _root_runtime(tmp_path)
+    seen: list[dict] = []
+
+    def fake_run_turn(task, **kwargs):
+        seen.append(kwargs)
+        return "done"
+
+    try:
+        with mock.patch.object(loop_entry, "run_turn", side_effect=fake_run_turn):
+            for index, extra in enumerate([
+                {},
+                {"max_steps": 5, "max_seconds": 10},
+                {"max_steps": 99, "max_seconds": 100},
+            ]):
+                out = tools.run_tool(
+                    "spawn_agent",
+                    {
+                        "prompt": "任务",
+                        "name": f"worker-{index}",
+                        "preset": "worker",
+                        **extra,
+                    },
+                    policy,
+                    runtime=ToolRuntime(agents=runtime, agent_id=root.agent_id),
+                )
+                assert "已启动子 agent" in out
+                child = runtime.children(root.agent_id)[-1]
+                assert child.wait(timeout=2) == "done"
+    finally:
+        runtime.close()
+
+    assert seen[0]["max_steps"] == 12
+    assert seen[0]["max_seconds"] == 34
+    assert seen[1]["max_steps"] == 5
+    assert seen[1]["max_seconds"] == 10
+    assert seen[2]["max_steps"] == 12
+    assert seen[2]["max_seconds"] == 34
+
+
 def test_spawn_agent_rejects_unknown_and_widening_presets(tmp_path: Path) -> None:
     _write_preset(tmp_path, "reviewer", {
         "tool_scope": {

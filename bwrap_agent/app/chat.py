@@ -18,6 +18,7 @@ from ..core import tools
 from ..core.isolation import escalation
 from ..core.interaction.inbox import AgentInbox, InboxMessage, render_inbox_content
 from ..core.runtime.jobs import job_notification_message
+from ..core.runtime import validators as validators_mod
 from ..core.runtime.runtime import AgentHandle, AgentRuntime
 from ..core.interaction.ask_user import AskRequest, AskResult, AskUserHandler, prompt_user
 from ..core.isolation.policy import MODES, Policy
@@ -40,6 +41,7 @@ COMMANDS = {
     "/skills": "列出当前可用技能（含仅用户直接调用的技能）",
     "/jobs": "列出当前会话的后台任务",
     "/kill <job_id>": "终止指定的后台任务",
+    "/schedule": "列出定时任务",
 }
 
 
@@ -83,6 +85,7 @@ class Chat:
                  run_config: RunConfig | None = None,
                  model_settings: ModelSettings | None = None,
                  prompt_spec: PromptSpec | None = None,
+                 validators: list[dict] | None = None,
                  inbox: AgentInbox | None = None,
                  agents: AgentRuntime | None = None):
         self.sess = sess
@@ -119,6 +122,10 @@ class Chat:
             self.model_settings = root_desc.model
         if self.prompt_spec is None:
             self.prompt_spec = root_desc.prompt
+        raw_validators = (validators if validators is not None
+                          else root_desc.validators)
+        self.validators = validators_mod.normalize_validators(
+            raw_validators, label="validators")
         if self.tool_scope is None:
             self.tool_scope = root_desc.tool_scope
         self.agents.configure_dependencies(
@@ -202,6 +209,17 @@ class Chat:
             self.inbox.put(job_notification_message(note))
         return len(notes)
 
+    def _enqueue_scheduler_notices(self) -> int:
+        """把 scheduler spool 里的定时消息放进本会话收件箱。"""
+        from ..scheduler.delivery import drain_for_session
+
+        try:
+            return drain_for_session(self.sess, self.inbox)
+        except Exception as exc:
+            if self.verbose:
+                print(console.paint(f"[schedule] 读取投递箱失败：{exc}", YELLOW))
+            return 0
+
     def _run_turn(self, text: str, *,
                   inbox_message: InboxMessage | None = None) -> None:
         self._begin_turn_input()
@@ -232,25 +250,9 @@ class Chat:
                                      record_input=True,
                                      max_steps=self.max_steps)
             self.messages = self.sess.render()
-            runner = loop.TurnRunner(self.sess, self.policy, mcp=self.mcp,
-                                     verbose=self.verbose,
-                                     approve=self._ask_owner_to_approve,
-                                     ask_handler=self._ask_user,
-                                     max_steps=self.max_steps,
-                                     max_seconds=self.max_seconds,
-                                     agents=self.agents,
-                                     agent_id=self.root.agent_id,
-                                     inbox=self.inbox,
-                                     cancel_event=self.root.cancel_event,
-                                     tool_scope=self.tool_scope,
-                                     tool_pipeline=self.tool_pipeline,
-                                     run_config=self.run_config,
-                                     model_settings=self.model_settings,
-                                     prompt_spec=self.prompt_spec,
-                                     output_schema=self.root.descriptor.output_schema)
             try:
                 with self.root.active():
-                    runner.run(self.messages, task=text)
+                    self._make_runner().run(self.messages, task=text)
             except KeyboardInterrupt:
                 self._close_turn_aborted()
             except Exception as exc:  # 单轮失败不该结束整个会话
@@ -258,6 +260,26 @@ class Chat:
         finally:
             self._end_turn_input()
             self.messages = self.sess.render()
+
+    def _make_runner(self) -> loop.TurnRunner:
+        return loop.TurnRunner(
+            self.sess, self.policy, mcp=self.mcp,
+            verbose=self.verbose,
+            approve=self._ask_owner_to_approve,
+            ask_handler=self._ask_user,
+            max_steps=self.max_steps,
+            max_seconds=self.max_seconds,
+            agents=self.agents,
+            agent_id=self.root.agent_id,
+            inbox=self.inbox,
+            cancel_event=self.root.cancel_event,
+            tool_scope=self.tool_scope,
+            tool_pipeline=self.tool_pipeline,
+            run_config=self.run_config,
+            model_settings=self.model_settings,
+            prompt_spec=self.prompt_spec,
+            output_schema=self.root.descriptor.output_schema,
+            validators=self.validators)
 
     def _latest_turn_id(self) -> str | None:
         turn_rows = session_mod.group_turns(self.sess.events)
@@ -338,6 +360,7 @@ class Chat:
             if queued is not None:
                 return queued
             self._enqueue_job_notifications()
+            self._enqueue_scheduler_notices()
             queued = self.inbox.claim_queued()
             if queued is not None:
                 return queued
@@ -350,6 +373,7 @@ class Chat:
             if self._eof:
                 return None
         self._enqueue_job_notifications()
+        self._enqueue_scheduler_notices()
         queued = self.inbox.claim_queued()
         if queued is not None:
             return queued
@@ -362,6 +386,7 @@ class Chat:
                 if self._eof:
                     return None
             self._enqueue_job_notifications()
+            self._enqueue_scheduler_notices()
             queued = self.inbox.claim_queued()
             if queued is not None:
                 return queued
@@ -447,6 +472,7 @@ class Chat:
             "skills": self._show_skills,
             "jobs": self._show_jobs,
             "kill": lambda: self._kill_job(arg.strip()),
+            "schedule": self._show_schedules,
         }.get(name)
         if handler is None:
             if is_skill_name(name):
@@ -525,6 +551,28 @@ class Chat:
             print("[后台任务] 没有任务。用 job_start 起一条命令。")
             return
         print(registry.render_jobs())
+
+    def _show_schedules(self) -> None:
+        from ..scheduler.store import SchedulerStore
+
+        try:
+            tasks = SchedulerStore().list_tasks()
+        except Exception as exc:
+            print(f"[schedule] 读取任务失败：{exc}")
+            return
+        if not tasks:
+            print("[schedule] 没有定时任务。")
+            return
+        for task in tasks:
+            state = "enabled" if task.get("enabled") else "disabled"
+            target = task.get("target", "session")
+            sid = task.get("session_id")
+            target_text = f"{target}({sid})" if sid else target
+            print(
+                f"  {task.get('schedule_id')}  [{state}]  {target_text}  "
+                f"next={task.get('next_run_at') or '-'}  "
+                f"last={task.get('last_status') or '-'}  {task.get('title')}"
+            )
 
     def _kill_job(self, job_id: str) -> None:
         if not job_id:

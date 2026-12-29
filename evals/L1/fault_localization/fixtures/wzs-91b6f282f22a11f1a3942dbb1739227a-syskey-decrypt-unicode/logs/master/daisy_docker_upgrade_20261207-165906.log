@@ -1,0 +1,54 @@
+2026-12-07 16:59:06.891 daisy_docker_upgrade.sh begin upgrade daisy
+2026-12-07 16:59:07.180 daisy_docker_upgrade.sh old container is daisy, management ip is 101.0.0.17, nicname is:
+docker image is daisy:daisy-2020.7.24.40-8.1.3812 for daisy-2020.7.24.40-8.1.3812.x86_64
+daisy run_opts is --security-opt='label=type:daisy_t' --entrypoint=/var/lib/daisy/scripts/entrypoint.sh --net=host --read-only --cap-drop=all --cap-add=AUDIT_WRITE --cap-add=CHOWN --cap-add=DAC_OVERRIDE --cap-add=DAC_READ_SEARCH --cap-add=FOWNER --cap-add=FSETID --cap-add=KILL --cap-add=MKNOD --cap-add=NET_ADMIN --cap-add=NET_BIND_SERVICE --cap-add=NET_RAW --cap-add=SETGID --cap-add=SETPCAP --cap-add=SETUID --cap-add=SYS_ADMIN --cap-add=SYS_CHROOT --cap-add=SYS_PTRACE --cap-add=SYS_RESOURCE -e TMOUT=300 -e IP_ADDR_MANAGEMENT=101.0.0.17 -e nic_name=   -e EVENTLET_NO_GREENDNS=yes -e ENV=/home/tecs/.bashrc -e APPDATA=/tmp   -v /home/install_share:/home/install_share   -v /home/daisyData/conf/flag/:/home/flag/   -v /home/daisyData/conf/configs:/var/lib/configs   -v /tftpboot:/tftpboot   -v /linuxinstall/:/linuxinstall    -v /var/log:/var/log/rsyslog   -v /etc/sysconfig/network-scripts:/etc/sysconfig/network-scripts   -v /etc/localtime:/etc/localtime:ro   -v /var/lib/tecs:/var/lib/tecs:ro   -v /var/lib/caisson:/var/lib/caisson:ro   -v /home/daisyData/workdata:/var/lib/daisy/workdata   -v /home/daisyData/tmp:/tmp   -v /home/daisyData/daisy_sshkey:/var/lib/daisy/.ssh   -v /home/daisyData/etc/resolv.conf:/etc/resolv.conf   -v /home/daisyData/etc/ssl:/etc/ssl   -v /home/daisyData/etc/pki:/etc/pki   -v /home/daisyData/bt:/var/lib/daisy/bt   -v /home/daisyData/global:/var/lib/daisy/global   -v /home/callaData/template_config_disk_array:/var/lib/calla/template_config_disk_array   -v /home/callaData/cmpv2Proxy:/var/lib/calla/cmpv2Proxy   -v /home/callaData/certificate_check:/var/lib/calla/certificate_check   -v /home/callaData/storage_auto_config:/var/lib/calla/storage_auto_config   -v /home/daisyData/dbsync:/var/lib/daisy/dbsync   -v /home/daisyData/.psql_history:/root/.psql_history   -v /home/daisyData/mysql:/var/lib/mysql   -v /home/daisyData/xinetd.d:/etc/xinetd.d   -v /home/daisyData/dnsmasq.d:/etc/dnsmasq.d   -v /home/daisyData/dnsmasq:/var/lib/dnsmasq   -v /home/daisyData/ironic-discoverd:/var/lib/ironic-discoverd   -v /home/daisyData/caisson:/var/lib/daisy/caisson   -v /home/daisyData/var_lib/clove:/var/lib/clove   -v /home/daisyData/logrotate.d:/etc/logrotate.d   -v /home/daisyData/usr_bin/clove-role:/usr/bin/clove-role   -v /home/daisyData/site-packages/clove:/usr/lib/python3.11/site-packages/clove   --tmpfs /var/lib/calla/.ansible   --tmpfs /var/lib/daisy/.ansible   --tmpfs /root/.ansible   --tmpfs /etc/https   --tmpfs /var/lib/daisy/tecs/storage_auto_config   --tmpfs /var/lib/calla/ceph_key   --tmpfs /home/os_rollback   --tmpfs /home/tmp   --tmpfs /var/lib/daisy/hosts_network_conf --memory=27G --cpu-quota=1100000 --pids-limit=8192
+2026-12-07 16:59:07.488 daisy_docker_upgrade.sh prepare done, next start to upgrade daisy container
+/usr/local/lib/python3.11/site-packages/netaddr/strategy/__init__.py:189: SyntaxWarning: "is not" with a literal. Did you mean "!="?
+  if word_sep is not '':
+/usr/local/lib/python3.11/site-packages/netaddr/strategy/__init__.py:189: SyntaxWarning: "is not" with a literal. Did you mean "!="?
+  if word_sep is not '':
+Traceback (most recent call last):
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 507, in <module>
+    gen_base_confs_for_pre_hook()
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 500, in gen_base_confs_for_pre_hook
+    func(config)
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 216, in gen_daisy_api_conf
+    db_connection = format_db_connection(daisy_db_connection)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 186, in format_db_connection
+    db_connection = aes.aes_decrypt(db_connection)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/common/aes.py", line 96, in aes_decrypt
+    'utf-8', errors='replace').rfind(chr(0))].decode('utf-8')
+                                              ^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc6 in position 0: invalid continuation byte
+Traceback (most recent call last):
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 507, in <module>
+    gen_base_confs_for_pre_hook()
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 500, in gen_base_confs_for_pre_hook
+    func(config)
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 216, in gen_daisy_api_conf
+    db_connection = format_db_connection(daisy_db_connection)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 186, in format_db_connection
+    db_connection = aes.aes_decrypt(db_connection)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/common/aes.py", line 96, in aes_decrypt
+    'utf-8', errors='replace').rfind(chr(0))].decode('utf-8')
+                                              ^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc6 in position 0: invalid continuation byte
+2026-12-07 16:59:10.576 daisy_docker_upgrade.sh error:pre hook failed
+2026-12-07 16:59:10.576 daisy_docker_upgrade.sh error:pre hook failed
+2026-12-07 16:59:10.595 daisy_docker_upgrade.sh error:pre hook failed
+2026-12-07 16:59:10.615 daisy_docker_upgrade.sh info master daisy upgrade failed
+Traceback (most recent call last):
+  File "/var/lib/daisy/scripts/daisy_upgrade/set_upgrade_status.py", line 97, in <module>
+    connection = format_db_connection(conf.get('DEFAULT', 'daisy_db_connection'))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/daisy/scripts/daisy_upgrade/set_upgrade_status.py", line 80, in format_db_connection
+    db_connection = aes.aes_decrypt(db_connection)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/common/aes.py", line 96, in aes_decrypt
+    'utf-8', errors='replace').rfind(chr(0))].decode('utf-8')
+                                              ^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc6 in position 0: invalid continuation byte

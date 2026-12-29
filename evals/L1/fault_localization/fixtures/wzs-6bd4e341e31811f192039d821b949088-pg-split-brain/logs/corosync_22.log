@@ -1,0 +1,144 @@
+Nov 18 12:22:50 [10595] paas-controller-2 corosync notice  [QUORUM] log_view_list Sync members[1]: 2
+Nov 18 12:22:50 [10595] paas-controller-2 corosync notice  [QUORUM] log_view_list Sync left[1]: 1
+Nov 18 12:22:50 [10595] paas-controller-2 corosync notice  [TOTEM ] memb_state_operational_enter A new membership (2.1e) was formed. Members left: 1
+Nov 18 12:22:50 [10595] paas-controller-2 corosync notice  [TOTEM ] memb_state_operational_enter Failed to receive the leave message. failed: 1
+Nov 18 12:22:50 [10595] paas-controller-2 corosync notice  [QUORUM] quorum_api_set_quorum This node is within the non-primary component and will NOT provide any services.
+Nov 18 12:22:50 [10595] paas-controller-2 corosync notice  [QUORUM] log_view_list Members[1]: 2
+Nov 18 12:22:50 [10595] paas-controller-2 corosync notice  [MAIN  ] corosync_sync_completed Completed service synchronization, ready to provide service.
+Nov 18 12:22:50.811 paas-controller-2 pacemaker-fenced    [13475] (node_left) 	info: Group stonith-ng event 2: 111.111.73.21 (node 1 pid 14820) left via cluster exit
+Nov 18 12:22:50.811 paas-controller-2 pacemaker-controld  [13479] (node_left) 	info: Group crmd event 2: 111.111.73.21 (node 1 pid 14824) left via cluster exit
+Nov 18 12:22:50.811 paas-controller-2 pacemaker-controld  [13479] (node_left) 	info: Group crmd event 2: 111.111.73.21 (node 1 pid 14824) left via cluster exit
+Nov 18 12:22:50.811 paas-controller-2 pacemaker-fenced    [13475] (crm_update_peer_proc) 	info: node_left: Node 111.111.73.21[1] - corosync-cpg is now offline
+Nov 18 12:22:50.811 paas-controller-2 pacemaker-controld  [13479] (crm_update_peer_proc) 	info: node_left: Node 111.111.73.21[1] - corosync-cpg is now offline
+Nov 18 12:22:50.811 paas-controller-2 pacemaker-controld  [13479] (crm_update_peer_proc) 	info: node_left: Node 111.111.73.21[1] - corosync-cpg is now offline
+Nov 18 12:22:50.811 paas-controller-2 pacemaker-fenced    [13475] (update_peer_state_iter) 	notice: Node 111.111.73.21 state is now lost | nodeid=1 previous=member source=crm_update_peer_proc
+Nov 18 12:22:50.811 paas-controller-2 pacemaker-controld  [13479] (peer_update_callback) 	info: Node 111.111.73.21 is no longer a peer | DC=111.111.73.22 old=0x4000000 new=0000000
+Nov 18 12:22:50.823 paas-controller-2 pacemaker-based     [13474] (forward_request) 	info: Forwarding cib_modify operation for section cib to all (origin=111.111.73.22/crmd/76)
+Nov 18 12:22:50.823 paas-controller-2 pacemaker-based     [13474] (forward_request) 	info: Forwarding cib_modify operation for section cib to all (origin=111.111.73.22/crmd/76)
+Nov 18 12:22:50.823 paas-controller-2 pacemaker-controld  [13479] (abort_transition_graph) 	info: Transition 1 aborted by deletion of transient_attributes[@id='1']: Transient attribute change | cib=0.320.64 source=abort_unless_down:311 path=/cib/status/node_state[@id='1']/transient_attributes[@id='1'] complete=true
+Nov 18 12:22:50.823 paas-controller-2 pacemaker-controld  [13479] (abort_transition_graph) 	info: Transition 1 aborted by deletion of transient_attributes[@id='1']: Transient attribute change | cib=0.320.64 source=abort_unless_down:311 path=/cib/status/node_state[@id='1']/transient_attributes[@id='1'] complete=true
+Nov 18 12:22:50.823 paas-controller-2 pacemaker-controld  [13479] (quorum_notification_cb) 	warning: Quorum lost | membership=30 members=1
+Nov 18 12:22:50.823 paas-controller-2 pacemaker-controld  [13479] (quorum_notification_cb) 	warning: Quorum lost | membership=30 members=1
+Nov 18 12:22:50.823 paas-controller-2 pacemaker-controld  [13479] (update_peer_state_iter) 	notice: Node 111.111.73.21 state is now lost | nodeid=1 previous=member source=pcmk__reap_unseen_nodes
+Nov 18 12:22:52.136 paas-controller-2 pacemaker-schedulerd[13478] (unpack_config) 	notice: On loss of quorum: Ignore
+Nov 18 12:22:52.136 paas-controller-2 pacemaker-schedulerd[13478] (unpack_config) 	notice: On loss of quorum: Ignore
+Nov 18 12:22:52.136 paas-controller-2 pacemaker-schedulerd[13478] (determine_online_status) 	info: 111.111.73.22 is online
+Nov 18 12:22:52.136 paas-controller-2 pacemaker-schedulerd[13478] (determine_online_status) 	info: 111.111.73.22 is online
+Nov 18 12:22:52.136 paas-controller-2 pacemaker-controld  [13479] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-13479-189467-15-YpULPR): Operation not permitted (1)
+Nov 18 12:22:52.136 paas-controller-2 pacemaker-controld  [13479] (handle_new_connection) 	warning: failed to chown directory (/dev/shm/qb-13479-189467-15-YpULPR): Operation not permitted (1)
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning op-ubs-daisy-pg_ip
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning op-ubs-daisy-pg_ip
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning router_vip
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning router_vip
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning apigateway_vip
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning apigateway_vip
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning sdclient_vip
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning sdclient_vip
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning op-pcmk-alarm:0
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning op-pcmk-alarm:0
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning op-pcmk-alarm:1
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning op-pcmk-alarm:1
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_assign) 	info: Resource op-pcmk-alarm:1 cannot run anywhere
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_assign) 	info: Resource op-pcmk-alarm:1 cannot run anywhere
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_active) 	info: Start 10s-interval monitor for op-ubs-daisy-pg_ip on 111.111.73.22
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_active) 	info: Start 10s-interval monitor for op-ubs-daisy-pg_ip on 111.111.73.22
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (update_resource_action_runnable) 	warning: op-ubs-daisy-pg_ip_monitor_5000 on 111.111.73.21 is unrunnable (node is offline)
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (update_resource_action_runnable) 	warning: op-ubs-daisy-pg_ip_monitor_5000 on 111.111.73.21 is unrunnable (node is offline)
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (cancel_if_running) 	info: Cancelling 5s-interval monitor action for op-ubs-daisy-pg_ip on 111.111.73.22 because configured for Stopped role (not Started)
+Nov 18 12:22:52.138 paas-controller-2 pacemaker-schedulerd[13478] (cancel_if_running) 	info: Cancelling 5s-interval monitor action for op-ubs-daisy-pg_ip on 111.111.73.22 because configured for Stopped role (not Started)
+Nov 18 12:22:52.139 paas-controller-2 pacemaker-schedulerd[13478] (log_list_item) 	notice: Actions: Start      op-ubs-daisy-pg_ip     ( 111.111.73.22 )
+Nov 18 12:22:52.139 paas-controller-2 pacemaker-schedulerd[13478] (log_list_item) 	notice: Actions: Start      op-ubs-daisy-pg_ip     ( 111.111.73.22 )
+Nov 18 12:22:52.187 paas-controller-2 pacemaker-controld  [13479] (execute_rsc_action) 	notice: Initiating start operation op-ubs-daisy-pg_ip_start_0 locally on 111.111.73.22 | action 6
+Nov 18 12:22:52.187 paas-controller-2 pacemaker-controld  [13479] (execute_rsc_action) 	notice: Initiating start operation op-ubs-daisy-pg_ip_start_0 locally on 111.111.73.22 | action 6
+Nov 18 12:22:52.188 paas-controller-2 pacemaker-controld  [13479] (do_lrm_rsc_op) 	notice: Requesting local execution of start operation for op-ubs-daisy-pg_ip on 111.111.73.22 | transition_key=6:2:0:4f957a46-7106-4572-b772-5ae5c41d7b49 op_key=op-ubs-daisy-pg_ip_start_0
+Nov 18 12:22:52.188 paas-controller-2 pacemaker-controld  [13479] (do_lrm_rsc_op) 	notice: Requesting local execution of start operation for op-ubs-daisy-pg_ip on 111.111.73.22 | transition_key=6:2:0:4f957a46-7106-4572-b772-5ae5c41d7b49 op_key=op-ubs-daisy-pg_ip_start_0
+Nov 18 12:22:52  IPaddr2(op-ubs-daisy-pg_ip)[189650]:    INFO: Adding inet address 111.111.73.74/24 to device br-papi
+Nov 18 12:22:52  IPaddr2(op-ubs-daisy-pg_ip)[189650]:    INFO: Bringing device br-papi up
+Nov 18 12:22:52  IPaddr2(op-ubs-daisy-pg_ip)[189650]:    INFO: /usr/libexec/heartbeat/send_arp -U -c 1 -I br-papi 111.111.73.74
+Nov 18 12:22:58.057 paas-controller-2 pacemaker-execd     [13476] (log_finished) 	info: op-ubs-daisy-pg_ip start (call 1794975336, PID 189650) exited with status 0 (execution time 5.868s)
+Nov 18 12:22:58.057 paas-controller-2 pacemaker-execd     [13476] (log_finished) 	info: op-ubs-daisy-pg_ip start (call 1794975336, PID 189650) exited with status 0 (execution time 5.868s)
+Nov 18 12:22:58.057 paas-controller-2 pacemaker-controld  [13479] (log_executor_event) 	notice: Result of start operation for op-ubs-daisy-pg_ip on 111.111.73.22: ok | graph action confirmed; call=1794975336 key=op-ubs-daisy-pg_ip_start_0 rc=0
+Nov 18 12:22:58.057 paas-controller-2 pacemaker-controld  [13479] (log_executor_event) 	notice: Result of start operation for op-ubs-daisy-pg_ip on 111.111.73.22: ok | graph action confirmed; call=1794975336 key=op-ubs-daisy-pg_ip_start_0 rc=0
+Nov 18 12:22:58.059 paas-controller-2 pacemaker-controld  [13479] (process_graph_event) 	info: Transition 2 action 6 (op-ubs-daisy-pg_ip_start_0 on 111.111.73.22) confirmed: ok | rc=0 call-id=1794975336
+Nov 18 12:22:58.059 paas-controller-2 pacemaker-controld  [13479] (process_graph_event) 	info: Transition 2 action 6 (op-ubs-daisy-pg_ip_start_0 on 111.111.73.22) confirmed: ok | rc=0 call-id=1794975336
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning sdclient_vip
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning sdclient_vip
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning op-pcmk-alarm:0
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning op-pcmk-alarm:0
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning op-pcmk-alarm:1
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__unassign_resource) 	info: Unassigning op-pcmk-alarm:1
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	error: ocf resource op-ubs-daisy-pg_ip might be active on 2 nodes (attempting recovery)
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	error: ocf resource op-ubs-daisy-pg_ip might be active on 2 nodes (attempting recovery)
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	notice: See https://wiki.clusterlabs.org/wiki/FAQ#Resource_is_Too_Active for more information
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	notice: See https://wiki.clusterlabs.org/wiki/FAQ#Resource_is_Too_Active for more information
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_active) 	info: Start 10s-interval monitor for op-ubs-daisy-pg_ip on 111.111.73.21
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_active) 	info: Start 10s-interval monitor for op-ubs-daisy-pg_ip on 111.111.73.21
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_inactive) 	notice: Start recurring 5s-interval monitor for Stopped op-ubs-daisy-pg_ip on 111.111.73.22
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_inactive) 	notice: Start recurring 5s-interval monitor for Stopped op-ubs-daisy-pg_ip on 111.111.73.22
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	error: ocf resource router_vip might be active on 2 nodes (attempting recovery)
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	error: ocf resource router_vip might be active on 2 nodes (attempting recovery)
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	notice: See https://wiki.clusterlabs.org/wiki/FAQ#Resource_is_Too_Active for more information
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	notice: See https://wiki.clusterlabs.org/wiki/FAQ#Resource_is_Too_Active for more information
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_active) 	info: Start 10s-interval monitor for router_vip on 111.111.73.22
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_active) 	info: Start 10s-interval monitor for router_vip on 111.111.73.22
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_inactive) 	notice: Start recurring 5s-interval monitor for Stopped router_vip on 111.111.73.21
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_inactive) 	notice: Start recurring 5s-interval monitor for Stopped router_vip on 111.111.73.21
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	error: ocf resource apigateway_vip might be active on 2 nodes (attempting recovery)
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	error: ocf resource apigateway_vip might be active on 2 nodes (attempting recovery)
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	notice: See https://wiki.clusterlabs.org/wiki/FAQ#Resource_is_Too_Active for more information
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	notice: See https://wiki.clusterlabs.org/wiki/FAQ#Resource_is_Too_Active for more information
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_active) 	info: Start 10s-interval monitor for apigateway_vip on 111.111.73.21
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_active) 	info: Start 10s-interval monitor for apigateway_vip on 111.111.73.21
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_inactive) 	notice: Start recurring 5s-interval monitor for Stopped apigateway_vip on 111.111.73.22
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_inactive) 	notice: Start recurring 5s-interval monitor for Stopped apigateway_vip on 111.111.73.22
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	error: ocf resource sdclient_vip might be active on 2 nodes (attempting recovery)
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	error: ocf resource sdclient_vip might be active on 2 nodes (attempting recovery)
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	notice: See https://wiki.clusterlabs.org/wiki/FAQ#Resource_is_Too_Active for more information
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__primitive_create_actions) 	notice: See https://wiki.clusterlabs.org/wiki/FAQ#Resource_is_Too_Active for more information
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_active) 	info: Start 10s-interval monitor for sdclient_vip on 111.111.73.22
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_active) 	info: Start 10s-interval monitor for sdclient_vip on 111.111.73.22
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_inactive) 	notice: Start recurring 5s-interval monitor for Stopped sdclient_vip on 111.111.73.21
+Nov 18 12:23:24.077 paas-controller-2 pacemaker-schedulerd[13478] (recurring_op_for_inactive) 	notice: Start recurring 5s-interval monitor for Stopped sdclient_vip on 111.111.73.21
+Nov 18 12:23:24.078 paas-controller-2 pacemaker-schedulerd[13478] (log_list_item) 	notice: Actions: Restart    op-ubs-daisy-pg_ip     ( 111.111.73.21 )
+Nov 18 12:23:24.078 paas-controller-2 pacemaker-schedulerd[13478] (log_list_item) 	notice: Actions: Restart    op-ubs-daisy-pg_ip     ( 111.111.73.21 )
+Nov 18 12:23:24.078 paas-controller-2 pacemaker-schedulerd[13478] (log_list_item) 	notice: Actions: Move       router_vip             ( 111.111.73.21 -> 111.111.73.22 )
+Nov 18 12:23:24.078 paas-controller-2 pacemaker-schedulerd[13478] (log_list_item) 	notice: Actions: Move       router_vip             ( 111.111.73.21 -> 111.111.73.22 )
+Nov 18 12:23:24.078 paas-controller-2 pacemaker-schedulerd[13478] (log_list_item) 	notice: Actions: Restart    apigateway_vip         (                  111.111.73.21 )
+Nov 18 12:23:24.078 paas-controller-2 pacemaker-schedulerd[13478] (log_list_item) 	notice: Actions: Restart    apigateway_vip         (                  111.111.73.21 )
+Nov 18 12:23:24.078 paas-controller-2 pacemaker-schedulerd[13478] (log_list_item) 	notice: Actions: Move       sdclient_vip           ( 111.111.73.21 -> 111.111.73.22 )
+Nov 18 12:23:24.078 paas-controller-2 pacemaker-schedulerd[13478] (log_list_item) 	notice: Actions: Move       sdclient_vip           ( 111.111.73.21 -> 111.111.73.22 )
+Nov 18 12:23:24.078 paas-controller-2 pacemaker-schedulerd[13478] (rsc_action_default) 	info: Leave   op-pcmk-alarm:0	(Started 111.111.73.21)
+Nov 18 12:23:24.078 paas-controller-2 pacemaker-schedulerd[13478] (rsc_action_default) 	info: Leave   op-pcmk-alarm:0	(Started 111.111.73.21)
+Nov 18 12:23:24.078 paas-controller-2 pacemaker-schedulerd[13478] (rsc_action_default) 	info: Leave   op-pcmk-alarm:1	(Started 111.111.73.22)
+Nov 18 12:23:24.078 paas-controller-2 pacemaker-schedulerd[13478] (rsc_action_default) 	info: Leave   op-pcmk-alarm:1	(Started 111.111.73.22)
+Nov 18 12:23:24.079 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__log_transition_summary) 	error: Calculated transition 3 (with errors), saving inputs in /var/lib/pacemaker/pengine/pe-error-0.bz2
+Nov 18 12:23:24.079 paas-controller-2 pacemaker-schedulerd[13478] (pcmk__log_transition_summary) 	error: Calculated transition 3 (with errors), saving inputs in /var/lib/pacemaker/pengine/pe-error-0.bz2
+Nov 18 12:23:24.106 paas-controller-2 pacemaker-based     [13474] (cib_file_write_with_digest) 	info: Wrote version 0.620.0 of the CIB to disk (digest: 1afab0bcb3e3c8f6b6e1fa6842a704ab)
+Nov 18 12:23:24.106 paas-controller-2 pacemaker-based     [13474] (cib_file_write_with_digest) 	info: Wrote version 0.620.0 of the CIB to disk (digest: 1afab0bcb3e3c8f6b6e1fa6842a704ab)
+Nov 18 12:23:24.123 paas-controller-2 pacemaker-based     [13474] (cib_file_write_with_digest) 	info: Reading cluster configuration file /var/lib/pacemaker/cib/cib.C7J58w (digest: /var/lib/pacemaker/cib/cib.Smm4q5)
+Nov 18 12:23:24.123 paas-controller-2 pacemaker-based     [13474] (cib_file_write_with_digest) 	info: Reading cluster configuration file /var/lib/pacemaker/cib/cib.C7J58w (digest: /var/lib/pacemaker/cib/cib.Smm4q5)
+Nov 18 12:23:24.148 paas-controller-2 pacemaker-controld  [13479] (do_state_transition) 	info: State transition S_POLICY_ENGINE -> S_TRANSITION_ENGINE | input=I_PE_SUCCESS cause=C_IPC_MESSAGE origin=handle_reply
+Nov 18 12:23:24.148 paas-controller-2 pacemaker-controld  [13479] (do_state_transition) 	info: State transition S_POLICY_ENGINE -> S_TRANSITION_ENGINE | input=I_PE_SUCCESS cause=C_IPC_MESSAGE origin=handle_reply
+Nov 18 12:23:24.148 paas-controller-2 pacemaker-controld  [13479] (do_te_invoke) 	info: Processing graph 3 (ref=pe_calc-pacemaker-controld-1794975804-64) derived from /var/lib/pacemaker/pengine/pe-error-0.bz2 synapses:20 actions:20 batch_limit:1000 migration_limit:-1 abort_priority:0
+Nov 18 12:23:24.148 paas-controller-2 pacemaker-controld  [13479] (do_te_invoke) 	info: Processing graph 3 (ref=pe_calc-pacemaker-controld-1794975804-64) derived from /var/lib/pacemaker/pengine/pe-error-0.bz2 synapses:20 actions:20 batch_limit:1000 migration_limit:-1 abort_priority:0
+Nov 18 12:23:24.148 paas-controller-2 pacemaker-controld  [13479] (te_reset_job_counts) 	notice: reset jobs of 111.111.73.22, it's job limit:503
+Nov 18 12:23:24.148 paas-controller-2 pacemaker-controld  [13479] (te_reset_job_counts) 	notice: reset jobs of 111.111.73.22, it's job limit:503
+Nov 18 12:23:24.148 paas-controller-2 pacemaker-controld  [13479] (te_reset_job_counts) 	notice: reset jobs of 111.111.73.21, it's job limit:503
+Nov 18 12:23:24.148 paas-controller-2 pacemaker-controld  [13479] (te_reset_job_counts) 	notice: reset jobs of 111.111.73.21, it's job limit:503
+Nov 18 12:23:24.149 paas-controller-2 pacemaker-controld  [13479] (execute_rsc_action) 	notice: Initiating stop operation op-ubs-daisy-pg_ip_stop_0 locally on 111.111.73.22 | action 12
+Nov 18 12:23:24.149 paas-controller-2 pacemaker-controld  [13479] (execute_rsc_action) 	notice: Initiating stop operation op-ubs-daisy-pg_ip_stop_0 locally on 111.111.73.22 | action 12
+Nov 18 12:23:24.149 paas-controller-2 pacemaker-execd     [13476] (cancel_recurring_action) 	info: Cancelling ocf operation op-ubs-daisy-pg_ip_monitor_10000
+Nov 18 12:23:24.149 paas-controller-2 pacemaker-execd     [13476] (cancel_recurring_action) 	info: Cancelling ocf operation op-ubs-daisy-pg_ip_monitor_10000
+Nov 18 12:23:24.149 paas-controller-2 pacemaker-execd     [13476] (services_action_cancel) 	info: Terminating in-flight op op-ubs-daisy-pg_ip_monitor_10000[207923] early because it was cancelled
+Nov 18 12:23:24.149 paas-controller-2 pacemaker-execd     [13476] (services_action_cancel) 	info: Terminating in-flight op op-ubs-daisy-pg_ip_monitor_10000[207923] early because it was cancelled
+Nov 18 12:23:24.150 paas-controller-2 pacemaker-execd     [13476] (async_action_complete) 	info: op-ubs-daisy-pg_ip_monitor_10000[207923] terminated with signal 9 (Killed)
+Nov 18 12:23:24.150 paas-controller-2 pacemaker-execd     [13476] (async_action_complete) 	info: op-ubs-daisy-pg_ip_monitor_10000[207923] terminated with signal 9 (Killed)
+Nov 18 12:23:24.150 paas-controller-2 pacemaker-execd     [13476] (cancel_recurring_action) 	info: Cancelling ocf operation op-ubs-daisy-pg_ip_monitor_10000
+Nov 18 12:23:24.150 paas-controller-2 pacemaker-execd     [13476] (cancel_recurring_action) 	info: Cancelling ocf operation op-ubs-daisy-pg_ip_monitor_10000
+Nov 18 12:23:24.150 paas-controller-2 pacemaker-controld  [13479] (do_lrm_rsc_op) 	notice: Requesting local execution of stop operation for op-ubs-daisy-pg_ip on 111.111.73.22 | transition_key=12:3:0:4f957a46-7106-4572-b772-5ae5c41d7b49 op_key=op-ubs-daisy-pg_ip_stop_0
+Nov 18 12:23:24.150 paas-controller-2 pacemaker-controld  [13479] (do_lrm_rsc_op) 	notice: Requesting local execution of stop operation for op-ubs-daisy-pg_ip on 111.111.73.22 | transition_key=12:3:0:4f957a46-7106-4572-b772-5ae5c41d7b49 op_key=op-ubs-daisy-pg_ip_stop_0
+Nov 18 12:23:24.151 paas-controller-2 pacemaker-execd     [13476] (log_execute) 	info: executing - rsc:op-ubs-daisy-pg_ip action:stop call_id:1794975346
+Nov 18 12:23:24.151 paas-controller-2 pacemaker-execd     [13476] (log_execute) 	info: executing - rsc:op-ubs-daisy-pg_ip action:stop call_id:1794975346
+Nov 18 12:23:24.151 paas-controller-2 pacemaker-controld  [13479] (execute_rsc_action) 	notice: Initiating stop operation op-ubs-daisy-pg_ip_stop_0 on 111.111.73.21 | action 11
+Nov 18 12:23:24.151 paas-controller-2 pacemaker-controld  [13479] (execute_rsc_action) 	notice: Initiating stop operation op-ubs-daisy-pg_ip_stop_0 on 111.111.73.21 | action 11
+Nov 18 12:23:24.151 paas-controller-2 pacemaker-controld  [13479] (execute_rsc_action) 	notice: Initiating stop operation router_vip_stop_0 locally on 111.111.73.22 | action 16

@@ -15,5 +15,5 @@ GLOB_INLINE_CHARS = 5200
 TODO_MAX_ITEMS = 20
 TODO_MAX_CHARS = 200
 TODO_STATUSES = ("pending", "in_progress", "completed")      # 真正收集多少条（超过 GREP_LIMIT 的部分走 spill 落盘）
-GREP_FILE_LIMIT = 2_097_152  # 2 MiB 以上不搜
+GREP_PREFIX_BYTES = 8192  # 只读取前缀做二进制判定，不限制文本文件大小
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", ".mypy_cache", ".pytest_cache"}

@@ -1,0 +1,564 @@
+[2026-11-24 09:41:20,643] app:95 [INFO] app.py starting
+[2026-11-24 09:41:20,643] app:96 [INFO] import daisyseed modules took 0.84s
+[2026-11-24 09:41:20,675] proj_cfg:133 [INFO] change hwman /media/daisyseed_linux_dev7.0_7274/tools/hwMan/config.json port value:45550
+[2026-11-24 09:41:20,730] app:99 [INFO] init_daisyseed completed
+[2026-11-24 09:41:20,803] hwman:93 [INFO] Daisyseed Support Device Models:
+models = ['BLD-505-A2SDi-N4', 'DELL-POWERDEGE-T630', 'DELL-R640', 'DELL-R650', 'DELL-R730', 'DELL-R740', 'DELL-R740xd', 'DELL-R750', 'DELL-R770', 'DELL-R7715', 'DELL-R930', 'DELL-R940', 'H3C-R4330-G5', 'H3C-R4900', 'H3C-R4900-G3', 'H3C-R4900-G5', 'H3C-R4930G5', 'H3C-R4930G7', 'H3C-R4960G3', 'H3C-R5300-G3', 'H3C-R6700-G3', 'HP-C7000-G10', 'HP-C7000-G10-BLADE', 'HP-C7000-G8', 'HP-C7000-G8-BLADE', 'HP-C7000-G9', 'HP-C7000-G9-BLADE', 'HP-DL380-G10', 'HP-DL380G11', 'HP-EL1000', 'HW-RH2288H', 'HW-RH5288V5', 'INSPUR-CS5280H', 'INSPUR-NF5280M6', 'INSPUR-NF5466M5', 'LENOVO-SR658-V2', 'LENOVO-SR658H-V2', 'NF-5280-M5', 'NF-5468-M5', 'Nettrix-R620-G50', 'RCSIT-AT800', 'SUMA-H620-G30', 'SUPERMICRO-AS-1124US-TNRP', 'VBMC', 'VGCd', 'VGCf', 'ZTE-5910-G1', 'ZTE-5930G2', 'ZTE-E5430', 'ZTE-E9000-G3', 'ZTE-E9000-G3-BLADE', 'ZTE-E9000-G4', 'ZTE-E9000-G4-BLADE', 'ZTE-KS3200', 'ZTE-R2350-G6', 'ZTE-R5200-G5', 'ZTE-R5200G6', 'ZTE-R5300-G3', 'ZTE-R5300-G4', 'ZTE-R5300-G4X', 'ZTE-R5300-G5', 'ZTE-R5300-G6', 'ZTE-R5310-G3', 'ZTE-R5330-G3', 'ZTE-R5350G5', 'ZTE-R5500', 'ZTE-R5500-G4X', 'ZTE-R6500-G5', 'ZTE-R6500G4', 'ZTE-R6530-G3', 'ZTE-R6900-G5', 'ZTE-R6930-G3', 'ZTE-R6950G6-T10', 'ZTE-R6950G6-T11', 'ZTE-R6950G6-T12', 'ZTE-R6A00G6', 'ZTE-R8500', 'ZTE-R8500-G4X', 'ZTE-R8500-G5', 'ZTE-U9003', 'ZTE-V1100', 'ZXRAN_U9400', 'xFusion-2258V7', 'xFusion-2288HV5']
+ntp = ['ZTE-R5300-G4', 'ZTE-V1100', 'ZTE-E5430', 'VGCd', 'ZXRAN_U9400', 'ZTE-5930G2', 'ZTE-R6500G4', 'NF-5468-M5', 'H3C-R4900', 'HW-RH2288H', 'ZTE-R5300-G4X', 'ZTE-R8500-G4X', 'ZTE-R5500-G4X']
+bios = ['ZTE-R5300-G4', 'ZTE-V1100', 'ZTE-E5430', 'VGCd', 'ZXRAN_U9400', 'ZTE-5930G2', 'ZTE-R6500G4', 'NF-5280-M5', 'NF-5468-M5', 'H3C-R4900', 'HW-RH2288H', 'ZTE-R5300-G4X', 'ZTE-5910-G1', 'ZTE-R8500-G4X', 'ZTE-R5500-G4X']
+power = ['ZTE-R5300-G3', 'BLD-505-A2SDi-N4', 'ZTE-R8500', 'ZTE-R5300-G4', 'ZTE-V1100', 'ZTE-E5430', 'ZTE-R5500', 'VGCd', 'ZXRAN_U9400', 'ZTE-E9000-G3', 'ZTE-E9000-G4', 'ZTE-5930G2', 'ZTE-R6500G4', 'NF-5280-M5', 'NF-5468-M5', 'VBMC', 'ZTE-U9003', 'DELL-R640', 'DELL-R730', 'DELL-R740', 'DELL-R750', 'DELL-R740xd', 'DELL-R930', 'DELL-R940', 'DELL-POWERDEGE-T630', 'HP-C7000-G8', 'HP-C7000-G9', 'HP-C7000-G10', 'H3C-R4900', 'HW-RH2288H', 'HP-C7000-G10-BLADE', 'HP-C7000-G9-BLADE', 'HP-C7000-G8-BLADE', 'ZTE-E9000-G3-BLADE', 'ZTE-E9000-G4-BLADE', 'HP-DL380-G10', 'HP-DL380G11', 'HP-EL1000', 'ZTE-R5300-G4X', 'ZTE-5910-G1', 'ZTE-R8500-G4X', 'ZTE-R5500-G4X', 'H3C-R4930G5', 'INSPUR-CS5280H', 'H3C-R4900-G3', 'H3C-R4900-G5', 'H3C-R6700-G3', 'xFusion-2288HV5', 'H3C-R4960G3', 'INSPUR-NF5280M6', 'ZTE-R5310-G3', 'HW-RH5288V5', 'DELL-R650', 'DELL-R7715', 'DELL-R770', 'ZTE-R5300-G5', 'ZTE-R5350G5', 'INSPUR-NF5466M5', 'H3C-R5300-G3', 'H3C-R4330-G5', 'RCSIT-AT800', 'ZTE-R5200-G5', 'ZTE-R6500-G5', 'ZTE-R6900-G5', 'ZTE-R6930-G3', 'ZTE-R6530-G3', 'xFusion-2258V7', 'SUPERMICRO-AS-1124US-TNRP', 'ZTE-R5330-G3', 'VGCf', 'ZTE-R2350-G6', 'LENOVO-SR658H-V2', 'LENOVO-SR658-V2', 'SUMA-H620-G30', 'ZTE-R6A00G6', 'ZTE-R5300-G6', 'Nettrix-R620-G50', 'H3C-R4930G7', 'ZTE-R8500-G5', 'ZTE-R5200G6', 'ZTE-R6950G6-T10', 'ZTE-R6950G6-T11', 'ZTE-R6950G6-T12']
+boot = ['ZTE-R5300-G3', 'BLD-505-A2SDi-N4', 'ZTE-R8500', 'ZTE-R5300-G4', 'ZTE-V1100', 'ZTE-E5430', 'ZTE-R5500', 'VGCd', 'ZXRAN_U9400', 'ZTE-E9000-G3', 'ZTE-E9000-G4', 'ZTE-5930G2', 'ZTE-R6500G4', 'NF-5280-M5', 'NF-5468-M5', 'VBMC', 'ZTE-U9003', 'DELL-R640', 'DELL-R730', 'DELL-R740', 'DELL-R750', 'DELL-R740xd', 'DELL-R930', 'DELL-R940', 'DELL-POWERDEGE-T630', 'HP-C7000-G8', 'HP-C7000-G9', 'HP-C7000-G10', 'H3C-R4900', 'HW-RH2288H', 'HP-C7000-G10-BLADE', 'HP-C7000-G9-BLADE', 'HP-C7000-G8-BLADE', 'ZTE-E9000-G3-BLADE', 'ZTE-E9000-G4-BLADE', 'HP-DL380-G10', 'HP-DL380G11', 'HP-EL1000', 'ZTE-R5300-G4X', 'ZTE-5910-G1', 'ZTE-R8500-G4X', 'ZTE-R5500-G4X', 'H3C-R4930G5', 'INSPUR-CS5280H', 'H3C-R4900-G3', 'H3C-R4900-G5', 'H3C-R6700-G3', 'xFusion-2288HV5', 'H3C-R4960G3', 'INSPUR-NF5280M6', 'ZTE-R5310-G3', 'HW-RH5288V5', 'DELL-R650', 'DELL-R7715', 'DELL-R770', 'ZTE-R5300-G5', 'ZTE-R5350G5', 'INSPUR-NF5466M5', 'H3C-R5300-G3', 'H3C-R4330-G5', 'RCSIT-AT800', 'ZTE-R5200-G5', 'ZTE-R6500-G5', 'ZTE-R6900-G5', 'ZTE-R6930-G3', 'ZTE-R6530-G3', 'xFusion-2258V7', 'SUPERMICRO-AS-1124US-TNRP', 'ZTE-R5330-G3', 'VGCf', 'ZTE-R2350-G6', 'LENOVO-SR658H-V2', 'LENOVO-SR658-V2', 'SUMA-H620-G30', 'ZTE-R6A00G6', 'ZTE-R5300-G6', 'Nettrix-R620-G50', 'H3C-R4930G7', 'ZTE-R8500-G5', 'ZTE-R5200G6', 'ZTE-R6950G6-T10', 'ZTE-R6950G6-T11', 'ZTE-R6950G6-T12']
+dns = ['ZTE-5930G2', 'ZTE-R6500G4']
+raid = ['ZTE-5930G2', 'ZTE-R6500G4', 'NF-5280-M5', 'HW-RH2288H']
+user = ['H3C-R4900', 'HW-RH2288H']
+host = ['ZTE-5930G2', 'ZTE-R6500G4']
+zone = ['ZTE-KS3200', 'ZTE-5930G2', 'ZTE-R6500G4']
+snmp2 = ['ZTE-R5300-G4', 'ZTE-V1100', 'ZTE-E5430', 'VGCd', 'ZXRAN_U9400', 'ZTE-KS3200', 'ZTE-5930G2', 'ZTE-R6500G4', 'NF-5280-M5', 'H3C-R4900', 'HW-RH2288H', 'ZTE-R5300-G4X', 'ZTE-R8500-G4X', 'ZTE-R5500-G4X']
+snmp3 = ['ZTE-R5300-G4', 'ZTE-V1100', 'ZTE-E5430', 'VGCd', 'ZXRAN_U9400', 'ZTE-KS3200', 'NF-5280-M5', 'H3C-R4900', 'HW-RH2288H', 'ZTE-R5300-G4X', 'ZTE-R8500-G4X', 'ZTE-R5500-G4X']
+trap = ['ZTE-V1100', 'VGCd', 'HW-RH2288H', 'ZTE-E5430', 'H3C-R4900', 'ZTE-R5300-G4', 'ZTE-KS3200', 'ZTE-5930G2', 'ZXRAN_U9400', 'ZTE-R8500-G4X', 'ZTE-R5500-G4X', 'NF-5280-M5', 'ZTE-R6500G4', 'ZTE-R5300-G4X']
+trap2 = ['ZTE-R5300-G4', 'ZTE-V1100', 'ZTE-E5430', 'VGCd', 'ZXRAN_U9400', 'ZTE-KS3200', 'ZTE-5930G2', 'ZTE-R6500G4', 'NF-5280-M5', 'H3C-R4900', 'HW-RH2288H', 'ZTE-R5300-G4X', 'ZTE-R8500-G4X', 'ZTE-R5500-G4X']
+trap3 = ['ZTE-R5300-G4', 'ZTE-V1100', 'ZTE-E5430', 'VGCd', 'ZXRAN_U9400', 'ZTE-KS3200', 'ZTE-5930G2', 'ZTE-R6500G4', 'NF-5280-M5', 'H3C-R4900', 'HW-RH2288H', 'ZTE-R5300-G4X', 'ZTE-R8500-G4X', 'ZTE-R5500-G4X']
+mac = ['ZTE-R5300-G3', 'BLD-505-A2SDi-N4', 'ZTE-R8500', 'ZTE-R5300-G4', 'ZTE-V1100', 'ZTE-E5430', 'ZTE-R5500', 'VGCd', 'ZXRAN_U9400', 'ZTE-E9000-G3', 'ZTE-E9000-G4', 'ZTE-5930G2', 'ZTE-R6500G4', 'NF-5280-M5', 'NF-5468-M5', 'VBMC', 'ZTE-U9003', 'DELL-R640', 'DELL-R730', 'DELL-R740', 'DELL-R750', 'DELL-R740xd', 'DELL-R930', 'DELL-R940', 'DELL-POWERDEGE-T630', 'HP-C7000-G8', 'HP-C7000-G9', 'HP-C7000-G10', 'H3C-R4900', 'HW-RH2288H', 'HP-C7000-G10-BLADE', 'HP-C7000-G9-BLADE', 'HP-C7000-G8-BLADE', 'ZTE-E9000-G3-BLADE', 'ZTE-E9000-G4-BLADE', 'HP-DL380-G10', 'HP-DL380G11', 'HP-EL1000', 'ZTE-R5300-G4X', 'ZTE-5910-G1', 'ZTE-R8500-G4X', 'ZTE-R5500-G4X', 'H3C-R4930G5', 'INSPUR-CS5280H', 'H3C-R4900-G3', 'H3C-R4900-G5', 'H3C-R6700-G3', 'xFusion-2288HV5', 'H3C-R4960G3', 'INSPUR-NF5280M6', 'ZTE-R5310-G3', 'HW-RH5288V5', 'DELL-R650', 'DELL-R7715', 'DELL-R770', 'ZTE-R5300-G5', 'ZTE-R5350G5', 'INSPUR-NF5466M5', 'H3C-R5300-G3', 'H3C-R4330-G5', 'RCSIT-AT800', 'ZTE-R5200-G5', 'ZTE-R6500-G5', 'ZTE-R6900-G5', 'ZTE-R6930-G3', 'ZTE-R6530-G3', 'xFusion-2258V7', 'SUPERMICRO-AS-1124US-TNRP', 'ZTE-R5330-G3', 'VGCf', 'ZTE-R2350-G6', 'LENOVO-SR658H-V2', 'LENOVO-SR658-V2', 'SUMA-H620-G30', 'ZTE-R6A00G6', 'ZTE-R5300-G6', 'Nettrix-R620-G50', 'H3C-R4930G7', 'ZTE-R8500-G5', 'ZTE-R5200G6', 'ZTE-R6950G6-T10', 'ZTE-R6950G6-T11', 'ZTE-R6950G6-T12']
+[2026-11-24 09:41:20,804] hwman:98 [WARNING] some models not support power control, {'ZTE-KS3200'}
+[2026-11-24 09:41:20,804] app:104 [INFO] start load data
+[2026-11-24 09:41:20,804] deploy:950 [INFO] file not exists:/media/daisyseed_linux_dev7.0_7274/daisyseed/output/state/seed.json
+[2026-11-24 09:41:20,804] app:107 [INFO] Starting server in PID 9
+[2026-11-24 09:41:20,804] app:85 [INFO] linux os, need fix log rights
+[2026-11-24 09:41:20,804] app:89 [INFO] fix log file to 640 success
+[2026-11-24 09:41:20,804] app:109 [INFO] serving on http://0.0.0.0:8849
+[2026-11-24 09:41:22,000] app:57 [INFO] 127.0.0.1, GET /deploy/progress, 200 OK, 0.002s
+[2026-11-24 09:41:22,005] deploy:372 [INFO] check config_file of tecs_silence_install:/media/daisyseed_linux_dev7.0_7274/config_files/tecs.xlsx
+[2026-11-24 09:41:22,009] deploy:372 [INFO] check config_file of sdn_silence_install:
+[2026-11-24 09:41:22,009] deploy:372 [INFO] check config_file of ceph_silence_install:
+[2026-11-24 09:41:22,009] deploy:372 [INFO] check config_file of paas:/media/daisyseed_linux_dev7.0_7274/config_files/openpalette.xlsm
+[2026-11-24 09:41:22,009] deploy:372 [INFO] check config_file of tecs_config:
+[2026-11-24 09:41:22,009] deploy:372 [INFO] check config_file of ceph_config:
+[2026-11-24 09:41:22,009] deploy:340 [INFO] current process is not recover_openpalette scenario
+[2026-11-24 09:41:22,009] scan_excel:22 [INFO] start parsing excel file: /media/daisyseed_linux_dev7.0_7274/config_files/openpalette.xlsm
+[2026-11-24 09:41:22,044] deploy:501 [DEBUG] seed deploy_ini_dict={'global': {'daisy_deploy': '', 'preset': True, 'scale': '1', 'scenario': 'embedded-TCF', 'service_set': 'paas,pim', 'daisyseed_file': '/media/daisyseed_linux_dev7.0_7274/config_files/daisyseed.xlsx', 'docking_iaas': False, 'weightlight_docking_iaas': False}, 'tecs_silence_install': {'config_file': '/media/daisyseed_linux_dev7.0_7274/config_files/tecs.xlsx'}, 'paas': {'config_file': '/media/daisyseed_linux_dev7.0_7274/config_files/openpalette.xlsm'}}
+[2026-11-24 09:41:22,053] tcf_scenario:39 [INFO] scenario_config: {'daisy_deploy': '', 'preset': True, 'scale': '1', 'scenario': 'embedded-TCF', 'service_set': 'paas,pim', 'daisyseed_file': '/media/daisyseed_linux_dev7.0_7274/config_files/daisyseed.xlsx', 'docking_iaas': False, 'weightlight_docking_iaas': False}
+[2026-11-24 09:41:22,054] tcf_scenario:104 [INFO] current service_set is ['k8s', 'pim']
+[2026-11-24 09:41:22,054] tcf_scenario:49 [INFO] start to valid service relation
+[2026-11-24 09:41:22,054] tcf_scenario:59 [INFO] service_relation for scenario 3: {'swift': {'depend': [], 'mutex': ['vSAN', 'ceph']}, 'vSAN': {'depend': ['pim'], 'mutex': ['swift', 'ceph', 'os', 'k8s']}, 'os': {'depend': ['pim'], 'mutex': []}, 'pim': {'depend': ['k8s'], 'mutex': []}, 'k8s': {'depend': ['pim'], 'mutex': []}, 'ceph': {'depend': ['k8s'], 'mutex': []}, 'sdn': {'depend': ['os'], 'mutex': []}}
+[2026-11-24 09:41:22,054] tcf_scenario:84 [INFO] valid service relation completely
+[2026-11-24 09:41:22,054] orchestrate_paas:129 [INFO] no bm scenario, skip set bm host os versions
+[2026-11-24 09:41:22,054] deploy:467 [INFO] Traditional mode: seed_excel_path='/media/daisyseed_linux_dev7.0_7274/config_files/daisyseed.xlsx'
+[2026-11-24 09:41:22,062] read_seed_task:112 [WARNING] no daisy pxe_eth_name will not open daisy pxe
+[2026-11-24 09:41:22,063] read_seed_task:115 [INFO] daisy pxe eth name is 
+[2026-11-24 09:41:22,063] read_seed_data:359 [INFO] network MANAGEMENT 222.0.3.102 ip version is IPv4
+[2026-11-24 09:41:22,063] read_seed_data:359 [INFO] network MANAGEMENT_V6 2221:db8::2c7 ip version is IPv6
+[2026-11-24 09:41:22,063] read_seed_data:359 [INFO] network TECSClient 10.235.176.223 ip version is IPv4
+[2026-11-24 09:41:22,063] read_seed_data:359 [INFO] network MANAGEMENT 222.0.2.85 ip version is IPv4
+[2026-11-24 09:41:22,063] read_seed_data:359 [INFO] network MANAGEMENT_V6 2221:db8::332 ip version is IPv6
+[2026-11-24 09:41:22,063] read_seed_data:359 [INFO] network TECSClient 10.235.176.195 ip version is IPv4
+[2026-11-24 09:41:22,064] read_seed_data:359 [INFO] network MANAGEMENT 222.0.3.227 ip version is IPv4
+[2026-11-24 09:41:22,064] read_seed_data:359 [INFO] network MANAGEMENT_V6 2221:db8::22b ip version is IPv6
+[2026-11-24 09:41:22,064] read_seed_data:359 [INFO] network TECSClient 10.235.177.81 ip version is IPv4
+[2026-11-24 09:41:22,064] read_seed_data:359 [INFO] network MANAGEMENT 222.0.2.13 ip version is IPv4
+[2026-11-24 09:41:22,064] read_seed_data:359 [INFO] network MANAGEMENT_V6 2221:db8::2c8 ip version is IPv6
+[2026-11-24 09:41:22,064] read_seed_data:359 [INFO] network TECSClient 10.235.177.94 ip version is IPv4
+[2026-11-24 09:41:22,064] read_seed_data:359 [INFO] network MANAGEMENT 222.0.2.119 ip version is IPv4
+[2026-11-24 09:41:22,064] read_seed_data:359 [INFO] network MANAGEMENT_V6 2221:db8::2fe ip version is IPv6
+[2026-11-24 09:41:22,064] read_seed_data:359 [INFO] network TECSClient 10.235.176.95 ip version is IPv4
+[2026-11-24 09:41:22,064] read_seed_data:386 [INFO] {'paas-controller-1-1': {'network': {'MANAGEMENT': {'hostname': 'paas-controller-1-1', 'network_type': 'MANAGEMENT', 'vlan': '', 'net_port': 'ens23', 'ip_version': 'IPv4', 'host_ip': '222.0.3.102', 'vm_ip': '', 'netmask': '255.255.0.0', 'gateway': '', 'default_gateway': '', 'bond_name': '', 'bond_mode': '', 'enable_ptp': ''}, 'MANAGEMENT_V6': {'hostname': 'paas-controller-1-1', 'network_type': 'MANAGEMENT_V6', 'vlan': '', 'net_port': 'ens23', 'ip_version': 'IPv6', 'host_ip': '2221:db8::2c7', 'vm_ip': '', 'netmask': '64', 'gateway': '', 'default_gateway': '', 'bond_name': '', 'bond_mode': '', 'enable_ptp': ''}, 'TECSClient': {'hostname': 'paas-controller-1-1', 'network_type': 'TECSClient', 'vlan': '', 'net_port': 'ens24', 'ip_version': 'IPv4', 'host_ip': '10.235.176.223', 'vm_ip': '', 'netmask': '255.255.254.0', 'gateway': '', 'default_gateway': '', 'bond_name': '', 'bond_mode': '', 'enable_ptp': ''}}}, 'paas-controller-1-2': {'network': {'MANAGEMENT': {'hostname': 'paas-controller-1-2', 'network_type': 'MANAGEMENT', 'vlan': '', 'net_port': 'ens23', 'ip_version': 'IPv4', 'host_ip': '222.0.2.85', 'vm_ip': '', 'netmask': '255.255.0.0', 'gateway': '', 'default_gateway': '', 'bond_name': '', 'bond_mode': '', 'enable_ptp': ''}, 'MANAGEMENT_V6': {'hostname': 'paas-controller-1-2', 'network_type': 'MANAGEMENT_V6', 'vlan': '', 'net_port': 'ens23', 'ip_version': 'IPv6', 'host_ip': '2221:db8::332', 'vm_ip': '', 'netmask': '64', 'gateway': '', 'default_gateway': '', 'bond_name': '', 'bond_mode': '', 'enable_ptp': ''}, 'TECSClient': {'hostname': 'paas-controller-1-2', 'network_type': 'TECSClient', 'vlan': '', 'net_port': 'ens24', 'ip_version': 'IPv4', 'host_ip': '10.235.176.195', 'vm_ip': '', 'netmask': '255.255.254.0', 'gateway': '', 'default_gateway': '', 'bond_name': '', 'bond_mode': '', 'enable_ptp': ''}}}, 'paas-controller-1-3': {'network': {'MANAGEMENT': {'hostname': 'paas-controller-1-3', 'network_type': 'MANAGEMENT', 'vlan': '', 'net_port': 'ens23', 'ip_version': 'IPv4', 'host_ip': '222.0.3.227', 'vm_ip': '', 'netmask': '255.255.0.0', 'gateway': '', 'default_gateway': '', 'bond_name': '', 'bond_mode': '', 'enable_ptp': ''}, 'MANAGEMENT_V6': {'hostname': 'paas-controller-1-3', 'network_type': 'MANAGEMENT_V6', 'vlan': '', 'net_port': 'ens23', 'ip_version': 'IPv6', 'host_ip': '2221:db8::22b', 'vm_ip': '', 'netmask': '64', 'gateway': '', 'default_gateway': '', 'bond_name': '', 'bond_mode': '', 'enable_ptp': ''}, 'TECSClient': {'hostname': 'paas-controller-1-3', 'network_type': 'TECSClient', 'vlan': '', 'net_port': 'ens24', 'ip_version': 'IPv4', 'host_ip': '10.235.177.81', 'vm_ip': '', 'netmask': '255.255.254.0', 'gateway': '', 'default_gateway': '', 'bond_name': '', 'bond_mode': '', 'enable_ptp': ''}}}, 'minion-2-1': {'network': {'MANAGEMENT': {'hostname': 'minion-2-1', 'network_type': 'MANAGEMENT', 'vlan': '', 'net_port': 'ens23', 'ip_version': 'IPv4', 'host_ip': '222.0.2.13', 'vm_ip': '', 'netmask': '255.255.0.0', 'gateway': '', 'default_gateway': '', 'bond_name': '', 'bond_mode': '', 'enable_ptp': ''}, 'MANAGEMENT_V6': {'hostname': 'minion-2-1', 'network_type': 'MANAGEMENT_V6', 'vlan': '', 'net_port': 'ens23', 'ip_version': 'IPv6', 'host_ip': '2221:db8::2c8', 'vm_ip': '', 'netmask': '64', 'gateway': '', 'default_gateway': '', 'bond_name': '', 'bond_mode': '', 'enable_ptp': ''}, 'TECSClient': {'hostname': 'minion-2-1', 'network_type': 'TECSClient', 'vlan': '', 'net_port': 'ens24', 'ip_version': 'IPv4', 'host_ip': '10.235.177.94', 'vm_ip': '', 'netmask': '255.255.254.0', 'gateway': '', 'default_gateway': '', 'bond_name': '', 'bond_mode': '', 'enable_ptp': ''}}}, 'minion-3-1': {'network': {'MANAGEMENT': {'hostname': 'minion-3-1', 'network_type': 'MANAGEMENT', 'vlan': '', 'net_port': 'ens23', 'ip_version': 'IPv4', 'host_ip': '222.0.2.119', 'vm_ip': '', 'netmask': '255.255.0.0', 'gateway': '', 'default_gateway': '', 'bond_name': '', 'bond_mode': '', 'enable_ptp': ''}, 'MANAGEMENT_V6': {'hostname': 'minion-3-1', 'network_type': 'MANAGEMENT_V6', 'vlan': '', 'net_port': 'ens23', 'ip_version': 'IPv6', 'host_ip': '2221:db8::2fe', 'vm_ip': '', 'netmask': '64', 'gateway': '', 'default_gateway': '', 'bond_name': '', 'bond_mode': '', 'enable_ptp': ''}, 'TECSClient': {'hostname': 'minion-3-1', 'network_type': 'TECSClient', 'vlan': '', 'net_port': 'ens24', 'ip_version': 'IPv4', 'host_ip': '10.235.176.95', 'vm_ip': '', 'netmask': '255.255.254.0', 'gateway': '', 'default_gateway': '', 'bond_name': '', 'bond_mode': '', 'enable_ptp': ''}}}}
+[2026-11-24 09:41:22,065] aes:113 [INFO] start decrypt...
+[2026-11-24 09:41:22,065] aes:116 [INFO] decrypt success...
+[2026-11-24 09:41:22,065] read_seed_data:102 [WARNING] tecs_default_pwd or admin_password not encrypted
+[2026-11-24 09:41:22,067] scan_seed_excel:184 [INFO] read embedded-TCF seed data success
+[2026-11-24 09:41:22,067] app:57 [INFO] 127.0.0.1, POST /deploy/init, 200 OK, 0.064s
+[2026-11-24 09:41:22,079] read_seed_task:112 [WARNING] no daisy pxe_eth_name will not open daisy pxe
+[2026-11-24 09:41:22,079] read_seed_task:115 [INFO] daisy pxe eth name is 
+[2026-11-24 09:41:22,080] deploy:813 [INFO] start fix versionlist in /media/daisyseed_linux_dev7.0_7274/versions for /media/daisyseed_linux_dev7.0_7274/versions/TCFV7.26.40.06B01_NewStart-CGS-Linux-MAIN.V6.06.04P7B16-x86_64-devI334-OES-0026-I202611122222-FI.iso
+[2026-11-24 09:41:22,080] prepare_versionlist:48 [INFO] versionlist json file is defaultdict(<class 'list'>, {'TECS-CFV7.26.40.06B01-2026.11.23_23.36.11': ['TCFV7.26.40.06B01_x64_versionlist.json']})
+[2026-11-24 09:41:22,080] prepare_versionlist:62 [INFO] copy /media/daisyseed_linux_dev7.0_7274/versions/TCFV7.26.40.06B01_x64_versionlist.json to /media/daisyseed_linux_dev7.0_7274/versions/versionlist.json
+[2026-11-24 09:41:22,080] deploy:813 [INFO] start fix versionlist in /media/daisyseed_linux_dev7.0_7274/versions for /media/daisyseed_linux_dev7.0_7274/versions/TCFV7.26.40.06B01_PICT-3rdparty-V7.26.40.06.B01_20261123190147_paas.tar.gz
+[2026-11-24 09:41:22,081] prepare_versionlist:48 [INFO] versionlist json file is defaultdict(<class 'list'>, {'TECS-CFV7.26.40.06B01-2026.11.23_23.36.11': ['versionlist.json', 'TCFV7.26.40.06B01_x64_versionlist.json']})
+[2026-11-24 09:41:22,081] deploy:813 [INFO] start fix versionlist in /media/daisyseed_linux_dev7.0_7274/versions for /media/daisyseed_linux_dev7.0_7274/versions/TCFV7.26.40.06B01_PICTV7.26.40.06.B01_20261123190147_paas.tar.gz
+[2026-11-24 09:41:22,081] prepare_versionlist:48 [INFO] versionlist json file is defaultdict(<class 'list'>, {'TECS-CFV7.26.40.06B01-2026.11.23_23.36.11': ['versionlist.json', 'TCFV7.26.40.06B01_x64_versionlist.json']})
+[2026-11-24 09:41:22,081] deploy:813 [INFO] start fix versionlist in /media/daisyseed_linux_dev7.0_7274/versions for /media/daisyseed_linux_dev7.0_7274/versions/TCFV7.26.40.06B01_daisy-2020.7.26.40-8.1.12251-28387662.zncgsl6.x86_64.rpm
+[2026-11-24 09:41:22,082] prepare_versionlist:48 [INFO] versionlist json file is defaultdict(<class 'list'>, {'TECS-CFV7.26.40.06B01-2026.11.23_23.36.11': ['versionlist.json', 'TCFV7.26.40.06B01_x64_versionlist.json']})
+[2026-11-24 09:41:22,082] deploy:813 [INFO] start fix versionlist in /media/daisyseed_linux_dev7.0_7274/versions for /media/daisyseed_linux_dev7.0_7274/versions/TCFV7.26.40.06B01_common-service-ume-dev7.0-52145.tar.gz
+[2026-11-24 09:41:22,082] prepare_versionlist:48 [INFO] versionlist json file is defaultdict(<class 'list'>, {'TECS-CFV7.26.40.06B01-2026.11.23_23.36.11': ['versionlist.json', 'TCFV7.26.40.06B01_x64_versionlist.json']})
+[2026-11-24 09:41:22,082] deploy:813 [INFO] start fix versionlist in /media/daisyseed_linux_dev7.0_7274/versions for /media/daisyseed_linux_dev7.0_7274/versions/TCFV7.26.40.06B01_PICTV7.26.40.06.B01_20261123190147_techsrv.tar.gz
+[2026-11-24 09:41:22,083] prepare_versionlist:48 [INFO] versionlist json file is defaultdict(<class 'list'>, {'TECS-CFV7.26.40.06B01-2026.11.23_23.36.11': ['versionlist.json', 'TCFV7.26.40.06B01_x64_versionlist.json']})
+[2026-11-24 09:41:22,083] deploy:877 [INFO] daisyseed template deploy file versions: defaultdict(<class 'list'>, {'os': ['/media/daisyseed_linux_dev7.0_7274/versions/TCFV7.26.40.06B01_NewStart-CGS-Linux-MAIN.V6.06.04P7B16-x86_64-devI334-OES-0026-I202611122222-FI.iso'], '3rdparty': ['/media/daisyseed_linux_dev7.0_7274/versions/TCFV7.26.40.06B01_PICT-3rdparty-V7.26.40.06.B01_20261123190147_paas.tar.gz'], 'openpalette': ['/media/daisyseed_linux_dev7.0_7274/versions/TCFV7.26.40.06B01_PICTV7.26.40.06.B01_20261123190147_paas.tar.gz'], 'daisy': ['/media/daisyseed_linux_dev7.0_7274/versions/TCFV7.26.40.06B01_daisy-2020.7.26.40-8.1.12251-28387662.zncgsl6.x86_64.rpm'], 'common_service': ['/media/daisyseed_linux_dev7.0_7274/versions/TCFV7.26.40.06B01_common-service-ume-dev7.0-52145.tar.gz'], 'techsrv': ['/media/daisyseed_linux_dev7.0_7274/versions/TCFV7.26.40.06B01_PICTV7.26.40.06.B01_20261123190147_techsrv.tar.gz']})
+[2026-11-24 09:41:22,091] deploy:795 [INFO] Host and VM Configuration of paas-controller-1-1: {'BMC Address': '', 'Node Type': 'PaaSController', 'Installation disk': 'sda', 'HOST Name': 'paas-controller-1-1', 'Deploy Target': 'daisy:ssh', 'VM Name': '', 'VM RAM': '', 'VM vCPU Number': '', 'Placement Size(G)': 200.0}
+[2026-11-24 09:41:22,091] deploy:795 [INFO] Host and VM Configuration of paas-controller-1-2: {'BMC Address': '', 'Node Type': 'PaaSController', 'Installation disk': 'sda', 'HOST Name': 'paas-controller-1-2', 'Deploy Target': 'daisy:ssh', 'VM Name': '', 'VM RAM': '', 'VM vCPU Number': '', 'Placement Size(G)': 200.0}
+[2026-11-24 09:41:22,091] deploy:795 [INFO] Host and VM Configuration of paas-controller-1-3: {'BMC Address': '', 'Node Type': 'PaaSController', 'Installation disk': 'sda', 'HOST Name': 'paas-controller-1-3', 'Deploy Target': 'daisy:ssh', 'VM Name': '', 'VM RAM': '', 'VM vCPU Number': '', 'Placement Size(G)': 200.0}
+[2026-11-24 09:41:22,091] deploy:795 [INFO] Host and VM Configuration of minion-2-1: {'BMC Address': '', 'Node Type': 'Minion', 'Installation disk': 'sda', 'HOST Name': 'minion-2-1', 'Deploy Target': 'daisy:ssh', 'VM Name': '', 'VM RAM': '', 'VM vCPU Number': '', 'Placement Size(G)': 200.0}
+[2026-11-24 09:41:22,091] deploy:795 [INFO] Host and VM Configuration of minion-3-1: {'BMC Address': '', 'Node Type': 'Minion', 'Installation disk': 'sda', 'HOST Name': 'minion-3-1', 'Deploy Target': 'daisy:ssh', 'VM Name': '', 'VM RAM': '', 'VM vCPU Number': '', 'Placement Size(G)': 200.0}
+[2026-11-24 09:41:22,091] deploy:690 [INFO] extra:{}
+[2026-11-24 09:41:22,091] deploy:693 [WARNING] cluster_action is not uninstall_redeploy
+[2026-11-24 09:41:22,091] work_thread:231 [INFO] Work Thread Start
+[2026-11-24 09:41:22,092] app:57 [INFO] 127.0.0.1, POST /deploy/start, 200 OK, 0.022s
+[2026-11-24 09:41:22,164] tools:102 [INFO] stop hwman rc=0, stdout='no hwMan process found\n', stderr=''
+[2026-11-24 09:41:22,182] tools:102 [INFO] stop ssh_tunnel rc=0, stdout='2026-11-24 09:41:22. stop.sh stopping daisyseed ssh tunnel...\n2026-11-24 09:41:22. stop.sh no ssh tunnel process found\n', stderr=''
+[2026-11-24 09:41:22,188] tools:102 [INFO] stop dhcp_tftp rc=0, stdout='no daisyseed_dhcp_tftp process found\n', stderr=''
+[2026-11-24 09:41:22,200] tools:102 [INFO] stop ftp_http rc=0, stdout='no daisyseed_ftp_http process found\n', stderr=''
+[2026-11-24 09:41:22,205] tools:102 [INFO] stop ftp_upload rc=0, stdout='no daisyseed_ftp_upload process found\n', stderr=''
+[2026-11-24 09:41:22,205] work_thread:115 [INFO] start embedded-TCF scenario deployment
+[2026-11-24 09:41:22,205] work_thread:120 [INFO] task_to_do:['deploy_prepare', 'storage_check', 'deploy_node_check', 'first_bootstrap', 'install_tcf_common_service', 'install_daisy', 'upload_versions', 'discover_host', 'modify_hostname', 'second_bootstrap', 'paas', 'paas_config', 'deploy_check', 'set_host_versions', 'clean_deploy_environment', 'paas_post_task']
+[2026-11-24 09:41:22,205] work_thread:134 [INFO] deploy_prepare now is processing!
+[2026-11-24 09:41:22,206] install_prepare:77 [INFO] process TCF package
+[2026-11-24 09:41:22,206] install_prepare:84 [INFO] no tcf package in versions
+[2026-11-24 09:41:22,206] install_prepare:193 [INFO] start check paas excel 
+[2026-11-24 09:41:22,480] node_storage_config:1329 [INFO] print storage templates sheet called
+[2026-11-24 09:41:22,480] node_storage_config:1331 [INFO] [
+    {
+        "name": "VM-Local-100",
+        "description": "系统盘和数据盘共100G，其中/var/crash独立分区",
+        "disk_type": "Local",
+        "device_name": "/",
+        "capacity": "N/A",
+        "backend_type": "N/A",
+        "disk_backend_info": "N/A",
+        "multiattach": "no",
+        "lvm_enable": "yes",
+        "vg_name": [
+            "vg_sys",
+            "vg_crash",
+            "vg_paasdata",
+            "vg_paasdata"
+        ],
+        "partition_size": [
+            "20",
+            "15",
+            "100%FREE",
+            "5"
+        ],
+        "lv_name": [
+            "/",
+            "/",
+            "/",
+            "/"
+        ],
+        "filesystem_type": [
+            "ext4",
+            "xfs",
+            "xfs",
+            "xfs"
+        ],
+        "mountpoint": [
+            "/",
+            "/var/crash",
+            "/paasdata",
+            "/paasdata/op-auditlog"
+        ],
+        "mntopts": [
+            "/",
+            "/",
+            "/",
+            "/"
+        ],
+        "pre_create_dirs": [
+            "/",
+            "/",
+            "/",
+            "/"
+        ]
+    },
+    {
+        "name": "vm-local-glusterfs",
+        "description": "GlusterFS服务数据云盘",
+        "disk_type": "Local",
+        "device_name": "/dev/vda",
+        "capacity": "N/A",
+        "backend_type": "N/A",
+        "disk_backend_info": "N/A",
+        "multiattach": "no",
+        "lvm_enable": "yes",
+        "vg_name": [
+            "vg_sys",
+            "vg_crash",
+            "vg_paasdata",
+            "vg_paasdata",
+            "vg_paasdata",
+            "vg_paasdata",
+            "vg_glusterdata",
+            "vg_mppdb"
+        ],
+        "partition_size": [
+            "28",
+            "15",
+            "100%FREE",
+            "10",
+            "5",
+            "100",
+            "50",
+            "50"
+        ],
+        "lv_name": [
+            "/",
+            "/",
+            "/",
+            "/",
+            "/",
+            "/",
+            "/",
+            "/"
+        ],
+        "filesystem_type": [
+            "ext4",
+            "xfs",
+            "xfs",
+            "xfs",
+            "xfs",
+            "xfs",
+            "xfs",
+            "xfs"
+        ],
+        "mountpoint": [
+            "/",
+            "/var/crash",
+            "/paasdata",
+            "/paasdata/op-log",
+            "/paasdata/op-auditlog",
+            "/paasdata/offline",
+            "/glusterdata/volumedata",
+            "/mppdb"
+        ],
+        "mntopts": [
+            "/",
+            "/",
+            "/",
+            "/",
+            "/",
+            "/",
+            "/",
+            "/"
+        ],
+        "pre_create_dirs": [
+            "/",
+            "/",
+            "/",
+            "/",
+            "/",
+            "/",
+            "/",
+            "/"
+        ]
+    }
+]
+[2026-11-24 09:41:22,481] node_storage_config:1332 [INFO] print storage templates sheet finish
+[2026-11-24 09:41:22,504] node_common_config:1532 [INFO] print nodes sheet called
+[2026-11-24 09:41:22,504] node_common_config:1534 [INFO] [
+    {
+        "ori_nodename": "paas-controller-1-1-aa52fbd3-b6b6-40e0-a0ff-237ef49d9cc5",
+        "name": "paas-controller-1-1-aa52fbd3-b6b6-40e0-a0ff-237ef49d9cc5",
+        "node_type": "PaaSController/Minion",
+        "role": "PaaSController/Minion/GlusterFS_Server",
+        "type": "VM",
+        "node_templates": "Controller-VM",
+        "storage_templates": "vm-local-glusterfs",
+        "computing_enhancement_templates": "computing_no_slb",
+        "flavor": "32c120g1200g",
+        "number": "1",
+        "labels": "Idos:reserved,AIO_LCM:true,idos_middleware:true,URAN_umeops_etcd:true,NIA_pg_cluster1:true,RAN_ftp_cluster1:true,RAN_ftp_cluster2:true,RAN_ftp_cluster3:true,RAN_ftp_cluster4:true,RAN_ftp_cluster5:true,RAN_ftp_cluster_pm_1:true,RAN_ftp_cluster_remsdr_1:true,RAN_ftp_cluster_rancm_1:true,RAN_ftp_cluster_otcp_1:true,RAN_gp_master_cluster1:true,RAN_gp_segment_cluster1:true,RAN_es_cluster1:true,RAN_es_cluster2:true,RAN_es_cluster3:true,RAN_es_cluster4:true,RAN_kafka_cluster1:true,RAN_zk_cluster1:true,RAN_kafka_cluster2:true,RAN_pg_cluster1:true,RAN_pg_cluster_ssm:true,RAN_pg_cluster3_1:true,RAN_pg_cluster2:true,RAN_pgcache_cluster1:true,RAN_redis_cluster1:true,RAN_logstash_cluster1:true,RAN_ldap_cluster1:true,RAN_ldap_cluster2:true,cs_service:true,UME_product_label:true,privilege:true",
+        "uuid": "f3ef46e5-e540-48d8-a92c-29e36005e040",
+        "enable_vm_cpu_pinning": "yes",
+        "enable_vm_hugepage": "yes",
+        "iqn_name": "",
+        "hostname": "paas-controller-1-1",
+        "phyhost": "",
+        "availability_zone": "",
+        "host_aggregate_metadata": "",
+        "server_group": "",
+        "preset_port_templates": "",
+        "net_api_ip": "222.0.3.102",
+        "net_api_ip_v6": "2221:db8::2c7",
+        "net_iapi_ip": "10.235.176.223",
+        "net_iapi_ip_v6": "",
+        "net_sto_ip": "",
+        "net_sto_ip_v6": "",
+        "net_sto2_ip": "",
+        "net_sto2_ip_v6": "",
+        "net_sto_mgt_ip": "",
+        "net_sto_mgt_ip_v6": "",
+        "net_debug_ip": "",
+        "net_debug_ip_v6": "",
+        "net_admin_ip": "",
+        "net_admin_ip_v6": "",
+        "net_outband_ip": "",
+        "net_outband_ip_v6": "",
+        "net_heartbeat_ip": "",
+        "net_heartbeat_ip_v6": "",
+        "net_mgmt_ip": "",
+        "net_mgmt_ip_v6": "",
+        "net_ex1_ip": "222.222.0.133",
+        "net_ex1_ip_v6": "2222:db8::67"
+    },
+    {
+        "ori_nodename": "paas-controller-1-2-aa52fbd3-b6b6-40e0-a0ff-237ef49d9cc5",
+        "name": "paas-controller-1-2-aa52fbd3-b6b6-40e0-a0ff-237ef49d9cc5",
+        "node_type": "PaaSController/Minion",
+        "role": "PaaSController/Minion/GlusterFS_Server",
+        "type": "VM",
+        "node_templates": "Controller-VM",
+        "storage_templates": "vm-local-glusterfs",
+        "computing_enhancement_templates": "computing_no_slb",
+        "flavor": "32c120g1200g",
+        "number": "1",
+        "labels": "Idos:reserved,AIO_LCM:true,cs_service:true,UME_product_label:true,privilege:true",
+        "uuid": "3ce7fda7-e78d-4ea4-87ca-08822175cb15",
+        "enable_vm_cpu_pinning": "yes",
+        "enable_vm_hugepage": "yes",
+        "iqn_name": "",
+        "hostname": "paas-controller-1-2",
+        "phyhost": "",
+        "availability_zone": "",
+        "host_aggregate_metadata": "",
+        "server_group": "",
+        "preset_port_templates": "",
+        "net_api_ip": "222.0.2.85",
+        "net_api_ip_v6": "2221:db8::332",
+        "net_iapi_ip": "10.235.176.195",
+        "net_iapi_ip_v6": "",
+        "net_sto_ip": "",
+        "net_sto_ip_v6": "",
+        "net_sto2_ip": "",
+        "net_sto2_ip_v6": "",
+        "net_sto_mgt_ip": "",
+        "net_sto_mgt_ip_v6": "",
+        "net_debug_ip": "",
+        "net_debug_ip_v6": "",
+        "net_admin_ip": "",
+        "net_admin_ip_v6": "",
+        "net_outband_ip": "",
+        "net_outband_ip_v6": "",
+        "net_heartbeat_ip": "",
+        "net_heartbeat_ip_v6": "",
+        "net_mgmt_ip": "",
+        "net_mgmt_ip_v6": "",
+        "net_ex1_ip": "222.222.3.122",
+        "net_ex1_ip_v6": "2222:db8::83"
+    },
+    {
+        "ori_nodename": "paas-controller-1-3-aa52fbd3-b6b6-40e0-a0ff-237ef49d9cc5",
+        "name": "paas-controller-1-3-aa52fbd3-b6b6-40e0-a0ff-237ef49d9cc5",
+        "node_type": "PaaSController/Minion",
+        "role": "PaaSController/Minion/GlusterFS_Server",
+        "type": "VM",
+        "node_templates": "Controller-VM",
+        "storage_templates": "vm-local-glusterfs",
+        "computing_enhancement_templates": "computing_no_slb",
+        "flavor": "32c120g1200g",
+        "number": "1",
+        "labels": "Idos:reserved,AIO_LCM:true,cs_service:true,UME_product_label:true,privilege:true",
+        "uuid": "88643396-b52f-44a8-9df8-cfc498a446ab",
+        "enable_vm_cpu_pinning": "yes",
+        "enable_vm_hugepage": "yes",
+        "iqn_name": "",
+        "hostname": "paas-controller-1-3",
+        "phyhost": "",
+        "availability_zone": "",
+        "host_aggregate_metadata": "",
+        "server_group": "",
+        "preset_port_templates": "2",
+        "net_api_ip": "222.0.3.227",
+        "net_api_ip_v6": "2221:db8::22b",
+        "net_iapi_ip": "10.235.177.81",
+        "net_iapi_ip_v6": "",
+        "net_sto_ip": "",
+        "net_sto_ip_v6": "",
+        "net_sto2_ip": "",
+        "net_sto2_ip_v6": "",
+        "net_sto_mgt_ip": "",
+        "net_sto_mgt_ip_v6": "",
+        "net_debug_ip": "",
+        "net_debug_ip_v6": "",
+        "net_admin_ip": "",
+        "net_admin_ip_v6": "",
+        "net_outband_ip": "",
+        "net_outband_ip_v6": "",
+        "net_heartbeat_ip": "",
+        "net_heartbeat_ip_v6": "",
+        "net_mgmt_ip": "",
+        "net_mgmt_ip_v6": "",
+        "net_ex1_ip": "222.222.3.98",
+        "net_ex1_ip_v6": "2222:db8::1e6"
+    },
+    {
+        "ori_nodename": "minion-2-1-aa52fbd3-b6b6-40e0-a0ff-237ef49d9cc5",
+        "name": "minion-2-1-aa52fbd3-b6b6-40e0-a0ff-237ef49d9cc5",
+        "node_type": "Minion",
+        "role": "Minion",
+        "type": "VM",
+        "node_templates": "Minion-VM",
+        "storage_templates": "VM-Local-100",
+        "computing_enhancement_templates": "computing_slb",
+        "flavor": "32c120g1200g",
+        "number": "1",
+        "labels": "UME_product_label:true,slb:true,privilege:true",
+        "uuid": "072b112d-ff19-4dc8-8965-a64530560fc6",
+        "enable_vm_cpu_pinning": "yes",
+        "enable_vm_hugepage": "yes",
+        "iqn_name": "",
+        "hostname": "minion-2-1",
+        "phyhost": "",
+        "availability_zone": "",
+        "host_aggregate_metadata": "",
+        "server_group": "",
+        "preset_port_templates": "1",
+        "net_api_ip": "222.0.2.13",
+        "net_api_ip_v6": "2221:db8::2c8",
+        "net_iapi_ip": "10.235.177.94",
+        "net_iapi_ip_v6": "",
+        "net_sto_ip": "",
+        "net_sto_ip_v6": "",
+        "net_sto2_ip": "",
+        "net_sto2_ip_v6": "",
+        "net_sto_mgt_ip": "",
+        "net_sto_mgt_ip_v6": "",
+        "net_debug_ip": "",
+        "net_debug_ip_v6": "",
+        "net_admin_ip": "",
+        "net_admin_ip_v6": "",
+        "net_outband_ip": "",
+        "net_outband_ip_v6": "",
+        "net_heartbeat_ip": "",
+        "net_heartbeat_ip_v6": "",
+        "net_mgmt_ip": "",
+        "net_mgmt_ip_v6": "",
+        "net_ex1_ip": "222.222.2.163",
+        "net_ex1_ip_v6": "2222:db8::7f"
+    },
+    {
+        "ori_nodename": "minion-3-1-aa52fbd3-b6b6-40e0-a0ff-237ef49d9cc5",
+        "name": "minion-3-1-aa52fbd3-b6b6-40e0-a0ff-237ef49d9cc5",
+        "node_type": "Minion",
+        "role": "Minion",
+        "type": "VM",
+        "node_templates": "Minion-VM",
+        "storage_templates": "VM-Local-100",
+        "computing_enhancement_templates": "computing_no_slb",
+        "flavor": "16c48g300g",
+        "number": "1",
+        "labels": "privilege:true",
+        "uuid": "05064b45-70c2-48f5-b9b0-a4e0f5d97c3d",
+        "enable_vm_cpu_pinning": "yes",
+        "enable_vm_hugepage": "yes",
+        "iqn_name": "",
+        "hostname": "minion-3-1",
+        "phyhost": "",
+        "availability_zone": "",
+        "host_aggregate_metadata": "",
+        "server_group": "",
+        "preset_port_templates": "3",
+        "net_api_ip": "222.0.2.119",
+        "net_api_ip_v6": "2221:db8::2fe",
+        "net_iapi_ip": "10.235.176.95",
+        "net_iapi_ip_v6": "",
+        "net_sto_ip": "",
+        "net_sto_ip_v6": "",
+        "net_sto2_ip": "",
+        "net_sto2_ip_v6": "",
+        "net_sto_mgt_ip": "",
+        "net_sto_mgt_ip_v6": "",
+        "net_debug_ip": "",
+        "net_debug_ip_v6": "",
+        "net_admin_ip": "",
+        "net_admin_ip_v6": "",
+        "net_outband_ip": "",
+        "net_outband_ip_v6": "",
+        "net_heartbeat_ip": "",
+        "net_heartbeat_ip_v6": "",
+        "net_mgmt_ip": "",
+        "net_mgmt_ip_v6": "",
+        "net_ex1_ip": "222.222.2.35",
+        "net_ex1_ip_v6": "2222:db8::159"
+    }
+]
+[2026-11-24 09:41:22,504] node_common_config:1535 [INFO] print nodes sheet finish
+[2026-11-24 09:41:22,573] inet_common_check:453 [INFO] vips is empty, not need check
+[2026-11-24 09:41:22,574] inet_common_check:453 [INFO] allocation_pools is empty, not need check
+[2026-11-24 09:41:22,576] inet_common_check:453 [INFO] service_allocation_pools is empty, not need check
+[2026-11-24 09:41:22,576] inet_common_check:453 [INFO] service_allocation_pools is empty, not need check
+[2026-11-24 09:41:22,576] inet_common_check:453 [INFO] service_allocation_pools is empty, not need check
+[2026-11-24 09:41:22,835] install_prepare:42 [INFO] check paas excel result: {'statistics': {'success': 39, 'failed': 0, 'warning': 0}, 'details': [{'checkitem': 'PaaS config model check', 'level': 'success', 'message': 'skip this checkitem when tcf_scenario is not RAN-MEC-MINI', 'detail': ''}, {'checkitem': 'PaaS global config check', 'level': 'success', 'message': 'PaaS global config check success.', 'detail': ''}, {'checkitem': 'PaaS cluster config check', 'level': 'success', 'message': 'PaaS clusters config check success.', 'detail': ''}, {'checkitem': 'PaaS lustre storage config check', 'level': 'success', 'message': '', 'detail': ''}, {'checkitem': 'PaaS node storage config check', 'level': 'success', 'message': 'PaaS node storage config check success.', 'detail': ''}, {'checkitem': 'PaaS node vip config check', 'level': 'success', 'message': 'PaaS node vip config check success.', 'detail': ''}, {'checkitem': 'PaaS nodes config check', 'level': 'success', 'message': 'PaaS nodes config check success.', 'detail': ''}, {'checkitem': 'PaaS node templates usage check', 'level': 'success', 'message': 'PaaS node templates usage check success.', 'detail': ''}, {'checkitem': 'PaaS node ipaddrs config check', 'level': 'success', 'message': 'PaaS node ipaddrs config check success.', 'detail': ''}, {'checkitem': 'Paas node network templates check', 'level': 'success', 'message': 'Paas node network templates check success.', 'detail': ''}, {'checkitem': 'Paas node networks config check', 'level': 'success', 'message': 'Paas node networks config check success.', 'detail': ''}, {'checkitem': 'Paas service gateway config check', 'level': 'success', 'message': 'Paas service gateway config check success.', 'detail': ''}, {'checkitem': 'Paas network expansion config check', 'level': 'success', 'message': 'Paas network expansion config check success.', 'detail': ''}, {'checkitem': 'Paas other networks config check', 'level': 'success', 'message': 'Paas other networks config check success.', 'detail': ''}, {'checkitem': 'PaaS default app network config check', 'level': 'success', 'message': 'skip this checkitem when [global]:[tcf_scenario] is UME-standard', 'detail': ''}, {'checkitem': 'PaaS default app egress gateway config check', 'level': 'success', 'message': 'skip this checkitem when [global]:[tcf_scenario] is UME-standard', 'detail': ''}, {'checkitem': 'PaaS additional network config check', 'level': 'success', 'message': 'skip this checkitem when [global]:[tcf_scenario] is UME-standard', 'detail': ''}, {'checkitem': 'PaaS physical network config check', 'level': 'success', 'message': 'skip this checkitem when [global]:[tcf_scenario] is UME-standard', 'detail': ''}, {'checkitem': 'PaaS node network device config check', 'level': 'success', 'message': 'skip this checkitem when [global]:[tcf_scenario] is UME-standard', 'detail': ''}, {'checkitem': 'PaaS node physnet mapping policy config check', 'level': 'success', 'message': 'skip this checkitem when [global]:[tcf_scenario] is UME-standard', 'detail': ''}, {'checkitem': 'PaaS container network config check', 'level': 'success', 'message': 'PaaS container_network_config check success.', 'detail': ''}, {'checkitem': 'PaaS slb config check', 'level': 'success', 'message': 'PaaS slb config check success.', 'detail': ''}, {'checkitem': 'Paas kata config check', 'level': 'success', 'message': 'PaaS kata config check success.', 'detail': ''}, {'checkitem': 'PaaS computing enhancement check', 'level': 'success', 'message': 'PaaS computing_enhancement_templates config check success.', 'detail': ''}, {'checkitem': 'PaaS sp nfs config check', 'level': 'success', 'message': '', 'detail': ''}, {'checkitem': 'PaaS cephfs templates check', 'level': 'success', 'message': '', 'detail': ''}, {'checkitem': 'PaaS storage device interface config check', 'level': 'success', 'message': 'PaaS storage device interface config check success.', 'detail': ''}, {'checkitem': 'PaaS dynamic blockstorage pool config check', 'level': 'success', 'message': 'PaaS dynamic blockstorage pool config check success.', 'detail': ''}, {'checkitem': 'PaaS nfs ha cluster config check', 'level': 'success', 'message': 'PaaS filestorage_cluster_config config check success.', 'detail': ''}, {'checkitem': 'PaaS gluster cluster config check', 'level': 'success', 'message': 'PaaS gluster cluster config check success.', 'detail': ''}, {'checkitem': 'PaaS loadbalancer global check', 'level': 'success', 'message': 'PaaS loadbalancer global check success.', 'detail': ''}, {'checkitem': 'PaaS xlb instance config check', 'level': 'success', 'message': '', 'detail': ''}, {'checkitem': 'PaaS servicemesh config check', 'level': 'success', 'message': '', 'detail': ''}, {'checkitem': 'PaaS loadbalancer service ip config check', 'level': 'success', 'message': '', 'detail': ''}, {'checkitem': 'PaaS thirdparty nas config check', 'level': 'success', 'message': 'PaaS thirdparty nas config check success.', 'detail': ''}, {'checkitem': 'PaaS b100 nas config check', 'level': 'success', 'message': 'PaaS b100 nas config check success.', 'detail': ''}, {'checkitem': 'PaaS zenic config check', 'level': 'success', 'message': '', 'detail': ''}, {'checkitem': 'PaaS leofs config check', 'level': 'success', 'message': 'PaaS leofs config check success.', 'detail': ''}, {'checkitem': 'PaaS manila shared storageclass config check', 'level': 'success', 'message': 'PaaS manila shared storageclass config check success.', 'detail': ''}], 'result_path': '/media/daisyseed_linux_dev7.0_7274/daisy-common-utils/daisy_common_utils/precheck/20261124-094122.json'}
+[2026-11-24 09:41:22,866] net_om_check:58 [INFO] no need check net_om network
+[2026-11-24 09:41:22,866] install_prepare:243 [INFO] start infer bm and os version check
+[2026-11-24 09:41:22,866] os_version_check:33 [INFO] start os version check for infer bm
+[2026-11-24 09:41:22,866] disk_info:51 [INFO] controller host name:paas-controller-1-1, ip:10.235.176.223
+[2026-11-24 09:41:22,866] disk_info:51 [INFO] controller host name:paas-controller-1-2, ip:10.235.176.195
+[2026-11-24 09:41:22,866] disk_info:51 [INFO] controller host name:paas-controller-1-3, ip:10.235.177.81
+[2026-11-24 09:41:22,866] disk_info:53 [INFO] all controller hosts connect ip is : {'paas-controller-1-1': '10.235.176.223', 'paas-controller-1-2': '10.235.176.195', 'paas-controller-1-3': '10.235.177.81'}
+[2026-11-24 09:41:22,866] disk_info:108 [INFO] host name:minion-2-1, TECSClient ip is empty, use MANAGEMENT ip.
+[2026-11-24 09:41:22,866] disk_info:120 [INFO] minion host name:minion-2-1, ip:222.0.2.13
+[2026-11-24 09:41:22,866] disk_info:108 [INFO] host name:minion-3-1, TECSClient ip is empty, use MANAGEMENT ip.
+[2026-11-24 09:41:22,867] disk_info:120 [INFO] minion host name:minion-3-1, ip:222.0.2.119
+[2026-11-24 09:41:22,867] disk_info:123 [INFO] all minion hosts connect ip is : {'minion-2-1': '222.0.2.13', 'minion-3-1': '222.0.2.119'}
+[2026-11-24 09:41:22,867] os_version_check:43 [INFO] start os check on 5 nodes
+[2026-11-24 09:41:22,867] os_version_check:226 [INFO] start exec paas-controller-1-1 10.235.176.223 check cmd test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found'
+[2026-11-24 09:41:22,867] os_version_check:226 [INFO] start exec paas-controller-1-2 10.235.176.195 check cmd test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found'
+[2026-11-24 09:41:22,868] aes:113 [INFO] start decrypt...
+[2026-11-24 09:41:22,868] os_version_check:226 [INFO] start exec paas-controller-1-3 10.235.177.81 check cmd test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found'
+[2026-11-24 09:41:22,868] os_version_check:249 [INFO] start exec minion-2-1 222.0.2.13 check cmd test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found' via transit 10.235.176.223
+[2026-11-24 09:41:22,868] aes:113 [INFO] start decrypt...
+[2026-11-24 09:41:22,868] os_version_check:249 [INFO] start exec minion-3-1 222.0.2.119 check cmd test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found' via transit 10.235.176.223
+[2026-11-24 09:41:22,869] aes:116 [INFO] decrypt success...
+[2026-11-24 09:41:22,869] aes:113 [INFO] start decrypt...
+[2026-11-24 09:41:22,869] aes:113 [INFO] start decrypt...
+[2026-11-24 09:41:22,869] aes:113 [INFO] start decrypt...
+[2026-11-24 09:41:22,869] ssh_client:189 [INFO] execute 'test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found'' on 10.235.176.223 attempt 1
+[2026-11-24 09:41:22,870] aes:116 [INFO] decrypt success...
+[2026-11-24 09:41:22,871] ssh_client:189 [INFO] execute 'test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found'' on 10.235.176.195 attempt 1
+[2026-11-24 09:41:22,870] aes:116 [INFO] decrypt success...
+[2026-11-24 09:41:22,870] aes:116 [INFO] decrypt success...
+[2026-11-24 09:41:22,870] aes:116 [INFO] decrypt success...
+[2026-11-24 09:41:22,871] ssh_client:189 [INFO] execute 'mkdir -p /tmp/8bb65029cf8e4a68b6f05011856a0405' on 10.235.176.223 attempt 1
+[2026-11-24 09:41:22,871] ssh_client:189 [INFO] execute 'mkdir -p /tmp/46c4c0a274a74b4dbc26d101d307c6ea' on 10.235.176.223 attempt 1
+[2026-11-24 09:41:22,871] ssh_client:189 [INFO] execute 'test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found'' on 10.235.177.81 attempt 1
+[2026-11-24 09:41:23,238] ssh_client:95 [INFO] upload /media/daisyseed_linux_dev7.0_7274/daisyseed/api/common/ssh_client.py to 10.235.176.223:/tmp/46c4c0a274a74b4dbc26d101d307c6ea/ssh_client.py
+[2026-11-24 09:41:23,238] ssh_client:95 [INFO] upload /media/daisyseed_linux_dev7.0_7274/daisyseed/api/common/ssh_client.py to 10.235.176.223:/tmp/8bb65029cf8e4a68b6f05011856a0405/ssh_client.py
+[2026-11-24 09:41:23,346] ssh_client:95 [INFO] upload /media/daisyseed_linux_dev7.0_7274/daisyseed/api/common/ssh_client_tool.py to 10.235.176.223:/tmp/46c4c0a274a74b4dbc26d101d307c6ea/ssh_client_tool.py
+[2026-11-24 09:41:23,346] ssh_client:95 [INFO] upload /media/daisyseed_linux_dev7.0_7274/daisyseed/api/common/ssh_client_tool.py to 10.235.176.223:/tmp/8bb65029cf8e4a68b6f05011856a0405/ssh_client_tool.py
+[2026-11-24 09:41:23,453] ssh_client:95 [INFO] upload /media/daisyseed_linux_dev7.0_7274/daisyseed/api/common/scp_client_tool.py to 10.235.176.223:/tmp/8bb65029cf8e4a68b6f05011856a0405/scp_client_tool.py
+[2026-11-24 09:41:23,453] ssh_client:95 [INFO] upload /media/daisyseed_linux_dev7.0_7274/daisyseed/api/common/scp_client_tool.py to 10.235.176.223:/tmp/46c4c0a274a74b4dbc26d101d307c6ea/scp_client_tool.py
+[2026-11-24 09:41:23,457] ssh_client:189 [INFO] execute '$(command -v pythonlatest || echo python3) /tmp/46c4c0a274a74b4dbc26d101d307c6ea/ssh_client_tool.py 222.0.2.119 tecs "test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found'"' on 10.235.176.223 attempt 1
+[2026-11-24 09:41:23,457] ssh_client:189 [INFO] execute '$(command -v pythonlatest || echo python3) /tmp/8bb65029cf8e4a68b6f05011856a0405/ssh_client_tool.py 222.0.2.13 tecs "test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found'"' on 10.235.176.223 attempt 1
+[2026-11-24 09:41:24,061] ssh_client:189 [INFO] execute 'rm -rf /tmp/46c4c0a274a74b4dbc26d101d307c6ea' on 10.235.176.223 attempt 1
+[2026-11-24 09:41:26,926] ssh_client:234 [WARNING] stderror is: connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13
+["account={'ip': '222.0.2.13', 'username': 'tecs', 'password': '', 'port': 22}, trace=Exception('connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13',)"]
+[2026-11-24 09:41:26,926] ssh_client:212 [WARNING] execute cmd:[$(command -v pythonlatest || echo python3) /tmp/8bb65029cf8e4a68b6f05011856a0405/ssh_client_tool.py 222.0.2.13 tecs "test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found'"] failed on attempt 1/3, error=Exception('exit_code=1, stderr=connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\n["account={\'ip\': \'222.0.2.13\', \'username\': \'tecs\', \'password\': \'\', \'port\': 22}, trace=Exception(\'connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\',)"], stdout=Error executing command: cmd:[test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo \'not found\'], ["account={\'ip\': \'222.0.2.13\', \'username\': \'tecs\', \'password\': \'\', \'port\': 22}, trace=Exception(\'connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\',)"], error=Exception(\'connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\',)'), retrying...
+[2026-11-24 09:41:31,926] ssh_client:189 [INFO] execute '$(command -v pythonlatest || echo python3) /tmp/8bb65029cf8e4a68b6f05011856a0405/ssh_client_tool.py 222.0.2.13 tecs "test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found'"' on 10.235.176.223 attempt 2
+[2026-11-24 09:41:35,373] ssh_client:234 [WARNING] stderror is: connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13
+["account={'ip': '222.0.2.13', 'username': 'tecs', 'password': '', 'port': 22}, trace=Exception('connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13',)"]
+[2026-11-24 09:41:35,374] ssh_client:212 [WARNING] execute cmd:[$(command -v pythonlatest || echo python3) /tmp/8bb65029cf8e4a68b6f05011856a0405/ssh_client_tool.py 222.0.2.13 tecs "test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found'"] failed on attempt 2/3, error=Exception('exit_code=1, stderr=connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\n["account={\'ip\': \'222.0.2.13\', \'username\': \'tecs\', \'password\': \'\', \'port\': 22}, trace=Exception(\'connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\',)"], stdout=Error executing command: cmd:[test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo \'not found\'], ["account={\'ip\': \'222.0.2.13\', \'username\': \'tecs\', \'password\': \'\', \'port\': 22}, trace=Exception(\'connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\',)"], error=Exception(\'connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\',)'), retrying...
+[2026-11-24 09:41:40,374] ssh_client:189 [INFO] execute '$(command -v pythonlatest || echo python3) /tmp/8bb65029cf8e4a68b6f05011856a0405/ssh_client_tool.py 222.0.2.13 tecs "test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found'"' on 10.235.176.223 attempt 3
+[2026-11-24 09:41:43,822] ssh_client:234 [WARNING] stderror is: connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13
+["account={'ip': '222.0.2.13', 'username': 'tecs', 'password': '', 'port': 22}, trace=Exception('connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13',)"]
+[2026-11-24 09:41:43,822] ssh_client:189 [INFO] execute 'rm -rf /tmp/8bb65029cf8e4a68b6f05011856a0405' on 10.235.176.223 attempt 1
+[2026-11-24 09:41:43,840] ssh_client:160 [WARNING] ['account={\'ip\': \'10.235.176.223\', \'username\': \'tecs\', \'password\': \'\', \'port\': 22}, trace=Exception(\'exit_code=1, stderr=connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\\n["account={\\\'ip\\\': \\\'222.0.2.13\\\', \\\'username\\\': \\\'tecs\\\', \\\'password\\\': \\\'\\\', \\\'port\\\': 22}, trace=Exception(\\\'connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\\\',)"], stdout=Error executing command: cmd:[test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo \\\'not found\\\'], ["account={\\\'ip\\\': \\\'222.0.2.13\\\', \\\'username\\\': \\\'tecs\\\', \\\'password\\\': \\\'\\\', \\\'port\\\': 22}, trace=Exception(\\\'connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\\\',)"], error=Exception(\\\'connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\\\',)\')']
+[2026-11-24 09:41:43,840] os_version_check:261 [ERROR] failed to execute command 'test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found'' on minion-2-1(222.0.2.13) via transit 10.235.176.223: cmd:[$(command -v pythonlatest || echo python3) /tmp/8bb65029cf8e4a68b6f05011856a0405/ssh_client_tool.py 222.0.2.13 tecs "test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found'"], ['account={\'ip\': \'10.235.176.223\', \'username\': \'tecs\', \'password\': \'\', \'port\': 22}, trace=Exception(\'exit_code=1, stderr=connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\\n["account={\\\'ip\\\': \\\'222.0.2.13\\\', \\\'username\\\': \\\'tecs\\\', \\\'password\\\': \\\'\\\', \\\'port\\\': 22}, trace=Exception(\\\'connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\\\',)"], stdout=Error executing command: cmd:[test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo \\\'not found\\\'], ["account={\\\'ip\\\': \\\'222.0.2.13\\\', \\\'username\\\': \\\'tecs\\\', \\\'password\\\': \\\'\\\', \\\'port\\\': 22}, trace=Exception(\\\'connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\\\',)"], error=Exception(\\\'connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\\\',)\')'], error=Exception('exit_code=1, stderr=connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\n["account={\'ip\': \'222.0.2.13\', \'username\': \'tecs\', \'password\': \'\', \'port\': 22}, trace=Exception(\'connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\',)"], stdout=Error executing command: cmd:[test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo \'not found\'], ["account={\'ip\': \'222.0.2.13\', \'username\': \'tecs\', \'password\': \'\', \'port\': 22}, trace=Exception(\'connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\',)"], error=Exception(\'connect to 222.0.2.13 failed: [Errno None] Unable to connect to port 22 on 222.0.2.13\',)')
+[2026-11-24 09:41:43,840] os_version_check:222 [ERROR] os version check failed on minion-2-1: failed to execute command 'test -e /etc/openpalette-os-version && cat /etc/openpalette-os-version || echo 'not found'' on minion-2-1(222.0.2.13) via transit 10.235.176.223
+[2026-11-24 09:41:43,841] install_prepare:267 [ERROR] check os version failed for ['minion-2-1']
+Traceback (most recent call last):
+  File "/media/daisyseed_linux_dev7.0_7274/daisyseed/api/deploy/deploy_step/daisy_tasks/install_prepare.py", line 262, in run
+    self.check_infer_bm_os_version()
+  File "/media/daisyseed_linux_dev7.0_7274/daisyseed/api/deploy/deploy_step/daisy_tasks/install_prepare.py", line 253, in check_infer_bm_os_version
+    os_checker.check()
+  File "/media/daisyseed_linux_dev7.0_7274/daisyseed/api/deploy/deploy_step/daisy_tasks/os_version_check.py", line 453, in check
+    self.os_check()
+  File "/media/daisyseed_linux_dev7.0_7274/daisyseed/api/deploy/deploy_step/daisy_tasks/os_version_check.py", line 36, in os_check
+    os_version = self.get_os_check_result(ctrl_hosts_ip, minion_hosts_ip)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/daisyseed_linux_dev7.0_7274/daisyseed/api/deploy/deploy_step/daisy_tasks/os_version_check.py", line 58, in get_os_check_result
+    os_version_info = self.process_version_results(version_results)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/daisyseed_linux_dev7.0_7274/daisyseed/api/deploy/deploy_step/daisy_tasks/os_version_check.py", line 304, in process_version_results
+    raise Exception(f"check os version failed for {failed_hosts}")
+Exception: check os version failed for ['minion-2-1']
+[2026-11-24 09:41:43,843] work_thread:210 [INFO] Elapsed Time =============================================
+[2026-11-24 09:41:43,843] work_thread:218 [INFO] step:Deploy Prepare, elapsed time:0min21s, start time:2026-11-24 09:41:22, end time:2026-11-24 09:41:43
+[2026-11-24 09:41:43,843] work_thread:225 [INFO] Total Elapsed Time: 0min21s
+[2026-11-24 09:41:43,843] work_thread:227 [INFO] ===========================================================
+[2026-11-24 09:41:43,843] work_thread:167 [ERROR] deploy_prepare is failed, log=check os version failed for ['minion-2-1']
+[2026-11-24 09:41:43,843] work_thread:243 [ERROR] deploy_prepare is failed, log=check os version failed for ['minion-2-1']
+Traceback (most recent call last):
+  File "/media/daisyseed_linux_dev7.0_7274/daisyseed/api/deploy/work_thread.py", line 234, in run
+    self.start_deploy()
+  File "/media/daisyseed_linux_dev7.0_7274/daisyseed/api/deploy/work_thread.py", line 116, in start_deploy
+    self.run_deploy_task_list()
+  File "/media/daisyseed_linux_dev7.0_7274/daisyseed/api/deploy/work_thread.py", line 168, in run_deploy_task_list
+    raise Exception(err_msg)
+Exception: deploy_prepare is failed, log=check os version failed for ['minion-2-1']

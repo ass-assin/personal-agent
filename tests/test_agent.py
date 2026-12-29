@@ -606,6 +606,66 @@ def t_truncation_gives_up_as_max_tokens():
           not [event for event in session.events
                if event.get("kind") == "final_answer" and not event.get("answer")])
 
+
+def t_truncated_tool_call_not_executed():
+    """finish_reason=length 且带 tool_calls：不执行半截调用，注入分块提示后重试。"""
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp).resolve()
+        policy = build_policy("workspace-write", workdir=work, ro=(ROOT,))
+        target = work / "truncated.txt"
+        session = Session(log=RunLog(None))
+        seen = []
+
+        def fake_chat(messages, tool_specs=None, **kw):
+            fin = kw.get("finish_out")
+            seen.append({
+                "tools": tool_specs is not None,
+                "last_role": messages[-1].get("role") if messages else None,
+                "last_content": messages[-1].get("content", "") if messages else "",
+            })
+            if len(seen) == 1:
+                if fin is not None:
+                    fin["reason"] = "length"
+                return msg("", [{
+                    "id": "cut1", "type": "function",
+                    "function": {
+                        "name": "write_file",
+                        "arguments": json.dumps(
+                            {"path": str(target), "content": "half"}),
+                    },
+                }])
+            if fin is not None:
+                fin["reason"] = "stop"
+            return msg("重试成功")
+
+        old = llm.complete
+        llm.complete = fake_chat
+        try:
+            answer = loop.run_turn("写文件", policy=policy, turn_session=session,
+                                   verbose=False, max_steps=20)
+        finally:
+            llm.complete = old
+
+        kinds = [event.get("kind") for event in session.events]
+        truncated = [event for event in session.events
+                     if event.get("kind") == "output_truncated"]
+        check("截断的工具调用不执行", not target.exists())
+        check("截断后继续请求模型", len(seen) == 2, seen)
+        check("截断后注入不含原参数的重试提示",
+              seen[1]["last_role"] == "user" and "截断" in seen[1]["last_content"]
+              and "append=true" in seen[1]["last_content"], seen)
+        check("截断工具调用留下 output_truncated 证据",
+              bool(truncated)
+              and truncated[-1].get("truncated_tool_calls") == 1
+              and truncated[-1].get("tools") == ["write_file"], truncated)
+        check("截断工具调用不写 tool/call 事件", "tool/call" not in kinds, kinds)
+        check("截断后重试得到最终回答", "重试成功" in answer, answer)
+        ends = [event for event in session.events
+                if event.get("kind") == "turn/end"]
+        check("截断工具调用重试后正常完成",
+              ends and ends[-1].get("reason") == "completed", ends)
+
+
 def main():
     for fn in [
         t_return_value,
@@ -628,6 +688,7 @@ def main():
         t_repeat_stuck,
         t_truncation_empty_answer_retries,
         t_truncation_gives_up_as_max_tokens,
+        t_truncated_tool_call_not_executed,
     ]:
         fn()
 

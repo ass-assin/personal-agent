@@ -114,16 +114,18 @@ class TestTodoInLoop(unittest.TestCase):
             injected = [m for m in runner.messages
                         if m["role"] == "user" and m["content"].startswith(prompts.TODO_HEADER)]
             self.assertEqual(len(injected), 2)
-            todos = [e for e in runner.sess.events if e.get("kind") == "todo"]
+            todos = [e for e in runner.sess.events
+                     if e.get("kind") == "todo/write"]
             self.assertEqual([e["step"] for e in todos], [1, 3])
-            self.assertIn("[计划 1/1 完成]", todos[-1]["rendered"])
+            self.assertEqual(todos[-1]["items"][0]["status"], "completed")
 
     def test_no_injection_without_todos(self):
         with tempfile.TemporaryDirectory() as tmp:
             runner = self._runner(Path(tmp))
             runner._sync_todos(1)
             self.assertEqual(runner.messages, [])
-            self.assertEqual([e for e in runner.sess.events if e.get("kind") == "todo"], [])
+            self.assertEqual([e for e in runner.sess.events
+                              if e.get("kind") == "todo/write"], [])
 
     def test_tool_writes_state_end_to_end(self):
         with tempfile.TemporaryDirectory() as tmp:

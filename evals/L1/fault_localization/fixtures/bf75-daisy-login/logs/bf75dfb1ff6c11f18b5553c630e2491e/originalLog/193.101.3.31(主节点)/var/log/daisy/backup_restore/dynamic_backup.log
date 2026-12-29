@@ -1,0 +1,5 @@
+2026-12-24 04:00:02.063 backup.sh INFO prepare dynamic backup success
+2026-12-24 04:00:02.091 backup.sh INFO dynamic backup start
+2026-12-24 04:00:02.244 backup.sh INFO daisy container name is: daisy
+2026-12-24 04:00:22.556 backup.sh INFO dynamic backup end
+2026-12-24 04:00:22.592 backup.sh INFO dynamic backup success

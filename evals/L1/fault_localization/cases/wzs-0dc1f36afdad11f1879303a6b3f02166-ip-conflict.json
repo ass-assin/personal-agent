@@ -1,0 +1,19 @@
+{
+  "id": "wzs-0dc1f36afdad11f1879303a6b3f02166-ip-conflict",
+  "title": "场景6 Daisy 升级后仅一个控制节点页面可访问",
+  "category": "fault_localization",
+  "fixture": "wzs-0dc1f36afdad11f1879303a6b3f02166-ip-conflict",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-0dc1f36afdad11f1879303a6b3f02166-ip-conflict.json",
+  "gold": "gold/wzs-0dc1f36afdad11f1879303a6b3f02166-ip-conflict.json",
+  "prompt": "场景6：2026-12-19 Daisy 升级完成后，三控制节点中只有 10.156.3.154:18080 可以打开 Daisy 页面，另外两个控制节点（公网地址 10.156.3.52、10.156.2.82）的 18080 端口打不开/返回 502。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点和根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

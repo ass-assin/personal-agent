@@ -124,6 +124,17 @@ class SpillInToolsTest(unittest.TestCase):
         self.assertEqual(len(files), 1)
         self.assertIn("hit line 299", files[0].read_text(encoding="utf-8"))
 
+    def test_skill_result_not_spilled(self):
+        from bwrap_agent.core.runtime.tool_pipeline import ToolCall, ToolResult
+        from bwrap_agent.core.tools.pipeline import SpillToolResultMiddleware
+
+        text = "技能规则" * 5000
+        call = ToolCall(name="skill", args={}, policy=self.policy,
+                        runtime=None, approve=lambda req: True)
+        result = SpillToolResultMiddleware()(call, lambda c: ToolResult(text=text))
+        self.assertEqual(result.text, text)
+        self.assertEqual(_spill_files(spill.root()), [])
+
 
 class RetrievalHintTest(unittest.TestCase):
     """溢出提示要告诉模型「怎么读回来」，而不是只给一条路径。"""
@@ -202,6 +213,21 @@ class InlineCapSpillTest(unittest.TestCase):
         self.assertIn("已落盘", out)
         self.assertNotIn("中间", out)
         self.assertLess(len(out), config.SPILL_INLINE_CHARS)
+
+    def test_grep_streams_large_text_file(self):
+        path = self.work / "large.log"
+        with path.open("w", encoding="utf-8") as handle:
+            handle.write(("padding line " + "x" * 200 + "\n") * 12000)
+            handle.write("2026-12-28 unique-target\n")
+        self.assertGreater(path.stat().st_size, 2_097_152)
+        out = tools.grep(self.policy, "unique-target", str(self.work),
+                         include="large.log")
+        self.assertIn("large.log:12001: 2026-12-28 unique-target", out)
+        self.assertIn("扫描 1 个文件", out)
+
+        (self.work / "binary.bin").write_bytes(b"abc\x00match")
+        out = tools.grep(self.policy, "match", str(self.work), include="binary.bin")
+        self.assertIn("跳过二进制 1 个", out)
 
 
 class SpillForDynamicToolTest(unittest.TestCase):

@@ -1,0 +1,22 @@
+[2026-10-21 16:50:58,287 62 INFO] start init daisy for cpaas...
+[2026-10-21 16:50:58,378 47 INFO] init daisy docker at 113.101.0.10
+[2026-10-21 16:51:34,753 64 INFO] init daisy for cpaas success.
+[2026-10-21 19:25:51,333 62 INFO] start init daisy for cpaas...
+[2026-10-21 19:25:51,397 47 INFO] init daisy docker at 113.101.0.10
+[2026-10-21 19:25:51,870 64 INFO] init daisy for cpaas success.
+[2026-10-22 10:31:45,652 62 INFO] start init daisy for cpaas...
+[2026-10-22 10:31:45,736 47 INFO] init daisy docker at 113.101.0.10
+[2026-10-22 10:31:46,235 64 INFO] init daisy for cpaas success.
+[2026-10-22 10:35:03,456 82 INFO] daisy version: TCFV7.22.30.07P03F01_daisy-2020.7.22.30-6.0.64596.el7.x86_64.rpm
+[2026-10-22 10:35:03,456 252 INFO] start upgrade daisy for cpaas...
+[2026-10-22 10:35:03,499 159 INFO] start install daisy...
+[2026-10-22 10:35:04,128 106 INFO] daisy has installed at 113.101.0.12
+[2026-10-22 10:35:04,129 106 INFO] daisy has installed at 113.101.0.10
+[2026-10-22 10:35:04,155 106 INFO] daisy has installed at 113.101.0.11
+[2026-10-22 10:35:04,155 175 INFO] install daisy success
+[2026-10-22 10:35:04,156 204 INFO] start copy version to daisy: [{'type': 'os', 'name': u'TCFV7.22.30.07P03F01_Mimosa-x86_64-CGSL-7.4-06026-OES-0022-I202303282320-FI.iso'}, {'type': 'daisy', 'name': u'TCFV7.22.30.07P03F01_daisy-2020.7.22.30-6.0.64596.el7.x86_64.rpm'}, {'type': 'openpalette', 'name': u'TCFV7.22.30.07P03F01_PICTV7.22.30.07.P03UME01_20230401005006_paas.tar.gz'}, {'type': 'openpalette', 'name': u'TCFV7.22.30.07P03F01_PICT-3rdparty-V7.22.30.07.P03UME01_20230401005006_paas.tar.gz'}, {'type': 'techsrv', 'name': u'TCFV7.22.30.07P03F01_PICTV7.22.30.07.P03UME01_20230401005006_techsrv.tar.gz'}, {'type': 'common_service', 'name': u'TCFV7.22.30.07P03F01_common-service-ume-TECSV7.22.30.07P03_bugfix-5701.tar.gz'}]
+[2026-10-22 10:35:51,595 216 INFO] finish cp version to /home/daisyData/versionfile/
+[2026-10-22 10:35:51,953 93 INFO] get daisy docker name: daisy
+[2026-10-22 10:35:51,954 232 INFO] execute cmd: sudo docker cp /etc/pdm/conf/paas_data_to_daisy.json daisy:/home/tmp
+[2026-10-22 10:35:53,078 223 INFO] execute cmd: sudo docker exec daisy python /var/lib/daisy/paas/upgrade_daisy.py /home/tmp/paas_data_to_daisy.json
+[2026-10-22 10:40:58,815 258 INFO] upgrade daisy for cpaas success.

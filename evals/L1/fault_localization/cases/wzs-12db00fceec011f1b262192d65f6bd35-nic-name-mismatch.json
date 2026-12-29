@@ -1,0 +1,19 @@
+{
+  "id": "wzs-12db00fceec011f1b262192d65f6bd35-nic-name-mismatch",
+  "title": "场景13 Daisy 扩容 PXE 发现阶段任务失败",
+  "category": "fault_localization",
+  "fixture": "wzs-12db00fceec011f1b262192d65f6bd35-nic-name-mismatch",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-12db00fceec011f1b262192d65f6bd35-nic-name-mismatch.json",
+  "gold": "gold/wzs-12db00fceec011f1b262192d65f6bd35-nic-name-mismatch.json",
+  "prompt": "场景13：2026-12-02 20:05:34.837，Daisy 一键式扩容任务失败，任务日志流报错 `[ERROR] [] [Daisy] pxe_discover: operation failed`。请只根据 work/logs 中的日志、配置/模板数据和代码片段完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "wzs-f41fdfbdd99511f18899bf5fea2defcb-sftp-connection-dropped",
+  "title": "分批升级同步版本至 CIM 时下载版本文件失败",
+  "category": "fault_localization",
+  "fixture": "wzs-f41fdfbdd99511f18899bf5fea2defcb-sftp-connection-dropped",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-f41fdfbdd99511f18899bf5fea2defcb-sftp-connection-dropped.json",
+  "gold": "gold/wzs-f41fdfbdd99511f18899bf5fea2defcb-sftp-connection-dropped.json",
+  "prompt": "2026-11-06 分批升级（由 V7.22.30.11F35 升级至 7.26.10.06F10SP02）过程中，页面提示同步版本至 CIM 失败，返回 `external_version_download failed: from server 10.231.87.6 to download file failed. detail:failed`。请只根据 work/logs 中的日志完成故障定界：判断归属组件、直接失败点和根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+2026-12-15 16:35:40.307 426 INFO daisy.api.v2.tasks 632 [req-3dd17e01-ceaa-4eb8-8c3c-2054d1e3b9a9 - - - - -] task Upgrade_precheck_3, id 7f169857-98ae-4890-9662-dcc24f905fea, status complete
+2026-12-15 16:35:40.307 426 INFO daisy.api.v2.tasks 632 [req-3dd17e01-ceaa-4eb8-8c3c-2054d1e3b9a9 - - - - -] task Paas_scale_out_4, id cca4e939-f71c-4709-af69-3db88c331290, status complete
+2026-12-15 16:35:40.308 426 INFO daisy.api.v2.tasks 632 [req-3dd17e01-ceaa-4eb8-8c3c-2054d1e3b9a9 - - - - -] task Paas_scale_in_2, id cf1dd8c9-d37c-4d58-94a0-6188e53ee03e, status complete
+2026-12-15 16:35:40.308 426 INFO daisy.api.v2.tasks 632 [req-3dd17e01-ceaa-4eb8-8c3c-2054d1e3b9a9 - - - - -] task Paas_scale_in_3, id e18bdcfc-dddb-4828-ba34-3e33b9beb4bc, status complete
+2026-12-15 16:35:40.308 426 INFO daisy.api.v2.tasks 632 [req-3dd17e01-ceaa-4eb8-8c3c-2054d1e3b9a9 - - - - -] task Paas_scale_out_5, id 94018d2b-6f3e-4c62-a1d5-3b94de1367f3, status complete
+2026-12-15 16:35:40.309 426 INFO daisy.api.v2.tasks 632 [req-3dd17e01-ceaa-4eb8-8c3c-2054d1e3b9a9 - - - - -] task Paas_scale_in_4, id 08da37e8-b175-4879-bde7-d1ecd55023df, status complete
+2026-12-15 16:35:40.309 426 INFO daisy.api.v2.tasks 632 [req-3dd17e01-ceaa-4eb8-8c3c-2054d1e3b9a9 - - - - -] task Paas_scale_in_5, id af0d08c4-9830-46b8-9706-9752412d9d40, status complete
+2026-12-15 16:35:40.310 426 INFO daisy.api.v2.tasks 632 [req-3dd17e01-ceaa-4eb8-8c3c-2054d1e3b9a9 - - - - -] task Paas_scale_in_6, id 7fd3fc52-378f-4bb9-997a-5b26ffbf4d74, status complete
+2026-12-15 16:36:39.577 426 INFO paas_lcm.api.backends.openpalette.common 163 [-] cosmos ip 188.87.23.55, port 2500
+2026-12-15 16:36:39.578 426 INFO paas_lcm.api.backends.openpalette.scale_in 414 [-] openpalette scaling in with cosmos
+2026-12-15 16:36:39.578 426 INFO paas_lcm.api.backends.openpalette.scale_in 422 [-] start to scale in by cosmos, params: ['8476567d-e1d1-4c4f-bff3-a1e920a8222f']
+2026-12-15 16:36:39.579 426 INFO paas_lcm.infra.client.cosmosclient 708 [-] do request cosmos, method: POST, url: /api/v1/paas/a6c68e19-9459-4ed6-8cd1-aa5cff6138ca/scaleout/deleting
+2026-12-15 16:36:43.869 426 INFO paas_lcm.infra.client.cosmosclient 692 [-] cosmos request POST https://188.87.23.55:2500/api/v1/paas/a6c68e19-9459-4ed6-8cd1-aa5cff6138ca/scaleout/deleting, response 202 Accepted
+2026-12-15 18:06:40.185 426 INFO eventlet.wsgi.server 712 [req-8608a5a6-1fad-4ca3-8f90-933628c0e332 - - - - -] 188.87.23.55 - - [15/Dec/2026 18:06:40] "GET /v2/healthz HTTP/1.1" 200 578 0.092828
+2026-12-15 18:07:05.386 426 INFO eventlet.wsgi.server 712 [req-19998765-0f1b-4607-83ea-7786393826fb - - - - -] 10.166.204.130,188.87.23.223 - - [15/Dec/2026 18:07:05] "GET /v1/clusters HTTP/1.1" 200 3085 0.259288
+2026-12-15 18:07:11.083 426 INFO paas_lcm.infra.repo.host_repo 142 [req-6aa019b5-f4d8-420d-91d7-3f094b1f2a27 - - - - -] get host records: 3
+2026-12-15 18:07:11.158 426 INFO eventlet.wsgi.server 712 [req-6aa019b5-f4d8-420d-91d7-3f094b1f2a27 - - - - -] 188.87.23.55 - - [15/Dec/2026 18:07:11] "GET /v2/healthz HTTP/1.1" 200 578 0.091547
+2026-12-15 18:07:42.096 426 INFO paas_lcm.infra.repo.host_repo 142 [req-bc15f7b7-6b1f-4915-b109-308c417d8508 - - - - -] get host records: 3
+2026-12-15 18:07:42.175 426 INFO eventlet.wsgi.server 712 [req-bc15f7b7-6b1f-4915-b109-308c417d8508 - - - - -] 188.87.23.55 - - [15/Dec/2026 18:07:42] "GET /v2/healthz HTTP/1.1" 200 578 0.094445

@@ -94,6 +94,7 @@ STRUCTURAL_EVENTS = (
     "tool/call",
     "tool/result",
     "notice",
+    "todo/write",
     "step/end",
     "turn/end",
 )
@@ -453,6 +454,45 @@ class Session:
                    step: int | None = None):
         """系统注入的后台任务通知（不是用户输入），render 时带来源标记折叠。"""
         self._emit("job/notify", step=step, job_id=job_id, content=content)
+
+    # -- 待办与目标 ---------------------------------------------------------
+    def todo_write(self, items: list[dict], *, step: int | None = None,
+                   reason: str | None = None):
+        """记录一份待办快照；最新快照跨 turn/resume 恢复。"""
+        if not isinstance(items, list):
+            raise TypeError("items 必须是列表")
+        clean = [
+            {"content": str(item.get("content") or ""),
+             "status": str(item.get("status") or "")}
+            if isinstance(item, dict) else item
+            for item in items
+        ]
+        fields: dict = {"step": step, "items": clean}
+        if reason:
+            fields["reason"] = reason
+        self._emit("todo/write", **fields)
+
+    def current_todos(self) -> list[dict]:
+        """从事件日志取最近一份待办快照。"""
+        for event in reversed(self.events):
+            if event.get("kind") != "todo/write":
+                continue
+            items = event.get("items")
+            if not isinstance(items, list):
+                return []
+            clean: list[dict] = []
+            for item in items:
+                if not isinstance(item, dict):
+                    return []
+                content = item.get("content")
+                status = item.get("status")
+                if not isinstance(content, str) or not content.strip():
+                    return []
+                if status not in ("pending", "in_progress", "completed"):
+                    return []
+                clean.append({"content": content, "status": status})
+            return clean
+        return []
 
     def step_start(self, step: int, *, n_messages: int = 0):
         """记录一步开始。step/start 与 step/end 必须成对，哪怕这一步抛异常。"""
@@ -1152,6 +1192,7 @@ def validate_events(events: list[dict]) -> list[dict]:
             issues = _IssueCollector()
             _check_agents(issues, events)
             _check_modes(issues, events)
+            _check_todos(issues, events)
             _check_compaction_lifecycle(issues, events)
             try:
                 render(events)
@@ -1163,6 +1204,7 @@ def validate_events(events: list[dict]) -> list[dict]:
     issues = _IssueCollector()
     _check_agents(issues, events)
     _check_modes(issues, events)
+    _check_todos(issues, events)
     _check_compaction_lifecycle(issues, events)
     index = {turn["turn_id"]: i for i, turn in enumerate(all_turns)}
     seen: set[str] = set()
@@ -1225,6 +1267,42 @@ def _check_modes(issues: _IssueCollector, events: list[dict]) -> None:
         if from_mode is not None and from_mode not in MODES:
             issues.add_issue("error", event.get("turn_id") or "",
                              f"sandbox/mode from_mode 非法：{from_mode!r}")
+
+
+def _check_todos(issues: _IssueCollector, events: list[dict]) -> None:
+    """校验 todo/write 快照：非空列表、每项 content/status 合法且不重复。"""
+    for event in events:
+        if event.get("kind") != "todo/write":
+            continue
+        turn_id = event.get("turn_id") or ""
+        items = event.get("items")
+        if not isinstance(items, list) or not items:
+            issues.add_issue("error", turn_id, "todo/write 的 items 必须是非空列表")
+            continue
+        seen: set[str] = set()
+        valid = True
+        for i, item in enumerate(items, 1):
+            if not isinstance(item, dict):
+                issues.add_issue("error", turn_id, f"todo/write 第 {i} 项不是对象")
+                valid = False
+                continue
+            content = item.get("content")
+            if not isinstance(content, str) or not content.strip():
+                issues.add_issue("error", turn_id, f"todo/write 第 {i} 项缺 content")
+                valid = False
+                continue
+            if content in seen:
+                issues.add_issue("error", turn_id,
+                                 f"todo/write 第 {i} 项 content 重复：{content}")
+                valid = False
+            seen.add(content)
+            if item.get("status") not in ("pending", "in_progress", "completed"):
+                issues.add_issue(
+                    "error", turn_id,
+                    f"todo/write 第 {i} 项 status 非法：{item.get('status')!r}")
+                valid = False
+        if not valid:
+            continue
 
 
 def _check_agents(issues: _IssueCollector, events: list[dict]) -> None:

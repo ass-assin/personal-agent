@@ -1,0 +1,571 @@
+Sep 16 10:26:54  IPaddr2(router_ipv6_vip)[120075]:    INFO: Physical NIC pf0-vf-service state: down
+Sep 16 10:26:54  IPaddr2(router_vip)[120256]:    INFO: Physical NIC enp137s0f0 state: up
+Sep 16 10:26:54  IPaddr2(router_vip)[120256]:    INFO: Physical NIC enp137s0f2 state: down
+Sep 16 10:26:54  IPaddr2(router_vip)[120256]:    INFO: Physical NIC enp1s0 state: down
+Sep 16 10:26:54  IPaddr2(router_vip)[120256]:    INFO: Physical NIC enp2s0 state: down
+Sep 16 10:26:54  IPaddr2(router_vip)[120256]:    INFO: Physical NIC ens5f0 state: up
+Sep 16 10:26:54  IPaddr2(router_vip)[120256]:    INFO: Physical NIC pf0-vf-service state: down
+Sep 16 10:26:55  IPaddr2(router_ipv6_vip)[120075]:    INFO: Down interfaces unchanged: 'pf0-vf-service enp2s0 enp1s0 enp137s0f2'
+Sep 16 10:26:55  IPaddr2(router_ipv6_vip)[120075]:    INFO: No ping fail file exists, skipping ping check.
+Sep 16 10:26:55  IPaddr2(router_ipv6_vip)[120075]:    INFO: Physical NIC status check completed successfully
+Sep 16 10:26:55  IPaddr2(router_ipv6_vip)[120075]:    INFO: vip connectivity check: single-node environment, skip
+Sep 16 10:26:55  IPaddr2(router_vip)[120256]:    INFO: Down interfaces unchanged: 'pf0-vf-service enp2s0 enp1s0 enp137s0f2'
+Sep 16 10:26:55  IPaddr2(router_vip)[120256]:    INFO: No ping fail file exists, skipping ping check.
+Sep 16 10:26:55  IPaddr2(router_vip)[120256]:    INFO: Physical NIC status check completed successfully
+Sep 16 10:26:55  IPaddr2(router_vip)[120256]:    INFO: vip connectivity check: single-node environment, skip
+Sep 16 10:26:55.685 paas-controller-v1100-r1-s1 pacemakerd          [19445] (crm_signal_dispatch) 	notice: Caught 'Terminated' signal | 15 (invoking handler)
+Sep 16 10:26:55.685 paas-controller-v1100-r1-s1 pacemakerd          [19445] (pcmk_shutdown) 	warning: to shutdown pacemaker by signal:15
+Sep 16 10:26:55.685 paas-controller-v1100-r1-s1 pacemakerd          [19445] (pcmk_shutdown_worker) 	notice: Shutting down Pacemaker
+Sep 16 10:26:55.685 paas-controller-v1100-r1-s1 pacemakerd          [19445] (stop_child) 	notice: Stopping pacemaker-controld | sent signal 15 to process 19479
+Sep 16 10:26:55.685 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (crm_signal_dispatch) 	notice: Caught 'Terminated' signal | 15 (invoking handler)
+Sep 16 10:26:55.685 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (crm_signal_dispatch) 	notice: Caught 'Terminated' signal | 15 (invoking handler)
+Sep 16 10:26:55.685 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (controld_shutdown_start_countdown) 	notice: Initiating controller shutdown sequence | limit=1200000ms
+Sep 16 10:26:55.685 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (controld_shutdown_start_countdown) 	notice: Initiating controller shutdown sequence | limit=1200000ms
+Sep 16 10:26:55.685 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_log) 	info: Input I_SHUTDOWN received in state S_IDLE from crm_shutdown
+Sep 16 10:26:55.685 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_log) 	info: Input I_SHUTDOWN received in state S_IDLE from crm_shutdown
+Sep 16 10:26:55.685 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_state_transition) 	notice: State transition S_IDLE -> S_POLICY_ENGINE | input=I_SHUTDOWN cause=C_SHUTDOWN origin=crm_shutdown
+Sep 16 10:26:55.685 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_state_transition) 	notice: State transition S_IDLE -> S_POLICY_ENGINE | input=I_SHUTDOWN cause=C_SHUTDOWN origin=crm_shutdown
+Sep 16 10:26:55.685 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_shutdown_req) 	info: Sending shutdown request to all peers (DC is 193.240.12.31)
+Sep 16 10:26:55.685 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_shutdown_req) 	info: Sending shutdown request to all peers (DC is 193.240.12.31)
+Sep 16 10:26:55.686 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (pcmk__update_peer_expected) 	info: handle_request: Node 193.240.12.31[1] - expected state is now down (was member)
+Sep 16 10:26:55.686 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (pcmk__update_peer_expected) 	info: handle_request: Node 193.240.12.31[1] - expected state is now down (was member)
+Sep 16 10:26:55.686 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (handle_shutdown_request) 	info: Creating shutdown request for 193.240.12.31 (state=S_POLICY_ENGINE)
+Sep 16 10:26:55.686 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (handle_shutdown_request) 	info: Creating shutdown request for 193.240.12.31 (state=S_POLICY_ENGINE)
+Sep 16 10:26:55.686 paas-controller-v1100-r1-s1 pacemaker-attrd     [19477] (update_attr_on_host) 	notice: Setting shutdown[193.240.12.31] in instance_attributes: (unset) -> 1789525615 | from 193.240.12.31 with no write delay
+Sep 16 10:26:55.686 paas-controller-v1100-r1-s1 pacemaker-attrd     [19477] (write_attribute) 	info: Sent CIB request 8 with 1 change for shutdown (id n/a, set n/a)
+Sep 16 10:26:55.687 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_commit_transact operation for section all to all (origin=193.240.12.31/attrd/8)
+Sep 16 10:26:55.687 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_commit_transact operation for section all to all (origin=193.240.12.31/attrd/8)
+Sep 16 10:26:55.687 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.42 2
+Sep 16 10:26:55.687 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.42 2
+Sep 16 10:26:55.687 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.43 (null)
+Sep 16 10:26:55.687 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.43 (null)
+Sep 16 10:26:55.687 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=43
+Sep 16 10:26:55.687 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=43
+Sep 16 10:26:55.687 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: ++ /cib/status/node_state[@id='1']/transient_attributes[@id='1']/instance_attributes[@id='status-1']:  <nvpair id="status-1-shutdown" name="shutdown" value="1789525615"/>
+Sep 16 10:26:55.687 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: ++ /cib/status/node_state[@id='1']/transient_attributes[@id='1']/instance_attributes[@id='status-1']:  <nvpair id="status-1-shutdown" name="shutdown" value="1789525615"/>
+Sep 16 10:26:55.687 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=local/(null)/7, version=0.1534.43)
+Sep 16 10:26:55.687 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=local/(null)/7, version=0.1534.43)
+Sep 16 10:26:55.688 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.42 2
+Sep 16 10:26:55.688 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.42 2
+Sep 16 10:26:55.688 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.44 ba6123812a68db9c10adde4222925622
+Sep 16 10:26:55.688 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.44 ba6123812a68db9c10adde4222925622
+Sep 16 10:26:55.688 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=44
+Sep 16 10:26:55.688 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=44
+Sep 16 10:26:55.688 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: ++ /cib/status/node_state[@id='1']/transient_attributes[@id='1']/instance_attributes[@id='status-1']:  <nvpair id="status-1-shutdown" name="shutdown" value="1789525615"/>
+Sep 16 10:26:55.688 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: ++ /cib/status/node_state[@id='1']/transient_attributes[@id='1']/instance_attributes[@id='status-1']:  <nvpair id="status-1-shutdown" name="shutdown" value="1789525615"/>
+Sep 16 10:26:55.689 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_commit_transact operation for section 'all': OK (rc=0, origin=193.240.12.31/attrd/8, version=0.1534.44)
+Sep 16 10:26:55.689 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_commit_transact operation for section 'all': OK (rc=0, origin=193.240.12.31/attrd/8, version=0.1534.44)
+Sep 16 10:26:55.689 paas-controller-v1100-r1-s1 pacemaker-attrd     [19477] (attrd_cib_callback) 	info: CIB update 8 result for shutdown: OK | rc=0
+Sep 16 10:26:55.689 paas-controller-v1100-r1-s1 pacemaker-attrd     [19477] (attrd_cib_callback) 	info: * shutdown[193.240.12.31]=1789525615
+Sep 16 10:26:55.689 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (abort_transition_graph) 	info: Transition 12 aborted by status-1-shutdown doing create shutdown=1789525615: Transient attribute change | cib=0.1534.44 source=abort_unless_down:297 path=/cib/status/node_state[@id='1']/transient_attributes[@id='1']/instance_attributes[@id='status-1'] complete=true
+Sep 16 10:26:55.689 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (abort_transition_graph) 	info: Transition 12 aborted by status-1-shutdown doing create shutdown=1789525615: Transient attribute change | cib=0.1534.44 source=abort_unless_down:297 path=/cib/status/node_state[@id='1']/transient_attributes[@id='1']/instance_attributes[@id='status-1'] complete=true
+Sep 16 10:26:55.691 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_file_backup) 	info: Archived previous version as /var/lib/pacemaker/cib/cib-65.raw
+Sep 16 10:26:55.691 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_file_backup) 	info: Archived previous version as /var/lib/pacemaker/cib/cib-65.raw
+Sep 16 10:26:55.692 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_file_write_with_digest) 	info: Wrote version 0.1534.0 of the CIB to disk (digest: 0076fc1c3d45a76206820c41e787260a)
+Sep 16 10:26:55.692 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_file_write_with_digest) 	info: Wrote version 0.1534.0 of the CIB to disk (digest: 0076fc1c3d45a76206820c41e787260a)
+Sep 16 10:26:55.692 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_file_write_with_digest) 	info: Reading cluster configuration file /var/lib/pacemaker/cib/cib.2SDrWb (digest: /var/lib/pacemaker/cib/cib.y1A5JS)
+Sep 16 10:26:55.692 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_file_write_with_digest) 	info: Reading cluster configuration file /var/lib/pacemaker/cib/cib.2SDrWb (digest: /var/lib/pacemaker/cib/cib.y1A5JS)
+Sep 16 10:26:55.748 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (update_validation) 	info: Transformed the configuration from pacemaker-2.10 to pacemaker-3.9
+Sep 16 10:26:55.748 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (update_validation) 	info: Transformed the configuration from pacemaker-2.10 to pacemaker-3.9
+Sep 16 10:26:55.748 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (cli_config_update) 	info: Configuration with schema pacemaker-2.10 was internally upgraded to latest version pacemaker-3.9
+Sep 16 10:26:55.748 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (cli_config_update) 	info: Configuration with schema pacemaker-2.10 was internally upgraded to latest version pacemaker-3.9
+Sep 16 10:26:55.748 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (unpack_config) 	notice: On loss of quorum: Ignore
+Sep 16 10:26:55.748 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (unpack_config) 	notice: On loss of quorum: Ignore
+Sep 16 10:26:55.748 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (determine_online_status) 	info: 193.240.12.31 is shutting down
+Sep 16 10:26:55.748 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (determine_online_status) 	info: 193.240.12.31 is shutting down
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__unassign_resource) 	info: Unassigning op-ubs-daisy-pg_ip
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__unassign_resource) 	info: Unassigning op-ubs-daisy-pg_ip
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__primitive_assign) 	info: Resource op-ubs-daisy-pg_ip cannot run anywhere
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__primitive_assign) 	info: Resource op-ubs-daisy-pg_ip cannot run anywhere
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__add_colocated_node_scores) 	info: router_vip: Rolling back optional scores from router_vip
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__add_colocated_node_scores) 	info: router_vip: Rolling back optional scores from router_vip
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__unassign_resource) 	info: Unassigning router_ipv6_vip
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__unassign_resource) 	info: Unassigning router_ipv6_vip
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__primitive_assign) 	info: Resource router_ipv6_vip cannot run anywhere
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__primitive_assign) 	info: Resource router_ipv6_vip cannot run anywhere
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__unassign_resource) 	info: Unassigning router_vip
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__unassign_resource) 	info: Unassigning router_vip
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__primitive_assign) 	info: Resource router_vip cannot run anywhere
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__primitive_assign) 	info: Resource router_vip cannot run anywhere
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__unassign_resource) 	info: Unassigning apigateway_vip
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__unassign_resource) 	info: Unassigning apigateway_vip
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__primitive_assign) 	info: Resource apigateway_vip cannot run anywhere
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__primitive_assign) 	info: Resource apigateway_vip cannot run anywhere
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__unassign_resource) 	info: Unassigning sdclient_vip
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__unassign_resource) 	info: Unassigning sdclient_vip
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__primitive_assign) 	info: Resource sdclient_vip cannot run anywhere
+Sep 16 10:26:55.749 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__primitive_assign) 	info: Resource sdclient_vip cannot run anywhere
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__unassign_resource) 	info: Unassigning op-pcmk-alarm:0
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__unassign_resource) 	info: Unassigning op-pcmk-alarm:0
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__primitive_assign) 	info: Resource op-pcmk-alarm:0 cannot run anywhere
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__primitive_assign) 	info: Resource op-pcmk-alarm:0 cannot run anywhere
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (recurring_op_for_inactive) 	info: Not to create recurring action op-ubs-daisy-pg_ip-monitor-interval-5s for op-ubs-daisy-pg_ip in role Stopped on shutting down 193.240.12.31
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (recurring_op_for_inactive) 	info: Not to create recurring action op-ubs-daisy-pg_ip-monitor-interval-5s for op-ubs-daisy-pg_ip in role Stopped on shutting down 193.240.12.31
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (recurring_op_for_inactive) 	info: Not to create recurring action router_ipv6_vip-monitor-interval-5s for router_ipv6_vip in role Stopped on shutting down 193.240.12.31
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (recurring_op_for_inactive) 	info: Not to create recurring action router_ipv6_vip-monitor-interval-5s for router_ipv6_vip in role Stopped on shutting down 193.240.12.31
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (recurring_op_for_inactive) 	info: Not to create recurring action router_vip-monitor-interval-5s for router_vip in role Stopped on shutting down 193.240.12.31
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (recurring_op_for_inactive) 	info: Not to create recurring action router_vip-monitor-interval-5s for router_vip in role Stopped on shutting down 193.240.12.31
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (recurring_op_for_inactive) 	info: Not to create recurring action apigateway_vip-monitor-interval-5s for apigateway_vip in role Stopped on shutting down 193.240.12.31
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (recurring_op_for_inactive) 	info: Not to create recurring action apigateway_vip-monitor-interval-5s for apigateway_vip in role Stopped on shutting down 193.240.12.31
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (recurring_op_for_inactive) 	info: Not to create recurring action sdclient_vip-monitor-interval-5s for sdclient_vip in role Stopped on shutting down 193.240.12.31
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (recurring_op_for_inactive) 	info: Not to create recurring action sdclient_vip-monitor-interval-5s for sdclient_vip in role Stopped on shutting down 193.240.12.31
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (node_action) 	notice:  * Shutdown 193.240.12.31
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (node_action) 	notice:  * Shutdown 193.240.12.31
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (log_list_item) 	notice: Actions: Stop       op-ubs-daisy-pg_ip     ( 193.240.12.31 )  due to node availability
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (log_list_item) 	notice: Actions: Stop       op-ubs-daisy-pg_ip     ( 193.240.12.31 )  due to node availability
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (log_list_item) 	notice: Actions: Stop       router_ipv6_vip        ( 193.240.12.31 )  due to node availability
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (log_list_item) 	notice: Actions: Stop       router_ipv6_vip        ( 193.240.12.31 )  due to node availability
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (log_list_item) 	notice: Actions: Stop       router_vip             ( 193.240.12.31 )  due to node availability
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (log_list_item) 	notice: Actions: Stop       router_vip             ( 193.240.12.31 )  due to node availability
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (log_list_item) 	notice: Actions: Stop       apigateway_vip         ( 193.240.12.31 )  due to node availability
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (log_list_item) 	notice: Actions: Stop       apigateway_vip         ( 193.240.12.31 )  due to node availability
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (log_list_item) 	notice: Actions: Stop       sdclient_vip           ( 193.240.12.31 )  due to node availability
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (log_list_item) 	notice: Actions: Stop       sdclient_vip           ( 193.240.12.31 )  due to node availability
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (log_list_item) 	notice: Actions: Stop       op-pcmk-alarm:0        ( 193.240.12.31 )  due to node availability
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (log_list_item) 	notice: Actions: Stop       op-pcmk-alarm:0        ( 193.240.12.31 )  due to node availability
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__log_transition_summary) 	notice: Calculated transition 13, saving inputs in /var/lib/pacemaker/pengine/pe-input-41.bz2
+Sep 16 10:26:55.750 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (pcmk__log_transition_summary) 	notice: Calculated transition 13, saving inputs in /var/lib/pacemaker/pengine/pe-input-41.bz2
+Sep 16 10:26:55.756 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_state_transition) 	info: State transition S_POLICY_ENGINE -> S_TRANSITION_ENGINE | input=I_PE_SUCCESS cause=C_IPC_MESSAGE origin=handle_reply
+Sep 16 10:26:55.756 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_state_transition) 	info: State transition S_POLICY_ENGINE -> S_TRANSITION_ENGINE | input=I_PE_SUCCESS cause=C_IPC_MESSAGE origin=handle_reply
+Sep 16 10:26:55.756 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_te_invoke) 	info: Processing graph 13 (ref=pe_calc-pacemaker-controld-1789525615-45) derived from /var/lib/pacemaker/pengine/pe-input-41.bz2 synapses:9 actions:9 batch_limit:1000 migration_limit:-1 abort_priority:0
+Sep 16 10:26:55.756 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_te_invoke) 	info: Processing graph 13 (ref=pe_calc-pacemaker-controld-1789525615-45) derived from /var/lib/pacemaker/pengine/pe-input-41.bz2 synapses:9 actions:9 batch_limit:1000 migration_limit:-1 abort_priority:0
+Sep 16 10:26:55.756 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (te_reset_job_counts) 	notice: reset jobs of 193.240.12.31, it's job limit:1003
+Sep 16 10:26:55.756 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (te_reset_job_counts) 	notice: reset jobs of 193.240.12.31, it's job limit:1003
+Sep 16 10:26:55.756 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_rsc_action) 	notice: Initiating stop operation op-ubs-daisy-pg_ip_stop_0 locally on 193.240.12.31 | action 7
+Sep 16 10:26:55.756 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_rsc_action) 	notice: Initiating stop operation op-ubs-daisy-pg_ip_stop_0 locally on 193.240.12.31 | action 7
+Sep 16 10:26:55.756 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (cancel_recurring_action) 	info: Cancelling ocf operation op-ubs-daisy-pg_ip_monitor_10000
+Sep 16 10:26:55.756 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (cancel_recurring_action) 	info: Cancelling ocf operation op-ubs-daisy-pg_ip_monitor_10000
+Sep 16 10:26:55.756 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_lrm_rsc_op) 	notice: Requesting local execution of stop operation for op-ubs-daisy-pg_ip on 193.240.12.31 | transition_key=7:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1 op_key=op-ubs-daisy-pg_ip_stop_0
+Sep 16 10:26:55.756 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_lrm_rsc_op) 	notice: Requesting local execution of stop operation for op-ubs-daisy-pg_ip on 193.240.12.31 | transition_key=7:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1 op_key=op-ubs-daisy-pg_ip_stop_0
+Sep 16 10:26:55.757 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_execute) 	info: executing - rsc:op-ubs-daisy-pg_ip action:stop call_id:1789522001
+Sep 16 10:26:55.757 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_rsc_action) 	notice: Initiating stop operation router_ipv6_vip_stop_0 locally on 193.240.12.31 | action 8
+Sep 16 10:26:55.757 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_execute) 	info: executing - rsc:op-ubs-daisy-pg_ip action:stop call_id:1789522001
+Sep 16 10:26:55.757 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_rsc_action) 	notice: Initiating stop operation router_ipv6_vip_stop_0 locally on 193.240.12.31 | action 8
+Sep 16 10:26:55.757 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/83)
+Sep 16 10:26:55.757 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/83)
+Sep 16 10:26:55.757 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (cancel_recurring_action) 	info: Cancelling ocf operation router_ipv6_vip_monitor_10000
+Sep 16 10:26:55.757 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (cancel_recurring_action) 	info: Cancelling ocf operation router_ipv6_vip_monitor_10000
+Sep 16 10:26:55.757 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_lrm_rsc_op) 	notice: Requesting local execution of stop operation for router_ipv6_vip on 193.240.12.31 | transition_key=8:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1 op_key=router_ipv6_vip_stop_0
+Sep 16 10:26:55.757 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_lrm_rsc_op) 	notice: Requesting local execution of stop operation for router_ipv6_vip on 193.240.12.31 | transition_key=8:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1 op_key=router_ipv6_vip_stop_0
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.44 2
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.44 2
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.45 (null)
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.45 (null)
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=45
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=45
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='op-ubs-daisy-pg_ip']/lrm_rsc_op[@id='op-ubs-daisy-pg_ip_last_0']:  @operation_key=op-ubs-daisy-pg_ip_stop_0, @operation=stop, @transition-key=7:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @transition-magic=-1:193;7:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=-1, @rc-code=193, @op-status=-1, @last-rc-change=1789525615, @exec-time=0
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='op-ubs-daisy-pg_ip']/lrm_rsc_op[@id='op-ubs-daisy-pg_ip_last_0']:  @operation_key=op-ubs-daisy-pg_ip_stop_0, @operation=stop, @transition-key=7:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @transition-magic=-1:193;7:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=-1, @rc-code=193, @op-status=-1, @last-rc-change=1789525615, @exec-time=0
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_execute) 	info: executing - rsc:router_ipv6_vip action:stop call_id:1789522003
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_execute) 	info: executing - rsc:router_ipv6_vip action:stop call_id:1789522003
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_rsc_action) 	notice: Initiating stop operation router_vip_stop_0 locally on 193.240.12.31 | action 9
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_rsc_action) 	notice: Initiating stop operation router_vip_stop_0 locally on 193.240.12.31 | action 9
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/83, version=0.1534.45)
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/83, version=0.1534.45)
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/84)
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/84)
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (cancel_recurring_action) 	info: Cancelling ocf operation router_vip_monitor_10000
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (cancel_recurring_action) 	info: Cancelling ocf operation router_vip_monitor_10000
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.45 2
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.45 2
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.46 (null)
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.46 (null)
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=46
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_lrm_rsc_op) 	notice: Requesting local execution of stop operation for router_vip on 193.240.12.31 | transition_key=9:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1 op_key=router_vip_stop_0
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=46
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_lrm_rsc_op) 	notice: Requesting local execution of stop operation for router_vip on 193.240.12.31 | transition_key=9:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1 op_key=router_vip_stop_0
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='router_ipv6_vip']/lrm_rsc_op[@id='router_ipv6_vip_last_0']:  @operation_key=router_ipv6_vip_stop_0, @operation=stop, @transition-key=8:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @transition-magic=-1:193;8:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=-1, @rc-code=193, @op-status=-1, @last-rc-change=1789525615, @exec-time=0
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='router_ipv6_vip']/lrm_rsc_op[@id='router_ipv6_vip_last_0']:  @operation_key=router_ipv6_vip_stop_0, @operation=stop, @transition-key=8:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @transition-magic=-1:193;8:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=-1, @rc-code=193, @op-status=-1, @last-rc-change=1789525615, @exec-time=0
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/84, version=0.1534.46)
+Sep 16 10:26:55.758 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/84, version=0.1534.46)
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_execute) 	info: executing - rsc:router_vip action:stop call_id:1789522005
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_execute) 	info: executing - rsc:router_vip action:stop call_id:1789522005
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_rsc_action) 	notice: Initiating stop operation apigateway_vip_stop_0 locally on 193.240.12.31 | action 10
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_rsc_action) 	notice: Initiating stop operation apigateway_vip_stop_0 locally on 193.240.12.31 | action 10
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/85)
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/85)
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.46 2
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.46 2
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.47 (null)
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.47 (null)
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=47
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=47
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='router_vip']/lrm_rsc_op[@id='router_vip_last_0']:  @operation_key=router_vip_stop_0, @operation=stop, @transition-key=9:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @transition-magic=-1:193;9:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=-1, @rc-code=193, @op-status=-1, @last-rc-change=1789525615, @exec-time=0
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='router_vip']/lrm_rsc_op[@id='router_vip_last_0']:  @operation_key=router_vip_stop_0, @operation=stop, @transition-key=9:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @transition-magic=-1:193;9:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=-1, @rc-code=193, @op-status=-1, @last-rc-change=1789525615, @exec-time=0
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/85, version=0.1534.47)
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (cancel_recurring_action) 	info: Cancelling ocf operation apigateway_vip_monitor_10000
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/85, version=0.1534.47)
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (cancel_recurring_action) 	info: Cancelling ocf operation apigateway_vip_monitor_10000
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_lrm_rsc_op) 	notice: Requesting local execution of stop operation for apigateway_vip on 193.240.12.31 | transition_key=10:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1 op_key=apigateway_vip_stop_0
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_lrm_rsc_op) 	notice: Requesting local execution of stop operation for apigateway_vip on 193.240.12.31 | transition_key=10:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1 op_key=apigateway_vip_stop_0
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/86)
+Sep 16 10:26:55.759 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/86)
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_execute) 	info: executing - rsc:apigateway_vip action:stop call_id:1789522007
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_execute) 	info: executing - rsc:apigateway_vip action:stop call_id:1789522007
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_rsc_action) 	notice: Initiating stop operation sdclient_vip_stop_0 locally on 193.240.12.31 | action 11
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_rsc_action) 	notice: Initiating stop operation sdclient_vip_stop_0 locally on 193.240.12.31 | action 11
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.47 2
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.47 2
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.48 (null)
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.48 (null)
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=48
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=48
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='apigateway_vip']/lrm_rsc_op[@id='apigateway_vip_last_0']:  @operation_key=apigateway_vip_stop_0, @operation=stop, @transition-key=10:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @transition-magic=-1:193;10:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=-1, @rc-code=193, @op-status=-1, @last-rc-change=1789525615, @exec-time=0
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='apigateway_vip']/lrm_rsc_op[@id='apigateway_vip_last_0']:  @operation_key=apigateway_vip_stop_0, @operation=stop, @transition-key=10:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @transition-magic=-1:193;10:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=-1, @rc-code=193, @op-status=-1, @last-rc-change=1789525615, @exec-time=0
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/86, version=0.1534.48)
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/86, version=0.1534.48)
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (cancel_recurring_action) 	info: Cancelling ocf operation sdclient_vip_monitor_10000
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (cancel_recurring_action) 	info: Cancelling ocf operation sdclient_vip_monitor_10000
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_lrm_rsc_op) 	notice: Requesting local execution of stop operation for sdclient_vip on 193.240.12.31 | transition_key=11:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1 op_key=sdclient_vip_stop_0
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_lrm_rsc_op) 	notice: Requesting local execution of stop operation for sdclient_vip on 193.240.12.31 | transition_key=11:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1 op_key=sdclient_vip_stop_0
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/87)
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/87)
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_execute) 	info: executing - rsc:sdclient_vip action:stop call_id:1789522009
+Sep 16 10:26:55.760 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_execute) 	info: executing - rsc:sdclient_vip action:stop call_id:1789522009
+Sep 16 10:26:55.761 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.48 2
+Sep 16 10:26:55.761 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.48 2
+Sep 16 10:26:55.761 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.49 (null)
+Sep 16 10:26:55.761 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.49 (null)
+Sep 16 10:26:55.761 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=49
+Sep 16 10:26:55.761 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=49
+Sep 16 10:26:55.761 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='sdclient_vip']/lrm_rsc_op[@id='sdclient_vip_last_0']:  @operation_key=sdclient_vip_stop_0, @operation=stop, @transition-key=11:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @transition-magic=-1:193;11:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=-1, @rc-code=193, @op-status=-1, @last-rc-change=1789525615, @exec-time=0
+Sep 16 10:26:55.761 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='sdclient_vip']/lrm_rsc_op[@id='sdclient_vip_last_0']:  @operation_key=sdclient_vip_stop_0, @operation=stop, @transition-key=11:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @transition-magic=-1:193;11:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=-1, @rc-code=193, @op-status=-1, @last-rc-change=1789525615, @exec-time=0
+Sep 16 10:26:55.761 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/87, version=0.1534.49)
+Sep 16 10:26:55.761 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/87, version=0.1534.49)
+Sep 16 10:26:55.761 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	info: Result of monitor operation for op-ubs-daisy-pg_ip on 193.240.12.31: Cancelled | graph action confirmed; call=1789521988 key=op-ubs-daisy-pg_ip_monitor_10000
+Sep 16 10:26:55.761 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	info: Result of monitor operation for op-ubs-daisy-pg_ip on 193.240.12.31: Cancelled | graph action confirmed; call=1789521988 key=op-ubs-daisy-pg_ip_monitor_10000
+Sep 16 10:26:55.761 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.761 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.762 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.762 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.762 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	info: Result of monitor operation for router_ipv6_vip on 193.240.12.31: Cancelled | graph action confirmed; call=1789521986 key=router_ipv6_vip_monitor_10000
+Sep 16 10:26:55.762 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	info: Result of monitor operation for router_ipv6_vip on 193.240.12.31: Cancelled | graph action confirmed; call=1789521986 key=router_ipv6_vip_monitor_10000
+Sep 16 10:26:55.762 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.762 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.763 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.763 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.763 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	info: Result of monitor operation for router_vip on 193.240.12.31: Cancelled | graph action confirmed; call=1789521993 key=router_vip_monitor_10000
+Sep 16 10:26:55.763 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	info: Result of monitor operation for router_vip on 193.240.12.31: Cancelled | graph action confirmed; call=1789521993 key=router_vip_monitor_10000
+Sep 16 10:26:55.763 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.763 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.763 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.763 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.764 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	info: Result of monitor operation for apigateway_vip on 193.240.12.31: Cancelled | graph action confirmed; call=1789521990 key=apigateway_vip_monitor_10000
+Sep 16 10:26:55.764 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	info: Result of monitor operation for apigateway_vip on 193.240.12.31: Cancelled | graph action confirmed; call=1789521990 key=apigateway_vip_monitor_10000
+Sep 16 10:26:55.764 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.764 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.764 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.764 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.765 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	info: Result of monitor operation for sdclient_vip on 193.240.12.31: Cancelled | graph action confirmed; call=1789521994 key=sdclient_vip_monitor_10000
+Sep 16 10:26:55.765 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	info: Result of monitor operation for sdclient_vip on 193.240.12.31: Cancelled | graph action confirmed; call=1789521994 key=sdclient_vip_monitor_10000
+Sep 16 10:26:55.765 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.765 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.765 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.765 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.766 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_rsc_action) 	notice: Initiating stop operation op-pcmk-alarm_stop_0 locally on 193.240.12.31 | action 12
+Sep 16 10:26:55.766 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_rsc_action) 	notice: Initiating stop operation op-pcmk-alarm_stop_0 locally on 193.240.12.31 | action 12
+Sep 16 10:26:55.766 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (cancel_recurring_action) 	info: Cancelling ocf operation op-pcmk-alarm_monitor_20000
+Sep 16 10:26:55.766 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (cancel_recurring_action) 	info: Cancelling ocf operation op-pcmk-alarm_monitor_20000
+Sep 16 10:26:55.766 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_lrm_rsc_op) 	notice: Requesting local execution of stop operation for op-pcmk-alarm on 193.240.12.31 | transition_key=12:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1 op_key=op-pcmk-alarm_stop_0
+Sep 16 10:26:55.766 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_lrm_rsc_op) 	notice: Requesting local execution of stop operation for op-pcmk-alarm on 193.240.12.31 | transition_key=12:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1 op_key=op-pcmk-alarm_stop_0
+Sep 16 10:26:55.766 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/88)
+Sep 16 10:26:55.766 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/88)
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_execute) 	info: executing - rsc:op-pcmk-alarm action:stop call_id:1789522016
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_execute) 	info: executing - rsc:op-pcmk-alarm action:stop call_id:1789522016
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.49 2
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.49 2
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.50 (null)
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.50 (null)
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=50
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=50
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='op-pcmk-alarm']/lrm_rsc_op[@id='op-pcmk-alarm_last_0']:  @operation_key=op-pcmk-alarm_stop_0, @operation=stop, @transition-key=12:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @transition-magic=-1:193;12:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=-1, @rc-code=193, @op-status=-1, @last-rc-change=1789525615, @exec-time=0
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='op-pcmk-alarm']/lrm_rsc_op[@id='op-pcmk-alarm_last_0']:  @operation_key=op-pcmk-alarm_stop_0, @operation=stop, @transition-key=12:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @transition-magic=-1:193;12:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=-1, @rc-code=193, @op-status=-1, @last-rc-change=1789525615, @exec-time=0
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	info: Result of monitor operation for op-pcmk-alarm on 193.240.12.31: Cancelled | graph action confirmed; call=1789521983 key=op-pcmk-alarm_monitor_20000
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	info: Result of monitor operation for op-pcmk-alarm on 193.240.12.31: Cancelled | graph action confirmed; call=1789521983 key=op-pcmk-alarm_monitor_20000
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/88, version=0.1534.50)
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/88, version=0.1534.50)
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.767 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.801 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_finished) 	info: op-pcmk-alarm stop (call 1789522016, PID 123693) exited with status 0 (execution time 34ms)
+Sep 16 10:26:55.801 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_finished) 	info: op-pcmk-alarm stop (call 1789522016, PID 123693) exited with status 0 (execution time 34ms)
+Sep 16 10:26:55.801 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	notice: Result of stop operation for op-pcmk-alarm on 193.240.12.31: ok | graph action confirmed; call=1789522016 key=op-pcmk-alarm_stop_0 rc=0
+Sep 16 10:26:55.801 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	notice: Result of stop operation for op-pcmk-alarm on 193.240.12.31: ok | graph action confirmed; call=1789522016 key=op-pcmk-alarm_stop_0 rc=0
+Sep 16 10:26:55.801 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.801 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.801 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/89)
+Sep 16 10:26:55.801 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/89)
+Sep 16 10:26:55.803 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.803 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.809 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.50 2
+Sep 16 10:26:55.809 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.50 2
+Sep 16 10:26:55.809 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.51 (null)
+Sep 16 10:26:55.809 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.51 (null)
+Sep 16 10:26:55.809 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=51
+Sep 16 10:26:55.809 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=51
+Sep 16 10:26:55.810 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='op-pcmk-alarm']/lrm_rsc_op[@id='op-pcmk-alarm_last_0']:  @transition-magic=0:0;12:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=1789522016, @rc-code=0, @op-status=0, @exec-time=34
+Sep 16 10:26:55.810 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='op-pcmk-alarm']/lrm_rsc_op[@id='op-pcmk-alarm_last_0']:  @transition-magic=0:0;12:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=1789522016, @rc-code=0, @op-status=0, @exec-time=34
+Sep 16 10:26:55.810 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/89, version=0.1534.51)
+Sep 16 10:26:55.810 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/89, version=0.1534.51)
+Sep 16 10:26:55.810 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (process_graph_event) 	info: Transition 13 action 12 (op-pcmk-alarm_stop_0 on 193.240.12.31) confirmed: ok | rc=0 call-id=1789522016
+Sep 16 10:26:55.810 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (process_graph_event) 	info: Transition 13 action 12 (op-pcmk-alarm_stop_0 on 193.240.12.31) confirmed: ok | rc=0 call-id=1789522016
+Sep 16 10:26:55  IPaddr2(router_ipv6_vip)[123646]:    INFO: IP status = ok, IP_CIP=
+Sep 16 10:26:55  IPaddr2(router_ipv6_vip)[123646]:    INFO: starting detect_routev6 delete
+Sep 16 10:26:55  IPaddr2(router_ipv6_vip)[123646]:    INFO: detect_routev6_ocf:input is 9efe:ffff:0:f198::10/64/enp137s0f0.1221
+Sep 16 10:26:55  IPaddr2(sdclient_vip)[123650]:    INFO: IP status = ok, IP_CIP=
+Sep 16 10:26:55  IPaddr2(router_vip)[123647]:    INFO: IP status = ok, IP_CIP=
+Sep 16 10:26:55  IPaddr2(apigateway_vip)[123648]:    INFO: IP status = ok, IP_CIP=
+Sep 16 10:26:55  IPaddr2(sdclient_vip)[123650]:    INFO: begin delete_interface, ip=193.240.12.11 nic=enp137s0f0.1221 netmask=24
+Sep 16 10:26:55  IPaddr2(router_vip)[123647]:    INFO: begin delete_interface, ip=193.240.12.10 nic=enp137s0f0.1221 netmask=24
+Sep 16 10:26:55  IPaddr2(apigateway_vip)[123648]:    INFO: begin delete_interface, ip=193.240.12.12 nic=enp137s0f0.1221 netmask=24
+Sep 16 10:26:55  IPaddr2(sdclient_vip)[123650]:    INFO: run cmd :ip -f inet addr delete 193.240.12.11/24 dev enp137s0f0.1221: success!
+Sep 16 10:26:55  IPaddr2(router_vip)[123647]:    INFO: run cmd :ip -f inet addr delete 193.240.12.10/24 dev enp137s0f0.1221: success!
+Sep 16 10:26:55  IPaddr2(apigateway_vip)[123648]:    INFO: run cmd :ip -f inet addr delete 193.240.12.12/24 dev enp137s0f0.1221: success!
+Sep 16 10:26:55  IPaddr2(op-ubs-daisy-pg_ip)[123645]:    INFO: IP status = ok, IP_CIP=
+Sep 16 10:26:55  IPaddr2(router_vip)[123647]:    INFO: end delete_interface, success!
+Sep 16 10:26:55  IPaddr2(sdclient_vip)[123650]:    INFO: end delete_interface, success!
+Sep 16 10:26:55  IPaddr2(apigateway_vip)[123648]:    INFO: end delete_interface, success!
+Sep 16 10:26:55.905 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_finished) 	info: router_vip stop (call 1789522005, PID 123647) exited with status 0 (execution time 146ms)
+Sep 16 10:26:55.905 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_finished) 	info: router_vip stop (call 1789522005, PID 123647) exited with status 0 (execution time 146ms)
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	notice: Result of stop operation for router_vip on 193.240.12.31: ok | graph action confirmed; call=1789522005 key=router_vip_stop_0 rc=0
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	notice: Result of stop operation for router_vip on 193.240.12.31: ok | graph action confirmed; call=1789522005 key=router_vip_stop_0 rc=0
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/90)
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/90)
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.51 2
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.51 2
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.52 (null)
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.52 (null)
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=52
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=52
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='router_vip']/lrm_rsc_op[@id='router_vip_last_0']:  @transition-magic=0:0;9:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=1789522005, @rc-code=0, @op-status=0, @exec-time=146
+Sep 16 10:26:55.906 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='router_vip']/lrm_rsc_op[@id='router_vip_last_0']:  @transition-magic=0:0;9:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=1789522005, @rc-code=0, @op-status=0, @exec-time=146
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/90, version=0.1534.52)
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/90, version=0.1534.52)
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_finished) 	info: sdclient_vip stop (call 1789522009, PID 123650) exited with status 0 (execution time 146ms)
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_finished) 	info: sdclient_vip stop (call 1789522009, PID 123650) exited with status 0 (execution time 146ms)
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (process_graph_event) 	info: Transition 13 action 9 (router_vip_stop_0 on 193.240.12.31) confirmed: ok | rc=0 call-id=1789522005
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (process_graph_event) 	info: Transition 13 action 9 (router_vip_stop_0 on 193.240.12.31) confirmed: ok | rc=0 call-id=1789522005
+Sep 16 10:26:55  IPaddr2(op-ubs-daisy-pg_ip)[123645]:    INFO: begin delete_interface, ip=193.240.12.13 nic=enp137s0f0.1221 netmask=24
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	notice: Result of stop operation for sdclient_vip on 193.240.12.31: ok | graph action confirmed; call=1789522009 key=sdclient_vip_stop_0 rc=0
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	notice: Result of stop operation for sdclient_vip on 193.240.12.31: ok | graph action confirmed; call=1789522009 key=sdclient_vip_stop_0 rc=0
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/91)
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/91)
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.52 2
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.52 2
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.53 (null)
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.53 (null)
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=53
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=53
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='sdclient_vip']/lrm_rsc_op[@id='sdclient_vip_last_0']:  @transition-magic=0:0;11:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=1789522009, @rc-code=0, @op-status=0, @exec-time=146
+Sep 16 10:26:55.907 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='sdclient_vip']/lrm_rsc_op[@id='sdclient_vip_last_0']:  @transition-magic=0:0;11:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=1789522009, @rc-code=0, @op-status=0, @exec-time=146
+Sep 16 10:26:55.908 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/91, version=0.1534.53)
+Sep 16 10:26:55.908 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/91, version=0.1534.53)
+Sep 16 10:26:55.908 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (process_graph_event) 	info: Transition 13 action 11 (sdclient_vip_stop_0 on 193.240.12.31) confirmed: ok | rc=0 call-id=1789522009
+Sep 16 10:26:55.908 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (process_graph_event) 	info: Transition 13 action 11 (sdclient_vip_stop_0 on 193.240.12.31) confirmed: ok | rc=0 call-id=1789522009
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_finished) 	info: apigateway_vip stop (call 1789522007, PID 123648) exited with status 0 (execution time 149ms)
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_finished) 	info: apigateway_vip stop (call 1789522007, PID 123648) exited with status 0 (execution time 149ms)
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	notice: Result of stop operation for apigateway_vip on 193.240.12.31: ok | graph action confirmed; call=1789522007 key=apigateway_vip_stop_0 rc=0
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	notice: Result of stop operation for apigateway_vip on 193.240.12.31: ok | graph action confirmed; call=1789522007 key=apigateway_vip_stop_0 rc=0
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/92)
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/92)
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.53 2
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.53 2
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.54 (null)
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.54 (null)
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=54
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=54
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='apigateway_vip']/lrm_rsc_op[@id='apigateway_vip_last_0']:  @transition-magic=0:0;10:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=1789522007, @rc-code=0, @op-status=0, @exec-time=149
+Sep 16 10:26:55.909 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='apigateway_vip']/lrm_rsc_op[@id='apigateway_vip_last_0']:  @transition-magic=0:0;10:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=1789522007, @rc-code=0, @op-status=0, @exec-time=149
+Sep 16 10:26:55.910 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/92, version=0.1534.54)
+Sep 16 10:26:55.910 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/92, version=0.1534.54)
+Sep 16 10:26:55.910 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (process_graph_event) 	info: Transition 13 action 10 (apigateway_vip_stop_0 on 193.240.12.31) confirmed: ok | rc=0 call-id=1789522007
+Sep 16 10:26:55.910 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (process_graph_event) 	info: Transition 13 action 10 (apigateway_vip_stop_0 on 193.240.12.31) confirmed: ok | rc=0 call-id=1789522007
+Sep 16 10:26:55  IPaddr2(op-ubs-daisy-pg_ip)[123645]:    INFO: run cmd :ip -f inet addr delete 193.240.12.13/24 dev enp137s0f0.1221: success!
+Sep 16 10:26:55  IPaddr2(op-ubs-daisy-pg_ip)[123645]:    INFO: end delete_interface, success!
+Sep 16 10:26:55.923 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_finished) 	info: op-ubs-daisy-pg_ip stop (call 1789522001, PID 123645) exited with status 0 (execution time 166ms)
+Sep 16 10:26:55.923 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_finished) 	info: op-ubs-daisy-pg_ip stop (call 1789522001, PID 123645) exited with status 0 (execution time 166ms)
+Sep 16 10:26:55.924 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	notice: Result of stop operation for op-ubs-daisy-pg_ip on 193.240.12.31: ok | graph action confirmed; call=1789522001 key=op-ubs-daisy-pg_ip_stop_0 rc=0
+Sep 16 10:26:55.924 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	notice: Result of stop operation for op-ubs-daisy-pg_ip on 193.240.12.31: ok | graph action confirmed; call=1789522001 key=op-ubs-daisy-pg_ip_stop_0 rc=0
+Sep 16 10:26:55.924 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.924 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:55.924 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/93)
+Sep 16 10:26:55.924 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/93)
+Sep 16 10:26:55.925 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.925 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:55.925 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.54 2
+Sep 16 10:26:55.925 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.54 2
+Sep 16 10:26:55.925 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.55 (null)
+Sep 16 10:26:55.925 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.55 (null)
+Sep 16 10:26:55.925 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=55
+Sep 16 10:26:55.925 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=55
+Sep 16 10:26:55.925 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='op-ubs-daisy-pg_ip']/lrm_rsc_op[@id='op-ubs-daisy-pg_ip_last_0']:  @transition-magic=0:0;7:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=1789522001, @rc-code=0, @op-status=0, @exec-time=166
+Sep 16 10:26:55.925 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='op-ubs-daisy-pg_ip']/lrm_rsc_op[@id='op-ubs-daisy-pg_ip_last_0']:  @transition-magic=0:0;7:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=1789522001, @rc-code=0, @op-status=0, @exec-time=166
+Sep 16 10:26:55.925 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/93, version=0.1534.55)
+Sep 16 10:26:55.925 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/93, version=0.1534.55)
+Sep 16 10:26:55.925 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (process_graph_event) 	info: Transition 13 action 7 (op-ubs-daisy-pg_ip_stop_0 on 193.240.12.31) confirmed: ok | rc=0 call-id=1789522001
+Sep 16 10:26:55.925 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (process_graph_event) 	info: Transition 13 action 7 (op-ubs-daisy-pg_ip_stop_0 on 193.240.12.31) confirmed: ok | rc=0 call-id=1789522001
+Sep 16 10:26:56  IPaddr2(router_ipv6_vip)[123646]:    INFO: routev6_detect_ocf: route set fail for 9efe:ffff:0:f198::/64 dev enp137s0f0.1221 src 9efe:ffff:0:f198::31 metric 15
+Sep 16 10:26:56  IPaddr2(router_ipv6_vip)[123646]:    INFO: detect_routev6 delete finish
+Sep 16 10:26:56  IPaddr2(router_ipv6_vip)[123646]:    INFO: begin delete_interface, ip=9efe:ffff:0:f198::10 nic=enp137s0f0.1221 netmask=64
+Sep 16 10:26:56  IPaddr2(router_ipv6_vip)[123646]:    INFO: run cmd :ip -f inet6 addr delete 9efe:ffff:0:f198::10/64 dev enp137s0f0.1221: success!
+Sep 16 10:26:56  IPaddr2(router_ipv6_vip)[123646]:    INFO: end delete_interface, success!
+Sep 16 10:26:56.407 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_finished) 	info: router_ipv6_vip stop (call 1789522003, PID 123646) exited with status 0 (execution time 650ms)
+Sep 16 10:26:56.407 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_finished) 	info: router_ipv6_vip stop (call 1789522003, PID 123646) exited with status 0 (execution time 650ms)
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	notice: Result of stop operation for router_ipv6_vip on 193.240.12.31: ok | graph action confirmed; call=1789522003 key=router_ipv6_vip_stop_0 rc=0
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (log_executor_event) 	notice: Result of stop operation for router_ipv6_vip on 193.240.12.31: ok | graph action confirmed; call=1789522003 key=router_ipv6_vip_stop_0 rc=0
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (exec_alert_list) 	info: Sending resource alert via pcmk_alarm to (null)
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/94)
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/94)
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (process_lrmd_alert_exec) 	info: Executing alert pcmk_alarm for 934321e6-7309-45dc-893e-34f1150ad9f4
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.55 2
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.55 2
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.56 (null)
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.56 (null)
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=56
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=56
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='router_ipv6_vip']/lrm_rsc_op[@id='router_ipv6_vip_last_0']:  @transition-magic=0:0;8:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=1789522003, @rc-code=0, @op-status=0, @exec-time=650
+Sep 16 10:26:56.408 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']/lrm[@id='1']/lrm_resources/lrm_resource[@id='router_ipv6_vip']/lrm_rsc_op[@id='router_ipv6_vip_last_0']:  @transition-magic=0:0;8:13:0:8ade824d-3f94-41b6-976b-562cc26f66a1, @call-id=1789522003, @rc-code=0, @op-status=0, @exec-time=650
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/94, version=0.1534.56)
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/94, version=0.1534.56)
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (process_graph_event) 	info: Transition 13 action 8 (router_ipv6_vip_stop_0 on 193.240.12.31) confirmed: ok | rc=0 call-id=1789522003
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (process_graph_event) 	info: Transition 13 action 8 (router_ipv6_vip_stop_0 on 193.240.12.31) confirmed: ok | rc=0 call-id=1789522003
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_cluster_action) 	info: Handling controller request '17' (do_shutdown on 193.240.12.31) locally without waiting
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_cluster_action) 	info: Handling controller request '17' (do_shutdown on 193.240.12.31) locally without waiting
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_cluster_action) 	info: Controller request '17' is a local shutdown
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (execute_cluster_action) 	info: Controller request '17' is a local shutdown
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (pcmk__execute_graph) 	notice: Transition 13 (Complete=9, Pending=0, Fired=0, Skipped=0, Incomplete=0, Source=/var/lib/pacemaker/pengine/pe-input-41.bz2): Complete
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (pcmk__execute_graph) 	notice: Transition 13 (Complete=9, Pending=0, Fired=0, Skipped=0, Incomplete=0, Source=/var/lib/pacemaker/pengine/pe-input-41.bz2): Complete
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_log) 	info: Input I_STOP received in state S_TRANSITION_ENGINE from notify_crmd
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_log) 	info: Input I_STOP received in state S_TRANSITION_ENGINE from notify_crmd
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_state_transition) 	info: State transition S_TRANSITION_ENGINE -> S_STOPPING | input=I_STOP cause=C_FSA_INTERNAL origin=notify_crmd
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_state_transition) 	info: State transition S_TRANSITION_ENGINE -> S_STOPPING | input=I_STOP cause=C_FSA_INTERNAL origin=notify_crmd
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_dc_release) 	info: DC role released
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_dc_release) 	info: DC role released
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/95)
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (forward_request) 	info: Forwarding cib_modify operation for section status to all (origin=193.240.12.31/crmd/95)
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (ipc_post_disconnect) 	info: Disconnected from scheduler
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (ipc_post_disconnect) 	info: Disconnected from scheduler
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_te_control) 	info: Transitioner is now inactive
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_te_control) 	info: Transitioner is now inactive
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (tengine_stonith_connection_destroy) 	info: Disconnected from fencer
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (tengine_stonith_connection_destroy) 	info: Disconnected from fencer
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.56 2
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: --- 0.1534.56 2
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.57 (null)
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: Diff: +++ 0.1534.57 (null)
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=57
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib:  @num_updates=57
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']:  @crm-debug-origin=do_dc_release, @expected=down
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_perform_op) 	info: +  /cib/status/node_state[@id='1']:  @crm-debug-origin=do_dc_release, @expected=down
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (lrmd_ipc_connection_destroy) 	info: Disconnected from local executor
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (lrmd_ipc_connection_destroy) 	info: Disconnected from local executor
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (crm_cluster_disconnect) 	info: Disconnecting from corosync cluster infrastructure
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (crm_cluster_disconnect) 	info: Disconnecting from corosync cluster infrastructure
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/95, version=0.1534.57)
+Sep 16 10:26:56.409 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_request) 	info: Completed cib_modify operation for section status: OK (rc=0, origin=193.240.12.31/crmd/95, version=0.1534.57)
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (pcmk__corosync_disconnect) 	notice: Disconnected from Corosync
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (pcmk__corosync_disconnect) 	notice: Disconnected from Corosync
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_ha_control) 	info: Disconnected from the cluster
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (do_ha_control) 	info: Disconnected from the cluster
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_readwrite) 	info: We are now in R/O mode
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_process_readwrite) 	info: We are now in R/O mode
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (handle_cib_disconnect) 	info: Disconnected from the CIB manager
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (handle_cib_disconnect) 	info: Disconnected from the CIB manager
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (qb_ipcs_us_withdraw) 	info: withdrawing server sockets
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (qb_ipcs_us_withdraw) 	info: withdrawing server sockets
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (ipc_post_disconnect) 	info: Disconnected from attribute manager
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (ipc_post_disconnect) 	info: Disconnected from attribute manager
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (crmd_exit) 	info: Dropping I_RELEASE_SUCCESS: [ state=S_STOPPING cause=C_FSA_INTERNAL origin=do_dc_release ]
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (crmd_exit) 	info: Dropping I_RELEASE_SUCCESS: [ state=S_STOPPING cause=C_FSA_INTERNAL origin=do_dc_release ]
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (crmd_exit) 	info: Dropping I_TERMINATE: [ state=S_STOPPING cause=C_FSA_INTERNAL origin=do_stop ]
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (crmd_exit) 	info: Dropping I_TERMINATE: [ state=S_STOPPING cause=C_FSA_INTERNAL origin=do_stop ]
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (crmd_init) 	info: pacemaker-controld[19479] exiting with status 0 (OK)
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (crmd_init) 	info: pacemaker-controld[19479] exiting with status 0 (OK)
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (crm_exit) 	info: Exiting pacemaker-controld | with status 0
+Sep 16 10:26:56.410 paas-controller-v1100-r1-s1 pacemaker-controld  [19479] (crm_exit) 	info: Exiting pacemaker-controld | with status 0
+Sep 16 10:26:56.412 paas-controller-v1100-r1-s1 pacemakerd          [19445] (pcmk_child_exit) 	info: pacemaker-controld[19479] exited with status 0 (OK)
+Sep 16 10:26:56.412 paas-controller-v1100-r1-s1 pacemakerd          [19445] (pcmk_shutdown_worker) 	notice: Shutting down Pacemaker
+Sep 16 10:26:56.412 paas-controller-v1100-r1-s1 pacemakerd          [19445] (stop_child) 	notice: Stopping pacemaker-schedulerd | sent signal 15 to process 19478
+Sep 16 10:26:56.412 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (crm_signal_dispatch) 	notice: Caught 'Terminated' signal | 15 (invoking handler)
+Sep 16 10:26:56.412 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (crm_signal_dispatch) 	notice: Caught 'Terminated' signal | 15 (invoking handler)
+Sep 16 10:26:56.412 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (qb_ipcs_us_withdraw) 	info: withdrawing server sockets
+Sep 16 10:26:56.412 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (qb_ipcs_us_withdraw) 	info: withdrawing server sockets
+Sep 16 10:26:56.447 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (crm_exit) 	info: Exiting pacemaker-schedulerd | with status 0
+Sep 16 10:26:56.447 paas-controller-v1100-r1-s1 pacemaker-schedulerd[19478] (crm_exit) 	info: Exiting pacemaker-schedulerd | with status 0
+Sep 16 10:26:56.450 paas-controller-v1100-r1-s1 pacemakerd          [19445] (pcmk_child_exit) 	info: pacemaker-schedulerd[19478] exited with status 0 (OK)
+Sep 16 10:26:56.450 paas-controller-v1100-r1-s1 pacemakerd          [19445] (stop_child) 	notice: Stopping pacemaker-attrd | sent signal 15 to process 19477
+Sep 16 10:26:56.450 paas-controller-v1100-r1-s1 pacemaker-attrd     [19477] (crm_signal_dispatch) 	notice: Caught 'Terminated' signal | 15 (invoking handler)
+Sep 16 10:26:56.450 paas-controller-v1100-r1-s1 pacemaker-attrd     [19477] (main) 	info: Shutting down attribute manager
+Sep 16 10:26:56.450 paas-controller-v1100-r1-s1 pacemaker-attrd     [19477] (qb_ipcs_us_withdraw) 	info: withdrawing server sockets
+Sep 16 10:26:56.450 paas-controller-v1100-r1-s1 pacemaker-attrd     [19477] (lrmd_ipc_connection_destroy) 	info: Disconnected from local executor
+Sep 16 10:26:56.450 paas-controller-v1100-r1-s1 pacemaker-attrd     [19477] (attrd_lrmd_callback) 	info: Lost connection to executor
+Sep 16 10:26:56.450 paas-controller-v1100-r1-s1 pacemaker-attrd     [19477] (attrd_cib_destroy_cb) 	info: Disconnected from the CIB manager
+Sep 16 10:26:56.450 paas-controller-v1100-r1-s1 pacemaker-attrd     [19477] (crm_exit) 	info: Exiting pacemaker-attrd | with status 0
+Sep 16 10:26:56.451 paas-controller-v1100-r1-s1 pacemakerd          [19445] (pcmk_child_exit) 	info: pacemaker-attrd[19477] exited with status 0 (OK)
+Sep 16 10:26:56.451 paas-controller-v1100-r1-s1 pacemakerd          [19445] (stop_child) 	notice: Stopping pacemaker-execd | sent signal 15 to process 19476
+Sep 16 10:26:56.451 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (crm_signal_dispatch) 	notice: Caught 'Terminated' signal | 15 (invoking handler)
+Sep 16 10:26:56.451 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (crm_signal_dispatch) 	notice: Caught 'Terminated' signal | 15 (invoking handler)
+Sep 16 10:26:56.451 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (lrmd_exit) 	info: Terminating with 0 clients
+Sep 16 10:26:56.451 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (lrmd_exit) 	info: Terminating with 0 clients
+Sep 16 10:26:56.451 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (qb_ipcs_us_withdraw) 	info: withdrawing server sockets
+Sep 16 10:26:56.451 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (qb_ipcs_us_withdraw) 	info: withdrawing server sockets
+Sep 16 10:26:59.052 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_op_output) 	info: pcmk_alarm[125243] error output [ crm_node: Could not connect to controller: Connection refused ]
+Sep 16 10:26:59.052 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (log_op_output) 	info: pcmk_alarm[125243] error output [ crm_node: Could not connect to controller: Connection refused ]
+Sep 16 10:26:59.052 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (crm_exit) 	info: Exiting pacemaker-execd | with status 0
+Sep 16 10:26:59.052 paas-controller-v1100-r1-s1 pacemaker-execd     [19476] (crm_exit) 	info: Exiting pacemaker-execd | with status 0
+Sep 16 10:26:59.053 paas-controller-v1100-r1-s1 pacemakerd          [19445] (pcmk_child_exit) 	info: pacemaker-execd[19476] exited with status 0 (OK)
+Sep 16 10:26:59.053 paas-controller-v1100-r1-s1 pacemakerd          [19445] (stop_child) 	notice: Stopping pacemaker-fenced | sent signal 15 to process 19475
+Sep 16 10:26:59.053 paas-controller-v1100-r1-s1 pacemaker-fenced    [19475] (crm_signal_dispatch) 	notice: Caught 'Terminated' signal | 15 (invoking handler)
+Sep 16 10:26:59.053 paas-controller-v1100-r1-s1 pacemaker-fenced    [19475] (stonith_shutdown) 	info: Terminating with 0 clients
+Sep 16 10:26:59.053 paas-controller-v1100-r1-s1 pacemaker-fenced    [19475] (cib_connection_destroy) 	info: Connection to the CIB manager closed
+Sep 16 10:26:59.053 paas-controller-v1100-r1-s1 pacemaker-fenced    [19475] (qb_ipcs_us_withdraw) 	info: withdrawing server sockets
+Sep 16 10:26:59.053 paas-controller-v1100-r1-s1 pacemaker-fenced    [19475] (crm_exit) 	info: Exiting pacemaker-fenced | with status 0
+Sep 16 10:26:59.054 paas-controller-v1100-r1-s1 pacemakerd          [19445] (pcmk_child_exit) 	info: pacemaker-fenced[19475] exited with status 0 (OK)
+Sep 16 10:26:59.055 paas-controller-v1100-r1-s1 pacemakerd          [19445] (stop_child) 	notice: Stopping pacemaker-based | sent signal 15 to process 19474
+Sep 16 10:26:59.055 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (crm_signal_dispatch) 	notice: Caught 'Terminated' signal | 15 (invoking handler)
+Sep 16 10:26:59.055 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (crm_signal_dispatch) 	notice: Caught 'Terminated' signal | 15 (invoking handler)
+Sep 16 10:26:59.055 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_shutdown) 	info: Disconnected 0 clients
+Sep 16 10:26:59.055 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_shutdown) 	info: Disconnected 0 clients
+Sep 16 10:26:59.055 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_shutdown) 	info: All clients disconnected (0)
+Sep 16 10:26:59.055 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cib_shutdown) 	info: All clients disconnected (0)
+Sep 16 10:26:59.055 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (terminate_cib) 	info: initiate_exit: Exiting from mainloop...
+Sep 16 10:26:59.055 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (terminate_cib) 	info: initiate_exit: Exiting from mainloop...
+Sep 16 10:26:59.055 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (crm_cluster_disconnect) 	info: Disconnecting from corosync cluster infrastructure
+Sep 16 10:26:59.055 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (crm_cluster_disconnect) 	info: Disconnecting from corosync cluster infrastructure
+Sep 16 10:26:59.056 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (pcmk__corosync_disconnect) 	notice: Disconnected from Corosync
+Sep 16 10:26:59.056 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (pcmk__corosync_disconnect) 	notice: Disconnected from Corosync
+Sep 16 10:26:59.056 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (crm_cluster_disconnect) 	info: Disconnecting from corosync cluster infrastructure
+Sep 16 10:26:59.056 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (crm_cluster_disconnect) 	info: Disconnecting from corosync cluster infrastructure
+Sep 16 10:26:59.056 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cluster_disconnect_cpg) 	info: No CPG connection
+Sep 16 10:26:59.056 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (cluster_disconnect_cpg) 	info: No CPG connection
+Sep 16 10:26:59.056 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (pcmk__corosync_disconnect) 	notice: Disconnected from Corosync
+Sep 16 10:26:59.056 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (pcmk__corosync_disconnect) 	notice: Disconnected from Corosync
+Sep 16 10:26:59.056 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (qb_ipcs_us_withdraw) 	info: withdrawing server sockets
+Sep 16 10:26:59.056 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (qb_ipcs_us_withdraw) 	info: withdrawing server sockets
+Sep 16 10:26:59.056 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (qb_ipcs_us_withdraw) 	info: withdrawing server sockets
+Sep 16 10:26:59.056 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (qb_ipcs_us_withdraw) 	info: withdrawing server sockets
+Sep 16 10:26:59.056 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (qb_ipcs_us_withdraw) 	info: withdrawing server sockets
+Sep 16 10:26:59.056 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (qb_ipcs_us_withdraw) 	info: withdrawing server sockets
+Sep 16 10:26:59.058 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (crm_exit) 	info: Exiting pacemaker-based | with status 0
+Sep 16 10:26:59.058 paas-controller-v1100-r1-s1 pacemaker-based     [19474] (crm_exit) 	info: Exiting pacemaker-based | with status 0
+Sep 16 10:26:59.060 paas-controller-v1100-r1-s1 pacemakerd          [19445] (pcmk_child_exit) 	info: pacemaker-based[19474] exited with status 0 (OK)
+Sep 16 10:26:59.060 paas-controller-v1100-r1-s1 pacemakerd          [19445] (pcmk_shutdown_worker) 	notice: Shutdown complete
+Sep 16 10:26:59.060 paas-controller-v1100-r1-s1 pacemakerd          [19445] (qb_ipcs_us_withdraw) 	info: withdrawing server sockets
+Sep 16 10:26:59.206 paas-controller-v1100-r1-s1 pacemakerd          [19445] (crm_exit) 	info: Exiting pacemakerd | with status 0
+Sep 16 10:31:57 [10039] paas-controller-v1100-r1-s1 corosync notice  [CFG   ] message_handler_req_exec_cfg_shutdown Node 1 was shut down by sysadmin
+Sep 16 10:31:57 [10039] paas-controller-v1100-r1-s1 corosync notice  [SERV  ] service_exit_schedwrk_handler Unloading all Corosync service engines.
+Sep 16 10:31:57 [10039] paas-controller-v1100-r1-s1 corosync info    [QB    ] qb_ipcs_us_withdraw withdrawing server sockets

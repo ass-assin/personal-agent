@@ -177,7 +177,8 @@ def test_prompt_spec_and_system_message(monkeypatch) -> None:
     message = prompts.system_message(policy, "catalog-line", spec=spec)
     assert message == {
         "role": "system",
-        "content": f"CUSTOM BASE\nSUFFIX\n当前策略：{policy.describe()}\ncatalog-line",
+        "content": (f"CUSTOM BASE\nSUFFIX\n当前策略：{policy.describe()}\n"
+                    f"{prompts.SANDBOX_ACCESS_NOTE}\ncatalog-line"),
     }
 
 

@@ -120,6 +120,27 @@ class TestStillWorks(Base):
         target = self.work / "empty.txt"
         self.assertIn("已写入 0 字节", self.call("write_file", {"path": str(target), "content": ""}))
 
+    def test_append_argument_via_tool(self):
+        target = self.work / "append.txt"
+        self.assertIn("已写入", self.call("write_file", {
+            "path": str(target), "content": "a"}))
+        out = self.call("write_file", {
+            "path": str(target), "content": "b", "append": True})
+        self.assertIn("已追加", out)
+        self.assertEqual(target.read_text(encoding="utf-8"), "ab")
+
+        new_target = self.work / "append-new.txt"
+        out = self.call("write_file", {
+            "path": str(new_target), "content": "c", "append": True})
+        self.assertIn("已追加", out)
+        self.assertEqual(new_target.read_text(encoding="utf-8"), "c")
+
+        bad = self.call("write_file", {
+            "path": str(target), "content": "x", "append": "yes"})
+        self.assertIn("参数不合法", bad)
+        self.assertIn("应该是布尔值", bad)
+        self.assertEqual(target.read_text(encoding="utf-8"), "ab")
+
 
 class TestBounds(Base):
     def test_array_min_and_max_items(self):

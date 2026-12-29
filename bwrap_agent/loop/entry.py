@@ -47,6 +47,8 @@ def run_turn(
     turn_session: session.Session | None = None,
     max_steps: int | None = None,
     max_seconds: float | None = None,
+    checkpoint_fraction: float | None = None,
+    checkpoint_artifact: str | None = None,
     mcp=None,
     steering: Callable[[], list[str | InboxMessage]] | None = None,
     inbox: AgentInbox | None = None,
@@ -60,6 +62,8 @@ def run_turn(
     model_settings: ModelSettings | None = None,
     prompt_spec: prompts.PromptSpec | None = None,
     output_schema: dict | None = None,
+    validators: list[dict] | None = None,
+    resume_prompt: str | None = None,
 ) -> str:
     """跑一个任务，返回模型最终回答（放弃时返回空串）。
 
@@ -84,21 +88,32 @@ def run_turn(
                         resumed_from=resumed_from, record_input=False)
         # 网关不接受「最后一条是 tool 结果」的请求：续跑时补一句继续的输入，
         # 同时记进日志，保证 render 出来的历史与实际请求一致。
-        if history and history[-1].get("role") != "user":
-            history.append({"role": "user", "content": prompts.RESUME_CONTINUE})
-            sess.user(prompts.RESUME_CONTINUE)
+        explicit_continue = (resume_prompt or "").strip()
+        if history and (history[-1].get("role") != "user" or explicit_continue):
+            continuation = (resume_prompt or "").strip() or prompts.RESUME_CONTINUE
+            history.append({"role": "user", "content": continuation})
+            sess.user(continuation, source_type="resume")
         sess.event("resume", n_messages=len(history), mode=policy.mode,
                    from_turn=resumed_from)
-    runner = TurnRunner(sess, policy, mcp=mcp, verbose=verbose, approve=approve,
-                        ask_handler=ask_handler, max_steps=max_steps,
-                        max_seconds=max_seconds, steering=steering,
-                        inbox=inbox,
-                        jobs=jobs,
-                        agents=agents,
-                        agent_id=agent_id,
-                        cancel_event=cancel_event,
-                        tool_scope=tool_scope,
-                        tool_pipeline=tool_pipeline, run_config=run_config,
-                        model_settings=model_settings, prompt_spec=prompt_spec,
-                        output_schema=output_schema)
-    return runner.run(history, task=task or "", resumed=resumed_from is not None)
+    turn_task = task or (root if messages is not None else "")
+
+    def _make_runner() -> TurnRunner:
+        return TurnRunner(
+            sess, policy, mcp=mcp, verbose=verbose, approve=approve,
+            ask_handler=ask_handler, max_steps=max_steps,
+            max_seconds=max_seconds, steering=steering,
+            checkpoint_fraction=checkpoint_fraction,
+            checkpoint_artifact=checkpoint_artifact,
+            inbox=inbox,
+            jobs=jobs,
+            agents=agents,
+            agent_id=agent_id,
+            cancel_event=cancel_event,
+            tool_scope=tool_scope,
+            tool_pipeline=tool_pipeline, run_config=run_config,
+            model_settings=model_settings, prompt_spec=prompt_spec,
+            output_schema=output_schema,
+            validators=validators)
+
+    return _make_runner().run(history, task=turn_task,
+                              resumed=resumed_from is not None)

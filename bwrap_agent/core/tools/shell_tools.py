@@ -10,7 +10,8 @@ from ..isolation.policy import Policy
 
 
 def run_shell(policy: Policy, command: str, *,
-              shell_jobs: jobs_mod.JobRegistry | None = None) -> str:
+              shell_jobs: jobs_mod.JobRegistry | None = None,
+              session_env: dict[str, str] | None = None) -> str:
     """跑一条 bash 命令。内核拒绝写时，把「只读文件系统」翻译成可升权的拒绝。
 
     这是唯一一处「执行完才知道被拒」的地方：fence 在进程内，能在动手前判定；
@@ -26,16 +27,19 @@ def run_shell(policy: Policy, command: str, *,
     left = policy.time_left()
     timeout = None if left is None else max(1.0, min(left, sandbox.DEFAULT_TIMEOUT))
     if shell_jobs is None:
-        result = sandbox.run_command(command, policy=policy, timeout=timeout)
+        result = sandbox.run_command(
+            command, policy=policy, timeout=timeout, extra_env=session_env)
         return _render_shell_result(result, policy)
     try:
         log_path = shell_jobs.allocate_log_path()
     except (RuntimeError, OSError):
         # 任务表不可用时不阻塞普通命令，退回旧行为；超时会由沙箱 killpg。
-        result = sandbox.run_command(command, policy=policy, timeout=timeout)
+        result = sandbox.run_command(
+            command, policy=policy, timeout=timeout, extra_env=session_env)
         return _render_shell_result(result, policy)
 
-    started = sandbox.start_command(command, policy=policy, log_path=log_path)
+    started = sandbox.start_command(
+        command, policy=policy, log_path=log_path, extra_env=session_env)
     if isinstance(started, sandbox.CommandResult):
         _unlink_best_effort(log_path)
         return _render_shell_result(started, policy)

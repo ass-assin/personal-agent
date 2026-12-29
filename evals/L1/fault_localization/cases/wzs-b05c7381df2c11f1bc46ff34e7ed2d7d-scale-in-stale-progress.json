@@ -1,0 +1,19 @@
+{
+  "id": "wzs-b05c7381df2c11f1bc46ff34e7ed2d7d-scale-in-stale-progress",
+  "title": "缩容任务界面出现未操作节点的缩容成功记录",
+  "category": "fault_localization",
+  "fixture": "wzs-b05c7381df2c11f1bc46ff34e7ed2d7d-scale-in-stale-progress",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-b05c7381df2c11f1bc46ff34e7ed2d7d-scale-in-stale-progress.json",
+  "gold": "gold/wzs-b05c7381df2c11f1bc46ff34e7ed2d7d-scale-in-stale-progress.json",
+  "prompt": "场景：2026-11-12 12:42 前后，用户打开集群创建缩容任务界面时，页面显示 193.168.0.22 节点有“缩容成功”的进度记录；但用户反馈该时间只对 193.168.0.18 执行了缩容，没有操作 193.168.0.22，也未找到对 193.168.0.22 的缩容请求。请只根据 work/logs 中的日志完成故障定界：判断归属组件、直接原因、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

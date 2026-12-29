@@ -1,0 +1,19 @@
+{
+  "id": "wzs-4df71997feae11f188b8bdb24bbb4b9c-inetmanager-unreachable",
+  "title": "场景6 扩容 CIE 节点在 parse_template 阶段失败",
+  "category": "fault_localization",
+  "fixture": "wzs-4df71997feae11f188b8bdb24bbb4b9c-inetmanager-unreachable",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-4df71997feae11f188b8bdb24bbb4b9c-inetmanager-unreachable.json",
+  "gold": "gold/wzs-4df71997feae11f188b8bdb24bbb4b9c-inetmanager-unreachable.json",
+  "prompt": "场景6：2026-12-23，5GC 融合场景下扩容 CIE 节点 TCF-SH-A4-3-CIM43-BM-CISI-2-0（任务 Paas_scale_out_2，任务 ID 7ec3d1d5-bad3-4017-8afd-bccb8a14055d，模板 ccm_scale_out_paas_3ead91dd-cd44-4588-ab8e-41278eab9a36.xlsx），扩容使用新的东西向管理网络。任务在 parse_template 步骤失败，界面报错“apply template failed 当前步骤:parse_template”。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点和根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

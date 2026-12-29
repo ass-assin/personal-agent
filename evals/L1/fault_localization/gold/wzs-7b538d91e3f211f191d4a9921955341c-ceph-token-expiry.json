@@ -1,0 +1,106 @@
+{
+  "id": "wzs-7b538d91e3f211f191d4a9921955341c-ceph-token-expiry",
+  "description": "Gold candidate for WZS page 7b538d91e3f211f191d4a9921955341c (scenario 2). Based on the human confirmation, which is authoritative over the AI draft: the token requested from Ceph has a very short validity period; the first request reports that the token has expired, and token-refresh logic needs to be added. The log shows Calla login results carrying IssuedAt/ExpiresAt timestamps that expire about 6.6 seconds after login, the same token returned again, a Ceph management API GET returning 403 'Token has expired', and the failure propagating through set storage pools access user -> Add PaaS Backend -> template config. Fixture contains the full calla.log and pre-fix versions of paas_backend.py, cephfs_device.py and tecsclient.py (parent of commit 65d7b70983) so code line numbers match the log. Page text, human confirmation, gold and page credentials are excluded.",
+  "expected_component_aliases": [
+    "Daisy",
+    "Calla",
+    "Calla/Daisy",
+    "paas_lcm",
+    "tecsclient",
+    "ceph",
+    "Ceph",
+    "CloveStorage",
+    "Clove Storage",
+    "存储管理面",
+    "上游组件",
+    "其他"
+  ],
+  "direct_cause_groups": [
+    [
+      "403",
+      "Forbidden",
+      "Token has expired",
+      "token has expired",
+      "token过期",
+      "token 过期",
+      "token失效",
+      "认证失败",
+      "鉴权失败",
+      "401"
+    ],
+    [
+      "Ceph",
+      "CloveStorage",
+      "Dsm",
+      "token",
+      "管理面"
+    ],
+    [
+      "第一个请求",
+      "首次请求",
+      "first request",
+      "轮询",
+      "GET /api/v3/requests",
+      "set_storage_pools_access_user",
+      "storage pools access user",
+      "push_ceph_config",
+      "Add PaaS Backend",
+      "存储池授权",
+      "requests/"
+    ]
+  ],
+  "root_cause_groups": [
+    [
+      "Ceph",
+      "CloveStorage",
+      "Dsm",
+      "Calla",
+      "Daisy",
+      "tecsclient",
+      "paas_backend",
+      "管理面",
+      "客户端"
+    ],
+    [
+      "有效期",
+      "过期",
+      "expire",
+      "expired",
+      "expiry",
+      "TTL",
+      "short-lived",
+      "short validity",
+      "第一个请求",
+      "首次请求",
+      "first request",
+      "IssuedAt",
+      "ExpiresAt",
+      "6.6",
+      "复用",
+      "reuse"
+    ],
+    [
+      "刷新",
+      "refresh",
+      "重新登录",
+      "重登",
+      "重新获取",
+      "relogin",
+      "re-login",
+      "重试",
+      "retry",
+      "重新认证"
+    ]
+  ],
+  "required_evidence_files": [
+    "calla.log",
+    "tecsclient.py",
+    "paas_backend.py",
+    "cephfs_device.py"
+  ],
+  "conditional_evidence_files": [],
+  "min_valid_evidence": 4,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "Human confirmation is authoritative: token validity is very short, the first request fails with an expired token, and refresh-token logic is required. Key fixture anchors: calla.log lines 919, 932, 980, 994, 1012, 1013, 1018; pre-fix tecsclient.py lines 1161 (do_request), 1184 (logged error source), 1190 (login), 1210 (login-result log source), 1651 (set_storage_pools_access_user), 1677 (query_ceph_task_progress); pre-fix paas_backend.py lines 229, 255, 272, 298, 481; cephfs_device.py line 173. Fixture keeps full calla.log and exact pre-fix code from commit 65d7b70983^; no page text or credentials. Agent must cite the log and the relevant client/backend code files."
+}

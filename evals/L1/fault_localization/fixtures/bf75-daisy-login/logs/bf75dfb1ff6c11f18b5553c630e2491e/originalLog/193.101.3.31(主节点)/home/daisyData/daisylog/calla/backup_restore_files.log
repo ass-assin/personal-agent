@@ -1,0 +1,16 @@
+2026-12-24 04:01:05,001 INFO __main__ [execute] begin backup, path is: /paasdata/op-data/keydata/20261224-040000-paas/qr_daisy
+2026-12-24 04:01:05,005 INFO paas_lcm.api.backup_restore_password [backup_passwd] begin backup passwd
+2026-12-24 04:01:05,005 INFO paas_lcm.api.backup_restore_password [prepare_path] prepare path successfully
+2026-12-24 04:01:05,005 INFO paas_lcm.api.backup_restore_password [_backup_passwd] write backup passwd of daisy to file users.json
+2026-12-24 04:01:05,005 INFO paas_lcm.api.backup_restore_password [write_to_file] write backup info to file users.json success
+2026-12-24 04:01:05,006 INFO __main__ [execute] after backup, result is 0
+2026-12-24 04:01:09.407 6217 INFO __main__ 38 [req-4d14e3d1-c902-4814-88eb-279390366bdf - - - - -] begin backup, path is: /paasdata/op-data/keydata/20261224-040000-paas/qr_daisy
+2026-12-24 04:01:09.408 6217 INFO calla.api.v1.backup_restore 42 [req-0ca8c906-71db-4067-a61f-458b87ef5dc7 - - - - -] begin backup cert and consumer
+2026-12-24 04:01:09.419 6217 WARNING oslo_db.sqlalchemy.engines 144 [req-0ca8c906-71db-4067-a61f-458b87ef5dc7 - - - - -] URL postgresql://calla:***@193.101.3.13:1259/calla?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-24 04:01:09.501 6217 INFO calla.api.v1.backup_restore 82 [req-0ca8c906-71db-4067-a61f-458b87ef5dc7 - - - - -] get need backup consumers name is: []
+2026-12-24 04:01:09.502 6217 INFO calla.api.v1.backup_restore 110 [req-0ca8c906-71db-4067-a61f-458b87ef5dc7 - - - - -] get need backup certs name is: []
+2026-12-24 04:01:09.502 6217 INFO calla.api.v1.backup_restore 129 [req-0ca8c906-71db-4067-a61f-458b87ef5dc7 - - - - -] write need backup consumers: [] to file provider_clients.json
+2026-12-24 04:01:09.503 6217 INFO calla.api.v1.backup_restore 154 [req-0ca8c906-71db-4067-a61f-458b87ef5dc7 - - - - -] write backup info to file provider_clients.json success
+2026-12-24 04:01:09.503 6217 INFO calla.api.v1.backup_restore 146 [req-0ca8c906-71db-4067-a61f-458b87ef5dc7 - - - - -] write need backup certs to file cert_suits.json
+2026-12-24 04:01:09.504 6217 INFO calla.api.v1.backup_restore 154 [req-0ca8c906-71db-4067-a61f-458b87ef5dc7 - - - - -] write backup info to file cert_suits.json success
+2026-12-24 04:01:09.504 6217 INFO __main__ 48 [req-0ca8c906-71db-4067-a61f-458b87ef5dc7 - - - - -] after backup, result is 0

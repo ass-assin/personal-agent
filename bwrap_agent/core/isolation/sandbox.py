@@ -160,8 +160,8 @@ def _truncate_output(text: str) -> str:
     )
 
 
-def _filtered_env() -> dict[str, str]:
-    """子进程环境变量：白名单 + 固定的 HOME/TMPDIR。"""
+def _filtered_env(extra_env: dict[str, str] | None = None) -> dict[str, str]:
+    """子进程环境变量：白名单 + 固定的 HOME/TMPDIR；内部可追加可信变量。"""
     env = {k: os.environ[k] for k in _ENV_ALLOW if k in os.environ}
     env.setdefault("PATH", "/usr/python/bin:/usr/local/bin:/usr/bin:/bin")
     # 强制 C locale：内核/工具的报错文本必须稳定可匹配（拒绝判定靠它）。
@@ -171,6 +171,9 @@ def _filtered_env() -> dict[str, str]:
     # HOME 指向真路径；在沙箱里只读可见
     env["HOME"] = os.environ.get("HOME") or str(Path.home())
     env["TMPDIR"] = "/tmp"
+    for key, value in (extra_env or {}).items():
+        if key and value is not None:
+            env[str(key)] = str(value)
     return env
 
 
@@ -233,6 +236,7 @@ def run_command(
     workdir: Path | str | None = None,
     timeout: float | None = None,
     network: bool = True,
+    extra_env: dict[str, str] | None = None,
 ) -> CommandResult:
     """在 bwrap 沙箱里执行一条 bash 命令。永不抛异常。
 
@@ -254,11 +258,11 @@ def run_command(
         return CommandResult(command, None, "命令为空", 0.0, denied=True)
     # danger-full-access：显式裸跑，不走 bwrap
     if policy.mode == "danger-full-access":
-        return _run_without_sandbox(command, policy.cwd, timeout)
+        return _run_without_sandbox(command, policy.cwd, timeout, extra_env)
     blocked = _check_before_spawn(command, policy)
     if blocked is not None:
         return blocked
-    return _spawn_bwrap(command, policy, timeout, network)
+    return _spawn_bwrap(command, policy, timeout, network, extra_env)
 
 
 def _resolve_policy(policy: Policy | None, workdir: Path | str | None) -> Policy:
@@ -297,7 +301,13 @@ def _check_before_spawn(command: str, policy: Policy) -> CommandResult | None:
     return None
 
 
-def _spawn_bwrap(command: str, policy: Policy, timeout: float, network: bool) -> CommandResult:
+def _spawn_bwrap(
+    command: str,
+    policy: Policy,
+    timeout: float,
+    network: bool,
+    extra_env: dict[str, str] | None = None,
+) -> CommandResult:
     """在 bwrap 里起进程并收尾。"""
     start = time.monotonic()
     try:
@@ -309,7 +319,7 @@ def _spawn_bwrap(command: str, policy: Policy, timeout: float, network: bool) ->
             stderr=subprocess.STDOUT,
             # 自成进程组，超时才可以用 killpg 一锅端
             start_new_session=True,
-            env=_filtered_env(),
+            env=_filtered_env(extra_env),
         )
     except (OSError, ValueError) as exc:
         return CommandResult(command, None, f"沙箱启动失败：{exc}",
@@ -344,7 +354,12 @@ def _classify_denial(result: CommandResult, policy: Policy) -> CommandResult:
     return result
 
 
-def _run_without_sandbox(command: str, workdir: Path, timeout: float) -> CommandResult:
+def _run_without_sandbox(
+    command: str,
+    workdir: Path,
+    timeout: float,
+    extra_env: dict[str, str] | None = None,
+) -> CommandResult:
     """danger-full-access：宿主直接执行（无内核隔离）。"""
     start = time.monotonic()
     try:
@@ -354,7 +369,7 @@ def _run_without_sandbox(command: str, workdir: Path, timeout: float) -> Command
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             start_new_session=True,
-            env=_filtered_env(),
+            env=_filtered_env(extra_env),
         )
     except (OSError, ValueError) as exc:
         return CommandResult(command, None, f"启动失败：{exc}", time.monotonic() - start, denied=True)
@@ -371,6 +386,7 @@ def start_command(
     network: bool = True,
     log_path: Path | str,
     die_with_parent: bool = True,
+    extra_env: dict[str, str] | None = None,
 ) -> RunningCommand | CommandResult:
     """启动命令并把输出直接写入日志文件；不等待、不杀进程。
 
@@ -412,7 +428,7 @@ def start_command(
             stderr=subprocess.STDOUT,
             stdin=subprocess.DEVNULL,
             start_new_session=True,
-            env=_filtered_env(),
+            env=_filtered_env(extra_env),
         )
     except (OSError, ValueError) as exc:
         handle.close()

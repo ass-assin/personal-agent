@@ -1,0 +1,19 @@
+{
+  "id": "wzs-07f20d4bf9e011f18e2a11eb62b757c7-lb-config-sync",
+  "title": "场景5 配置中心导入负载均衡业务地址页后 Daisy 侧配置不一致",
+  "category": "fault_localization",
+  "fixture": "wzs-07f20d4bf9e011f18e2a11eb62b757c7-lb-config-sync",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-07f20d4bf9e011f18e2a11eb62b757c7-lb-config-sync.json",
+  "gold": "gold/wzs-07f20d4bf9e011f18e2a11eb62b757c7-lb-config-sync.json",
+  "prompt": "场景5：2026-12-16 晚间通过配置中心改配重新导入了负载均衡业务地址页 net_traffic 平面，但 2026-12-17 从 Daisy 侧导出的应用网络改配模板中，net_traffic 平面仍然缺失。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点和根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

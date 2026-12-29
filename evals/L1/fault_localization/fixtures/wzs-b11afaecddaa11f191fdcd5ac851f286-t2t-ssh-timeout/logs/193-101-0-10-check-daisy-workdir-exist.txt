@@ -1,0 +1,24 @@
+========================================
+T2T-Checker Failure Result
+========================================
+
+Check Item: Check daisy workdir exist
+Status: FAILURE
+Check time: 2026-11-11 03:06:58
+
+========================================
+Failure Details:
+========================================
+{
+    "193.101.0.10": "check 193.101.0.10 failed: Command 'ssh ubuntu@193.101.0.10 'sudo test -e /home/daisyData/conf && echo yes || echo no'' timed out after 30 seconds"
+}
+
+========================================
+Solution Strategy:
+========================================
+Fix Script Available: No
+
+Manual Steps:
+1. contact TCF SRE for handling, re-execute check after repair.
+
+If you have any questions, please contact the TCF support team for assistance.

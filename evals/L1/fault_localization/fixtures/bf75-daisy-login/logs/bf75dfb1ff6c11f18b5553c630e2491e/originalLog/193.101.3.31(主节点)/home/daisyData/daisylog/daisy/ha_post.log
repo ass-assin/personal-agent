@@ -1,0 +1,10 @@
+2026-12-23 23:21:17.279 ha_post.sh generate component configs
+2026-12-23 23:21:18.187 confgen:79 INFO daisy is single node, set host mgnt ip to daisy bind host directly
+2026-12-23 23:21:18.195 confgen:316 INFO update local_settings keystone conf
+2026-12-23 23:21:18.197 confgen:448 INFO start generate rsyslog conf file
+2026-12-23 23:21:18.215 confgen:403 INFO get daisy host ips: ['193.101.3.31']
+2026-12-23 23:21:18.216 confgen:431 INFO end generate rsyslog conf file
+2026-12-23 23:21:18.626 daisy.common.cert_generator:323 INFO daisy certificates in /var/lib/configs/ssl are valid
+2026-12-23 23:21:18.690 ha_post.sh generate component configs successfully
+2026-12-23 23:21:18.703 ha_post.sh start clear mysql content
+2026-12-23 23:21:18.799 ha_post.sh start clear mysql content successfully

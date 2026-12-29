@@ -1,0 +1,91 @@
+{
+  "id": "wzs-f03ac536d82c11f18ff8c766edfba58b-dns-recover-hosts-info",
+  "description": "Gold candidate for page f03ac536d82c11f18ff8c766edfba58b (short id f03), scenario 6 (6升融合) controller replace self-heal. Human-confirmed conclusion: Daisy old-version recover parameter generation puts minion nodes into hosts_info; dns_server recover then reports recovering minion failed. Pending Daisy/parameter-generation expert review before treating as authoritative.",
+  "expected_component_aliases": [
+    "Daisy",
+    "Daisy组件",
+    "Daisy 组件",
+    "paas_lcm",
+    "Caisson",
+    "caisson_roles",
+    "caisson-roles"
+  ],
+  "direct_cause_groups": [
+    [
+      "dns_server",
+      "dns server",
+      "DNS 服务角色",
+      "DNS服务角色",
+      "DNS server"
+    ],
+    [
+      "minion-0-0",
+      "minion",
+      "minion节点",
+      "minion 节点"
+    ],
+    [
+      "role.py:212",
+      "recover dns_server failed",
+      "recover failed",
+      "recover 失败",
+      "recover失败",
+      "角色恢复失败"
+    ]
+  ],
+  "root_cause_groups": [
+    [
+      "老版本",
+      "旧版本",
+      "旧版",
+      "老版本代码",
+      "旧版本代码",
+      "old version",
+      "old daisy",
+      "legacy"
+    ],
+    [
+      "hosts_info",
+      "hosts info",
+      "hosts_info 参数",
+      "hosts_info参数"
+    ],
+    [
+      "minion",
+      "minion-0-0",
+      "计算节点"
+    ],
+    [
+      "与方案不符",
+      "方案要求",
+      "应只",
+      "应该只",
+      "只应",
+      "不应包含",
+      "不该包含",
+      "未过滤",
+      "没有过滤",
+      "未按",
+      "参数生成",
+      "生成参数",
+      "recover 参数",
+      "recover参数",
+      "param_json",
+      "dns_items",
+      "generate_hosts_detail_and_template",
+      "自愈参数",
+      "全量主机",
+      "all hosts"
+    ]
+  ],
+  "required_evidence_files": [
+    "daisy_api.log",
+    "daisy_caisson_config.py",
+    "dns_server_role.py",
+    "dns_server_init.yml"
+  ],
+  "min_valid_evidence": 4,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "来源页面：work/wzs-case-discovery/pages/f03*.md（页面 ID f03ac536d82c11f18ff8c766edfba58b，短 ID f03），页面字段抽取 work/wzs-case-discovery/page_extract/f03.fields.txt 与 f03.ai_detail.txt。人工最终结论摘要：控制节点 dns 激活逻辑内部报恢复 minion 节点失败，转 OS 排查；OS 分析 recover 参数文件中的 hosts_info 含有 minion 节点，与方案不符（方案要求 hosts_info 只有自愈控制节点）；确认环境是 Daisy 老版本代码，尚不支持这种场景。页面参数方案记录：控制节点 dns_items 为三个控制节点+所有 minion，dns_server.hosts=三个控制节点，ntp_server.hosts=三个控制节点，ntp_client 为空，hosts.destination=三个控制节点；minion 节点 dns_items 为三个控制节点+自愈 minion，hosts_info 为自愈节点，ntp_client 为自愈节点。AI 结论摘要：归属 Daisy 组件、置信度中；直接失败点为 Caisson dns_server recover，caisson_roles/roles/dns_server/role.py:212 抛出 recover dns_server failed on ['minion-0-0']，但 AI 将触发原因归于此前被 skip 且未回退的 minion-0-0 状态不一致，认为 CaissonConfig/RoleDriver 只是按设计透传、未发现 Daisy 编排缺陷；该结论与人工确认的旧版 Daisy hosts_info 参数生成缺陷存在分歧，gold 以人工结论为准，并保留 AI 的直接失败点描述。日志证据：daisy_api.log 保留 2026-11-04 14:42 回退跳过窗口（原文件行 8121/8131/8195/8390-8392）、16:17-16:18 主机替换/工作流创建窗口（原 32823-32825/33041-33074）、16:24 dns_server recover 失败窗口（原 33905-33907/34075/34111-34112/34133-34134/34156-34173/34195-34199）、16:35 最终聚合失败与工作流 FAILURE 窗口（原 34942-34976），完整原文件 35146 行；fixture 行号映射：1=8116,2=8121,3=8131,4=8133,5=8195,6=8196,7=8197,8=8198,9=8390,10=8391,11=8392,12=32823,13=32824,14=32825,15=33041,16=33044,17=33045,18=33046,19=33047,20=33049,21=33057,22=33064,23=33068,24=33071,25=33072,26=33073,27=33074,28=33905,29=33906,30=33907,31=34075,32=34111,33=34112,34=34133,35=34134,36=34156,37=34157,38=34158,39=34159,40=34160,41=34161,42=34162,43=34163,44=34164,45=34165,46=34166,47=34167,48=34168,49=34169,50=34170,51=34171,52=34172,53=34173,54=34195,55=34196,56=34197,57=34198,58=34199,59=34942,60=34943,61=34954,62=34956,63=34957,64=34973,65=34975,66=34976。代码片段来源均为可信代码基：logs/code/dns_server_role.py 取自 ~/code-for-dev/config 的 commit b08d1c84（2025-03-12），caisson_roles/roles/dns_server/role.py 原行 48-89、179-217（线上 traceback 行 212 与该版本 raise 行对应）；logs/code/dns_server_init.yml 取自同一 repo/commit，ansible/roles/dns_server/tasks/init.yml 原行 39-51（所有非 float dns_items 经 hosts_info 加入 dns_server_client_nodes）；logs/code/daisy_caisson_config.py 取自 ~/code-for-dev/daisy 的旧提交 1c552edce7（2025-08-20），code/daisy/paas_lcm/api/backends/caisson/config.py 原行 590-608、696-749（recover 时 hosts_info 由 generate_hosts_detail_and_template 对全部未标记替换主机生成，dns_items 也取全量主机）。脱敏方式：保留原始时间、任务/请求 ID、主机名（paas-controller-0-0、minion-0-0）和关键错误文案；将地址映射为文档地址 163::3cc→2001:db8::3cc、163::2b4→2001:db8::2b4、163::260→2001:db8::260、162:0:2::3db→2001:db8:2::3db、10.235.183.232→192.0.2.10；未复制任何页面正文、人工/AI 结论文本或密码/token。已知局限：采集包缺少 caisson-roles.log 与 param_dns_server.json，故无法在日志中直接看到 hosts_info/dns_items 实参以及 minion 侧 ansible 具体报错，旧版 Daisy 参数内容由人工确认加旧代码片段共同支撑；运行环境具体 Daisy 构建是否完全等于 1c552edce7 待专家复核。待专家复核：旧版 Daisy hosts_info 包含 minion 与 dns_server recover 失败之间的因果链、环境版本映射及是否需补充 caisson-roles 日志。"
+}

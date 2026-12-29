@@ -1,0 +1,256 @@
+ignore copy error count 0 each table
+-- Adding table: c7_certificate
+-- Adding table: ceph_certificate
+-- Adding table: ceph_device
+-- Adding table: cephfs_device
+-- Adding table: cert_cfg
+-- Adding table: cert_suit
+-- Adding table: cinder_volumes
+-- Adding table: cloud
+-- Adding table: configs
+-- Adding table: consumer
+-- Adding table: crl_suit
+-- Adding table: disk_array
+-- Adding table: external_dns
+-- Adding table: external_network_device
+-- Adding table: extra_vip
+-- Adding table: general_route
+-- Adding table: ha_vip
+-- Adding table: host_cpus
+-- Adding table: host_disks
+-- Adding table: host_huge_pages
+-- Adding table: host_interface_ips
+-- Adding table: host_interfaces
+-- Adding table: host_lvs
+-- Adding table: host_memory
+-- Adding table: host_node_type
+-- Adding table: host_roles
+-- Adding table: host_storage
+-- Adding table: host_versions
+-- Adding table: hosts
+-- Adding table: log_config
+-- Adding table: manila_backend
+-- Adding table: node_type
+-- Adding table: operate_status
+-- Adding table: paas_backend
+-- Adding table: proxys_config
+-- Adding table: roles
+-- Adding table: scsi_device
+-- Adding table: sso_saml
+-- Adding table: storage_device
+-- Adding table: target_status
+-- Adding table: tasks
+-- Adding table: template_data
+Starting data sync
+Query to get source data for target table c7_certificate: select * from `calla`.`c7_certificate` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS c7_certificate (id text, ip_or_domain text, auth_type int4, config_status int4, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, crl_switch text);
+
+thread 0 migrate task 0 table calla.c7_certificate 0 rows complete, time cost 1.924 ms
+Query to get source data for target table ceph_certificate: select * from `calla`.`ceph_certificate` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS ceph_certificate (id text, ip text, auth_type text, config_status text, auth_switch int4, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, access_crl_switch int4);
+
+thread 0 migrate task 1 table calla.ceph_certificate 0 rows complete, time cost 1.784 ms
+Query to get source data for target table ceph_device: select * from `calla`.`ceph_device` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS ceph_device (id text, device_name text, manage_node_ip text, username text, password text, ceph_cluster_id text, ceph_cluster_name text, cinder_user text, glance_user text, status text, messages text, progress int4, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, port text, secret_uuid text, manufacture text, use_https int4);
+
+thread 0 migrate task 2 table calla.ceph_device 0 rows complete, time cost 0.950 ms
+Query to get source data for target table cephfs_device: select * from `calla`.`cephfs_device` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS cephfs_device (id text, device_name text, management_ip text, manufacture text, username text, password text, cluster_id text, cluster_name text, cephx_user text, port text, secret_uuid text, use_https int4, status text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, distribute_failed_user text);
+
+thread 0 migrate task 3 table calla.cephfs_device 0 rows complete, time cost 0.790 ms
+Query to get source data for target table cert_cfg: select * from `calla`.`cert_cfg` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS cert_cfg (id text, config_name text, switch int4, config_value text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 4 table calla.cert_cfg 0 rows complete, time cost 1.471 ms
+Query to get source data for target table cert_suit: select * from `calla`.`cert_suit` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS cert_suit (id text, name text, description text, key_switch int4, cert_file text, private_key text, start_time timestamp, end_time timestamp, issuer text, subject text, private_key_pwd text, consumers text, serial_number text, status text, messages text, update_message text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, cert_type text, cert_sign_mode text, vendor_ca text, vendor_cert text, vendor_cert_key text, ir_ca text);
+
+thread 0 migrate task 5 table calla.cert_suit 0 rows complete, time cost 1.244 ms
+Query to get source data for target table cinder_volumes: select * from `calla`.`cinder_volumes` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS cinder_volumes (id text, user_name text, user_pwd text, root_pwd text, management_ips text, data_ips text, pools text, resource_pools text, volume_driver text, volume_type text, backend_index text, dell_sc_volume_folder text, dell_sc_server_folder text, dell_sc_ssn text, driver_use_ssl int4, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, storage_device text, status text, availability_zone text, verification int4, max_over_subscription_ratio float4, reserved_percentage int4, storage_usage_alarm_threshold int4, imagecache_use_virtual_clone int4, image_volume_cache_enabled int4, backend_instances_num int4, image_volume_cache_gigabytes_quota int4, image_volume_cache_volumes_quota int4, disk_pools text, service_cluster text, storage_volume text);
+
+thread 0 migrate task 6 table calla.cinder_volumes 0 rows complete, time cost 1.128 ms
+Query to get source data for target table cloud: select * from `calla`.`cloud` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS cloud (id text, name text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 7 table calla.cloud 1 rows complete, time cost 5.063 ms
+Query to get source data for target table configs: select * from `calla`.`configs` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS configs (id text, name text, target_id text, host_ips text, params text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 8 table calla.configs 0 rows complete, time cost 1.039 ms
+Query to get source data for target table consumer: select * from `calla`.`consumer` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS consumer (id text, name text, consumer_type text, auth_type text, auth_switch int4, server_ca_cert text, server_cert text, access_ca_cert text, client_cert text, access_crl_switch int4, protocol_type text, server_ip text, server_manufacture text, storage_device text, status text, messages text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 9 table calla.consumer 0 rows complete, time cost 1.409 ms
+Query to get source data for target table crl_suit: select * from `calla`.`crl_suit` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS crl_suit (id text, name text, description text, crl_file text, issuer text, last_update_time timestamp, next_update_time timestamp, serial_number text, status text, messages text, update_message text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 10 table calla.crl_suit 0 rows complete, time cost 1.367 ms
+Query to get source data for target table disk_array: select * from `calla`.`disk_array` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS disk_array (id text, manufacture text, type text, name text, management_ip text, data_ip text, user text, password text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, config_data text, port text, iSCSI_Network_Segment text, product text, monitor_node_ip text);
+
+thread 0 migrate task 11 table calla.disk_array 0 rows complete, time cost 0.982 ms
+Query to get source data for target table external_dns: select * from `calla`.`external_dns` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS external_dns (id text, network_name text, server_ip text, server_name text, server_port int4, server_gateway text, local_net text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 12 table calla.external_dns 0 rows complete, time cost 1.327 ms
+Query to get source data for target table external_network_device: select * from `calla`.`external_network_device` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS external_network_device (id text, ip text, user text, password text, device_category text, device_type text, status text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, group_name text, group_type text, az text, mgnt_start_ip text, mgnt_end_ip text, mgnt_nic_name text, gateway_start_vrf text, gateway_end_vrf text, l3gw_group_vtep_ip text, l3gw_group_vtep_route text, multi_cast_flag int4, mirror_tunnel_vip text, mirror_tunnel_route text, flow_mirror_flag int4, mirror_tunnel_type text, mirror_tunnel_interface_vlan text, mirror_tunnel_interface_ips text);
+
+thread 0 migrate task 13 table calla.external_network_device 0 rows complete, time cost 1.398 ms
+Query to get source data for target table extra_vip: select * from `calla`.`extra_vip` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS extra_vip (id text, name text, vip text, vlan text, interface text, status text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 14 table calla.extra_vip 0 rows complete, time cost 1.219 ms
+Query to get source data for target table general_route: select * from `calla`.`general_route` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS general_route (id text, name text, cidr text, gateway text, network_name text, status text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, type text);
+
+thread 0 migrate task 15 table calla.general_route 0 rows complete, time cost 1.058 ms
+Query to get source data for target table ha_vip: select * from `calla`.`ha_vip` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS ha_vip (id text, ip text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 16 table calla.ha_vip 1 rows complete, time cost 2.902 ms
+Query to get source data for target table host_cpus: select * from `calla`.`host_cpus` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_cpus (id text, host_id text, core int4, model text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, os_cpus text, dvsc_cpus text, dvsp_cpus text, dvsv_cpus text, dvs_high_cpuset text, vcpu_pin_set text, hugepagesize text, hugepages int4, dvs_vcpu_config_status int4, numa_count int4, numa_node_info text, isolcpus text, dvs_config_type text, cpu_numa_info text, hugepagesz_2M int4);
+
+thread 0 migrate task 17 table calla.host_cpus 2 rows complete, time cost 3.350 ms
+Query to get source data for target table host_disks: select * from `calla`.`host_disks` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_disks (id text, host_id text, driver text, size int4, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, wwn text, raid_disk text, is_checked text, disk_type text, disk_attribute text);
+
+thread 0 migrate task 18 table calla.host_disks 6 rows complete, time cost 3.852 ms
+Query to get source data for target table host_huge_pages: select * from `calla`.`host_huge_pages` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_huge_pages (id text, host_id text, dvs_huge_page text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, nova_node_huge_pages text, hugepages_info text);
+
+thread 0 migrate task 19 table calla.host_huge_pages 2 rows complete, time cost 3.294 ms
+Query to get source data for target table host_interface_ips: select * from `calla`.`host_interface_ips` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_interface_ips (id text, host_interface_id text, ip text, netmask text, gateway text, netplane text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 20 table calla.host_interface_ips 0 rows complete, time cost 1.118 ms
+Query to get source data for target table host_interfaces: select * from `calla`.`host_interfaces` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_interfaces (id text, host_id text, name text, mac text, pci text, type text, slaves text, bond_type text, mode text, max_speed text, current_speed text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 21 table calla.host_interfaces 26 rows complete, time cost 3.910 ms
+Query to get source data for target table host_lvs: select * from `calla`.`host_lvs` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_lvs (id text, host_id text, vg_name text, lv_name text, lv_size int4, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 22 table calla.host_lvs 0 rows complete, time cost 0.829 ms
+Query to get source data for target table host_memory: select * from `calla`.`host_memory` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_memory (id text, host_id text, size int4, model text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 23 table calla.host_memory 2 rows complete, time cost 2.184 ms
+Query to get source data for target table host_node_type: select * from `calla`.`host_node_type` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_node_type (id text, host_id text, node_type_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 24 table calla.host_node_type 4 rows complete, time cost 2.132 ms
+Query to get source data for target table host_roles: select * from `calla`.`host_roles` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_roles (id text, host_id text, role_id text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 25 table calla.host_roles 0 rows complete, time cost 1.103 ms
+Query to get source data for target table host_storage: select * from `calla`.`host_storage` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_storage (id text, host_id text, name text, disk_location text, size text, active_size text, storage_device text, storage_resource text, status text, messages text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, memory_size text);
+
+thread 0 migrate task 26 table calla.host_storage 2 rows complete, time cost 2.221 ms
+Query to get source data for target table host_versions: select * from `calla`.`host_versions` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS host_versions (id text, host_id text, version_type text, version_name text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 27 table calla.host_versions 3 rows complete, time cost 2.285 ms
+Query to get source data for target table hosts: select * from `calla`.`hosts` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS hosts (id text, dmi_uuid text, name text, description text, parent_id text, ipmi_ip text, ipmi_user text, ipmi_pwd text, ssh_ip text, ssh_user text, ssh_pwd text, power_status text, install_status text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, labels text, tecs_daisy_host int4, devices text, system_info text, target_pwd text);
+
+thread 0 migrate task 28 table calla.hosts 2 rows complete, time cost 2.425 ms
+Query to get source data for target table log_config: select * from `calla`.`log_config` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS log_config (id text, ip text, port int4, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, save_days int4);
+
+thread 0 migrate task 29 table calla.log_config 0 rows complete, time cost 0.919 ms
+Query to get source data for target table manila_backend: select * from `calla`.`manila_backend` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS manila_backend (id text, name text, storage_device text, cephx_user text, backend_index text, pools text, fs_name text, availability_zone text, cephfs_volume_path_prefix text, reserved_percentage int4, max_over_subscription_ratio float4, use_snapshot int4, status text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, protocol_type text, management_ip text, server_ip text, username text, password text, manufacture text, nas_instance_id text);
+
+thread 0 migrate task 30 table calla.manila_backend 0 rows complete, time cost 1.297 ms
+Query to get source data for target table node_type: select * from `calla`.`node_type` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS node_type (id text, name text, description text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 31 table calla.node_type 23 rows complete, time cost 2.567 ms
+Query to get source data for target table operate_status: select * from `calla`.`operate_status` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS operate_status (id text, target_id text, host_id text, action text, status text, progress int4, messages text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, config_name text, config_value text, tags text, serial_exec int4, name_i18n text, params_i18n text);
+
+thread 0 migrate task 32 table calla.operate_status 0 rows complete, time cost 1.104 ms
+Query to get source data for target table paas_backend: select * from `calla`.`paas_backend` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS paas_backend (id text, name text, storage_device text, cephx_user text, fs_name text, fs_pool text, status text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, storageclass_name text);
+
+thread 0 migrate task 33 table calla.paas_backend 0 rows complete, time cost 1.351 ms
+Query to get source data for target table proxys_config: select * from `calla`.`proxys_config` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS proxys_config (id text, nat_type text, protocol text, orig_net text, dport text, replace_ip text, to_dport text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 34 table calla.proxys_config 0 rows complete, time cost 1.225 ms
+Query to get source data for target table roles: select * from `calla`.`roles` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS roles (id text, name text, description text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 35 table calla.roles 2 rows complete, time cost 6.038 ms
+Query to get source data for target table scsi_device: select * from `calla`.`scsi_device` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS scsi_device (id text, name text, manufacture text, fsm_float_ip text, fsm_master_ip text, fsm_slave_ip text, use_https int4, client_storage_data_net text, status text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 36 table calla.scsi_device 0 rows complete, time cost 1.450 ms
+Query to get source data for target table sso_saml: select * from `calla`.`sso_saml` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS sso_saml (id text, idp_url text, idp_id text, idp_uuid text, mapping_uuid text, mapping_type int4, config_status int4, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, idp_type int4, idp_metadata_id text);
+
+thread 0 migrate task 37 table calla.sso_saml 0 rows complete, time cost 1.465 ms
+Query to get source data for target table storage_device: select * from `calla`.`storage_device` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS storage_device (id text, device_name text, device_type text, device_value text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 38 table calla.storage_device 0 rows complete, time cost 1.254 ms
+Query to get source data for target table target_status: select * from `calla`.`target_status` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS target_status (id text, host_id text, target_id text, name text, type text, status text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 39 table calla.target_status 5 rows complete, time cost 2.380 ms
+Query to get source data for target table tasks: select * from `calla`.`tasks` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS tasks (id text, remote_ip text, operate_user text, name text, name_i18n text, target_id text, target_type text, target_name text, params text, params_i18n text, status text, messages text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4, source text);
+
+thread 0 migrate task 40 table calla.tasks 1 rows complete, time cost 3.677 ms
+Query to get source data for target table template_data: select * from `calla`.`template_data` 
+-- Reference DDL to create the target table:
+CREATE TABLE IF NOT EXISTS template_data (id text, config_type text, items text, created_at timestamp, updated_at timestamp, deleted_at timestamp, deleted int4);
+
+thread 0 migrate task 41 table calla.template_data 0 rows complete, time cost 1.070 ms
+Number of rows migrated: 0 (number of source tables' rows: 82) 
+Data sync time cost 134.160 ms

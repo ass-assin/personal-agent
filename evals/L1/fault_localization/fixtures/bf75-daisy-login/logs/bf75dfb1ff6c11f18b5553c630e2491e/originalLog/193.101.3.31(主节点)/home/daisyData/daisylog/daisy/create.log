@@ -1,0 +1,65 @@
+2026-12-23 23:00:04.420 create.sh start to exec rootfs_readonly_patch.sh
+2026-12-23 23:00:04.424 rootfs_readonly_patch.sh rootfs_readonly mode is deploy_upgrade
+2026-12-23 23:00:04.424 rootfs_readonly_patch.sh restore /run
+2026-12-23 23:00:04.442 create.sh begin check daisy api init.
+2026-12-23 23:00:05.799 create.sh daisy api return error: Error finding address for https://193.101.3.31:29292/v1/clusters?limit=20&sort_key=name&sort_dir=asc: HTTPSConnectionPool(host='193.101.3.31', port=29292): Max retries exceeded with url: /v1/clusters?limit=20&sort_key=name&sort_dir=asc (Caused by NewConnectionError("HTTPSConnection(host='193.101.3.31', port=29292): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-12-23 23:00:05.800 create.sh connect daisy api failed.
+2026-12-23 23:00:05.801 create.sh WARNING: check_daisy_api_is_ok executeion failed, will retry in 2 times later
+2026-12-23 23:00:14.802 create.sh begin check daisy api init.
+2026-12-23 23:00:16.562 create.sh daisy api is ok.
+2026-12-23 23:00:16.563 create.sh update daisy roles and targets
+2026-12-23 23:00:18.337 create.sh Daisy init create the roles and targets
+2026-12-23 23:00:18.342 create.sh the number of roles is 1
+2026-12-23 23:00:18.346 create.sh the 0 of roles name is reverse_proxy
+2026-12-23 23:00:18.352 create.sh the 0 of roles node type is caisson_node
+2026-12-23 23:00:18.356 create.sh the 0 of roles node optional is false
+2026-12-23 23:00:18.361 create.sh the 0 of roles description is the role of reverse proxy
++----------------------------+--------------------------------------+
+| Property                   | Value                                |
++----------------------------+--------------------------------------+
+| cluster_id                 | ca480fd9-169c-41cf-a327-cff2e85f178d |
+| config_set_id              | None                                 |
+| config_set_update_progress | 0                                    |
+| created_at                 | 2026-12-23T15:00:21.000000           |
+| db_lv_size                 | 0                                    |
+| db_vip                     | None                                 |
+| deployment_backend         | tecs                                 |
+| description                | the role of reverse proxy            |
+| disk_location              | local                                |
+| docker_vg_size             | 104448                               |
+| glance_lv_size             | 0                                    |
+| glance_vip                 | None                                 |
+| id                         | 66e77265-8205-4a76-9e32-458a4102b064 |
+| instance                   | 0                                    |
+| messages                   | None                                 |
+| mongodb_vip                | None                                 |
+| name                       | reverse_proxy                        |
+| nova_lv_size               | 0                                    |
+| ntp_server                 | None                                 |
+| optional                   | False                                |
+| outband_vip                | None                                 |
+| progress                   | 0                                    |
+| provider_mgnt_vip          | None                                 |
+| provider_public_vip        | None                                 |
+| public_vip                 | None                                 |
+| public_vip_domain_name     | None                                 |
+| role_type                  | caisson_node                         |
+| status                     | init                                 |
+| tecsclient_vip             | None                                 |
+| tecsclient_vip_domain_name | None                                 |
+| type                       | default                              |
+| updated_at                 | 2026-12-23T15:00:21.000000           |
+| vip                        | None                                 |
++----------------------------+--------------------------------------+
+2026-12-23 23:00:21.227 create.sh update reverse_proxy into targets successfully.
+begin to update node_type targets...
+get /home/backend_node_type.json success.
+creating target of total_install...
+create total_install done.
+creating target of node_type..
+create targets of node_types done.
+get install target_status of hosts.
+add existed install status of hosts.
+update node_type targets for backends done.
+2026-12-23 23:00:22.947 create.sh installed by daisyseed
+2026-12-23 23:00:22.956 create.sh daisy docker init done.

@@ -1,0 +1,26 @@
+# Cosmos pre-upgrade check result excerpt (extra_info.check_items)
+# One failed host per line; remaining space is reported in MB.
+CHECK_ENV_SYS_10003: ""
+CHECK_ENV_SYS_10001:
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2625M 188.118.88::1004
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2630M 188.118.88::1008
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2635M 188.118.88::1009
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2629M 188.118.88::100a
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2632M 188.118.88::100c
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2639M 188.118.88::100d
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2631M 188.118.88::100f
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2638M 188.118.88::1011
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2630M 188.118.88::1014
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2627M 188.118.88::1015
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2642M 188.118.88::1016
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2635M 188.118.88::101b
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2635M 188.118.88::101c
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2640M 188.118.88::102
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2641M 188.118.88::1020
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2632M 188.118.88::1023
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2629M 188.118.88::1024
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2631M 188.118.88::1025
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2635M 188.118.88::1026
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2621M 188.118.88::1027
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2630M 188.118.88::1028
+[FAILED] /paasdata/op-data must have 3072Mb of space left. The current remaining is: 2639M 188.118.88::1029

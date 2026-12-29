@@ -19,6 +19,8 @@ import os
 from dataclasses import dataclass
 from typing import Callable
 
+from ..task_modes import is_fix_mode, is_investigate_mode
+
 # 预算默认值（用户定稿：W=200k，触发 70%，每 turn 最多 2 次）
 DEFAULT_WINDOW = 200_000
 TRIGGER_RATIO = 0.70
@@ -37,6 +39,8 @@ MAX_FORCED_PER_TURN = 1   # 溢出强折每轮上限（对应 DSH 的 maxOverflo
 # 又能在真实内容上挡掉大部分 tiktoken 调用。
 GATE_RATIO = 0.5
 
+# 规划阶段的摘要 token 预留（仅用于 plan 的 reclaim 估算），不是实际输出上限；
+# 摘要真实上限由 ModelSettings.max_output_tokens 决定，提交前还会按实际净收益复判。
 SUMMARY_MAX_TOKENS = 800
 # 单条消息进摘要请求的上限：只在单条真的超长（页面级文本）时保头保尾；
 # 正常消息原样送进去——截断是有损的，越少越好。
@@ -458,8 +462,9 @@ def plan_compaction(
     prefix = messages[fold_from:fold_to]
     if not prefix:
         return None
-    # 回收要扣掉摘要本身的成本：用输出上限 SUMMARY_MAX_TOKENS 做保守预留，
-    # 真正的净收益在生成摘要之后还会再校验一次（见 loop._maybe_compact_context）。
+    # 回收要扣掉摘要本身的成本：这里只用 SUMMARY_MAX_TOKENS 做规划阶段的
+    # 粗略预留（并非实际输出上限）；真正的净收益在生成摘要之后还会按实际
+    # before/after 再校验一次（见 loop._maybe_compact_context）。
     gross = budget.estimate_subrange(prefix)      # 子区间：锚点的前缀假设对它不成立
     reclaim = gross - SUMMARY_MAX_TOKENS
     floor = budget.min_reclaim if min_reclaim is None else min_reclaim
@@ -482,28 +487,90 @@ def summary_as_message(summary: str) -> dict:
     text = (summary or "").strip()
     return {
         "role": "user",
-        "content": "[上下文压缩摘要] 以下为较早对话的摘要（较早的工具结果已被折叠）：\n" + text,
+        "content": (
+            "[上下文压缩摘要] 以下为较早对话的摘要（较早的工具结果已被折叠）。"
+            "这是历史检查点，只作背景；关键事实请回到原始工具输出/文件核实，"
+            "不要把摘要本身当作证据：\n" + text),
     }
 
 
-COMPACTION_MARK = "压缩成一份结构化 checkpoint"
-
+# 通用任务无关的 checkpoint 字段；investigate 模式通过 addendum 追加调查字段。
 COMPACTION_INSTRUCTION = (
     "现在把上面的对话压缩成一份结构化 checkpoint，供另一个 agent 接着完成任务时使用。\n"
     "只输出摘要正文，不要调用任何工具，不要输出摘要以外的内容。\n"
-    "摘要必须覆盖：1) 任务目标与当前进度；2) 已确认的关键事实（文件路径、策略、数值、结论）；"
-    "3) 已做的修改与写入的文件；4) 未完成事项与下一步；5) 重要错误或限制。\n"
+    "按要求分节，信息不足写「无」或「未知」，不要编造：\n"
+    "1) 任务目标、关键约束与当前进度；\n"
+    "2) 已确认的关键事实：精确保留文件路径:行号、命令、错误原文、时间戳与时区、"
+    "主机/服务/版本、策略、数值、结论，以及关键技术概念、文件与代码；\n"
+    "3) 已做的修改与写入文件、工作区状态、待处理 jobs/子 agent；\n"
+    "4) 已排除项/死胡同及原因（如有）；\n"
+    "5) 未完成事项与下一步、用户约束/偏好。\n"
     "若上面已经出现以「[上下文压缩摘要]」开头的块，那是 PRIOR checkpoint：不要原样照抄，"
-    "保留仍然成立的事实、丢掉已经过时的、把新信息合并进同一份摘要。"
+    "保留仍然成立的事实、丢掉已经过时的、把新信息合并进同一份摘要；"
+    "已有的关键事实与证据条目若仍成立，继续保留其原始路径/命令/标识符。"
 )
+
+INVESTIGATION_COMPACTION_ADDENDUM = (
+    "\n当前会话是 investigate（调查/故障定界）模式，摘要还必须包含：\n"
+    "6) 范围与时间基准（含时区）：现象、影响对象、时间窗、约束与期望输出；\n"
+    "7) 证据索引：每条证据的来源工具/命令/查询、结果要点、产物或日志/spill 路径，"
+    "以及它支持或反驳哪个假设；证据路径和标识符必须逐字保留，不能只写「之前查过」；\n"
+    "8) 候选假设：id、状态（支持/反驳/排除/待验证）、依据、下一步区分性检查；"
+    "证据已直接确认或问题单一时也要写明结论与无需再区分的原因。\n"
+)
+
+FIX_COMPACTION_ADDENDUM = (
+    "\n当前会话是 fix（故障修改）模式，摘要还必须包含：\n"
+    "6) 门禁状态：故障单状态/归属、代码提交查证结论（含异常重试次数与是否转人工）、"
+    "五指山页面链接与「人工确认最终结论」原文、页面匹配依据；\n"
+    "7) 修改状态：worktree/分支、已改文件与原因、未改文件、测试/构建命令与结果；\n"
+    "8) 交付状态：Gerrit change/commit、是否已 push、未提交/失败原因与下一步。\n"
+)
+
+
+def compaction_instruction(task_mode: object = "") -> str:
+    """按任务模式返回摘要指令：通用底座 + investigate 模式追加字段。"""
+    text = COMPACTION_INSTRUCTION
+    if is_investigate_mode(task_mode):
+        text += INVESTIGATION_COMPACTION_ADDENDUM
+    if is_fix_mode(task_mode):
+        text += FIX_COMPACTION_ADDENDUM
+    return text
+
 
 SUMMARY_CHECK_MARK = "检查上面的摘要是否遗漏关键结论"
 
+_SUMMARY_CHECK_BODY = (
+    SUMMARY_CHECK_MARK + "：逐项核对并验证——任务目标、关键约束与进度；关键事实中的精确路径、命令、"
+    "错误原文、时间戳/时区、数值；已做修改；已排除项；未完成事项与限制。"
+)
+
 SUMMARY_CHECK_INSTRUCTION = (
-    SUMMARY_CHECK_MARK + "：任务目标与进度、关键事实（路径、数值、结论）、"
-    "已做的修改、未完成事项与重要限制。\n"
+    _SUMMARY_CHECK_BODY + "\n"
     "不要调用任何工具。如果摘要完整，只输出 OK；如果遗漏，输出 FAIL 并说明缺了什么。"
 )
+
+INVESTIGATION_SUMMARY_CHECK_ADDENDUM = (
+    "当前会话是 investigate 模式，还必须核对：范围/时间基准（含时区）；证据索引与溯源；"
+    "候选假设及状态（含无需再区分的原因）。"
+)
+
+FIX_SUMMARY_CHECK_ADDENDUM = (
+    "当前会话是 fix 模式，还必须核对：门禁状态与人工确认结论原文；"
+    "五指山页面链接；worktree/分支、已改文件与测试结果；Gerrit/commit 交付状态。"
+)
+
+
+def summary_check_instruction(task_mode: object = "") -> str:
+    """按任务模式返回自检指令；通用检查 + investigate 专属字段检查。"""
+    lines = [_SUMMARY_CHECK_BODY]
+    if is_investigate_mode(task_mode):
+        lines.append(INVESTIGATION_SUMMARY_CHECK_ADDENDUM)
+    if is_fix_mode(task_mode):
+        lines.append(FIX_SUMMARY_CHECK_ADDENDUM)
+    lines.append(
+        "不要调用任何工具。如果摘要完整，只输出 OK；如果遗漏，输出 FAIL 并说明缺了什么。")
+    return "\n".join(lines)
 
 
 def _clip_message(message: dict) -> dict:
@@ -525,16 +592,18 @@ def system_text(messages: list[dict]) -> str:
     return ""
 
 
-def build_summary_request(system: str, conversation: list[dict]) -> list[dict]:
+def build_summary_request(system: str, conversation: list[dict], *,
+                           task_mode: object = "") -> list[dict]:
     """摘要请求 = 会话 system + 真实前缀消息 + 追加一条「压缩指令」。
 
     刻意不再做「另起一个压缩器 system + 拍平并截断每条消息」：那样 provider 的
     前缀缓存必然未命中，而且拍平会丢掉原文里的细节（路径、数值、代码片段）。
     指令作为最后一条 user 消息追加，与 DSH 的 summarizer 一致。
+    investigate 模式下追加调查/故障定界专用 checkpoint 字段。
     """
     head = [{"role": "system", "content": system}] if system else []
     return head + [_clip_message(m) for m in conversation] + [
-        {"role": "user", "content": COMPACTION_INSTRUCTION}]
+        {"role": "user", "content": compaction_instruction(task_mode)}]
 
 
 @dataclass(frozen=True)
@@ -556,7 +625,8 @@ def _summary_check_passed(message: dict) -> bool:
 
 
 def summarize_prefix(request: list[dict], complete: Callable[..., dict],
-                     tool_specs: list[dict] | None = None) -> SummaryResult | None:
+                     tool_specs: list[dict] | None = None, *,
+                     task_mode: object = "") -> SummaryResult | None:
     """请模型写一次摘要；返回 None = 这次摘要不可用，调用方**不得**提交折叠。
 
     带 tool_specs 先试一次：这样摘要请求与会话请求的前缀一致，provider 的
@@ -580,7 +650,7 @@ def summarize_prefix(request: list[dict], complete: Callable[..., dict],
             check_finish: dict = {}
             check_request = request + [
                 {"role": "assistant", "content": text},
-                {"role": "user", "content": SUMMARY_CHECK_INSTRUCTION},
+                {"role": "user", "content": summary_check_instruction(task_mode)},
             ]
             try:
                 verdict = complete(check_request, None, usage_out=check_usage,

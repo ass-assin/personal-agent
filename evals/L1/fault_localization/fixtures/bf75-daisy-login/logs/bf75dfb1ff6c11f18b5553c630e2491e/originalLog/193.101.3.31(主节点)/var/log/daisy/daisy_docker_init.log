@@ -1,0 +1,126 @@
+2026-12-23 22:58:56.164 daisy_docker_init.sh start check daisy container init done
+grep: /home/daisyData/daisylog/daisy/create.log: No such file or directory
+2026-12-23 22:58:56.229 daisy_docker_clean.sh start cleaning docker resources
+2026-12-23 22:58:56.252 daisy_docker_clean.sh found docker images: 
+2026-12-23 22:58:56.253 daisy_docker_clean.sh no images found in docker, skipping container cleaning
+2026-12-23 22:58:56.436 daisy_docker_clean.sh openpalette namespace not found, skipping cleaning
+2026-12-23 22:58:56.447 daisy_docker_clean.sh create.log not exist, skip cleaning daisy init done flag
+2026-12-23 22:58:56.448 daisy_docker_clean.sh daisy container clean successfully
+2026-12-23 22:58:56.450 daisy_docker_init.sh clean daisy container data successfully
+2026-12-23 22:58:56.451 daisy_docker_init.sh now is deploying or cpaas upgrading, detect runtime from paas config
+2026-12-23 22:58:56.508 daisy_docker_init.sh daisy container runtime: containerd
+2026-12-23 22:58:56.509 daisy_docker_init.sh daisy container runtime cli: nerdctl -n openpalette
+2026-12-23 22:58:57.797 daisy_docker_init.sh daisy image tar /var/lib/daisy/daisy-daisy-2020.7.26.40-8.1.12612.tar file exists, loading...
+unpacking docker.io/library/daisy:daisy-2020.7.26.40-8.1.12612 (sha256:06c36dd007daa737232308ab8f7ab08e9075a611f2ef6f907586299184444261)...
+Loaded image: daisy:daisy-2020.7.26.40-8.1.12612
+2026-12-23 22:59:18.992 daisy_docker_init.sh daisy containerd image 2020.7.26.40-8.1.12612 load successfully
+2026-12-23 22:59:19.047 daisy_docker_init.sh no lv_daisy, check scenario
+2026-12-23 22:59:19.048 daisy_docker_init.sh scenario:daisy sink, check /paasdata/offline exist or not
+2026-12-23 22:59:19.099 daisy_docker_init.sh sudo ln -s /paasdata/offline/daisyData /home successfully.
+tianzhu package /var/lib/daisy/tianzhu.tar.gz exists, extracting...
+tianzhu package extracted successfully to /home/daisyData/versionfile
+2026-12-23 22:59:20.337 daisy_docker_init.sh nicname=, ipaddr_management=193.101.3.31
+2026-12-23 22:59:20.350 daisy_docker_init.sh daisy is installed by daisy-seed
+2026-12-23 22:59:20.439 daisy_docker_init.sh prepare to create daisy container
+create certificate directory and change its attributes
+chown: cannot access '/home/callaData/certificate/client.pem': No such file or directory
+chown: cannot access '/home/callaData/certificate/clientkey.pem': No such file or directory
+chmod: cannot access '/home/callaData/playbook': No such file or directory
+create tianzhu directories and set permissions
+chmod: cannot access '/home/tecs/getnodeinfo.sh.log': No such file or directory
+chmod: cannot access '/home/tecs/modify_nginx_daisy.log': No such file or directory
+chmod: cannot access '/home/tecs/upload_versions.log': No such file or directory
+find: ‘/var/lib/daisy_do_not_use/syncthing’: No such file or directory
+start to prepare versionfile dir
+prepare versionfile dir success
+start to prepare workdata dir
+prepare workdata dir success
+net.core.somaxconn = 16384
+daisy containerd image is daisy:daisy-2020.7.26.40-8.1.12612 for daisy-2020.7.26.40-8.1.12612.x86_64
+2026-12-23 22:59:22.157 daisy_docker_init.sh now is deploying or cpaas upgrading
+2026-12-23 22:59:23.687 base_confgen:38 INFO generate base conf finish
+2026-12-23 22:59:28.479 daisy_docker_init.sh prepare mysql data
+2026-12-23 22:59:29.031 load_selinux_policy.sh selinux status is enabled
+2026-12-23 22:59:29.760 load_selinux_policy.sh seinfo -t > /tmp/tmp.CjnAs15ntd/setype.txt success
+2026-12-23 22:59:29.761 load_selinux_policy.sh check selinux policy type in: /tmp/tmp.CjnAs15ntd/daisy.te
+2026-12-23 22:59:29.857 load_selinux_policy.sh container_share_t does not exist in seinfo, remove from /tmp/tmp.CjnAs15ntd/daisy.te
+2026-12-23 22:59:29.922 load_selinux_policy.sh check selinux policy type in: /tmp/tmp.CjnAs15ntd/daisy.te, ok!
+2026-12-23 22:59:29.923 load_selinux_policy.sh add selinux policy: /tmp/tmp.CjnAs15ntd/daisy.te, module_name: daisy
+2026-12-23 23:00:03.969 load_selinux_policy.sh add selinux policy: /tmp/tmp.CjnAs15ntd/daisy.te, module_name: daisy ok!
+2026-12-23 23:00:03.985 daisy_docker_init.sh start daisy container
+2026-12-23 23:00:03.985 daisy_docker_init.sh preparing containerd container parameters
+2026-12-23 23:00:03.986 daisy_docker_init.sh using default parameters
+2026-12-23 23:00:04.004 daisy_docker_init.sh set container restart policy to always
+2026-12-23 23:00:04.005 daisy_docker_init.sh daisy run_opts is --security-opt=label=type:daisy_t --entrypoint=/var/lib/daisy/scripts/entrypoint.sh --net=host --read-only --cap-drop=all --cap-add=AUDIT_WRITE --cap-add=CHOWN --cap-add=DAC_OVERRIDE --cap-add=DAC_READ_SEARCH --cap-add=FOWNER --cap-add=FSETID --cap-add=KILL --cap-add=MKNOD --cap-add=NET_ADMIN --cap-add=NET_BIND_SERVICE --cap-add=NET_RAW --cap-add=SETGID --cap-add=SETPCAP --cap-add=SETUID --cap-add=SYS_ADMIN --cap-add=SYS_CHROOT --cap-add=SYS_PTRACE --cap-add=SYS_RESOURCE -e TMOUT=300 -e IP_ADDR_MANAGEMENT=193.101.3.31 -e EVENTLET_NO_GREENDNS=yes -e APPDATA=/tmp -v /home/daisyData/sshkey:/root/.ssh -v /home/daisyData/backup:/var/lib/daisy/backup -v /home/daisyData/versionfile:/var/lib/daisy/versionfile -v /home/daisyData/daisylog:/var/log -v /home/callaData/playbook:/var/lib/calla/playbook -v /home/callaData/certificate:/var/lib/calla/certificate -v /home/install_share:/home/install_share -v /home/daisyData/conf/flag/:/home/flag/ -v /home/daisyData/conf/configs:/var/lib/configs -v /tftpboot:/tftpboot -v /linuxinstall/:/linuxinstall -v /var/log:/var/log/rsyslog -v /etc/sysconfig/network-scripts:/etc/sysconfig/network-scripts -v /etc/localtime:/etc/localtime:ro -v /var/lib/tecs:/var/lib/tecs:ro -v /var/lib/caisson:/var/lib/caisson:ro -v /home/daisyData/workdata:/var/lib/daisy/workdata -v /home/daisyData/tmp:/tmp -v /home/daisyData/daisy_sshkey:/var/lib/daisy/.ssh -v /home/daisyData/etc/resolv.conf:/etc/resolv.conf -v /home/daisyData/bt:/var/lib/daisy/bt -v /home/daisyData/global:/var/lib/daisy/global -v /home/callaData/certificate_check:/var/lib/calla/certificate_check -v /home/callaData/storage_auto_config:/var/lib/calla/storage_auto_config -v /home/daisyData/caisson:/var/lib/daisy/caisson -v /home/daisyData/var_lib/clove:/var/lib/clove -v /home/daisyData/usr_bin/clove-role:/usr/bin/clove-role -v /home/daisyData/site-packages/clove:/usr/lib/python3.11/site-packages/clove -v /paasdata/op-data/tianzhu:/paasdata/op-data/tianzhu -v /paasdata/op-conf/tianzhu:/paasdata/op-conf/tianzhu --tmpfs /etc/https --tmpfs /home/tmp --memory=111G --cpu-quota=5500000 --pids-limit=8192 --restart=always
+2026-12-23 23:00:04.006 daisy_docker_init.sh containerd run options prepared
+907008f230b5ad2a11c2e485673e430fee46c3d895171c766840880d6f5fd474
+2026-12-23 23:00:04.272 daisy_docker_init.sh nerdctl create container succeeded
+2026-12-23 23:00:04.273 daisy_docker_init.sh executing container initialization command: /home/create.sh 'no' 'no' '' '' -c 2
+2026-12-23 23:00:04.420 create.sh start to exec rootfs_readonly_patch.sh
+2026-12-23 23:00:04.424 rootfs_readonly_patch.sh rootfs_readonly mode is deploy_upgrade
+2026-12-23 23:00:04.424 rootfs_readonly_patch.sh restore /run
+2026-12-23 23:00:04.442 create.sh begin check daisy api init.
+2026-12-23 23:00:05.799 create.sh daisy api return error: Error finding address for https://193.101.3.31:29292/v1/clusters?limit=20&sort_key=name&sort_dir=asc: HTTPSConnectionPool(host='193.101.3.31', port=29292): Max retries exceeded with url: /v1/clusters?limit=20&sort_key=name&sort_dir=asc (Caused by NewConnectionError("HTTPSConnection(host='193.101.3.31', port=29292): Failed to establish a new connection: [Errno 111] Connection refused"))
+2026-12-23 23:00:05.800 create.sh connect daisy api failed.
+2026-12-23 23:00:05.801 create.sh WARNING: check_daisy_api_is_ok executeion failed, will retry in 2 times later
+2026-12-23 23:00:14.802 create.sh begin check daisy api init.
+2026-12-23 23:00:16.562 create.sh daisy api is ok.
+2026-12-23 23:00:16.563 create.sh update daisy roles and targets
+2026-12-23 23:00:18.337 create.sh Daisy init create the roles and targets
+2026-12-23 23:00:18.342 create.sh the number of roles is 1
+2026-12-23 23:00:18.346 create.sh the 0 of roles name is reverse_proxy
+2026-12-23 23:00:18.352 create.sh the 0 of roles node type is caisson_node
+2026-12-23 23:00:18.356 create.sh the 0 of roles node optional is false
+2026-12-23 23:00:18.361 create.sh the 0 of roles description is the role of reverse proxy
++----------------------------+--------------------------------------+
+| Property                   | Value                                |
++----------------------------+--------------------------------------+
+| cluster_id                 | ca480fd9-169c-41cf-a327-cff2e85f178d |
+| config_set_id              | None                                 |
+| config_set_update_progress | 0                                    |
+| created_at                 | 2026-12-23T15:00:21.000000           |
+| db_lv_size                 | 0                                    |
+| db_vip                     | None                                 |
+| deployment_backend         | tecs                                 |
+| description                | the role of reverse proxy            |
+| disk_location              | local                                |
+| docker_vg_size             | 104448                               |
+| glance_lv_size             | 0                                    |
+| glance_vip                 | None                                 |
+| id                         | 66e77265-8205-4a76-9e32-458a4102b064 |
+| instance                   | 0                                    |
+| messages                   | None                                 |
+| mongodb_vip                | None                                 |
+| name                       | reverse_proxy                        |
+| nova_lv_size               | 0                                    |
+| ntp_server                 | None                                 |
+| optional                   | False                                |
+| outband_vip                | None                                 |
+| progress                   | 0                                    |
+| provider_mgnt_vip          | None                                 |
+| provider_public_vip        | None                                 |
+| public_vip                 | None                                 |
+| public_vip_domain_name     | None                                 |
+| role_type                  | caisson_node                         |
+| status                     | init                                 |
+| tecsclient_vip             | None                                 |
+| tecsclient_vip_domain_name | None                                 |
+| type                       | default                              |
+| updated_at                 | 2026-12-23T15:00:21.000000           |
+| vip                        | None                                 |
++----------------------------+--------------------------------------+
+2026-12-23 23:00:21.227 create.sh update reverse_proxy into targets successfully.
+begin to update node_type targets...
+get /home/backend_node_type.json success.
+creating target of total_install...
+create total_install done.
+creating target of node_type..
+create targets of node_types done.
+get install target_status of hosts.
+add existed install status of hosts.
+update node_type targets for backends done.
+2026-12-23 23:00:22.947 create.sh installed by daisyseed
+2026-12-23 23:00:22.956 create.sh daisy docker init done.
+2026-12-23 23:00:22.963 daisy_docker_init.sh container initialization succeeded
+2026-12-23 23:00:22.964 daisy_docker_init.sh sync resolv.conf
+start to delete daisy image tar

@@ -1,0 +1,19 @@
+{
+  "id": "wzs-0eda4ad6f79911f183984770b4e7b4bd-ntp-config-403",
+  "title": "场景9 NTP 时钟改配接口返回 403",
+  "category": "fault_localization",
+  "fixture": "wzs-0eda4ad6f79911f183984770b4e7b4bd-ntp-config-403",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-0eda4ad6f79911f183984770b4e7b4bd-ntp-config-403.json",
+  "gold": "gold/wzs-0eda4ad6f79911f183984770b4e7b4bd-ntp-config-403.json",
+  "prompt": "场景9：2026-12-13 调用 POST /v1/update_paas_tree_config 提交 NTP 时钟配置 {\"ntp_server\": \"10.30.1.105\", \"ntp_server_key\": \"\"}，接口返回 403 Forbidden，错误信息为 update config failed。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点和根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

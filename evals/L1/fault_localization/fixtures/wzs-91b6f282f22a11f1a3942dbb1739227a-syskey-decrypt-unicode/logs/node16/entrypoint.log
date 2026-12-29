@@ -1,0 +1,43 @@
+2026-12-07 16:58:49,022 INFO stopped: bttracker (terminated by SIGTERM)
+2026-12-07 16:58:49.640 entrypoint.sh start to exec rootfs_readonly_patch.sh
+rootfs_readonly mode is start
+restore /etc/ssl and /etc/pki
+restore configs from /var/lib/daisy/rootfs_readonly_bak/config_files to /var/lib/configs
+restore fluent_bit
+2026-12-07 16:58:49.710 entrypoint.sh generate component configs
+/usr/local/lib/python3.11/site-packages/netaddr/strategy/__init__.py:189: SyntaxWarning: "is not" with a literal. Did you mean "!="?
+  if word_sep is not '':
+Traceback (most recent call last):
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 505, in <module>
+    main()
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 457, in main
+    func(config)
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 216, in gen_daisy_api_conf
+    db_connection = format_db_connection(daisy_db_connection)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 186, in format_db_connection
+    db_connection = aes.aes_decrypt(db_connection)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/common/aes.py", line 96, in aes_decrypt
+    'utf-8', errors='replace').rfind(chr(0))].decode('utf-8')
+                                              ^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc6 in position 0: invalid continuation byte
+2026-12-07 16:58:51.704 entrypoint.sh failed to generate component configs
+/usr/local/lib/python3.11/site-packages/netaddr/strategy/__init__.py:189: SyntaxWarning: "is not" with a literal. Did you mean "!="?
+  if word_sep is not '':
+Traceback (most recent call last):
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 505, in <module>
+    main()
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 457, in main
+    func(config)
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 216, in gen_daisy_api_conf
+    db_connection = format_db_connection(daisy_db_connection)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 186, in format_db_connection
+    db_connection = aes.aes_decrypt(db_connection)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/common/aes.py", line 96, in aes_decrypt
+    'utf-8', errors='replace').rfind(chr(0))].decode('utf-8')
+                                              ^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc6 in position 0: invalid continuation byte
+2026-12-07 16:58:58.681 entrypoint.sh failed to generate component configs

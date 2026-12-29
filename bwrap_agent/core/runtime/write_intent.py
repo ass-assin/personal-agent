@@ -94,6 +94,8 @@ def _expected_content(name: str, args: dict, before: bytes | None) -> bytes | No
     """算出「这次调用完成后文件应该是什么」；算不出来就只记调用前。"""
     if name == "write_file":
         raw = str(args.get("content") or "").encode("utf-8")
+        if args.get("append"):
+            raw = (before or b"") + raw
         return raw if len(raw) <= MAX_FINGERPRINT_BYTES else None
     if name != "edit_file" or before is None:
         return None

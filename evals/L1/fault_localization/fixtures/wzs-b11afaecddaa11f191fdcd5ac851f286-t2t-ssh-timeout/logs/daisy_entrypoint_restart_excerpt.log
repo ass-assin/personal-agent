@@ -1,0 +1,4 @@
+2026-11-11 14:39:38.957 entrypoint.sh clean cluster list done
+2026-11-11 14:39:38.959 entrypoint.sh start to clear daisy_collect_result.json
+2026-11-11 14:39:38.962 entrypoint.sh clear daisy_collect_result.json done
+2026-11-11 14:39:38.963 entrypoint.sh start supervisord

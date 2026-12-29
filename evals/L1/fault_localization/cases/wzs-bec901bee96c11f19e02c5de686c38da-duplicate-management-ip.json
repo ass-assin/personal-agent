@@ -1,0 +1,19 @@
+{
+  "id": "wzs-bec901bee96c11f19e02c5de686c38da-duplicate-management-ip",
+  "title": "Daisy PaaS 控制节点替换预同步阶段 403 失败",
+  "category": "fault_localization",
+  "fixture": "wzs-bec901bee96c11f19e02c5de686c38da-duplicate-management-ip",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-bec901bee96c11f19e02c5de686c38da-duplicate-management-ip.json",
+  "gold": "gold/wzs-bec901bee96c11f19e02c5de686c38da-duplicate-management-ip.json",
+  "prompt": "场景：2026-11-26 03:51，Daisy 执行 PaaS 控制节点替换（paas_agile_controller_replace），在替换前配置同步（pre_synchronize_data）阶段失败，日志出现 `Forbidden to update host: 403 Forbidden`，并提示 `Error:The IP 193.10.25.29 ... already exist in assigned_networks_ip`。请只根据 work/logs 中的日志、配置/模板数据和代码片段完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

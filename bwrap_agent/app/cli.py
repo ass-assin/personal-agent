@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import os
 import sys
 from pathlib import Path
@@ -17,9 +18,11 @@ from ..llm import prompts
 from ..core.runtime.write_intent import check_write_outcome, fingerprints_by_call
 from ..core.runtime.runtime import AgentRuntime
 from ..core.runtime.agent import AgentDescriptor
+from ..core.runtime import validators as validators_mod
 from ..core.runtime.schema import validate_output_schema
 from ..core.interaction.user_prompt import ensure_line_buffered
 from ..core.isolation.policy import Policy, build_policy
+from ..core.isolation.run_scope import apply_run_scope
 from ..loop.helpers import TurnCancelled
 from ..session import runlog, session
 from ..ui import console
@@ -40,6 +43,8 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
                     help="沙箱模式（默认 workspace-write；--resume 时沿用日志里的模式）")
     ap.add_argument("--ro", action="append", default=[], help="额外只读可见目录（可重复）")
     ap.add_argument("--rw", action="append", default=[], help="额外可写目录（可重复）")
+    ap.add_argument("--hide", action="append", default=[], metavar="路径",
+                    help="沙箱中隐藏的目录或文件（可重复；bash 与文件工具均不可见）")
     ap.add_argument("--quiet", action="store_true")
     ap.add_argument("--max-steps", type=int, default=config.MAX_STEPS,
                     help="步数预算（默认 %(default)s；0 表示不限制，只靠上下文与无进展检测兜底）")
@@ -53,11 +58,24 @@ def _parse_args(argv: list[str] | None) -> argparse.Namespace:
     ap.add_argument("--chat", "-i", action="store_true", help="强制交互模式")
     ap.add_argument("--resume", nargs="?", const="1", default=None, metavar="N|路径",
                     help="恢复第 N 近的会话（默认 1=最近一个），或指定 .jsonl 路径")
+    ap.add_argument("--resume-prompt", default=None, metavar="文本",
+                    help="续跑时注入的继续指令（默认使用内置恢复提示）")
+    ap.add_argument("--resume-prompt-file", default=None, metavar="路径",
+                    help="从文件读取续跑继续指令（优先于 --resume-prompt）")
     ap.add_argument("--mcp-config", default=None, metavar="路径",
                     help="MCP 服务器配置（默认项目根 mcp.json；文件不存在则不接 MCP）")
     ap.add_argument("--no-mcp", action="store_true", help="本次不连任何 MCP 服务器")
     ap.add_argument("--output-schema", default=None, metavar="JSON|@文件",
                     help="根 agent 结构化输出的 JSON Schema（根类型 object；写入会话 header）")
+    ap.add_argument("--task-mode", default=None,
+                    choices=["generic", "investigate", "fix"],
+                    help="任务模式：generic=通用助手（默认），"
+                         "investigate=启用通用调查/故障定界过程协议，"
+                         "fix=启用故障修改门禁与 Gerrit 交付协议"
+                         "（会话级稳定配置，写入 system 前缀）")
+    ap.add_argument("--validators", default=None, metavar="JSON|@文件",
+                    help="结构化输出校验器链 JSON 数组（需配合 --output-schema）；"
+                         "默认不启用")
     return ap.parse_args(argv)
 
 
@@ -81,6 +99,10 @@ def main(argv: list[str] | None = None) -> int:
     raw_argv = list(sys.argv[1:] if argv is None else argv)
     if raw_argv and raw_argv[0] == "skills":
         return skill.main(raw_argv[1:])
+    if raw_argv and raw_argv[0] == "schedule":
+        from ..commands import schedule as schedule_cmd
+
+        return schedule_cmd.main(raw_argv[1:])
     options = _parse_args(argv)
     if options.max_steps < 0:
         print("--max-steps 不能为负数（0 表示不限制）", file=sys.stderr)
@@ -111,9 +133,11 @@ def _dispatch(options: argparse.Namespace) -> int:
     return _run_repl(options)
 
 
-def _build_policy_from_args(options: argparse.Namespace) -> Policy | None:
+def _build_policy_from_args(options: argparse.Namespace, task: str = "") -> Policy | None:
     try:
-        return build_policy(options.mode or "workspace-write", ro=options.ro, rw=options.rw)
+        policy = build_policy(options.mode or "workspace-write", ro=options.ro,
+                              rw=options.rw, hidden=options.hide)
+        return apply_run_scope(policy, task)
     except ValueError as exc:
         print(f"策略构造失败：{exc}", file=sys.stderr)
         return None
@@ -141,12 +165,32 @@ def _open_mcp(options: argparse.Namespace, sess: session.Session | None = None):
     return runtime
 
 
+def _cli_prompt_spec(options: argparse.Namespace) -> prompts.PromptSpec | None:
+    """CLI 的 --task-mode 覆盖环境里的默认系统提示配置；未指定返回 None。"""
+    raw = getattr(options, "task_mode", None)
+    if raw is None:
+        return None
+    try:
+        mode = prompts.normalize_task_mode(raw)
+    except ValueError as exc:
+        print(f"--task-mode 无效：{exc}", file=sys.stderr)
+        return None
+    base = prompts.PromptSpec.from_env()
+    return prompts.PromptSpec(base=base.base, suffix=base.suffix,
+                              task_mode=mode)
+
+
 def _open_session(options: argparse.Namespace) -> session.Session | None:
     raw_schema = getattr(options, "output_schema", None)
     schema = _load_output_schema(options) if raw_schema is not None else None
     if raw_schema is not None and schema is None:
         return None
-    descriptor = AgentDescriptor.root(output_schema=schema)
+    ok, validators = _load_validators(options)
+    if not ok:
+        return None
+    descriptor = AgentDescriptor.root(
+        output_schema=schema, prompt=_cli_prompt_spec(options),
+        validators=validators)
     try:
         log = (runlog.RunLog.create_at(options.log, agent=descriptor) if options.log
                else runlog.RunLog.create(config.LOG_DIR, agent=descriptor))
@@ -175,6 +219,25 @@ def _load_output_schema(options: argparse.Namespace) -> dict | None:
     return value
 
 
+def _load_validators(
+        options: argparse.Namespace) -> tuple[bool, list[dict] | None]:
+    """加载 --validators；返回 (是否有效, validators)。"""
+    raw = getattr(options, "validators", None)
+    if raw is None:
+        return True, None
+    try:
+        import json
+        text = (Path(raw[1:]).read_text(encoding="utf-8")
+                if raw.startswith("@") else raw)
+        value = json.loads(text)
+        json.dumps(value, ensure_ascii=False, allow_nan=False)
+        return True, validators_mod.normalize_validators(
+            value, label="validators")
+    except (OSError, ValueError) as exc:
+        print(f"--validators 无效：{exc}", file=sys.stderr)
+        return False, None
+
+
 def _run_repl(options: argparse.Namespace) -> int:
     if options.no_log:
         print("交互模式需要会话日志（历史靠日志逐轮回放）；去掉 --no-log，"
@@ -193,6 +256,7 @@ def _run_repl(options: argparse.Namespace) -> int:
     try:
         return chat.Chat(sess, policy, mcp=runtime, verbose=not options.quiet,
                          max_steps=options.max_steps,
+                         prompt_spec=_cli_prompt_spec(options),
                          max_seconds=getattr(
                              options, "max_seconds", None)).serve_forever()
     finally:
@@ -201,7 +265,7 @@ def _run_repl(options: argparse.Namespace) -> int:
 
 
 def _run_once(options: argparse.Namespace, task: str) -> int:
-    policy = _build_policy_from_args(options)
+    policy = _build_policy_from_args(options, task)
     if policy is None:
         return 2
     sess = session.Session() if options.no_log else _open_session(options)
@@ -209,10 +273,27 @@ def _run_once(options: argparse.Namespace, task: str) -> int:
         return 2
     runtime = _open_mcp(options, sess)
     agents = AgentRuntime()
+    ok, cli_validators = _load_validators(options)
+    if not ok:
+        runtime.close()
+        return 2
     root = agents.create_root(session=sess)
+    if options.no_log:
+        cli_prompt = _cli_prompt_spec(options)
+        if cli_validators is not None or cli_prompt is not None:
+            descriptor = dataclasses.replace(
+                root.descriptor,
+                prompt=(cli_prompt if cli_prompt is not None
+                        else root.descriptor.prompt),
+                validators=(cli_validators if cli_validators is not None
+                            else root.descriptor.validators),
+            )
+            root.descriptor = descriptor
+            sess.agent = descriptor
+    prompt_spec = root.descriptor.prompt or _cli_prompt_spec(options)
     agents.configure_dependencies(
         mcp=runtime, model_settings=root.descriptor.model,
-        prompt_spec=root.descriptor.prompt, tool_scope=root.descriptor.tool_scope)
+        prompt_spec=prompt_spec, tool_scope=root.descriptor.tool_scope)
     try:
         with root.active():
             loop.run_turn(task, policy=policy, verbose=not options.quiet, turn_session=sess,
@@ -223,9 +304,10 @@ def _run_once(options: argparse.Namespace, task: str) -> int:
                           inbox=root.inbox,
                           cancel_event=root.cancel_event,
                           model_settings=root.descriptor.model,
-                          prompt_spec=root.descriptor.prompt,
+                          prompt_spec=prompt_spec,
                           tool_scope=root.descriptor.tool_scope,
-                          output_schema=root.descriptor.output_schema)
+                          output_schema=root.descriptor.output_schema,
+                          validators=root.descriptor.validators)
     except TurnCancelled:
         print(console.ERR.paint("\n已中断（agent 请求中断）", YELLOW), file=sys.stderr)
         return 130
@@ -292,6 +374,16 @@ def _resume(options: argparse.Namespace) -> int:
 
 
 def _resume_into(log, path: Path, options: argparse.Namespace) -> int:
+    resume_prompt = getattr(options, "resume_prompt", None)
+    prompt_file = getattr(options, "resume_prompt_file", None)
+    if prompt_file:
+        try:
+            resume_prompt = Path(prompt_file).read_text(encoding="utf-8").strip()
+        except OSError as exc:
+            print(f"[resume] 无法读取续跑提示文件：{exc}", file=sys.stderr)
+            return 2
+    if resume_prompt is not None:
+        resume_prompt = resume_prompt.strip() or None
     events = session.load(path)
     all_turns = session.group_turns(events)
     if not all_turns:
@@ -303,10 +395,10 @@ def _resume_into(log, path: Path, options: argparse.Namespace) -> int:
     task = _resume_task(events, tip, messages)
     mode = options.mode or session.effective_mode(events)
     _print_resume_summary(path, events, tip, mode, task)
-    if session.is_turn_closed(messages):
+    if session.is_turn_closed(messages) and not resume_prompt:
         return _report_already_complete(messages, session.last_turn_end(events))
 
-    policy = _build_policy_for_mode(options, mode)
+    policy = _build_policy_for_mode(options, mode, task)
     if policy is None:
         return 2
     sess = session.Session(log=log, start_turn=tip.get("turn") or 0)
@@ -316,9 +408,16 @@ def _resume_into(log, path: Path, options: argparse.Namespace) -> int:
     runtime = _open_mcp(options, sess)
     agents = AgentRuntime()
     root = agents.create_root(session=sess)
+    prompt_spec = _cli_prompt_spec(options) or root.descriptor.prompt
+    ok, cli_validators = _load_validators(options)
+    if not ok:
+        runtime.close()
+        return 2
+    validators = (cli_validators if cli_validators is not None
+                  else root.descriptor.validators)
     agents.configure_dependencies(
         mcp=runtime, model_settings=root.descriptor.model,
-        prompt_spec=root.descriptor.prompt, tool_scope=root.descriptor.tool_scope)
+        prompt_spec=prompt_spec, tool_scope=root.descriptor.tool_scope)
     restored = runtime.restore(events)
     if restored:
         print(f"[mcp] 从日志恢复了 {restored} 个已加载的 MCP 工具")
@@ -338,9 +437,11 @@ def _resume_into(log, path: Path, options: argparse.Namespace) -> int:
                           inbox=root.inbox,
                           cancel_event=root.cancel_event,
                           model_settings=root.descriptor.model,
-                          prompt_spec=root.descriptor.prompt,
+                          prompt_spec=prompt_spec,
                           tool_scope=root.descriptor.tool_scope,
-                          output_schema=root.descriptor.output_schema)
+                          output_schema=root.descriptor.output_schema,
+                          validators=validators,
+                          resume_prompt=resume_prompt)
     except TurnCancelled:
         print(console.ERR.paint("\n已中断（agent 请求中断）", YELLOW), file=sys.stderr)
         return 130
@@ -446,12 +547,13 @@ def _report_already_complete(messages: list[dict], end: dict | None) -> int:
     return 0
 
 
-def _build_policy_for_mode(options: argparse.Namespace, mode: str) -> Policy | None:
+def _build_policy_for_mode(options: argparse.Namespace, mode: str, task: str = "") -> Policy | None:
     if options.max_steps < 0:
         print("--max-steps 不能为负数（0 表示不限制）", file=sys.stderr)
         return None
     try:
-        return build_policy(mode, ro=options.ro, rw=options.rw)
+        policy = build_policy(mode, ro=options.ro, rw=options.rw, hidden=options.hide)
+        return apply_run_scope(policy, task)
     except ValueError as exc:
         print(f"策略构造失败：{exc}", file=sys.stderr)
         return None

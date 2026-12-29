@@ -1,0 +1,19 @@
+{
+  "id": "wzs-b11afaecddaa11f191fdcd5ac851f286-t2t-ssh-timeout",
+  "title": "场景3 升级前 T2T 检查中两个检查项报错失败",
+  "category": "fault_localization",
+  "fixture": "wzs-b11afaecddaa11f191fdcd5ac851f286-t2t-ssh-timeout",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-b11afaecddaa11f191fdcd5ac851f286-t2t-ssh-timeout.json",
+  "gold": "gold/wzs-b11afaecddaa11f191fdcd5ac851f286-t2t-ssh-timeout.json",
+  "prompt": "场景3：2026-11-11 升级前执行 T2T 检查时，页面反馈“检查Daisy文件权限”和“检查daisy工作目录是否存在”两个检查项失败，错误信息均包含 ssh 命令超时（分别约 10 秒和 30 秒）。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点和根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

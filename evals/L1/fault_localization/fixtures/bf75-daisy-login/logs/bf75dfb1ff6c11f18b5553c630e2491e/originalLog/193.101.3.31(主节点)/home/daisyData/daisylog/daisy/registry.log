@@ -1,0 +1,240 @@
+2026-12-23 23:00:10.052 180 WARNING daisy.common.utils [req-c5428c24-3d7c-40d0-aa63-d3d72db9ae30 - - - - -] The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-23 23:00:10.477 180 INFO daisy.common.wsgi [req-c5428c24-3d7c-40d0-aa63-d3d72db9ae30 - - - - -] Starting 2 workers
+2026-12-23 23:00:10.480 180 INFO daisy.common.wsgi [req-c5428c24-3d7c-40d0-aa63-d3d72db9ae30 - - - - -] Started child 273
+2026-12-23 23:00:10.482 273 INFO eventlet.wsgi.server [req-c5428c24-3d7c-40d0-aa63-d3d72db9ae30 - - - - -] (273) wsgi starting up on https://127.0.0.1:19191
+2026-12-23 23:00:10.483 180 INFO daisy.common.wsgi [req-c5428c24-3d7c-40d0-aa63-d3d72db9ae30 - - - - -] Started child 274
+2026-12-23 23:00:10.485 274 INFO eventlet.wsgi.server [req-c5428c24-3d7c-40d0-aa63-d3d72db9ae30 - - - - -] (274) wsgi starting up on https://127.0.0.1:19191
+2026-12-23 23:00:16.503 274 INFO eventlet.wsgi.server [req-abbdf668-8d53-416b-8db8-99206aa81230 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:00:16] "GET /clusters?limit=20&sort_key=name&sort_dir=asc HTTP/1.1" 200 1081 0.359297
+2026-12-23 23:00:18.272 273 INFO eventlet.wsgi.server [req-087bcaa1-0f1b-4aef-88b1-c97de4c2e7ce - - - - -] 127.0.0.1 - - [23/Dec/2026 23:00:18] "GET /clusters?type=Default&limit=20&sort_key=name&sort_dir=asc HTTP/1.1" 200 1081 0.358127
+2026-12-23 23:00:19.696 274 INFO eventlet.wsgi.server [req-bf9d60e5-d2cb-4295-936e-3af258212f30 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:00:19] "GET /clusters/ca480fd9-169c-41cf-a327-cff2e85f178d HTTP/1.1" 200 1288 0.015733
+2026-12-23 23:00:19.714 273 INFO eventlet.wsgi.server [req-f63f2d2d-fcbf-4c72-a3d5-ba1b1d7a2fb9 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:00:19] "GET /roles/detail?cluster_id=ca480fd9-169c-41cf-a327-cff2e85f178d&name=reverse_proxy&limit=2000 HTTP/1.1" 200 191 0.008291
+2026-12-23 23:00:21.113 274 INFO eventlet.wsgi.server [req-d706af18-5c59-4675-8dc6-95ca32131e00 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:00:21] "GET /clusters/ca480fd9-169c-41cf-a327-cff2e85f178d HTTP/1.1" 200 1288 0.010561
+2026-12-23 23:00:21.132 273 INFO daisy.db.sqlalchemy.api [req-b9d3e4d6-9a16-4767-bc43-11b40f750ff3 - - - - -] No default management network got for cluster ca480fd9-169c-41cf-a327-cff2e85f178d
+2026-12-23 23:00:21.133 273 INFO eventlet.wsgi.server [req-b9d3e4d6-9a16-4767-bc43-11b40f750ff3 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:00:21] "GET /roles/detail HTTP/1.1" 200 1064 0.010097
+2026-12-23 23:00:21.151 273 INFO daisy.registry.api.v1.hosts [req-7b6dad6a-016b-47a0-9cab-6bdd2105207f - - - - -] Successfully created role 66e77265-8205-4a76-9e32-458a4102b064
+2026-12-23 23:00:21.152 273 INFO eventlet.wsgi.server [req-7b6dad6a-016b-47a0-9cab-6bdd2105207f - - - - -] 127.0.0.1 - - [23/Dec/2026 23:00:21] "POST /roles HTTP/1.1" 200 1093 0.009001
+2026-12-23 23:01:55.436 274 INFO eventlet.wsgi.server [req-345b6c64-4145-420d-b52b-e360f2c867bc - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:55] "GET /clusters HTTP/1.1" 200 1081 0.014736
+2026-12-23 23:01:55.518 273 INFO eventlet.wsgi.server [req-d53558c8-2412-4368-a28a-442bb9c0cc0b - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:55] "GET /clusters?name=PaaS HTTP/1.1" 200 194 0.005260
+2026-12-23 23:01:55.539 274 INFO daisy.registry.api.v1.hosts [req-fd32e7ed-1701-427c-9119-dadd64c07208 - - - - -] Successfully created cluster 426c7767-652d-4fb8-9e09-682a026a9dd4
+2026-12-23 23:01:55.540 274 INFO eventlet.wsgi.server [req-fd32e7ed-1701-427c-9119-dadd64c07208 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:55] "POST /clusters HTTP/1.1" 200 1048 0.011849
+2026-12-23 23:01:55.630 273 INFO eventlet.wsgi.server [req-99b05e50-fae7-403f-9f4b-438ed28b9374 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:55] "GET /clusters HTTP/1.1" 200 1958 0.023395
+2026-12-23 23:01:57.356 274 INFO daisy.registry.api.v1.networks [req-2701a71f-b56e-4d7a-9c2b-9b9dc0d30a47 - - - - -] enter new interface
+2026-12-23 23:01:57.364 274 INFO eventlet.wsgi.server [req-2701a71f-b56e-4d7a-9c2b-9b9dc0d30a47 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "GET /networks/detailed HTTP/1.1" 200 1219 0.009404
+2026-12-23 23:01:57.382 273 INFO eventlet.wsgi.server [req-c9343ec6-457f-4749-9f93-25a373b868f7 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "GET /clusters/426c7767-652d-4fb8-9e09-682a026a9dd4/networks HTTP/1.1" 200 194 0.006985
+2026-12-23 23:01:57.422 274 INFO daisy.registry.api.v1.networks [req-d8adb714-b165-4edb-aba7-fe2d52d9e789 - - - - -] Successfully created node 804b19b7-dcf4-4147-b517-2c86ed329184
+2026-12-23 23:01:57.423 274 INFO eventlet.wsgi.server [req-d8adb714-b165-4edb-aba7-fe2d52d9e789 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "POST /networks HTTP/1.1" 200 1222 0.014311
+2026-12-23 23:01:57.435 274 INFO daisy.registry.api.v1.networks [req-610375d3-05bc-4019-b3df-e5a5263b64d4 - - - - -] enter new interface
+2026-12-23 23:01:57.441 274 INFO eventlet.wsgi.server [req-610375d3-05bc-4019-b3df-e5a5263b64d4 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "GET /networks/detailed HTTP/1.1" 200 2250 0.007246
+2026-12-23 23:01:57.461 273 INFO eventlet.wsgi.server [req-a705c8c7-3520-4ff4-8abe-244de707f8fb - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "GET /clusters/426c7767-652d-4fb8-9e09-682a026a9dd4/networks HTTP/1.1" 200 1225 0.008500
+2026-12-23 23:01:57.498 274 INFO daisy.registry.api.v1.networks [req-f9bd3153-f3f7-4bcf-9546-0aa0a8d39b93 - - - - -] Successfully created node 832eaed7-74b2-450e-8052-9c1c2e3b0b7c
+2026-12-23 23:01:57.498 274 INFO eventlet.wsgi.server [req-f9bd3153-f3f7-4bcf-9546-0aa0a8d39b93 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "POST /networks HTTP/1.1" 200 1240 0.009741
+2026-12-23 23:01:57.513 273 INFO daisy.registry.api.v1.networks [req-0467c824-a6fa-48a1-a924-54e0795cdda6 - - - - -] enter new interface
+2026-12-23 23:01:57.521 273 INFO eventlet.wsgi.server [req-0467c824-a6fa-48a1-a924-54e0795cdda6 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "GET /networks/detailed HTTP/1.1" 200 3299 0.009441
+2026-12-23 23:01:57.541 274 INFO eventlet.wsgi.server [req-ebb35360-1329-4d72-b946-1cf05a1b669a - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "GET /clusters/426c7767-652d-4fb8-9e09-682a026a9dd4/networks HTTP/1.1" 200 2274 0.008255
+2026-12-23 23:01:57.581 274 INFO daisy.registry.api.v1.networks [req-94d31085-f5fd-48c0-b729-e513040d81ab - - - - -] Successfully created node 95f177cf-1d85-4e3d-9deb-b30a98833719
+2026-12-23 23:01:57.581 274 INFO eventlet.wsgi.server [req-94d31085-f5fd-48c0-b729-e513040d81ab - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "POST /networks HTTP/1.1" 200 1222 0.009496
+2026-12-23 23:01:57.598 274 INFO daisy.registry.api.v1.networks [req-6ff0b71d-8058-4d31-9f4e-d9245839bd98 - - - - -] enter new interface
+2026-12-23 23:01:57.606 274 INFO eventlet.wsgi.server [req-6ff0b71d-8058-4d31-9f4e-d9245839bd98 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "GET /networks/detailed HTTP/1.1" 200 4330 0.009723
+2026-12-23 23:01:57.623 273 INFO eventlet.wsgi.server [req-01ce937d-b81d-469f-bbc9-dc41fefb44ea - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "GET /clusters/ca480fd9-169c-41cf-a327-cff2e85f178d/networks HTTP/1.1" 200 194 0.005328
+2026-12-23 23:01:57.665 274 INFO daisy.registry.api.v1.networks [req-f81b7d07-3532-4b54-a677-ecd35caed3e7 - - - - -] Successfully created node 2456dde6-ab77-46ce-b5c0-b12f7f795bf3
+2026-12-23 23:01:57.666 274 INFO eventlet.wsgi.server [req-f81b7d07-3532-4b54-a677-ecd35caed3e7 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "POST /networks HTTP/1.1" 200 1222 0.009887
+2026-12-23 23:01:57.679 273 INFO daisy.registry.api.v1.networks [req-ddc8f98c-941a-4241-a662-ad3503cc73e6 - - - - -] enter new interface
+2026-12-23 23:01:57.689 273 INFO eventlet.wsgi.server [req-ddc8f98c-941a-4241-a662-ad3503cc73e6 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "GET /networks/detailed HTTP/1.1" 200 5361 0.011660
+2026-12-23 23:01:57.710 274 INFO eventlet.wsgi.server [req-3e187db2-5eac-468a-988d-ddbae5fa583d - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "GET /clusters/426c7767-652d-4fb8-9e09-682a026a9dd4/networks HTTP/1.1" 200 3305 0.009228
+2026-12-23 23:01:57.759 274 INFO daisy.registry.api.v1.networks [req-d938f3e1-deb3-4b63-89de-a6e71b40f94b - - - - -] Successfully created node f42ff903-1b19-40b3-ba23-20661520327b
+2026-12-23 23:01:57.760 274 INFO eventlet.wsgi.server [req-d938f3e1-deb3-4b63-89de-a6e71b40f94b - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "POST /networks HTTP/1.1" 200 1236 0.010897
+2026-12-23 23:01:57.772 273 INFO daisy.registry.api.v1.networks [req-69f1c873-1b3a-40ef-a6b6-3bee2a3f4bfd - - - - -] enter new interface
+2026-12-23 23:01:57.784 273 INFO eventlet.wsgi.server [req-69f1c873-1b3a-40ef-a6b6-3bee2a3f4bfd - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "GET /networks/detailed HTTP/1.1" 200 6406 0.013399
+2026-12-23 23:01:57.806 274 INFO eventlet.wsgi.server [req-714357a6-5bcd-418b-be50-9dd2569482f9 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "GET /clusters/426c7767-652d-4fb8-9e09-682a026a9dd4/networks HTTP/1.1" 200 4350 0.010618
+2026-12-23 23:01:57.860 274 INFO daisy.registry.api.v1.networks [req-4fafff49-82c5-426e-a9bb-26254b69cdbe - - - - -] Successfully created node b5685f18-710a-4203-971f-35772f26398b
+2026-12-23 23:01:57.861 274 INFO eventlet.wsgi.server [req-4fafff49-82c5-426e-a9bb-26254b69cdbe - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "POST /networks HTTP/1.1" 200 1222 0.009629
+2026-12-23 23:01:57.925 274 INFO eventlet.wsgi.server [req-8a467983-971d-448b-9b79-45cfe73cac70 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "GET /clusters/426c7767-652d-4fb8-9e09-682a026a9dd4/networks HTTP/1.1" 200 6811 0.012177
+2026-12-23 23:01:57.936 273 INFO daisy.registry.api.v1.networks [req-c560700a-ab55-4b33-b6d8-9763710c039d - - - - -] enter new interface
+2026-12-23 23:01:57.949 273 INFO eventlet.wsgi.server [req-c560700a-ab55-4b33-b6d8-9763710c039d - - - - -] 127.0.0.1 - - [23/Dec/2026 23:01:57] "GET /networks/detailed HTTP/1.1" 200 8867 0.015084
+2026-12-23 23:19:38.373 274 INFO eventlet.wsgi.server [req-c866e5e3-0401-4690-b9f6-ab2903e26bbd - - - - -] 127.0.0.1 - - [23/Dec/2026 23:19:38] "GET /networks HTTP/1.1" 200 8853 0.015700
+2026-12-23 23:19:38.505 274 INFO eventlet.wsgi.server [req-03d7582e-4414-4013-8275-df6f6d3e71c1 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:19:38] "GET /roles/detail?limit=2000 HTTP/1.1" 200 1969 0.017476
+2026-12-23 23:19:38.592 274 INFO eventlet.wsgi.server [req-d40b24c9-00d0-4522-ab10-1288c43b6d42 - - - - -] 127.0.0.1 - - [23/Dec/2026 23:19:38] "GET /clusters?limit=20 HTTP/1.1" 200 2374 0.031512
+2026-12-23 23:21:19.278 180 INFO daisy.common.wsgi [req-c5428c24-3d7c-40d0-aa63-d3d72db9ae30 - - - - -] Removed dead child 273
+2026-12-23 23:21:19.279 180 INFO daisy.common.wsgi [req-c5428c24-3d7c-40d0-aa63-d3d72db9ae30 - - - - -] Removed dead child 274
+2026-12-23 23:21:19.279 180 INFO daisy.common.wsgi [req-c5428c24-3d7c-40d0-aa63-d3d72db9ae30 - - - - -] Exited
+2026-12-23 23:21:23.406 17801 WARNING daisy.common.utils [req-5f59d7e5-9daf-433a-84db-5b2e66b8643f - - - - -] The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-23 23:21:23.821 17801 INFO daisy.common.wsgi [req-5f59d7e5-9daf-433a-84db-5b2e66b8643f - - - - -] Remove /tmp/temp_files/cluster-list
+2026-12-23 23:21:23.821 17801 INFO paas_lcm.common.utils [req-5f59d7e5-9daf-433a-84db-5b2e66b8643f - - - - -] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-23 23:21:23.838 17801 INFO paas_lcm.common.utils [req-5f59d7e5-9daf-433a-84db-5b2e66b8643f - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-23 23:21:23.853 17801 INFO daisy.common.utils [req-5f59d7e5-9daf-433a-84db-5b2e66b8643f - - - - -] /tmp/temp_files/cluster-list change: 
+2026-12-23 23:21:23.854 17801 INFO daisy.common.wsgi [req-5f59d7e5-9daf-433a-84db-5b2e66b8643f - - - - -] Starting 1 workers
+2026-12-23 23:21:23.858 17801 INFO daisy.common.wsgi [req-5f59d7e5-9daf-433a-84db-5b2e66b8643f - - - - -] Started child 17825
+2026-12-23 23:21:23.860 17825 INFO eventlet.wsgi.server [req-5f59d7e5-9daf-433a-84db-5b2e66b8643f - - - - -] (17825) wsgi starting up on https://127.0.0.1:19191
+2026-12-23 23:23:22.893 17825 WARNING oslo_db.sqlalchemy.engines [req-484a4d7f-91c5-4da8-9c75-94e22c05288a - - - - -] URL postgresql://daisy:***@193.101.3.13:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-23 23:23:23.017 17825 INFO eventlet.wsgi.server [req-484a4d7f-91c5-4da8-9c75-94e22c05288a - - - - -] 127.0.0.1 - - [23/Dec/2026 23:23:23] "GET /clusters HTTP/1.1" 200 2485 0.380589
+2026-12-23 23:24:22.609 17801 INFO daisy.common.wsgi [req-5f59d7e5-9daf-433a-84db-5b2e66b8643f - - - - -] Removed dead child 17825
+2026-12-23 23:24:22.610 17801 INFO daisy.common.wsgi [req-5f59d7e5-9daf-433a-84db-5b2e66b8643f - - - - -] Exited
+2026-12-23 23:24:26.842 18269 WARNING daisy.common.utils [req-d25df4a0-cbf8-4229-bf1f-3219963949c3 - - - - -] The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-23 23:24:27.257 18269 INFO daisy.common.wsgi [req-d25df4a0-cbf8-4229-bf1f-3219963949c3 - - - - -] Remove /tmp/temp_files/cluster-list
+2026-12-23 23:24:27.258 18269 INFO paas_lcm.common.utils [req-d25df4a0-cbf8-4229-bf1f-3219963949c3 - - - - -] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-23 23:24:27.274 18269 INFO paas_lcm.common.utils [req-d25df4a0-cbf8-4229-bf1f-3219963949c3 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-23 23:24:27.290 18269 INFO daisy.common.utils [req-d25df4a0-cbf8-4229-bf1f-3219963949c3 - - - - -] /tmp/temp_files/cluster-list change: 
+2026-12-23 23:24:27.291 18269 INFO daisy.common.wsgi [req-d25df4a0-cbf8-4229-bf1f-3219963949c3 - - - - -] Starting 1 workers
+2026-12-23 23:24:27.294 18269 INFO daisy.common.wsgi [req-d25df4a0-cbf8-4229-bf1f-3219963949c3 - - - - -] Started child 18293
+2026-12-23 23:24:27.296 18293 INFO eventlet.wsgi.server [req-d25df4a0-cbf8-4229-bf1f-3219963949c3 - - - - -] (18293) wsgi starting up on https://127.0.0.1:19191
+2026-12-24 00:03:00.768 18293 WARNING oslo_db.sqlalchemy.engines [req-a6b52495-0390-4041-a875-4d430fef0153 - - - - -] URL postgresql://daisy:***@193.101.3.13:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-24 00:03:00.890 18293 INFO eventlet.wsgi.server [req-a6b52495-0390-4041-a875-4d430fef0153 - - - - -] 127.0.0.1 - - [24/Dec/2026 00:03:00] "GET /clusters?type=OpenPalette HTTP/1.1" 200 1381 0.400764
+2026-12-24 00:03:01.094 18293 INFO eventlet.wsgi.server [req-d1199deb-ef90-422c-a701-9160d9af08a8 - - - - -] 127.0.0.1 - - [24/Dec/2026 00:03:01] "GET /clusters?type=OpenPalette HTTP/1.1" 200 1381 0.021343
+2026-12-24 00:54:44.803 18269 INFO daisy.common.wsgi [req-d25df4a0-cbf8-4229-bf1f-3219963949c3 - - - - -] Removed dead child 18293
+2026-12-24 00:54:44.803 18269 INFO daisy.common.wsgi [req-d25df4a0-cbf8-4229-bf1f-3219963949c3 - - - - -] Exited
+2026-12-24 01:04:50.578 24023 WARNING daisy.common.utils [req-da8b2225-ae42-4b67-a3e9-6982d99f22bf - - - - -] The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-24 01:04:50.995 24023 INFO daisy.common.wsgi [req-da8b2225-ae42-4b67-a3e9-6982d99f22bf - - - - -] Remove /tmp/temp_files/cluster-list
+2026-12-24 01:04:50.996 24023 INFO paas_lcm.common.utils [req-da8b2225-ae42-4b67-a3e9-6982d99f22bf - - - - -] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-24 01:04:51.018 24023 INFO paas_lcm.common.utils [req-da8b2225-ae42-4b67-a3e9-6982d99f22bf - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-24 01:04:51.039 24023 INFO daisy.common.utils [req-da8b2225-ae42-4b67-a3e9-6982d99f22bf - - - - -] /tmp/temp_files/cluster-list change: 
+2026-12-24 01:04:51.039 24023 INFO daisy.common.wsgi [req-da8b2225-ae42-4b67-a3e9-6982d99f22bf - - - - -] Starting 1 workers
+2026-12-24 01:04:51.043 24023 INFO daisy.common.wsgi [req-da8b2225-ae42-4b67-a3e9-6982d99f22bf - - - - -] Started child 24042
+2026-12-24 01:04:51.045 24042 INFO eventlet.wsgi.server [req-da8b2225-ae42-4b67-a3e9-6982d99f22bf - - - - -] (24042) wsgi starting up on https://127.0.0.1:19191
+2026-12-24 01:13:36.027 24042 WARNING oslo_db.sqlalchemy.engines [req-83efa406-f0d4-4cf5-8174-f277f4a30074 - - - - -] URL postgresql://daisy:***@193.101.3.13:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-24 01:13:36.185 24042 INFO eventlet.wsgi.server [req-83efa406-f0d4-4cf5-8174-f277f4a30074 - - - - -] 127.0.0.1 - - [24/Dec/2026 01:13:36] "GET /nodes?limit=10000 HTTP/1.1" 200 15175 0.425835
+2026-12-24 01:13:36.245 24042 INFO eventlet.wsgi.server [req-a40eb9cc-4dcb-4900-bff2-4417e638ff04 - - - - -] 127.0.0.1 - - [24/Dec/2026 01:13:36] "GET /nodes?limit=10000 HTTP/1.1" 200 15175 0.034426
+2026-12-24 01:13:36.341 24042 INFO eventlet.wsgi.server [req-4d7be177-8b7f-4ad0-8138-1b0a735729e8 - - - - -] 127.0.0.1 - - [24/Dec/2026 01:13:36] "GET /clusters?limit=20 HTTP/1.1" 200 2445 0.047286
+2026-12-24 01:13:36.424 24042 INFO eventlet.wsgi.server [req-a0ac31d0-fe05-4f1a-aed9-ab148387b6d5 - - - - -] 127.0.0.1 - - [24/Dec/2026 01:13:36] "GET /clusters?limit=20 HTTP/1.1" 200 2445 0.034871
+2026-12-24 01:13:40.183 24042 INFO eventlet.wsgi.server [req-015f8d21-ea62-4bff-8f9a-9387b0d0b342 - - - - -] 127.0.0.1 - - [24/Dec/2026 01:13:40] "GET /nodes?limit=10000 HTTP/1.1" 200 15175 0.030470
+2026-12-24 01:13:40.237 24042 INFO eventlet.wsgi.server [req-9ffea959-c146-439a-9bd3-78f95c076404 - - - - -] 127.0.0.1 - - [24/Dec/2026 01:13:40] "GET /nodes?limit=10000 HTTP/1.1" 200 15175 0.030454
+2026-12-24 01:13:40.304 24042 INFO eventlet.wsgi.server [req-224637bc-35ae-41bf-bd83-6f1e6e32f497 - - - - -] 127.0.0.1 - - [24/Dec/2026 01:13:40] "GET /nodes?limit=10000 HTTP/1.1" 200 15175 0.031508
+2026-12-24 01:13:40.362 24042 INFO eventlet.wsgi.server [req-95f83a3e-232b-4fd1-bd4b-c215bda3cbfe - - - - -] 127.0.0.1 - - [24/Dec/2026 01:13:40] "GET /nodes?limit=10000 HTTP/1.1" 200 15175 0.032770
+2026-12-24 01:14:46.547 24023 INFO daisy.common.wsgi [req-da8b2225-ae42-4b67-a3e9-6982d99f22bf - - - - -] Removed dead child 24042
+2026-12-24 01:14:46.548 24023 INFO daisy.common.wsgi [req-da8b2225-ae42-4b67-a3e9-6982d99f22bf - - - - -] Exited
+2026-12-23 11:21:27.809 156 WARNING daisy.common.utils [req-ea78f3e8-05f5-4361-93b3-6383f85e4dcd - - - - -] The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-23 11:21:28.244 156 INFO daisy.common.wsgi [req-ea78f3e8-05f5-4361-93b3-6383f85e4dcd - - - - -] Starting 1 workers
+2026-12-23 11:21:28.257 156 INFO daisy.common.wsgi [req-ea78f3e8-05f5-4361-93b3-6383f85e4dcd - - - - -] Started child 171
+2026-12-23 11:21:28.259 171 INFO eventlet.wsgi.server [req-ea78f3e8-05f5-4361-93b3-6383f85e4dcd - - - - -] (171) wsgi starting up on https://127.0.0.1:19191
+2026-12-23 11:33:06.980 171 WARNING oslo_db.sqlalchemy.engines [req-6e64e5c4-23f4-4417-a57d-bbd81cc5ce77 - - - - -] URL postgresql://daisy:***@193.101.3.13:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-23 11:33:07.123 171 INFO eventlet.wsgi.server [req-6e64e5c4-23f4-4417-a57d-bbd81cc5ce77 - - - - -] 127.0.0.1 - - [23/Dec/2026 11:33:07] "GET /clusters?type=OpenPalette HTTP/1.1" 200 1341 0.437108
+2026-12-23 11:33:49.027 156 INFO daisy.common.wsgi [req-ea78f3e8-05f5-4361-93b3-6383f85e4dcd - - - - -] Removed dead child 171
+2026-12-23 11:33:49.029 156 INFO daisy.common.wsgi [req-ea78f3e8-05f5-4361-93b3-6383f85e4dcd - - - - -] Exited
+2026-12-24 01:40:19.522 156 WARNING daisy.common.utils [req-6a6d7d5e-337b-47fb-b3a8-90d0d893e956 - - - - -] The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-24 01:40:20.048 156 INFO daisy.common.wsgi [req-6a6d7d5e-337b-47fb-b3a8-90d0d893e956 - - - - -] Starting 1 workers
+2026-12-24 01:40:20.059 156 INFO daisy.common.wsgi [req-6a6d7d5e-337b-47fb-b3a8-90d0d893e956 - - - - -] Started child 171
+2026-12-24 01:40:20.061 171 INFO eventlet.wsgi.server [req-6a6d7d5e-337b-47fb-b3a8-90d0d893e956 - - - - -] (171) wsgi starting up on https://127.0.0.1:19191
+2026-12-24 01:51:26.851 171 WARNING oslo_db.sqlalchemy.engines [req-d610c45b-174e-4f8d-8798-281b2f278935 - - - - -] URL postgresql://daisy:***@193.101.3.13:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-24 01:51:26.971 171 INFO eventlet.wsgi.server [req-d610c45b-174e-4f8d-8798-281b2f278935 - - - - -] 127.0.0.1 - - [24/Dec/2026 01:51:26] "GET /clusters?type=OpenPalette HTTP/1.1" 200 1341 0.381675
+2026-12-24 01:51:38.267 171 INFO eventlet.wsgi.server [req-2e0425c5-efe0-4c57-a721-b176c5b0cdeb - - - - -] 127.0.0.1 - - [24/Dec/2026 01:51:38] "GET /clusters?limit=20 HTTP/1.1" 200 2445 0.044646
+2026-12-24 01:51:38.890 171 INFO eventlet.wsgi.server [req-a019a830-69e9-4674-a2a1-a0493a640690 - - - - -] 127.0.0.1 - - [24/Dec/2026 01:51:38] "GET /nodes?limit=10000 HTTP/1.1" 200 15175 0.076144
+2026-12-24 01:51:38.952 171 INFO eventlet.wsgi.server [req-7b5f02ea-7e82-41d5-a826-d12bdc75c50d - - - - -] 127.0.0.1 - - [24/Dec/2026 01:51:38] "GET /nodes?limit=10000 HTTP/1.1" 200 15175 0.037543
+2026-12-24 01:51:39.024 171 INFO eventlet.wsgi.server [req-9844bcd0-0b23-4dc8-8e2e-0774f14cd084 - - - - -] 127.0.0.1 - - [24/Dec/2026 01:51:39] "GET /nodes?limit=10000 HTTP/1.1" 200 15175 0.031555
+2026-12-24 01:51:39.102 171 INFO eventlet.wsgi.server [req-e3b12a7d-298f-4ceb-9f98-bb36a2cba603 - - - - -] 127.0.0.1 - - [24/Dec/2026 01:51:39] "GET /nodes?limit=10000 HTTP/1.1" 200 15175 0.048532
+2026-12-24 01:51:39.131 171 INFO eventlet.wsgi.server [req-a1b59f7f-9fea-4938-b9b6-506679e4e4d9 - - - - -] 127.0.0.1 - - [24/Dec/2026 01:51:39] "GET /clusters?limit=20 HTTP/1.1" 200 2445 0.057866
+2026-12-24 01:51:40.221 171 INFO eventlet.wsgi.server [req-43270afd-7e85-41d5-8a7f-dede101ddb62 - - - - -] 127.0.0.1 - - [24/Dec/2026 01:51:40] "GET /clusters?limit=20 HTTP/1.1" 200 2445 0.040773
+2026-12-24 02:35:47.892 171 INFO eventlet.wsgi.server [req-f4b4e629-6e49-4fc5-bd36-9981622c0147 - - - - -] 127.0.0.1 - - [24/Dec/2026 02:35:47] "GET /nodes HTTP/1.1" 200 15175 0.032555
+2026-12-24 02:35:50.841 171 INFO daisy.registry.api.v1.networks [req-116b34e2-3b79-4a2f-bb5e-728b269ed6fe - - - - -] enter new interface
+2026-12-24 02:35:50.857 171 INFO eventlet.wsgi.server [req-116b34e2-3b79-4a2f-bb5e-728b269ed6fe - - - - -] 127.0.0.1 - - [24/Dec/2026 02:35:50] "GET /networks/detailed HTTP/1.1" 200 8932 0.017714
+2026-12-24 03:20:05.458 156 INFO daisy.common.wsgi [req-6a6d7d5e-337b-47fb-b3a8-90d0d893e956 - - - - -] Removed dead child 171
+2026-12-24 03:20:05.458 156 INFO daisy.common.wsgi [req-6a6d7d5e-337b-47fb-b3a8-90d0d893e956 - - - - -] Exited
+2026-12-24 09:36:06.618 7297 WARNING daisy.common.utils [req-0e3c9f0a-d744-408a-bce8-bb5e308435a0 - - - - -] The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-24 09:36:07.043 7297 INFO daisy.common.wsgi [req-0e3c9f0a-d744-408a-bce8-bb5e308435a0 - - - - -] Remove /tmp/temp_files/cluster-list
+2026-12-24 09:36:07.043 7297 INFO paas_lcm.common.utils [req-0e3c9f0a-d744-408a-bce8-bb5e308435a0 - - - - -] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-24 09:36:07.065 7297 INFO paas_lcm.common.utils [req-0e3c9f0a-d744-408a-bce8-bb5e308435a0 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-24 09:36:07.087 7297 INFO daisy.common.utils [req-0e3c9f0a-d744-408a-bce8-bb5e308435a0 - - - - -] /tmp/temp_files/cluster-list change: 
+2026-12-24 09:36:07.088 7297 INFO daisy.common.wsgi [req-0e3c9f0a-d744-408a-bce8-bb5e308435a0 - - - - -] Starting 1 workers
+2026-12-24 09:36:07.091 7297 INFO daisy.common.wsgi [req-0e3c9f0a-d744-408a-bce8-bb5e308435a0 - - - - -] Started child 7316
+2026-12-24 09:36:07.094 7316 INFO eventlet.wsgi.server [req-0e3c9f0a-d744-408a-bce8-bb5e308435a0 - - - - -] (7316) wsgi starting up on https://127.0.0.1:19191
+2026-12-24 09:36:35.899 7316 WARNING oslo_db.sqlalchemy.engines [req-6b2cc196-6a40-43d5-97c1-c265e30e8bd0 - - - - -] URL postgresql://daisy:***@193.101.3.13:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-24 09:36:36.028 7316 INFO eventlet.wsgi.server [req-6b2cc196-6a40-43d5-97c1-c265e30e8bd0 - - - - -] 127.0.0.1 - - [24/Dec/2026 09:36:36] "GET /clusters?limit=20 HTTP/1.1" 200 2445 0.414109
+2026-12-24 09:37:21.013 7316 INFO eventlet.wsgi.server [req-ae0c2c79-10b5-4897-8101-524d1174b24c - - - - -] 127.0.0.1 - - [24/Dec/2026 09:37:21] "GET /clusters?limit=20 HTTP/1.1" 200 2445 0.033862
+2026-12-24 09:37:22.316 7316 INFO eventlet.wsgi.server [req-760b52bc-9c1b-4a3b-944d-62b5cbe4a3f3 - - - - -] 127.0.0.1 - - [24/Dec/2026 09:37:22] "GET /clusters?limit=20 HTTP/1.1" 200 2445 0.038595
+2026-12-24 09:37:58.802 7316 INFO eventlet.wsgi.server [req-fa545c92-3dc3-4aac-9b37-6ec257469d34 - - - - -] 127.0.0.1 - - [24/Dec/2026 09:37:58] "GET /clusters?limit=20 HTTP/1.1" 200 2445 0.033873
+2026-12-24 09:38:00.094 7316 INFO eventlet.wsgi.server [req-9aed01e9-d9a2-4ad0-9825-0ac5b238b3f2 - - - - -] 127.0.0.1 - - [24/Dec/2026 09:38:00] "GET /clusters?limit=20 HTTP/1.1" 200 2445 0.031298
+2026-12-24 09:38:02.937 7316 INFO eventlet.wsgi.server [req-a99721ab-b83f-487f-9705-90387a433c47 - - - - -] 127.0.0.1 - - [24/Dec/2026 09:38:02] "GET /clusters?limit=20 HTTP/1.1" 200 2445 0.035120
+2026-12-24 09:56:04.925 7316 INFO eventlet.wsgi.server [req-98f9931d-ab54-4bf0-8a21-cc772b7e3b28 - - - - -] 127.0.0.1 - - [24/Dec/2026 09:56:04] "GET /clusters?limit=20 HTTP/1.1" 200 2445 0.039081
+2026-12-24 10:31:39.415 7316 INFO eventlet.wsgi.server [req-3f539069-6e4a-4c93-8967-a5681cc970d6 - - - - -] 127.0.0.1 - - [24/Dec/2026 10:31:39] "GET /clusters?limit=20 HTTP/1.1" 200 2445 0.030332
+2026-12-24 10:32:08.845 7316 INFO eventlet.wsgi.server [req-b6c16314-f6af-4b71-b222-e65bd7d99641 - - - - -] 127.0.0.1 - - [24/Dec/2026 10:32:08] "GET /clusters?limit=20 HTTP/1.1" 200 2445 0.030533
+2026-12-24 12:02:30.737 7316 INFO eventlet.wsgi.server [req-84c4715b-51f0-4bc3-a051-3a93cf35535f - - - - -] 127.0.0.1 - - [24/Dec/2026 12:02:30] "GET /clusters?limit=20 HTTP/1.1" 200 2485 0.054298
+2026-12-24 12:02:32.880 7316 INFO eventlet.wsgi.server [req-f69ade33-c61f-443f-9947-76b2de9a738d - - - - -] 127.0.0.1 - - [24/Dec/2026 12:02:32] "GET /clusters?limit=20 HTTP/1.1" 200 2485 0.035537
+2026-12-24 12:02:34.018 7316 INFO eventlet.wsgi.server [req-e3a31a44-d298-4dcb-8656-4d4adf7d9585 - - - - -] 127.0.0.1 - - [24/Dec/2026 12:02:34] "GET /clusters?limit=20 HTTP/1.1" 200 2485 0.035434
+2026-12-24 14:06:29.743 7297 INFO daisy.common.wsgi [req-0e3c9f0a-d744-408a-bce8-bb5e308435a0 - - - - -] Removed dead child 7316
+2026-12-24 14:06:29.744 7297 INFO daisy.common.wsgi [req-0e3c9f0a-d744-408a-bce8-bb5e308435a0 - - - - -] Exited
+2026-12-24 14:11:03.286 23771 WARNING daisy.common.utils [req-f1ac7b83-8940-4174-8159-526e361c9231 - - - - -] The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-24 14:11:03.704 23771 INFO daisy.common.wsgi [req-f1ac7b83-8940-4174-8159-526e361c9231 - - - - -] Remove /tmp/temp_files/cluster-list
+2026-12-24 14:11:03.705 23771 INFO paas_lcm.common.utils [req-f1ac7b83-8940-4174-8159-526e361c9231 - - - - -] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-24 14:11:03.726 23771 INFO paas_lcm.common.utils [req-f1ac7b83-8940-4174-8159-526e361c9231 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-24 14:11:03.747 23771 INFO daisy.common.utils [req-f1ac7b83-8940-4174-8159-526e361c9231 - - - - -] /tmp/temp_files/cluster-list change: 
+2026-12-24 14:11:03.748 23771 INFO daisy.common.wsgi [req-f1ac7b83-8940-4174-8159-526e361c9231 - - - - -] Starting 1 workers
+2026-12-24 14:11:03.751 23771 INFO daisy.common.wsgi [req-f1ac7b83-8940-4174-8159-526e361c9231 - - - - -] Started child 23791
+2026-12-24 14:11:03.753 23791 INFO eventlet.wsgi.server [req-f1ac7b83-8940-4174-8159-526e361c9231 - - - - -] (23791) wsgi starting up on https://127.0.0.1:19191
+2026-12-24 14:11:13.306 23791 WARNING oslo_db.sqlalchemy.engines [req-ac70856f-5d0d-43c4-b10d-28cb234a69a5 - - - - -] URL postgresql://daisy:***@193.101.3.13:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-24 14:11:13.465 23791 INFO eventlet.wsgi.server [req-ac70856f-5d0d-43c4-b10d-28cb234a69a5 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:11:13] "GET /nodes HTTP/1.1" 200 26770 0.436026
+2026-12-24 14:11:16.644 23791 INFO daisy.registry.api.v1.networks [req-fbbaa94c-e052-430c-8283-c691959664e6 - - - - -] enter new interface
+2026-12-24 14:11:16.660 23791 INFO eventlet.wsgi.server [req-fbbaa94c-e052-430c-8283-c691959664e6 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:11:16] "GET /networks/detailed HTTP/1.1" 200 9002 0.017392
+2026-12-24 14:12:19.355 23791 INFO daisy.registry.api.v1.networks [req-6d95fff5-4a4a-4b92-9add-f2a8ec9e762d - - - - -] enter new interface
+2026-12-24 14:12:19.369 23791 INFO eventlet.wsgi.server [req-6d95fff5-4a4a-4b92-9add-f2a8ec9e762d - - - - -] 127.0.0.1 - - [24/Dec/2026 14:12:19] "GET /networks/detailed HTTP/1.1" 200 9002 0.015412
+2026-12-24 14:12:19.383 23791 INFO daisy.registry.api.v1.networks [req-7243754e-1e80-499c-be52-486f0147b3cf - - - - -] enter new interface
+2026-12-24 14:12:19.396 23791 INFO eventlet.wsgi.server [req-7243754e-1e80-499c-be52-486f0147b3cf - - - - -] 127.0.0.1 - - [24/Dec/2026 14:12:19] "GET /networks/detailed HTTP/1.1" 200 9002 0.013968
+2026-12-24 14:12:19.421 23791 INFO eventlet.wsgi.server [req-05fc3a78-4073-4922-ba58-1a4a795332a2 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:12:19] "GET /clusters/426c7767-652d-4fb8-9e09-682a026a9dd4/networks HTTP/1.1" 200 6946 0.013765
+2026-12-24 14:12:19.433 23791 INFO daisy.registry.api.v1.networks [req-c408c10b-196e-477b-b125-a65f3ed1792f - - - - -] enter new interface
+2026-12-24 14:12:19.445 23791 INFO eventlet.wsgi.server [req-c408c10b-196e-477b-b125-a65f3ed1792f - - - - -] 127.0.0.1 - - [24/Dec/2026 14:12:19] "GET /networks/detailed HTTP/1.1" 200 9002 0.013706
+2026-12-24 14:12:19.460 23791 INFO daisy.registry.api.v1.networks [req-1131d935-091a-4551-9128-95244b7c136c - - - - -] enter new interface
+2026-12-24 14:12:19.473 23791 INFO eventlet.wsgi.server [req-1131d935-091a-4551-9128-95244b7c136c - - - - -] 127.0.0.1 - - [24/Dec/2026 14:12:19] "GET /networks/detailed HTTP/1.1" 200 9002 0.013472
+2026-12-24 14:12:19.485 23791 INFO daisy.registry.api.v1.networks [req-f3aba1e8-d6e1-41f5-a39b-92cefe6211d1 - - - - -] enter new interface
+2026-12-24 14:12:19.498 23791 INFO eventlet.wsgi.server [req-f3aba1e8-d6e1-41f5-a39b-92cefe6211d1 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:12:19] "GET /networks/detailed HTTP/1.1" 200 9002 0.013762
+2026-12-24 14:12:19.847 23791 INFO eventlet.wsgi.server [req-f6de879b-7e57-456b-b5f8-d2a4656ad32b - - - - -] 127.0.0.1 - - [24/Dec/2026 14:12:19] "GET /nodes/c7e9171f-1a8b-407d-b54e-48bb38f2b598 HTTP/1.1" 200 15505 0.078848
+2026-12-24 14:12:20.074 23791 INFO eventlet.wsgi.server [req-14ec2a8a-a507-4932-9d9c-a5d7b2be909e - - - - -] 127.0.0.1 - - [24/Dec/2026 14:12:20] "GET /clusters/426c7767-652d-4fb8-9e09-682a026a9dd4/networks HTTP/1.1" 200 6946 0.016930
+2026-12-24 14:12:20.099 23791 INFO eventlet.wsgi.server [req-0d92ae8f-222b-41ac-8502-26abbaa64ed0 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:12:20] "GET /networks/804b19b7-dcf4-4147-b517-2c86ed329184 HTTP/1.1" 200 1266 0.007204
+2026-12-24 14:12:20.115 23791 INFO eventlet.wsgi.server [req-8e99799d-29ea-4da7-bc63-d6dab5087692 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:12:20] "GET /networks/832eaed7-74b2-450e-8052-9c1c2e3b0b7c HTTP/1.1" 200 1310 0.004826
+2026-12-24 14:12:20.182 23791 INFO eventlet.wsgi.server [req-5bc5864b-5803-4d16-b0ae-e1bc09aa1cde - - - - -] 127.0.0.1 - - [24/Dec/2026 14:12:20] "GET /clusters/426c7767-652d-4fb8-9e09-682a026a9dd4/networks HTTP/1.1" 200 6946 0.013558
+2026-12-24 14:12:20.253 23791 INFO daisy.registry.api.v1.networks [req-eb864648-e638-4a16-8208-2f629578c1f9 - - - - -] Updating metadata for network 804b19b7-dcf4-4147-b517-2c86ed329184
+2026-12-24 14:12:20.254 23791 INFO eventlet.wsgi.server [req-eb864648-e638-4a16-8208-2f629578c1f9 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:12:20] "PUT /networks/804b19b7-dcf4-4147-b517-2c86ed329184 HTTP/1.1" 200 1243 0.038064
+2026-12-24 14:12:20.316 23791 INFO daisy.registry.api.v1.networks [req-930fed74-b6e2-4c4d-bdaa-0e3705e01f96 - - - - -] Updating metadata for network 832eaed7-74b2-450e-8052-9c1c2e3b0b7c
+2026-12-24 14:12:20.318 23791 INFO eventlet.wsgi.server [req-930fed74-b6e2-4c4d-bdaa-0e3705e01f96 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:12:20] "PUT /networks/832eaed7-74b2-450e-8052-9c1c2e3b0b7c HTTP/1.1" 200 1279 0.031424
+2026-12-24 14:46:24.630 23791 INFO eventlet.wsgi.server [req-0aa79a83-aeea-4b76-9d9c-9fd2c1f8b27b - - - - -] 127.0.0.1 - - [24/Dec/2026 14:46:24] "GET /clusters?limit=20 HTTP/1.1" 200 2485 0.038461
+2026-12-24 14:47:35.229 23791 INFO eventlet.wsgi.server [req-5dcff486-24c5-4913-a985-a2fd1d1c1b1a - - - - -] 127.0.0.1 - - [24/Dec/2026 14:47:35] "GET /clusters?limit=20 HTTP/1.1" 200 2485 0.037782
+2026-12-24 14:47:37.689 23791 INFO eventlet.wsgi.server [req-958ff867-a142-42e2-aa9d-b4fdba9b894e - - - - -] 127.0.0.1 - - [24/Dec/2026 14:47:37] "GET /clusters?limit=20 HTTP/1.1" 200 2485 0.031114
+2026-12-24 14:47:38.988 23791 INFO eventlet.wsgi.server [req-d9f9dc1b-3659-466e-83cf-ba83e26dc9fc - - - - -] 127.0.0.1 - - [24/Dec/2026 14:47:38] "GET /clusters?limit=20 HTTP/1.1" 200 2485 0.039994
+2026-12-24 14:47:39.707 23791 INFO eventlet.wsgi.server [req-6ed7371f-329f-4663-9172-988f93d1581a - - - - -] 127.0.0.1 - - [24/Dec/2026 14:47:39] "GET /clusters?limit=20 HTTP/1.1" 200 2485 0.031413
+2026-12-24 14:47:41.575 23791 INFO eventlet.wsgi.server [req-5cf45748-4c51-480d-a645-9b293fe16c0d - - - - -] 127.0.0.1 - - [24/Dec/2026 14:47:41] "GET /clusters HTTP/1.1" 200 2485 0.033821
+2026-12-24 14:47:41.657 23791 INFO eventlet.wsgi.server [req-e3fecba9-7ad8-4b03-a9ec-6e644d2e11af - - - - -] 127.0.0.1 - - [24/Dec/2026 14:47:41] "GET /clusters?limit=20 HTTP/1.1" 200 2485 0.032539
+2026-12-24 14:47:48.911 23791 INFO eventlet.wsgi.server [req-f1f2aab6-b52e-4c4b-b3ed-d2101620e2f9 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:47:48] "GET /networks HTTP/1.1" 200 8987 0.015454
+2026-12-24 14:47:50.457 23791 INFO eventlet.wsgi.server [req-db5c83f6-463d-458a-aee1-54ef8fdf84f9 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:47:50] "GET /clusters?limit=20 HTTP/1.1" 200 2485 0.032374
+2026-12-24 14:48:12.804 23791 INFO daisy.registry.api.v1.networks [req-e1dd5653-b994-49aa-9860-a7cc35cc0f2c - - - - -] enter new interface
+2026-12-24 14:48:12.817 23791 INFO eventlet.wsgi.server [req-e1dd5653-b994-49aa-9860-a7cc35cc0f2c - - - - -] 127.0.0.1 - - [24/Dec/2026 14:48:12] "GET /networks/detailed HTTP/1.1" 200 9001 0.014564
+2026-12-24 14:49:44.480 23791 INFO daisy.registry.api.v1.networks [req-bb89ba78-a7a3-43a5-ab5d-c6c377125d10 - - - - -] enter new interface
+2026-12-24 14:49:44.494 23791 INFO eventlet.wsgi.server [req-bb89ba78-a7a3-43a5-ab5d-c6c377125d10 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:49:44] "GET /networks/detailed HTTP/1.1" 200 9001 0.015515
+2026-12-24 14:49:44.507 23791 INFO daisy.registry.api.v1.networks [req-ad911dd8-6df2-4600-9e37-799070c4eb3a - - - - -] enter new interface
+2026-12-24 14:49:44.521 23791 INFO eventlet.wsgi.server [req-ad911dd8-6df2-4600-9e37-799070c4eb3a - - - - -] 127.0.0.1 - - [24/Dec/2026 14:49:44] "GET /networks/detailed HTTP/1.1" 200 9001 0.015321
+2026-12-24 14:49:44.548 23791 INFO eventlet.wsgi.server [req-c77e8aa2-87ae-44d3-a438-3c95d7be9f56 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:49:44] "GET /clusters/426c7767-652d-4fb8-9e09-682a026a9dd4/networks HTTP/1.1" 200 6945 0.014204
+2026-12-24 14:49:44.559 23791 INFO daisy.registry.api.v1.networks [req-a819e5b4-6fb8-4930-84d8-454d6e4b8ff8 - - - - -] enter new interface
+2026-12-24 14:49:44.573 23791 INFO eventlet.wsgi.server [req-a819e5b4-6fb8-4930-84d8-454d6e4b8ff8 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:49:44] "GET /networks/detailed HTTP/1.1" 200 9001 0.014416
+2026-12-24 14:49:44.590 23791 INFO daisy.registry.api.v1.networks [req-957e2ca0-25c9-4b31-a49a-7a548e9a5330 - - - - -] enter new interface
+2026-12-24 14:49:44.603 23791 INFO eventlet.wsgi.server [req-957e2ca0-25c9-4b31-a49a-7a548e9a5330 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:49:44] "GET /networks/detailed HTTP/1.1" 200 9001 0.013650
+2026-12-24 14:49:44.615 23791 INFO daisy.registry.api.v1.networks [req-85805ad9-c8d4-41c1-b477-2f0ac650ae26 - - - - -] enter new interface
+2026-12-24 14:49:44.630 23791 INFO eventlet.wsgi.server [req-85805ad9-c8d4-41c1-b477-2f0ac650ae26 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:49:44] "GET /networks/detailed HTTP/1.1" 200 9001 0.016113
+2026-12-24 14:49:44.804 23791 INFO eventlet.wsgi.server [req-921f1bc4-977f-4be5-bbc6-b25473db4c7a - - - - -] 127.0.0.1 - - [24/Dec/2026 14:49:44] "GET /nodes/c7e9171f-1a8b-407d-b54e-48bb38f2b598 HTTP/1.1" 200 15505 0.058546
+2026-12-24 14:49:45.665 23791 INFO eventlet.wsgi.server [req-3f6c0d15-5041-4b8b-9e91-d2ef462ca92c - - - - -] 127.0.0.1 - - [24/Dec/2026 14:49:45] "GET /clusters/426c7767-652d-4fb8-9e09-682a026a9dd4/networks HTTP/1.1" 200 6945 0.044722
+2026-12-24 14:49:45.765 23791 INFO eventlet.wsgi.server [req-84ce6fca-2198-4c03-8b6e-02efc9160e20 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:49:45] "GET /clusters/426c7767-652d-4fb8-9e09-682a026a9dd4/networks HTTP/1.1" 200 6945 0.032664
+2026-12-24 14:49:45.826 23791 INFO daisy.registry.api.v1.networks [req-8a85c729-4a62-4768-a02a-26cc6e495d88 - - - - -] Updating metadata for network 832eaed7-74b2-450e-8052-9c1c2e3b0b7c
+2026-12-24 14:49:45.827 23791 INFO eventlet.wsgi.server [req-8a85c729-4a62-4768-a02a-26cc6e495d88 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:49:45] "PUT /networks/832eaed7-74b2-450e-8052-9c1c2e3b0b7c HTTP/1.1" 200 1279 0.025075
+2026-12-24 14:49:45.882 23791 INFO daisy.registry.api.v1.networks [req-6bef15fe-68ee-4855-a0e6-8f1fc370ee60 - - - - -] Updating metadata for network 804b19b7-dcf4-4147-b517-2c86ed329184
+2026-12-24 14:49:45.883 23791 INFO eventlet.wsgi.server [req-6bef15fe-68ee-4855-a0e6-8f1fc370ee60 - - - - -] 127.0.0.1 - - [24/Dec/2026 14:49:45] "PUT /networks/804b19b7-dcf4-4147-b517-2c86ed329184 HTTP/1.1" 200 1243 0.014143
+2026-12-24 15:03:48.441 23791 INFO eventlet.wsgi.server [req-8b0a0ba9-1553-4ec2-9283-5fcbda998aee - - - - -] 127.0.0.1 - - [24/Dec/2026 15:03:48] "GET /clusters?limit=20 HTTP/1.1" 200 2485 0.031470
+2026-12-24 15:03:49.831 23791 INFO eventlet.wsgi.server [req-6ca4a2b5-4d48-4019-b86b-8f75a46b917c - - - - -] 127.0.0.1 - - [24/Dec/2026 15:03:49] "GET /clusters?limit=20 HTTP/1.1" 200 2485 0.032709
+2026-12-24 15:03:51.586 23791 INFO eventlet.wsgi.server [req-62d08bfa-3d05-41fd-9da8-77720ac68515 - - - - -] 127.0.0.1 - - [24/Dec/2026 15:03:51] "GET /clusters?limit=20 HTTP/1.1" 200 2485 0.033313
+2026-12-24 15:03:55.788 23791 INFO eventlet.wsgi.server [req-f0f3bff7-ac8a-4d6f-90d3-2a46689d3118 - - - - -] 127.0.0.1 - - [24/Dec/2026 15:03:55] "GET /clusters HTTP/1.1" 200 2485 0.033451
+2026-12-24 15:03:55.865 23791 INFO eventlet.wsgi.server [req-311f754f-ac8e-46b1-a193-ea38cf87d5af - - - - -] 127.0.0.1 - - [24/Dec/2026 15:03:55] "GET /clusters?limit=20 HTTP/1.1" 200 2485 0.030614
+2026-12-24 15:04:07.817 23791 INFO eventlet.wsgi.server [req-cf66b0ec-83b3-43ec-8310-8cb11969844f - - - - -] 127.0.0.1 - - [24/Dec/2026 15:04:07] "GET /networks HTTP/1.1" 200 8988 0.016203
+2026-12-24 15:04:09.305 23791 INFO eventlet.wsgi.server [req-cc0d1b72-4aa4-4b1b-9647-4633d63bbf41 - - - - -] 127.0.0.1 - - [24/Dec/2026 15:04:09] "GET /clusters?limit=20 HTTP/1.1" 200 2485 0.034599
+2026-12-24 15:04:12.680 23791 INFO daisy.registry.api.v1.networks [req-e89a8749-6e7e-4f3d-a97d-be8096ed3acd - - - - -] enter new interface
+2026-12-24 15:04:12.695 23791 INFO eventlet.wsgi.server [req-e89a8749-6e7e-4f3d-a97d-be8096ed3acd - - - - -] 127.0.0.1 - - [24/Dec/2026 15:04:12] "GET /networks/detailed HTTP/1.1" 200 9002 0.016026
+2026-12-24 15:05:06.531 23791 INFO daisy.registry.api.v1.networks [req-6a0ca9ba-bb89-4b67-af6c-ab3c7bf600c7 - - - - -] enter new interface
+2026-12-24 15:05:06.545 23791 INFO eventlet.wsgi.server [req-6a0ca9ba-bb89-4b67-af6c-ab3c7bf600c7 - - - - -] 127.0.0.1 - - [24/Dec/2026 15:05:06] "GET /networks/detailed HTTP/1.1" 200 9002 0.015430
+2026-12-24 15:05:06.559 23791 INFO daisy.registry.api.v1.networks [req-2d3d21b7-f921-4465-a2d3-56f6baffc8ca - - - - -] enter new interface
+2026-12-24 15:05:06.642 23791 INFO eventlet.wsgi.server [req-2d3d21b7-f921-4465-a2d3-56f6baffc8ca - - - - -] 127.0.0.1 - - [24/Dec/2026 15:05:06] "GET /networks/detailed HTTP/1.1" 200 9002 0.085198
+2026-12-24 15:05:06.668 23791 INFO eventlet.wsgi.server [req-42f4791b-6b93-4e00-9835-ec16c09f0da0 - - - - -] 127.0.0.1 - - [24/Dec/2026 15:05:06] "GET /clusters/426c7767-652d-4fb8-9e09-682a026a9dd4/networks HTTP/1.1" 200 6946 0.012779
+2026-12-24 15:05:06.680 23791 INFO daisy.registry.api.v1.networks [req-c6b6d003-7f1b-4d7a-8631-3036ac97f636 - - - - -] enter new interface
+2026-12-24 15:05:06.692 23791 INFO eventlet.wsgi.server [req-c6b6d003-7f1b-4d7a-8631-3036ac97f636 - - - - -] 127.0.0.1 - - [24/Dec/2026 15:05:06] "GET /networks/detailed HTTP/1.1" 200 9002 0.013894
+2026-12-24 15:05:06.711 23791 INFO daisy.registry.api.v1.networks [req-7bb0cbc8-2013-4a0c-a930-1d70a160df12 - - - - -] enter new interface
+2026-12-24 15:05:06.724 23791 INFO eventlet.wsgi.server [req-7bb0cbc8-2013-4a0c-a930-1d70a160df12 - - - - -] 127.0.0.1 - - [24/Dec/2026 15:05:06] "GET /networks/detailed HTTP/1.1" 200 9002 0.013773
+2026-12-24 15:05:06.737 23791 INFO daisy.registry.api.v1.networks [req-0d732e9c-50e9-4704-bdeb-24012dbdac2b - - - - -] enter new interface
+2026-12-24 15:05:06.749 23791 INFO eventlet.wsgi.server [req-0d732e9c-50e9-4704-bdeb-24012dbdac2b - - - - -] 127.0.0.1 - - [24/Dec/2026 15:05:06] "GET /networks/detailed HTTP/1.1" 200 9002 0.013983
+2026-12-24 15:05:06.923 23791 INFO eventlet.wsgi.server [req-a164d0c5-0ed9-4b28-9bf2-eab719868d45 - - - - -] 127.0.0.1 - - [24/Dec/2026 15:05:06] "GET /nodes/c7e9171f-1a8b-407d-b54e-48bb38f2b598 HTTP/1.1" 200 15505 0.058834
+2026-12-24 15:05:07.726 23791 INFO eventlet.wsgi.server [req-20c59e2d-1baa-49cf-a8ec-9d7ef559b8cd - - - - -] 127.0.0.1 - - [24/Dec/2026 15:05:07] "GET /clusters/426c7767-652d-4fb8-9e09-682a026a9dd4/networks HTTP/1.1" 200 6946 0.013340
+2026-12-24 15:05:07.791 23791 INFO eventlet.wsgi.server [req-d83f96a5-7f0e-4e63-842b-a525a4239265 - - - - -] 127.0.0.1 - - [24/Dec/2026 15:05:07] "GET /clusters/426c7767-652d-4fb8-9e09-682a026a9dd4/networks HTTP/1.1" 200 6946 0.012554
+2026-12-24 15:05:07.837 23791 INFO daisy.registry.api.v1.networks [req-b2465684-853a-44dc-a9c6-834e15e3fd3b - - - - -] Updating metadata for network 832eaed7-74b2-450e-8052-9c1c2e3b0b7c
+2026-12-24 15:05:07.838 23791 INFO eventlet.wsgi.server [req-b2465684-853a-44dc-a9c6-834e15e3fd3b - - - - -] 127.0.0.1 - - [24/Dec/2026 15:05:07] "PUT /networks/832eaed7-74b2-450e-8052-9c1c2e3b0b7c HTTP/1.1" 200 1279 0.014657
+2026-12-24 15:05:07.878 23791 INFO daisy.registry.api.v1.networks [req-42789fd2-e988-42a4-ac2c-1110380e606c - - - - -] Updating metadata for network 804b19b7-dcf4-4147-b517-2c86ed329184
+2026-12-24 15:05:07.879 23791 INFO eventlet.wsgi.server [req-42789fd2-e988-42a4-ac2c-1110380e606c - - - - -] 127.0.0.1 - - [24/Dec/2026 15:05:07] "PUT /networks/804b19b7-dcf4-4147-b517-2c86ed329184 HTTP/1.1" 200 1243 0.013437

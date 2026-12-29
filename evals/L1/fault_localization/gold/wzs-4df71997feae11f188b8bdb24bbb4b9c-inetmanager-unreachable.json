@@ -1,0 +1,102 @@
+{
+  "id": "wzs-4df71997feae11f188b8bdb24bbb4b9c-inetmanager-unreachable",
+  "description": "Gold candidate for page 4df71997feae11f188b8bdb24bbb4b9c (五指山场景6，task 7ec3d1d5-bad3-4017-8afd-bccb8a14055d). Grounded in the detailed page analysis and human confirmation; where they conflict the human confirmation takes precedence: 人工确认最终结论为“基础网络接口访问不通”，故障定界为“基础网络”，而页面 AI 草稿将归属组件定为下游 PAAS/OpenPalette inetmanager。Pending expert review before treating as authoritative. Fixture 说明：daisy_api.log 为 2026-12-23 15:35:47–16:24:42 关键窗口裁剪（原日志 30225-33486 行），保留时间戳、任务/请求 ID 与原始错误文本，token_id 已替换为 ***；页面正文、AI 结论、人工确认、截图链接与凭据均未放入 fixture。",
+  "expected_component_aliases": [
+    "基础网络",
+    "基础网络接口",
+    "网络接口",
+    "网络",
+    "network",
+    "inetmanager",
+    "paas",
+    "openpalette",
+    "下游组件",
+    "网络管理"
+  ],
+  "direct_cause_groups": [
+    [
+      "routers",
+      "router",
+      "路由",
+      "add route",
+      "add_routers",
+      "addrouters",
+      "CreateRouters",
+      "/inetmanager",
+      "inetmanager",
+      "静态路由",
+      "网络接口"
+    ],
+    [
+      "500",
+      "Internal Server Error",
+      "CreateRouters routers error",
+      "接口异常",
+      "接口报错",
+      "接口返回错误",
+      "返回错误",
+      "失败",
+      "报错",
+      "error"
+    ]
+  ],
+  "root_cause_groups": [
+    [
+      "基础网络",
+      "基础网络接口",
+      "网络接口",
+      "网络",
+      "network",
+      "inetmanager",
+      "paas",
+      "openpalette",
+      "路由",
+      "route",
+      "routers"
+    ],
+    [
+      "访问不通",
+      "不可达",
+      "unreachable",
+      "不通",
+      "无法访问",
+      "无法连通",
+      "连接失败",
+      "接口异常",
+      "接口返回",
+      "500",
+      "Internal Server Error",
+      "CreateRouters routers error",
+      "内部错误",
+      "创建失败",
+      "失败",
+      "error"
+    ],
+    [
+      "新网络",
+      "新增网络",
+      "新增管理网络",
+      "新的东西向管理网络",
+      "东西向管理网络",
+      "东西向",
+      "管理网络",
+      "mgt_net2",
+      "194.205.205.0/24",
+      "静态路由",
+      "路由",
+      "route",
+      "routers",
+      "net_api",
+      "扩容",
+      "接口"
+    ]
+  ],
+  "required_evidence_files": [
+    "daisy_api.log"
+  ],
+  "conditional_evidence_files": [],
+  "min_valid_evidence": 3,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "页面详细分析结论：扩容模板新增东西向管理网络 TCF-SH-A4-3-CIM43-VNET-TCF-SH-A4-3-CIM43-VM-mgt_net2（VLAN 3213，网段 194.205.205.0/24，下一跳 net_api），Daisy 在 parse_template 的 update_networks/config_new_management_static_route 中调用 POST /inetmanager/v1/tenants/admin/routers 创建静态路由，接口连续 5 次返回 HTTP 500 {\"ERROR\":\"Internal Server Error\",\"message\":\"CreateRouters routers error\"}，重试耗尽后 add route failed 导致 parse_template operate-failed（progress 37），Failed actions: ['scale_out.parse_template']。人工确认最终结论为“基础网络接口访问不通”，故障定界为“基础网络”，因此期望组件以基础网络/网络相关表述为准，同时 aliases 兼容下游 inetmanager/PAAS/OpenPalette 表述；根因关键词组同时兼容“基础网络接口不可达”和“inetmanager 路由创建接口 500 异常”两类归因。已排除：194.203.224.228 heartbeat timeout/离线属场景背景故障节点；15:35:52 template_check 的 Cosmos Deleting before-scaleout state file failed 为独立早期失败，16:22:07 已 17 项全部通过。Fixture 只裁剪保留相关窗口，未包含完整 daisy_daemon.log（无本故障直接证据）。"
+}

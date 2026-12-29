@@ -46,7 +46,7 @@ class AuthorizeToolMiddleware:
             decision = _authorize_tool_call(
                 call.name, call.args, call.policy,
                 call.requested, call.justification, call.approve,
-                scope=call.scope)
+                scope=call.scope, runtime=call.runtime)
         except (KeyError, ValueError) as exc:  # 防线：校验与判定不同步时也不许放行
             return ToolResult(
                 f"错误：参数不合法：{exc}",
@@ -70,6 +70,10 @@ class SpillToolResultMiddleware:
     def __call__(self, call: ToolCall,
                  next: Callable[[ToolCall], ToolResult]) -> ToolResult:
         result = next(call)
+        # skill 正文是 agent 下一步要执行的指令，必须完整进入上下文；
+        # 正常 spill 会把它换成「头 + 指针 + 尾」，模型看不到中间规则。
+        if call.name == "skill":
+            return result
         return replace(
             result,
             text=spill.render(result.text, kind="tool", note=call.name),

@@ -17,6 +17,7 @@ from ..core.interaction import ask_user as ask_user_mod
 from ..core.interaction import inbox as inbox_mod
 from ..core.runtime import jobs as jobs_mod
 from ..core.runtime import budget as budget_mod
+from ..core.runtime import validators as validators_mod
 from ..memory import instructions as instructions_mod
 from ..memory import store as memory_mod
 from ..core.isolation import policy as policy_mod
@@ -44,6 +45,8 @@ class TurnRunner(ExecutionMixin, ContextMixin):
                  ask_handler: ask_user_mod.AskUserHandler = ask_user_mod.prompt_user,
                  max_steps: int | None = None,
                  max_seconds: float | None = None,
+                 checkpoint_fraction: float | None = None,
+                 checkpoint_artifact: str | None = None,
                  instructions: instructions_mod.InstructionChain | None = None,
                  skills: skills_mod.SkillRegistry | None = None,
                  steering: Callable[[], list[str | inbox_mod.InboxMessage]] | None = None,
@@ -57,7 +60,8 @@ class TurnRunner(ExecutionMixin, ContextMixin):
                  run_config: settings_mod.RunConfig | None = None,
                  model_settings: settings_mod.ModelSettings | None = None,
                  prompt_spec: prompts.PromptSpec | None = None,
-                 output_schema: dict | None = None):
+                 output_schema: dict | None = None,
+                 validators: list[dict] | None = None):
         self.sess = sess
         self.policy = policy
         self.mcp = mcp
@@ -71,6 +75,11 @@ class TurnRunner(ExecutionMixin, ContextMixin):
             prompt_spec if prompt_spec is not None
             else (run_config.prompt if run_config is not None else None)
         )
+        raw_validators = (validators if validators is not None
+                          else (run_config.validators
+                                if run_config is not None else None))
+        self.validators = validators_mod.normalize_validators(
+            raw_validators, label="validators")
         self._init_output_schema(output_schema)
         self._init_instruction_and_memory(instructions, run_config, policy)
         self._init_turn_settings(
@@ -78,7 +87,9 @@ class TurnRunner(ExecutionMixin, ContextMixin):
             steering=steering, inbox=inbox, agents=agents,
             agent_id=agent_id, cancel_event=cancel_event,
             tool_scope=tool_scope, tool_pipeline=tool_pipeline,
-            max_steps=max_steps, max_seconds=max_seconds, policy=policy,
+            max_steps=max_steps, max_seconds=max_seconds,
+            checkpoint_fraction=checkpoint_fraction,
+            checkpoint_artifact=checkpoint_artifact, policy=policy,
             run_config=run_config)
         self._init_skills(skills, policy)
         self._init_compaction(run_config, sess)
@@ -88,7 +99,9 @@ class TurnRunner(ExecutionMixin, ContextMixin):
     def _init_output_schema(self, output_schema: dict | None) -> None:
         self.output_schema = copy.deepcopy(output_schema)
         self._structured_capture = (
-            {"schema": self.output_schema, "called": False, "value": None}
+            {"schema": self.output_schema, "called": False, "value": None,
+             "session": self.sess,
+             "validators": copy.deepcopy(self.validators)}
             if self.output_schema is not None else None
         )
 
@@ -124,6 +137,8 @@ class TurnRunner(ExecutionMixin, ContextMixin):
             tool_scope: tools.ToolScope | None,
             tool_pipeline: tools.ToolPipeline | None,
             max_steps: int | None, max_seconds: float | None,
+            checkpoint_fraction: float | None,
+            checkpoint_artifact: str | None,
             policy: policy_mod.Policy,
             run_config: settings_mod.RunConfig | None) -> None:
         self.verbose = verbose
@@ -141,6 +156,10 @@ class TurnRunner(ExecutionMixin, ContextMixin):
             run_config.max_steps if run_config is not None else config.MAX_STEPS
         )
         self.max_steps = default_max_steps if max_steps is None else max_steps
+        # 产物断点提示：预算用到 checkpoint_fraction 时由 harness 主动注入一次
+        # 硬提醒（而不是依赖 worker 自己判断 70% 到了没有）。
+        self.checkpoint_fraction = checkpoint_fraction
+        self.checkpoint_artifact = checkpoint_artifact
         self.policy = self._attach_wall_clock(policy, max_seconds)
         self.tool_scope = (
             tool_scope if tool_scope is not None
@@ -179,12 +198,19 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         self._stream_line_open = False
         self._answer_fallback = False
         self.denials = 0
-        # 本轮待办（todo_write 写、每步注入一次）。只在内存里，跨轮不保留。
-        self.todos: dict = {"todos": []}
+        # 本轮待办（todo_write 写、每步注入一次）；从会话事件恢复上一份快照，
+        # 使计划跨 turn/resume 保留。快照结构事件是 todo/write。
+        restored_todos = (sess.current_todos()
+                          if hasattr(sess, "current_todos") else [])
+        self.todos: dict = {"todos": restored_todos}
         self.todos_digest = ""
+        self._restored_todos_pending = bool(restored_todos)
         # 后台任务归 session/runtime 所有；turn 结束时不停，session.close() 才回收。
         self.jobs = jobs or sess.jobs
         self.step = 0
+        # 上一条模型可见消息（工具结果/助手输出）的时刻；首步为 None。
+        # 每步时间提醒用它计算「距上一条模型可见消息」的间隔。
+        self._last_visible_at: float | None = None
 
     def _attach_wall_clock(
             self, policy: policy_mod.Policy,
@@ -243,6 +269,7 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         self.invalid_args = 0
         self.invalid_noted = False
         self.budget_noted = False
+        self.checkpoint_noted = False
 
     @property
     def specs(self) -> list[dict]:
@@ -251,7 +278,7 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         每次取都重新按授予集算：MCP 加载工具后注册表变了，下一步的请求要立刻
         带上新工具。代价是一次很小的列表过滤，比在加载处手动失效缓存可靠。
         """
-        specs = tools.specs_for_scope(self.tool_scope)
+        specs = tools.specs_for_scope(self.tool_scope, is_root=self._is_root)
         if self.output_schema is None:
             return [spec for spec in specs
                     if spec.get("function", {}).get("name") != "structured_output"]
@@ -270,6 +297,12 @@ class TurnRunner(ExecutionMixin, ContextMixin):
     def catalog(self) -> str:
         return (self.mcp.catalog_text(self.policy, scope=self.tool_scope)
                 if self.mcp is not None else "")
+
+    @property
+    def _is_root(self) -> bool:
+        """工具可见性按 agent 身份区分：部分工具只给根 agent。"""
+        agent = getattr(self.sess, "agent", None)
+        return bool(getattr(agent, "is_root", True))
 
     def _agent_identity(self) -> str:
         """当前 agent 的稳定身份段；没有运行时身份时返回空串。"""
@@ -296,13 +329,24 @@ class TurnRunner(ExecutionMixin, ContextMixin):
             resumed: bool = False) -> str:
         system_msg = prompts.system_message(
             self.policy, self.catalog, spec=self._prompt_spec,
-            identity=self._agent_identity())
+            identity=self._agent_identity(),
+            guidances=tools.guidance_for_scope(self.tool_scope,
+                                               is_root=self._is_root))
         if self.output_schema is not None:
             system_msg = {
                 **system_msg,
                 "content": (system_msg.get("content") or "")
                 + prompts.STRUCTURED_OUTPUT_INSTRUCTION,
             }
+            validator_prompt = validators_mod.render_validator_prompt(
+                self.validators)
+            if validator_prompt:
+                system_msg = {
+                    **system_msg,
+                    "content": (system_msg.get("content") or "")
+                    + "\n\n"
+                    + validator_prompt,
+                }
         self.messages = [
             compaction.ephemeral_message(system_msg),
             *history,
@@ -310,8 +354,9 @@ class TurnRunner(ExecutionMixin, ContextMixin):
         self._inject_instructions()
         self._inject_memory()
         self._inject_skills(task=task, history_len=len(history))
-        # 时间放在本轮消息末尾：system 前缀跨轮保持不变，KV cache 才能命中。
-        self.messages.append(compaction.ephemeral_message(prompts.time_message()))
+        self._inject_restored_todos()
+        # 时间不在轮首统一注入：由 `_run_step()` 每步在末尾追加带 elapsed 的
+        # ephemeral 提醒，既保持历史前缀稳定，也让长 turn 中时间保持新鲜。
         self._announce_run(history, task, resumed)
         try:
             return self._run_steps()
@@ -332,6 +377,7 @@ class TurnRunner(ExecutionMixin, ContextMixin):
                     spent_s=round(self.time_budget.spent(), 1))
             self._maybe_warn_budget(step)
             self._maybe_warn_time(step)
+            self._maybe_checkpoint(step)
             try:
                 done, answer = self._run_step(step)
             except helpers.TurnStuck as exc:
@@ -401,6 +447,51 @@ class TurnRunner(ExecutionMixin, ContextMixin):
                         max_seconds=round(tb.max_seconds, 1))
         if self.verbose:
             console.heartbeat(f"[budget] 第 {step} 步：墙钟还剩 {left:.0f}s")
+
+    def _maybe_checkpoint(self, step: int) -> None:
+        """预算消耗到 checkpoint_fraction 时注入一次产物落盘硬提醒。"""
+        fraction = self.checkpoint_fraction
+        if self.checkpoint_noted or fraction is None:
+            return
+        if not (0 < float(fraction) < 1):
+            return
+        step_trigger = (
+            max(1, int(self.max_steps * fraction)) if self.max_steps else None
+        )
+        time_trigger = (
+            self.time_budget.max_seconds * fraction
+            if self.time_budget.max_seconds else None
+        )
+        step_due = step_trigger is not None and step >= step_trigger
+        time_due = (
+            time_trigger is not None
+            and self.time_budget.spent() >= time_trigger
+        )
+        if not (step_due or time_due):
+            return
+        self.checkpoint_noted = True
+        remaining = self.time_budget.remaining()
+        remaining_s = int(remaining) if remaining is not None else 0
+        artifact = (self.checkpoint_artifact or "").strip() or "本任务产物"
+        note = prompts.checkpoint_reminder_note(
+            artifact=artifact,
+            fraction=int(round(float(fraction) * 100)),
+            step=step,
+            max_steps=self.max_steps,
+            remaining_s=remaining_s,
+        )
+        self.messages.append({"role": "user", "content": note})
+        self.sess.notice(note, step=step)
+        self.sess.event(
+            "checkpoint_reminder", step=step,
+            fraction=float(fraction), artifact=artifact,
+            remaining_s=remaining_s, max_steps=self.max_steps,
+        )
+        if self.verbose:
+            console.heartbeat(
+                f"[checkpoint] 第 {step} 步：预算消耗约 "
+                f"{int(round(float(fraction) * 100))}%，提醒落盘 {artifact}"
+            )
 
     def _announce_run(self, history: list[dict], task: str, resumed: bool) -> None:
         sess = self.sess

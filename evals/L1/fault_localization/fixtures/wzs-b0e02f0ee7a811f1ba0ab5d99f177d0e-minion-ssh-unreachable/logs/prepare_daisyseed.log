@@ -1,0 +1,6 @@
+2026-11-24 09:41:12.673 prepare_daisyseed.sh start to prepare daisyseed
+2026-11-24 09:41:12.682 prepare_daisyseed.sh current architecture: x86_64
+2026-11-24 09:41:16.643 prepare_daisyseed.sh successfully extracted rootfs_x86.tar.gz to /media/daisyseed_linux_dev7.0_7274
+2026-11-24 09:41:16.644 prepare_daisyseed.sh start to synchronize timezone in rootfs
+2026-11-24 09:41:16.660 prepare_daisyseed.sh successfully synchronized timezone in rootfs
+2026-11-24 09:41:16.661 prepare_daisyseed.sh successfully prepared daisyseed environment

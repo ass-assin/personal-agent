@@ -1,0 +1,126 @@
+{
+  "id": "wzs-12db00fceec011f1b262192d65f6bd35-nic-name-mismatch",
+  "description": "Gold candidate for page 12db00fceec011f1b262192d65f6bd35 (scenario 13). Human-confirmed final conclusion on the 五指山 page states the node template bond interfaces are eth2/eth3 while host discovery reports enp1s0/enp2s0/enp3s0/enp4s0, and the mismatch causes the failure. Pending Daisy/template expert review before treating as authoritative.",
+  "expected_component_aliases": [
+    "模板",
+    "template",
+    "节点模板",
+    "主机模板",
+    "网口模板",
+    "扩容模板",
+    "模板配置",
+    "模板配置错误",
+    "配置模板",
+    "网口配置",
+    "网卡配置"
+  ],
+  "direct_cause_groups": [
+    [
+      "pxe_discover",
+      "pxe discover",
+      "PXE发现",
+      "PXE 发现",
+      "pxe发现",
+      "operation failed",
+      "pxe_discover: operation failed",
+      "PXE 发现阶段",
+      "PXE discovery",
+      "pxe发现失败"
+    ],
+    [
+      "eth2",
+      "eth3",
+      "eth2,eth3",
+      "eth2/eth3",
+      "eth2、eth3",
+      "eth2 和 eth3"
+    ],
+    [
+      "enp1s0",
+      "enp2s0",
+      "enp3s0",
+      "enp4s0",
+      "enp1s0,enp2s0",
+      "enp1s0/enp2s0",
+      "enp",
+      "enp*",
+      "enp 接口",
+      "enp网口"
+    ],
+    [
+      "不一致",
+      "不匹配",
+      "mismatch",
+      "不吻合",
+      "对不上",
+      "不符",
+      "差异",
+      "不一致报错",
+      "名称不同",
+      "名字不同"
+    ]
+  ],
+  "root_cause_groups": [
+    [
+      "节点模板",
+      "主机模板",
+      "网口模板",
+      "扩容模板",
+      "模板",
+      "template"
+    ],
+    [
+      "网口名",
+      "网口名称",
+      "网卡名",
+      "网卡名称",
+      "接口名",
+      "接口名称",
+      "NIC名称",
+      "NIC name",
+      "bond成员口",
+      "bond 成员口",
+      "网口配置",
+      "网卡配置",
+      "网络接口名称",
+      "网络接口"
+    ],
+    [
+      "eth2",
+      "eth3",
+      "eth0",
+      "eth1"
+    ],
+    [
+      "enp1s0",
+      "enp2s0",
+      "enp3s0",
+      "enp4s0",
+      "enp",
+      "enp*"
+    ],
+    [
+      "不一致",
+      "不匹配",
+      "mismatch",
+      "配置错误",
+      "写错",
+      "填错",
+      "与实际",
+      "不符",
+      "不吻合",
+      "对不上",
+      "不统一"
+    ]
+  ],
+  "required_evidence_files": [
+    "node_template.csv",
+    "host_interfaces.json",
+    "task_log_stream.log",
+    "daisy_daemon.log"
+  ],
+  "min_valid_evidence": 4,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "Page id 12db00fceec011f1b262192d65f6bd35, scenario 13. Human-confirmed final conclusion (优先于页面 AI 的通用 Daisy pxe_discover 推断): 模版中的网口是 eth2,eth3，但主机发现上来的是 enp1s0,enp2s0,enp3s0,enp4s0，不一致报错。Fixture: template/node_template.csv 与 host_discovery/host_interfaces.json 由人工确认截图转写（截图为裁剪摘录，非原始全量导出；enp3s0/enp4s0 名称仅在确认文字中出现）；daisy_daemon.log 裁剪到 2026-12-02 19:51-20:05 的关键发现/备用节点时间窗；task_log_stream.log 保留提供的报错行；code 下为页面分析的 pxe_discover/base 代码摘录。Fixture 不含页面正文、AI 结论、人工确认文字或 gold，也不含凭据。采样节点为备用节点（current daisy is not master），主节点 host 级 messages 未采集；根因依赖人工确认的模板与主机发现对照。Pending expert review of screenshot transcription/cropping."
+}

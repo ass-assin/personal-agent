@@ -1,0 +1,20 @@
+{
+  "description": "daisy 故障定界：Git 历史分析 worker（只分析固定脚本生成的证据）",
+  "budget": {
+    "max_steps": 45,
+    "max_seconds": 720
+  },
+  "model": {
+    "max_output_tokens": 16384
+  },
+  "tool_scope": {
+    "permission_mode": "workspace-write",
+    "allowed_tools": [
+      "read_file",
+      "grep",
+      "glob",
+      "write_file",
+      "edit_file"
+    ]
+  }
+}

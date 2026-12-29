@@ -1,0 +1,72 @@
+2026-12-23 23:24:45.406 start_services.sh daisy container name: daisy
+2026-12-23 23:24:45.595 start_services.sh supervisord process is working, start to execute start services...
+2026-12-23 23:24:46.282 start_services.sh start daisy's api success
+2026-12-23 23:24:46.525 start_services.sh clear /tmp/launch_on_demand/daisy_collect_result.json success
+2026-12-23 23:24:46.823 start_services.sh start daisy_daemon success
+2026-12-23 23:24:50.462 start_services.sh refresh pause heartbeat timestamp success
+2026-12-24 01:04:43.904 start_services.sh daisy container name: daisy
+2026-12-24 01:04:44.137 start_services.sh supervisord process is working, start to execute start services...
+2026-12-24 01:04:51.136 start_services.sh start daisy's api success
+2026-12-24 01:04:54.529 start_services.sh clear /tmp/launch_on_demand/daisy_collect_result.json success
+2026-12-24 01:04:55.893 start_services.sh start daisy_daemon success
+2026-12-24 01:04:59.955 start_services.sh refresh pause heartbeat timestamp success
+2026-12-24 01:13:29.736 start_services.sh daisy container name: daisy
+2026-12-24 01:13:29.965 start_services.sh supervisord process is working, start to execute start services...
+2026-12-24 01:13:30.731 start_services.sh start daisy's api success
+2026-12-24 01:13:31.034 start_services.sh clear /tmp/launch_on_demand/daisy_collect_result.json success
+2026-12-24 01:13:31.374 start_services.sh start daisy_daemon success
+2026-12-24 01:13:35.444 start_services.sh refresh pause heartbeat timestamp success
+2026-12-23 11:33:00.964 start_services.sh daisy container name: daisy
+2026-12-23 11:33:01.196 start_services.sh supervisord process is working, start to execute start services...
+2026-12-23 11:33:02.005 start_services.sh start daisy's api success
+2026-12-23 11:33:02.324 start_services.sh clear /tmp/launch_on_demand/daisy_collect_result.json success
+2026-12-23 11:33:02.694 start_services.sh start daisy_daemon success
+2026-12-23 11:33:06.516 start_services.sh refresh pause heartbeat timestamp success
+2026-12-24 01:51:21.034 start_services.sh daisy container name: daisy
+2026-12-24 01:51:21.258 start_services.sh supervisord process is working, start to execute start services...
+2026-12-24 01:51:22.040 start_services.sh start daisy's api success
+2026-12-24 01:51:22.361 start_services.sh clear /tmp/launch_on_demand/daisy_collect_result.json success
+2026-12-24 01:51:22.687 start_services.sh start daisy_daemon success
+2026-12-24 01:51:26.402 start_services.sh refresh pause heartbeat timestamp success
+2026-12-24 01:51:32.438 start_services.sh daisy container name: daisy
+2026-12-24 01:51:32.673 start_services.sh supervisord process is working, start to execute start services...
+2026-12-24 01:51:33.455 start_services.sh start daisy's api success
+2026-12-24 01:51:33.763 start_services.sh clear /tmp/launch_on_demand/daisy_collect_result.json success
+2026-12-24 01:51:34.115 start_services.sh start daisy_daemon success
+2026-12-24 01:51:37.821 start_services.sh refresh pause heartbeat timestamp success
+2026-12-24 09:36:00.033 start_services.sh daisy container name: daisy
+2026-12-24 09:36:00.276 start_services.sh supervisord process is working, start to execute start services...
+2026-12-24 09:36:07.279 start_services.sh start daisy's api success
+2026-12-24 09:36:10.639 start_services.sh clear /tmp/launch_on_demand/daisy_collect_result.json success
+2026-12-24 09:36:12.011 start_services.sh start daisy_daemon success
+2026-12-24 09:36:15.828 start_services.sh refresh pause heartbeat timestamp success
+2026-12-24 09:36:22.838 start_services.sh daisy container name: daisy
+2026-12-24 09:36:23.072 start_services.sh supervisord process is working, start to execute start services...
+2026-12-24 09:36:23.884 start_services.sh start daisy's api success
+2026-12-24 09:36:24.211 start_services.sh clear /tmp/launch_on_demand/daisy_collect_result.json success
+2026-12-24 09:36:24.547 start_services.sh start daisy_daemon success
+2026-12-24 09:36:28.476 start_services.sh refresh pause heartbeat timestamp success
+2026-12-24 09:36:28.904 start_services.sh daisy container name: daisy
+2026-12-24 09:36:29.127 start_services.sh supervisord process is working, start to execute start services...
+2026-12-24 09:36:29.930 start_services.sh start daisy's api success
+2026-12-24 09:36:30.280 start_services.sh clear /tmp/launch_on_demand/daisy_collect_result.json success
+2026-12-24 09:36:30.637 start_services.sh start daisy_daemon success
+2026-12-24 09:36:34.422 start_services.sh refresh pause heartbeat timestamp success
+2026-12-24 14:10:56.477 start_services.sh daisy container name: daisy
+2026-12-24 14:10:56.699 start_services.sh supervisord process is working, start to execute start services...
+2026-12-24 14:11:03.809 start_services.sh start daisy's api success
+2026-12-24 14:11:07.168 start_services.sh clear /tmp/launch_on_demand/daisy_collect_result.json success
+2026-12-24 14:11:08.511 start_services.sh start daisy_daemon success
+2026-12-24 14:11:12.406 start_services.sh refresh pause heartbeat timestamp success
+2026-12-24 14:46:05.133 start_services.sh daisy container name: daisy
+2026-12-24 14:46:05.360 start_services.sh supervisord process is working, start to execute start services...
+2026-12-24 14:46:06.118 start_services.sh start daisy's api success
+2026-12-24 14:46:06.436 start_services.sh clear /tmp/launch_on_demand/daisy_collect_result.json success
+2026-12-24 14:46:06.780 start_services.sh start daisy_daemon success
+2026-12-24 14:46:10.569 start_services.sh refresh pause heartbeat timestamp success
+2026-12-24 14:46:18.019 start_services.sh daisy container name: daisy
+2026-12-24 14:46:18.257 start_services.sh supervisord process is working, start to execute start services...
+2026-12-24 14:46:19.042 start_services.sh start daisy's api success
+2026-12-24 14:46:19.369 start_services.sh clear /tmp/launch_on_demand/daisy_collect_result.json success
+2026-12-24 14:46:19.728 start_services.sh start daisy_daemon success
+2026-12-24 14:46:23.453 start_services.sh refresh pause heartbeat timestamp success

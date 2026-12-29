@@ -1,0 +1,19 @@
+{
+  "id": "wzs-ab2adb9ef2de11f18f49774cc7feedb3-os-install-timeout",
+  "title": "场景2 一键式扩容 install_os 失败",
+  "category": "fault_localization",
+  "fixture": "wzs-ab2adb9ef2de11f18f49774cc7feedb3-os-install-timeout",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-ab2adb9ef2de11f18f49774cc7feedb3-os-install-timeout.json",
+  "gold": "gold/wzs-ab2adb9ef2de11f18f49774cc7feedb3-os-install-timeout.json",
+  "prompt": "场景2：2026-12-08 11:50:42 左右，9200 环境一键式扩容失败，任务日志提示 `Failed actions: ['pre_scale_out_prepare.install_os']`。请只根据 work/logs 中的日志完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

@@ -58,6 +58,7 @@ class ContextMixin:
     user_skills: list
 
     todos_digest: str
+    todos: dict
     compactions: int
     forced_compactions: int
     last_compact_step: int
@@ -76,6 +77,23 @@ class ContextMixin:
                         dropped=snap.dropped, truncated=snap.truncated)
         if self.verbose:
             console.heartbeat(f"[instructions] 加载工作区指令：{', '.join(sorted(snap.files))}")
+
+    def _inject_restored_todos(self) -> None:
+        """恢复上一 turn 的待办快照并注入一次；不重写 todo/write 事件。"""
+        if not getattr(self, "_restored_todos_pending", False):
+            return
+        items = self.todos.get("todos") or []
+        if not items:
+            self._restored_todos_pending = False
+            return
+        digest = json.dumps(items, ensure_ascii=False, sort_keys=True)
+        self._restored_todos_pending = False
+        if digest == self.todos_digest:
+            return
+        self.todos_digest = digest
+        rendered = tools.render_todos(items)
+        self.messages.append(compaction.ephemeral_user(
+            f"{prompts.TODO_HEADER}\n{rendered}"))
 
     def _inject_memory(self) -> None:
         """长期记忆基线：插在 system（和可能的指令基线）之后、本轮 history 之前。"""
@@ -258,11 +276,13 @@ class ContextMixin:
         摘要请求 = 会话 system + 真实前缀消息 + 追加的压缩指令：前缀与会话请求
         一致，provider 的 KV 缓存才可能命中；模型看到的也是原文而不是截断稿。
         """
+        spec = self._prompt_spec or prompts.PromptSpec.from_env()
+        mode = spec.task_mode
         result = compaction.summarize_prefix(
             compaction.build_summary_request(
                 compaction.system_text(self.messages),
-                self.messages[1:plan["fold_to"]]),
-            self._complete_summary, self.specs)
+                self.messages[1:plan["fold_to"]], task_mode=mode),
+            self._complete_summary, self.specs, task_mode=mode)
         if result is not None:
             return result
         # 摘要失败就**不折**：宁可超预算让下一道闸门（溢出强折 / 报错）接手，

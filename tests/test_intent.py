@@ -78,6 +78,27 @@ def main() -> int:
     check("rename 失败后不留临时文件", [p.name for p in base.iterdir()] == ["a.txt"],
           [p.name for p in base.iterdir()])
 
+    print("\n[1b] write_file append=true 分块写入")
+    append_rel = "work/_intent_test/chunk.txt"
+    append_target = base / "chunk.txt"
+    first_out = tools.write_file(policy, append_rel, "hello ")
+    check("分块首次写入",
+          first_out == f"已写入 6 字节 → {append_target}", first_out)
+    out = tools.write_file(policy, append_rel, "world", append=True)
+    check("append 追加到末尾", append_target.read_text() == "hello world",
+          append_target.read_text())
+    check("append 返回追加信息",
+          out == f"已追加 5 字节 → {append_target}（共 11 字节）", out)
+    new_rel = "work/_intent_test/chunk-new.txt"
+    new_target = base / "chunk-new.txt"
+    out = tools.write_file(policy, new_rel, "fresh", append=True)
+    check("append 不存在的文件时创建",
+          new_target.read_text() == "fresh" and "已追加 5 字节" in out, out)
+    fp = write_intent.fingerprint_write(
+        "write_file", {"path": append_rel, "content": "!", "append": True}, policy)
+    check("append 的预期值 = 原内容 + 追加内容",
+          fp and fp.get("after_sha256") == sha("hello world!"), fp)
+
     edit_target = base / "b.txt"
     edit_target.write_text("alpha beta\n", encoding="utf-8")
     tools.edit_file(policy, "work/_intent_test/b.txt", "beta", "gamma")

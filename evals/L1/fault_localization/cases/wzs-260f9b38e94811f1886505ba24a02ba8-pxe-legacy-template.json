@@ -1,0 +1,19 @@
+{
+  "id": "wzs-260f9b38e94811f1886505ba24a02ba8-pxe-legacy-template",
+  "title": "场景3 minion-2 缩容后一键式扩容检查失败",
+  "category": "fault_localization",
+  "fixture": "wzs-260f9b38e94811f1886505ba24a02ba8-pxe-legacy-template",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-260f9b38e94811f1886505ba24a02ba8-pxe-legacy-template.json",
+  "gold": "gold/wzs-260f9b38e94811f1886505ba24a02ba8-pxe-legacy-template.json",
+  "prompt": "场景3：2026-11-26，环境中先对 minion-2 执行缩容成功，随后使用模板 TCF_LLD_Template.xlsm 对 minion-2 执行一键式扩容。扩容前准备阶段动作 parse_template 最终置为 operate-failed，任务无法继续。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点和根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

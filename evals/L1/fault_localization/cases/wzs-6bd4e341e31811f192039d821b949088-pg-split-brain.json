@@ -1,0 +1,19 @@
+{
+  "id": "wzs-6bd4e341e31811f192039d821b949088-pg-split-brain",
+  "title": "Daisy 部署失败并返回 401",
+  "category": "fault_localization",
+  "fixture": "wzs-6bd4e341e31811f192039d821b949088-pg-split-brain",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-6bd4e341e31811f192039d821b949088-pg-split-brain.json",
+  "gold": "gold/wzs-6bd4e341e31811f192039d821b949088-pg-split-brain.json",
+  "prompt": "场景：2026-11-18，Daisy 部署流程失败，Daisy 侧日志提示 `paas is failed, log=code=401, get_url=https://10.230.146.30:29292/v2/group, text={\"message\": \"Invalid username or password\"}`。请只根据 work/logs 中的日志完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

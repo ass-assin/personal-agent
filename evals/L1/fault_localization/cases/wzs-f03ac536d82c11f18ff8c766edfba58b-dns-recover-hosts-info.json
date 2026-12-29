@@ -1,0 +1,19 @@
+{
+  "id": "wzs-f03ac536d82c11f18ff8c766edfba58b-dns-recover-hosts-info",
+  "title": "场景6 控制节点替换自愈失败",
+  "category": "fault_localization",
+  "fixture": "wzs-f03ac536d82c11f18ff8c766edfba58b-dns-recover-hosts-info",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-f03ac536d82c11f18ff8c766edfba58b-dns-recover-hosts-info.json",
+  "gold": "gold/wzs-f03ac536d82c11f18ff8c766edfba58b-dns-recover-hosts-info.json",
+  "prompt": "场景6（6升融合）：2026-11-04，完成分批升级/回退后，对故障控制节点 paas-controller-0-0 执行 Paas Controller Replace（控制节点替换）自愈失败，任务 e5ba39f1-289e-40f6-9f79-d1e18a0e3fff 最终报错 `recover cmn service failed, error: Apply roles error msg: Role(dns server) recover failed! For more detail, please check role log at: /var/log/caisson-roles/caisson-roles.log`。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

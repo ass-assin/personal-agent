@@ -1,0 +1,19 @@
+{
+  "id": "wzs-84a35bbafd0811f18793dd6cd5f31997-cosmos-timeout",
+  "title": "集群删除前检查接口返回 500",
+  "category": "fault_localization",
+  "fixture": "wzs-84a35bbafd0811f18793dd6cd5f31997-cosmos-timeout",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-84a35bbafd0811f18793dd6cd5f31997-cosmos-timeout.json",
+  "gold": "gold/wzs-84a35bbafd0811f18793dd6cd5f31997-cosmos-timeout.json",
+  "prompt": "场景8：2026-12-21，调用 `/v2/clusters/{cluster_id}/actions/pre_paas_destroy_check` 接口（集群 4f6e7de8-30d4-4571-8d27-c65aeef505df）返回 500。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

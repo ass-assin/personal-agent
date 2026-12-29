@@ -1,0 +1,124 @@
+{
+  "id": "wzs-84a35bbafd0811f18793dd6cd5f31997-cosmos-timeout",
+  "description": "Gold candidate for page 84a35bbafd0811f18793dd6cd5f31997. Page records 人工确认“cosmos接口超时失败” and 故障定界“cosmos”, but expert review is still pending; confirm with a Cosmos expert before treating as authoritative. Grounded in the page detailed analysis plus human confirmation, favoring human confirmation on conflict.",
+  "expected_component_aliases": [
+    "cosmos",
+    "cosmos组件",
+    "cosmos 组件",
+    "openpalette",
+    "openpalette组件",
+    "cosmos api"
+  ],
+  "direct_cause_groups": [
+    [
+      "deletion/before-checking",
+      "before-checking",
+      "before_checking",
+      "before checking",
+      "删除前检查",
+      "删除检查",
+      "pre_paas_destroy_check",
+      "check_before_destroy",
+      "pre-paas-destroy-check"
+    ],
+    [
+      "timed out",
+      "timeout",
+      "超时",
+      "504",
+      "unexpected status",
+      "unexpectedstatus",
+      "无响应",
+      "挂起",
+      "hang",
+      "卡住",
+      "clientconnectionerror"
+    ],
+    [
+      "500",
+      "httpservererror",
+      "paas destroy pre check failed",
+      "异常映射",
+      "统一封装",
+      "错误映射",
+      "包装为500",
+      "返回500"
+    ]
+  ],
+  "root_cause_groups": [
+    [
+      "cosmos",
+      "openpalette",
+      "网关",
+      "gateway",
+      "下游",
+      "外部组件",
+      "下游组件"
+    ],
+    [
+      "deletion/before-checking",
+      "before-checking",
+      "before_checking",
+      "before checking",
+      "删除前检查",
+      "删除检查",
+      "接口",
+      "api",
+      "check_before_destroy"
+    ],
+    [
+      "超时",
+      "timeout",
+      "timed out",
+      "504",
+      "无响应",
+      "挂起",
+      "hang",
+      "阻塞",
+      "卡住",
+      "长时间不返回",
+      "未返回",
+      "不响应",
+      "超过60",
+      "60s",
+      "60 秒"
+    ]
+  ],
+  "required_evidence_files": [
+    "api.log",
+    "cosmosclient.py",
+    "cluster.py",
+    "destroy.py"
+  ],
+  "conditional_evidence_files": [
+    {
+      "when_any": [
+        "client.py",
+        "_do_request",
+        "_execute_http_request",
+        "内层重试",
+        "内层重试3次",
+        "内层重试 3 次",
+        "3次内层",
+        "3 次内层",
+        "三次内层",
+        "3次重试",
+        "3 次重试",
+        "重试3次",
+        "重试 3 次",
+        "stop_max_attempt_number=3",
+        "65秒",
+        "65 秒",
+        "约65秒",
+        "约 65 秒"
+      ],
+      "files": [
+        "client.py"
+      ]
+    }
+  ],
+  "min_valid_evidence": 4,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "页面详细分析与人工确认一致指向 Cosmos 接口超时：2026-12-21 11:03:59 Daisy 对 Cosmos 172.30.80.235:2500 发出 POST /api/v1/paas/19aaadcf-d8e0-4677-9cab-6290f6b02991/deletion/before-checking；11:04:59 起出现 Client connecting failed 与 ClientConnectionError: timed out，11:07:09 外层 retry times: 1；11:34:15 最终 UnexpectedStatus: 504，响应体为网关不可用页，cluster.py 捕获后记录 paas destroy pre check failed 并映射 HTTPServerError 500，该请求耗时 1815.463422s。11:34:15-12:12:39 同接口共 14 次 500，末次 12:12:39 耗时 1945.485322s。故障前 10:54:40 同一 Daisy 对同一主机 GET /nodes 返回 HTTPS 200，排除端口/网络及 Cosmos 整体宕机。代码显示 Daisy 对 ClientConnectionError/UnexpectedStatus 外层重试 10 次、客户端 timeout=60 且内层重试 3 次（间隔 5s），重试耗尽后统一返回 500，Daisy 侧无本地阻塞。分析局限：采集包无 Cosmos 自身日志，无法确认 deletion/before-checking 内部具体阻塞的下游；根目录 daisy_api.log 为非文本/压缩头文件，未采用。Fixture 选择性流式读取主节点 api.log 并裁剪原文件 285097-285103、285479-285483、285497-285503、285523-285526、285544-285555、285760-285772、292200-292336、299730-299756 行；代码为匹配部署行号的 daisy-base 源码相关函数片段（cluster.py、destroy.py、cosmosclient.py、client.py）。未放入页面正文、AI结论、人工确认或 gold；所选日志/code 窗口不含凭据，未额外改写 IP。"
+}

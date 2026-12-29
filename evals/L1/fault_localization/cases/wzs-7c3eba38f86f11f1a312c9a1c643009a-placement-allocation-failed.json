@@ -1,0 +1,19 @@
+{
+  "id": "wzs-7c3eba38f86f11f1a312c9a1c643009a-placement-allocation-failed",
+  "title": "CCM 扩容裸机节点失败并提示 Placement 无可用分配候选",
+  "category": "fault_localization",
+  "fixture": "wzs-7c3eba38f86f11f1a312c9a1c643009a-placement-allocation-failed",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-7c3eba38f86f11f1a312c9a1c643009a-placement-allocation-failed.json",
+  "gold": "gold/wzs-7c3eba38f86f11f1a312c9a1c643009a-placement-allocation-failed.json",
+  "prompt": "场景：2026-12-15 前后，通过 CCM 对裸机节点执行扩容时失败，界面/接口返回以下 HTTP 400 报错（Request-ID 为报错中给出的请求标识）：\n1) SCALE_OUT infra_server type resource failed: reason: {'badRequest': {'code': 400, 'message': \"Pre build nodes by ice-4c04 failed, Reason: Got no allocation candidates from the Placement API for sg ice-4c04 pre_build f53ebd5c-2fef-47b5-9fb6-3ec3d46c8b70. This could be due to insufficient resources or a temporary occurrence as compute nodes start up. Please search req-638bab90-a28f-49cb-952f-1b000a134301 in placement-api.log.\"}} (HTTP 400) (Request-ID: req-e9f0a623-199b-40a4-9dc1-2b269b19f651)\n2) SCALE_OUT infra_server type resource failed: reason: {'badRequest': {'code': 400, 'message': 'Pre build nodes by sg_bm_normal failed, Reason: Num of nodes that after filtered 0 is less than the number 1 requested.'}} (HTTP 400) (Request-ID: req-69d72b26-3c85-4f27-993d-9663afcd888d)\n请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据与仍需补充的信息。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

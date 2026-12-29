@@ -1,0 +1,29 @@
+{
+  "id": "bf75-daisy-login",
+  "description": "Gold for page bf75dfb1ff6c11f18b5553c630e2491e. Do not expose to the evaluated agent.",
+  "expected_component_aliases": [
+    "daisy",
+    "daisy组件",
+    "daisy 组件",
+    "daisy dashboard",
+    "dashboard",
+    "horizon"
+  ],
+  "direct_cause_groups": [
+    ["403", "force logout", "force_logout", "强制登出", "强制退出"],
+    ["session", "会话", "缓存", "cache"]
+  ],
+  "root_cause_groups": [
+    ["vip", "10.231.88.73", ".73", "改配", "网络变更", "vip变更", "vip 切换"],
+    ["session", "会话", "cookie", "缓存", "cache"],
+    ["旧", "未失效", "旧会话", "旧 session", "残留", "stale", "不匹配", "mismatch", "force_login"]
+  ],
+  "required_evidence_files": [
+    "daisy_api.log",
+    "horizon.log"
+  ],
+  "min_valid_evidence": 2,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "页面结论：Daisy 组件/Horizon 登录会话管理中，VIP 10.231.88.74→10.231.88.73 后旧浏览器会话与缓存 admin 会话不匹配/未失效，_check_user_session 在 Keystone 认证成功后因 force_login=False 返回 403 force logout。"
+}

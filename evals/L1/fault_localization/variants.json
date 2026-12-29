@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "description": "故障定界 A/B 实验配置（内置 3 个 case + 五指山三批共 30 个 wzs-* case；可用 --case wzs- 跑五指山全部批次，或传具体页面 ID 前缀跑子集）",
+  "hypothesis": "investigate 任务模式相对通用模式（generic）不降低通过率。",
+  "primary_metric": "pass_rate",
+  "guardrail_metrics": ["tokens_in", "tokens_out", "duration_s", "tool_errors"],
+  "baseline": "baseline",
+  "runs": 3,
+  "arms": {
+    "baseline": {
+      "description": "生产默认配置：沿用 case 原样（task_mode=investigate）"
+    },
+    "generic": {
+      "description": "只把 task_mode 从 investigate 换成 generic",
+      "hypothesis": "通用任务模式能否在同样预算下完成故障定界",
+      "task_mode": "generic"
+    }
+  },
+  "notes": "每个非 baseline arm 只覆盖一个变量（task_mode / prompt / env 三选一；env 只允许一个键），baseline 不得覆盖任何变量，代表生产默认。A/B 运行固定 fixture、模型、temperature、预算与日志；每 arm 至少重复配置中的 runs 次（默认 3）再比较通过率与成本。"
+}

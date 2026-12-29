@@ -51,6 +51,8 @@ def _items(record: dict[str, Any]) -> list[dict[str, Any]]:
         return list(record.get("scenarios") or [])
     if kind == "prompt":
         return list(record.get("runs") or [])
+    if kind == "fl":
+        return list(record.get("runs") or [])
     return []
 
 
@@ -66,10 +68,14 @@ def summarize_record(record: dict[str, Any], prefix: str | None = None,
                      price_out: float | None = None) -> dict[str, Any] | None:
     """把一条历史记录压成一行指标；没有匹配项返回 None。"""
     kind = record.get("kind")
-    if kind not in ("eval", "replay", "prompt"):
+    if kind not in ("eval", "replay", "prompt", "fl"):
         return None
     items = _items(record)
     def item_name(item: dict[str, Any]) -> str:
+        if item.get("id"):
+            return str(item.get("id"))
+        if kind == "fl":
+            return f"{item.get('case') or ''}:{item.get('arm') or ''}"
         if kind == "prompt":
             return str(item.get("id") or item.get("case") or "")
         return str(item.get("case") or item.get("id") or "")
@@ -77,8 +83,7 @@ def summarize_record(record: dict[str, Any], prefix: str | None = None,
     if prefix:
         items = [item for item in items
                  if item_name(item).startswith(prefix)
-                 or (kind == "prompt"
-                     and str(item.get("case") or "").startswith(prefix))]
+                 or str(item.get("case") or "").startswith(prefix)]
     if not items:
         return None
     tokens_in = sum(_number(item.get("tokens_in")) for item in items)
@@ -220,7 +225,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="评测性能与成本趋势")
     ap.add_argument("--history", type=Path, default=HISTORY,
                     help="账本文件（默认 evals/history.jsonl）")
-    ap.add_argument("--kind", default="all", choices=["all", "eval", "replay", "prompt"])
+    ap.add_argument("--kind", default="all",
+                    choices=["all", "eval", "replay", "prompt", "fl"])
     ap.add_argument("--prefix", default=None, help="case/场景 id 前缀")
     ap.add_argument("--last", type=int, default=None,
                     help="只看最近 N 条匹配的记录（默认全部）")

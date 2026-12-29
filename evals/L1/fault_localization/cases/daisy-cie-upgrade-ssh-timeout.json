@@ -1,0 +1,19 @@
+{
+  "id": "daisy-cie-upgrade-ssh-timeout",
+  "title": "场景4 CIE 升级任务在多节点中单节点失败",
+  "category": "fault_localization",
+  "fixture": "daisy-cie-upgrade-ssh-timeout",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/daisy-cie-upgrade-ssh-timeout.json",
+  "gold": "gold/daisy-cie-upgrade-ssh-timeout.json",
+  "prompt": "场景4：2026-12-21 CIE 升级任务 upgrade_group_upgradation（任务 ID 400f494a-6b9b-4e56-bc76-3aa4df840a02，升级组 TCF_minion_wg_1_1，4 台 minion）执行过程中，其中 3 台节点升级成功，目标节点 10.20.1.13 失败；记录到的失败动作为 upgrade.os_upgrade。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点和根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

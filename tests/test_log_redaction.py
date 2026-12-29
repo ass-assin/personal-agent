@@ -1,4 +1,4 @@
-"""日志脱敏与 final_answer 完整落盘。"""
+"""会话日志默认保留原文、可选脱敏，以及 final_answer 完整落盘。"""
 
 import json
 import tempfile
@@ -10,7 +10,7 @@ from bwrap_agent.session.session import Session
 
 
 class TestLogRedaction(unittest.TestCase):
-    def test_text_secrets_are_masked(self):
+    def test_default_text_secrets_are_preserved(self):
         log = RunLog(None)
         log.event(
             "tool/result",
@@ -22,6 +22,40 @@ class TestLogRedaction(unittest.TestCase):
         )
         event = log.records[-1]
         text = event["content"]
+        self.assertIn("coclaw_token=bfb4deadbeef1234", text)
+        self.assertIn("password: hunter2", text)
+        self.assertIn("Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.payload", text)
+        self.assertIn("edw_started=true", text)
+
+    def test_default_sensitive_keys_are_preserved_recursively(self):
+        log = RunLog(None)
+        log.event(
+            "assistant",
+            step=1,
+            message={"role": "assistant", "content": "ok",
+                     "tool_calls": [{"id": "c1", "type": "function",
+                                     "function": {
+                                         "name": "run_shell",
+                                         "arguments": json.dumps({
+                                             "env": {"coclaw_token": "bfb4secret",
+                                                     "coclaw_empno": "12345"}})}}]},
+        )
+        record = log.records[-1]
+        args = record["message"]["tool_calls"][0]["function"]["arguments"]
+        self.assertIn("bfb4secret", args)
+        self.assertIn("12345", args)
+
+    def test_text_secrets_can_be_masked_explicitly(self):
+        log = RunLog(None, redact=True)
+        log.event(
+            "tool/result",
+            step=1,
+            content=("coclaw_token=bfb4deadbeef1234 ok\n"
+                     "password: hunter2\n"
+                     "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.payload\n"
+                     "edw_started=true"),
+        )
+        text = log.records[-1]["content"]
         self.assertNotIn("bfb4deadbeef1234", text)
         self.assertNotIn("hunter2", text)
         self.assertNotIn("eyJhbGciOiJIUzI1NiJ9", text)
@@ -29,8 +63,8 @@ class TestLogRedaction(unittest.TestCase):
         self.assertIn("password: ***", text)
         self.assertIn("edw_started=true", text)
 
-    def test_sensitive_keys_are_masked_recursively(self):
-        log = RunLog(None)
+    def test_sensitive_keys_can_be_masked_explicitly(self):
+        log = RunLog(None, redact=True)
         log.event(
             "assistant",
             step=1,
@@ -64,10 +98,20 @@ class TestLogRedaction(unittest.TestCase):
         self.assertEqual(usage["prompt_tokens"], 8155)
         self.assertEqual(usage["total_tokens"], 8333)
 
-    def test_file_on_disk_is_redacted(self):
+    def test_file_on_disk_preserves_raw_value_by_default(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "s.jsonl"
             log = RunLog(path)
+            log.event("notice", step=1,
+                      content="token=abcdef123456; next")
+            log.close()
+            raw = path.read_text(encoding="utf-8")
+            self.assertIn("abcdef123456", raw)
+
+    def test_file_on_disk_is_redacted_when_enabled(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "s.jsonl"
+            log = RunLog(path, redact=True)
             log.event("notice", step=1,
                       content="token=abcdef123456; next")
             log.close()

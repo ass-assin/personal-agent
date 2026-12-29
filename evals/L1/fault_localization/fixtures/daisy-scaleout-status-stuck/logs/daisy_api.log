@@ -1,0 +1,154 @@
+2026-12-21 08:17:17.602 679 INFO eventlet.wsgi.server 27 [req-197821b1-04c4-4535-a200-a14a167805d7 - - - - -] 10.20.0.11 - - [21/Dec/2026 08:17:17] "GET /v1/clusters?limit=20 HTTP/1.1" 200 5968 0.059589
+2026-12-21 08:17:17.631 679 INFO eventlet.wsgi.server 27 [req-3e37b9ff-2e74-4d35-bdc3-b64256ad4f09 - - - - -] 10.20.0.11 - - [21/Dec/2026 08:17:17] "GET /v2/global_config HTTP/1.1" 201 25658 0.022056
+2026-12-21 08:17:18.696 679 INFO eventlet.wsgi.server 27 [req-9b490a58-fb0b-41ea-96d9-4c00ee9aead9 - - - - -] 10.20.0.11 - - [21/Dec/2026 08:17:18] "GET /v1/clusters?limit=20 HTTP/1.1" 200 5968 0.055883
+2026-12-21 08:17:18.731 679 INFO eventlet.wsgi.server 27 [req-bd099d85-5974-45ec-861a-1ea6a6262139 - - - - -] 10.20.0.11 - - [21/Dec/2026 08:17:18] "GET /v2/global_config HTTP/1.1" 201 25658 0.028646
+2026-12-21 08:17:18.735 679 INFO eventlet.wsgi.server 27 [req-37d793b1-51ab-4641-ab0e-e348b87ab9e0 - - - - -] 10.20.0.11 - - [21/Dec/2026 08:17:18] "GET /v2/global_config HTTP/1.1" 201 25653 0.013302
+2026-12-21 08:17:19.518 679 INFO daisy.api.v2.tasks 611 [req-ce97e051-ad5e-41f2-9f34-b077cae3e5cd - - - - -] task Paas_scale_out_4, id 11ffe3b0-7823-4319-9930-27c887511551, status processing
+2026-12-21 08:17:19.519 679 INFO daisy.api.v2.tasks 611 [req-ce97e051-ad5e-41f2-9f34-b077cae3e5cd - - - - -] task Template_exportation_0, id 5f1d56fd-03ff-4a7c-886a-cec13d167e49, status processing
+2026-12-21 08:17:19.520 679 INFO eventlet.wsgi.server 27 [req-ce97e051-ad5e-41f2-9f34-b077cae3e5cd - - - - -] 10.20.0.11 - - [21/Dec/2026 08:17:19] "GET /v2/tasks/light_list?status=processing HTTP/1.1" 200 5024 0.014258
+2026-12-21 08:17:19.551 679 INFO eventlet.wsgi.server 27 [req-4981b5f2-8685-4733-8f7e-f5da686f4487 - - - - -] 10.20.0.11 - - [21/Dec/2026 08:17:19] "GET /v2/schemas/task HTTP/1.1" 200 1639 0.001999
+2026-12-21 08:17:19.573 679 INFO eventlet.wsgi.server 27 [req-dcff49fd-59f9-4228-b963-969e6907fe93 - - - - -] 10.20.0.11 - - [21/Dec/2026 08:17:19] "GET /v2/tasks/light_list?status=aborting HTTP/1.1" 200 203 0.010384
+2026-12-21 08:17:19.673 679 INFO eventlet.wsgi.server 27 [req-120120be-e699-4fd4-b3ec-f60ceac87a9b - - - - -] 10.20.0.11 - - [21/Dec/2026 08:17:19] "GET /v1/clusters?limit=20 HTTP/1.1" 200 5968 0.058756
+2026-12-21 09:55:56.093 679 INFO eventlet.wsgi.server 27 [req-fbc79296-741b-4206-a71e-6fa3808e32aa - - - - -] 10.20.0.100,10.20.0.12 - - [21/Dec/2026 09:55:56] "GET /v1/clusters HTTP/1.1" 200 5944 0.197188
+2026-12-21 09:55:56.234 679 INFO paas_lcm.api.cluster 114 [req-5812c195-0335-4da3-83b2-0f9e7ea1b9fe - - - - -] scale in meta: {'cluster_id': '1213fa97-e91f-481f-aa52-391d3d265d55', 'type': 'scale_in', 'nodes_to_remove': ['7c076259-9928-4304-acec-162e6f6e6e4f', 'fc600d01-6b14-4cca-9065-319cb50c9835', 'df39368c-95b6-4846-8c66-2eb702fb9cb5']}
+2026-12-21 09:55:56.257 679 INFO paas_lcm.api.backends.driver 89 [req-5812c195-0335-4da3-83b2-0f9e7ea1b9fe - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-21 09:55:56.276 679 INFO paas_lcm.common.utils 1681 [req-5812c195-0335-4da3-83b2-0f9e7ea1b9fe - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-21 09:55:56.300 679 INFO paas_lcm.common.utils 3336 [req-5812c195-0335-4da3-83b2-0f9e7ea1b9fe - - - - -] acquire cluster lock by /usr/local/lib/python3.11/site-packages/paas_lcm/common/utils.py;Func cluster_list_add;Line 3300, value: 1213fa97-e91f-481f-aa52-391d3d265d55
+2026-12-21 09:55:56.378 679 ERROR paas_lcm.api.backends.openpalette.api 143 [req-5812c195-0335-4da3-83b2-0f9e7ea1b9fe - - - - -] scale out task Paas_scale_out_4 exists, can not create scale in tasks
+2026-12-21 09:55:56.379 679 ERROR paas_lcm.api.cluster 126 [req-5812c195-0335-4da3-83b2-0f9e7ea1b9fe - - - - -] cluster scale in failed.: scale out task Paas_scale_out_4 exists, can not create scale in tasks: webob.exc.HTTPForbidden: scale out task Paas_scale_out_4 exists, can not create scale in tasks
+2026-12-21 09:55:56.380 679 INFO eventlet.wsgi.server 27 [req-5812c195-0335-4da3-83b2-0f9e7ea1b9fe - - - - -] 10.20.0.100,10.20.0.12 - - [21/Dec/2026 09:55:56] "POST /v2/cluster/scale_in HTTP/1.1" 400 242 0.268558
+2026-12-21 09:56:12.083 679 INFO eventlet.wsgi.server 27 [req-5f990173-8ef1-4725-a433-dd6aede84c46 - - - - -] 10.20.0.100,10.20.0.12 - - [21/Dec/2026 09:56:12] "GET /v1/clusters HTTP/1.1" 200 5944 0.169528
+2026-12-21 09:56:24.558 679 INFO eventlet.wsgi.server 27 [req-8aacb4e2-c412-4a88-b85c-6e837fb76974 - - - - -] 10.20.0.100,10.20.0.12 - - [21/Dec/2026 09:56:24] "GET /v1/clusters HTTP/1.1" 200 5944 0.171922
+2026-12-21 09:56:45.315 679 INFO eventlet.wsgi.server 27 [req-a8b0c21b-8dd7-4b3b-96e2-fd5a6ef473e3 - - - - -] 10.20.0.100,10.20.0.12 - - [21/Dec/2026 09:56:45] "GET /v1/clusters HTTP/1.1" 200 5944 0.202960
+2026-12-21 10:04:51.385 679 INFO eventlet.wsgi.server 27 [req-4b725ada-3351-41dd-a300-fca56970eadb - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:51] "GET /v1/clusters?limit=20 HTTP/1.1" 200 5968 0.057652
+2026-12-21 10:04:51.399 679 INFO eventlet.wsgi.server 27 [req-3744d873-32ce-4341-9f32-5da9f6faa7fd - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:51] "GET /v2/global_config HTTP/1.1" 201 25658 0.007393
+2026-12-21 10:04:52.656 679 INFO eventlet.wsgi.server 27 [req-23f2b687-46a9-48fd-affa-d73501c01b1a - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:52] "GET /v2/global_config HTTP/1.1" 201 25653 0.011308
+2026-12-21 10:04:52.664 679 INFO eventlet.wsgi.server 27 [req-3f9be16a-1436-4892-84da-d1ee5a4f442c - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:52] "GET /v1/clusters?limit=20 HTTP/1.1" 200 5968 0.079380
+2026-12-21 10:04:52.677 679 INFO eventlet.wsgi.server 27 [req-fab180b1-6c0e-4e25-8b6b-bcc65cfdcf01 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:52] "GET /v2/global_config HTTP/1.1" 201 25658 0.006946
+2026-12-21 10:04:53.886 679 INFO daisy.api.v2.tasks 611 [req-c7e8e385-1a57-4c77-abe8-0a5795c4fe0b - - - - -] task Paas_scale_out_4, id 11ffe3b0-7823-4319-9930-27c887511551, status processing
+2026-12-21 10:04:53.886 679 INFO daisy.api.v2.tasks 611 [req-c7e8e385-1a57-4c77-abe8-0a5795c4fe0b - - - - -] task Template_exportation_0, id 5f1d56fd-03ff-4a7c-886a-cec13d167e49, status processing
+2026-12-21 10:04:53.888 679 INFO eventlet.wsgi.server 27 [req-c7e8e385-1a57-4c77-abe8-0a5795c4fe0b - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:53] "GET /v2/tasks/light_list?status=processing HTTP/1.1" 200 5024 0.011540
+2026-12-21 10:04:53.921 679 INFO eventlet.wsgi.server 27 [req-d8cfef85-5ec1-473a-ad18-57b0d2ed31ed - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:53] "GET /v2/schemas/task HTTP/1.1" 200 1639 0.001997
+2026-12-21 10:04:53.937 679 INFO eventlet.wsgi.server 27 [req-9d529610-b028-469a-8cfb-a16af6f5cd23 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:53] "GET /v2/tasks/light_list?status=aborting HTTP/1.1" 200 203 0.007355
+2026-12-21 10:04:54.042 679 INFO eventlet.wsgi.server 27 [req-578c78d1-f0b1-46b7-9507-0380854c1936 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:54] "GET /v1/clusters?limit=20 HTTP/1.1" 200 5968 0.059570
+2026-12-21 10:04:54.055 679 INFO eventlet.wsgi.server 27 [req-cc20e805-0786-418e-98e9-c439d2612089 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:54] "GET /v2/system_security_mode HTTP/1.1" 404 417 0.006254
+2026-12-21 10:04:55.286 679 INFO eventlet.wsgi.server 27 [req-8925c25c-aeaa-4b58-b447-ac22fe26c303 - - - - -] 10.20.0.100,10.20.0.12 - - [21/Dec/2026 10:04:55] "GET /v1/clusters HTTP/1.1" 200 5944 0.205180
+2026-12-21 10:04:56.195 679 INFO paas_lcm.infra.repo.host_repo 138 [req-e723707a-6cb0-415a-8911-66b2ead61982 - - - - -] get host records: 3
+2026-12-21 10:04:56.202 679 INFO eventlet.wsgi.server 27 [req-e109af14-254d-4c83-bbaf-fb301f10be4f - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:56] "GET /v2/global_config HTTP/1.1" 201 25653 0.032904
+2026-12-21 10:04:56.223 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Upgrade_group_upgradation_0, id b0877e0d-185a-42cc-bb95-e0c96a4fcc11, status complete
+2026-12-21 10:04:56.223 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Upgrade_group_reboot_0, id 37906099-e352-45dc-a655-a4010b0a6248, status complete
+2026-12-21 10:04:56.224 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Paas_scale_out_3, id 4e461ccd-fe05-442d-bbe8-35aaced2c4f6, status complete
+2026-12-21 10:04:56.224 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Paas silence install_1, id c7728c9e-974a-4dc3-930e-dddb5119dfb8, status complete
+2026-12-21 10:04:56.225 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Upgrade_common_service_1, id 6c23a5a7-d332-49cb-b939-800577276bf9, status complete
+2026-12-21 10:04:56.225 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Upgrade_precheck_2, id b757e73d-2d74-46f3-b3d7-d8862e118c17, status complete
+2026-12-21 10:04:56.226 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Dispatch_version_0, id f192a9c8-dce2-4414-9743-e02be470d945, status complete
+2026-12-21 10:04:56.226 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Dispatch_version_3, id 9694f4a2-7780-4fab-91d6-d18b9e545e16, status complete
+2026-12-21 10:04:56.227 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Batch_backup_0, id 4aaead38-3c88-4e79-b7b6-a16fbe56ae5c, status complete
+2026-12-21 10:04:56.227 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Paas_scale_out_1, id edb0efc2-3faa-4ea2-87fc-4c89366a8e3d, status complete
+2026-12-21 10:04:56.227 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Batch_backup_3, id 953d545e-037e-49f1-8e5d-d7477c0244db, status complete
+2026-12-21 10:04:56.228 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Paas_scale_in_1, id 41a56ee9-464a-4297-9401-113bca1e7f23, status complete
+2026-12-21 10:04:56.228 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Upgrade_precheck_3, id 97745602-0ff7-4783-bd74-6d54514d541b, status complete
+2026-12-21 10:04:56.229 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Upgrade_precheck_0, id 0c7ca15d-619f-45a6-b6fa-000d0cd7478b, status complete
+2026-12-21 10:04:56.229 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Upgrade_precheck_4, id 7a718b6c-96e4-4584-a1b0-804e505777e6, status complete
+2026-12-21 10:04:56.229 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Paas_scale_in_2, id 9842a486-5fe5-4880-9316-cbcfb9fec786, status complete
+2026-12-21 10:04:56.230 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Workgroup_upgrade_0, id 9f3f8c1a-5e9c-4af8-9bab-7dd7996e02ba, status complete
+2026-12-21 10:04:56.230 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Paas_scale_out_2, id b985e7b0-4db1-4863-a10d-96c07b8ff6cf, status complete
+2026-12-21 10:04:56.231 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Paas_scale_out_4, id 11ffe3b0-7823-4319-9930-27c887511551, status processing
+2026-12-21 10:04:56.231 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Dispatch_version_1, id 901fe661-57a3-4057-abbc-f6cef8ab6400, status complete
+2026-12-21 10:04:56.232 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Dispatch_version_2, id b29f5e54-f9a1-4b8a-bade-d31935d9d84c, status complete
+2026-12-21 10:04:56.232 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Batch_backup_1, id e7393133-0ff4-4943-b329-a060cdb7cf01, status complete
+2026-12-21 10:04:56.232 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Batch_backup_2, id f40d07b8-00b2-4648-b7a7-6a55003a080d, status complete
+2026-12-21 10:04:56.233 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Upgrade_precheck_1, id 996f7ada-aa6c-4b61-9b1b-b0e251f260f1, status complete
+2026-12-21 10:04:56.233 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Workgroup_upgrade_1, id acfb3583-aaa5-4908-8d41-d0906ba8421e, status complete
+2026-12-21 10:04:56.234 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Dispatch_version_4, id 9f71f48e-b16e-4ba0-8b01-78fe3c05c0d6, status complete
+2026-12-21 10:04:56.234 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Upgrade_precheck_6, id 12de256d-3900-474f-b9c5-e5e5fb9390df, status complete
+2026-12-21 10:04:56.234 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Batch_backup_4, id 15aefc7e-867e-4703-b49b-df387a40d668, status complete
+2026-12-21 10:04:56.235 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Upgrade_precheck_5, id f83474ff-4988-413f-a5f2-57bb192b4da0, status complete
+2026-12-21 10:04:56.235 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Upgrade_group_upgradation_2, id ccb6fe69-d22f-492e-b0bc-00c1a2da3b54, status complete
+2026-12-21 10:04:56.236 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Template_exportation_0, id 5f1d56fd-03ff-4a7c-886a-cec13d167e49, status processing
+2026-12-21 10:04:56.236 679 INFO daisy.api.v2.tasks 611 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] task Upgrade_group_upgradation_1, id 9305e2ae-8b78-4eec-9c54-9416810f7b73, status complete
+2026-12-21 10:04:56.254 679 INFO eventlet.wsgi.server 27 [req-48962982-13bd-438d-8401-c0606e130555 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:56] "GET /v2/tasks/light_list HTTP/1.1" 200 103385 0.061702
+2026-12-21 10:04:56.268 679 INFO eventlet.wsgi.server 27 [req-ed2899a5-7e95-4154-b16a-281f5f4c9ae6 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:56] "GET /v2/schemas/task HTTP/1.1" 200 1639 0.002048
+2026-12-21 10:04:56.301 679 INFO eventlet.wsgi.server 27 [req-30cf4ee3-8450-40cb-9aa7-c8cd2eba7479 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:56] "GET /v1/clusters/1213fa97-e91f-481f-aa52-391d3d265d55 HTTP/1.1" 201 3709 0.127126
+2026-12-21 10:04:56.305 679 INFO eventlet.wsgi.server 27 [req-e723707a-6cb0-415a-8911-66b2ead61982 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:56] "GET /v2/healthz HTTP/1.1" 200 578 0.142541
+2026-12-21 10:04:56.316 679 WARNING oslo_policy.policy 416 [req-ea8f9811-814a-4803-ae7e-de0b03631f97 - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-21 10:04:56.318 679 INFO paas_lcm.common.utils 1681 [req-ea8f9811-814a-4803-ae7e-de0b03631f97 - - - - -] Execute command 'crudini --get /etc/daisy/daisy-api.conf database connection'
+2026-12-21 10:04:56.448 679 INFO daisy.api.backends.common 3587 [req-ea8f9811-814a-4803-ae7e-de0b03631f97 - - - - -] Current timestamp: 2026-12-21 10:04:56.448323+02:00
+2026-12-21 10:04:56.450 679 INFO daisy.api.backends.common 3601 [req-ea8f9811-814a-4803-ae7e-de0b03631f97 - - - - -] Database connection and query execution were successful.
+2026-12-21 10:04:56.520 679 INFO eventlet.wsgi.server 27 [req-ea8f9811-814a-4803-ae7e-de0b03631f97 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:56] "GET /v2/silence_install_list HTTP/1.1" 201 339 0.207326
+2026-12-21 10:04:56.586 679 INFO daisy.db.sqlalchemy.api 5778 [req-dda125b7-db2e-436c-8cfa-43a771932386 - - - - -] Paas Scale In task not exist
+2026-12-21 10:04:56.651 679 INFO paas_lcm.api.backends.openpalette.api 180 [req-dda125b7-db2e-436c-8cfa-43a771932386 - - - - -] scale in progress is {'status': 'init', 'progress': 0, 'messages': '', 'instances': [], 'ignore_err': True}
+2026-12-21 10:04:56.652 679 INFO paas_lcm.api.cluster 169 [req-dda125b7-db2e-436c-8cfa-43a771932386 - - - - -] clean up progress is {'status': 'init', 'progress': 0, 'messages': '', 'instances': [], 'ignore_err': True}
+2026-12-21 10:04:56.653 679 INFO eventlet.wsgi.server 27 [req-dda125b7-db2e-436c-8cfa-43a771932386 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:56] "GET /v2/cluster/scale_in_progress HTTP/1.1" 200 288 0.076660
+2026-12-21 10:04:56.670 679 INFO paas_lcm.api.backends.driver 89 [req-6453b6a1-aa88-43e4-a65f-3190bea82bfe - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-21 10:04:56.675 679 INFO eventlet.wsgi.server 27 [req-6453b6a1-aa88-43e4-a65f-3190bea82bfe - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:56] "GET /v2/cluster/nodes_to_clean_up HTTP/1.1" 200 251 0.012376
+2026-12-21 10:04:57.924 679 INFO daisy.api.v2.tasks 710 [req-3e820647-706b-4e83-b240-c556cd9e5d49 - - - - -] start to update task
+2026-12-21 10:04:57.943 679 INFO daisy.api.v2.tasks 735 [req-3e820647-706b-4e83-b240-c556cd9e5d49 - - - - -] task get success, task status: processing
+2026-12-21 10:04:57.944 679 INFO daisy.api.v2.tasks 895 [req-3e820647-706b-4e83-b240-c556cd9e5d49 - - - - -] Task Paas Scale Out no need to set system maintenance mode
+2026-12-21 10:04:57.944 679 INFO daisy.api.v2.tasks 821 [req-3e820647-706b-4e83-b240-c556cd9e5d49 - - - - -] update task params: {'status': 'complete'}
+2026-12-21 10:04:57.944 679 INFO daisy.api.v2.tasks 790 [req-3e820647-706b-4e83-b240-c556cd9e5d49 - - - - -] clean after force term controller replace task success
+2026-12-21 10:04:58.022 679 INFO daisy.api.v2.tasks 748 [req-3e820647-706b-4e83-b240-c556cd9e5d49 - - - - -] save task success, task: <daisy.db.Task object at 0x7f993bff2b10>
+2026-12-21 10:04:58.032 679 INFO daisy.api.v2.tasks 842 [req-3e820647-706b-4e83-b240-c556cd9e5d49 - - - - -] get task info success, progress: {}
+2026-12-21 10:04:58.033 679 INFO daisy.api.v2.tasks 845 [req-3e820647-706b-4e83-b240-c556cd9e5d49 - - - - -] update task host ids: []
+2026-12-21 10:04:58.107 679 INFO daisy.api.common 312 [req-3e820647-706b-4e83-b240-c556cd9e5d49 - - - - -] add syslog by calla successfully, meta: {'name': 'Paas Scale Out', 'name_i18n': 'Paas Scale Out', 'params': {'targets': 'openpalette'}, 'params_i18n': {'targets': 'openpalette'}, 'status': 'success', 'messages': ''}
+2026-12-21 10:04:58.107 679 INFO daisy.api.v2.tasks 876 [req-3e820647-706b-4e83-b240-c556cd9e5d49 - - - - -] update task added syslog success
+2026-12-21 10:04:58.108 679 INFO eventlet.wsgi.server 27 [req-3e820647-706b-4e83-b240-c556cd9e5d49 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:58] "POST /v2/tasks/11ffe3b0-7823-4319-9930-27c887511551 HTTP/1.1" 200 633 0.186555
+2026-12-21 10:04:58.113 679 INFO eventlet.wsgi.server 27 [req-7319ac82-e7da-4e11-b0d2-08cab4efc02a - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:58] "GET /v2/schemas/task HTTP/1.1" 200 1639 0.002070
+2026-12-21 10:04:58.182 679 INFO eventlet.wsgi.server 27 [req-8ae09673-6666-4a25-8326-4e0acd8d4738 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:58] "GET /v2/global_config HTTP/1.1" 201 25653 0.013603
+2026-12-21 10:04:58.369 679 INFO eventlet.wsgi.server 27 [req-6af58643-04e6-4e4b-b78d-304603566ac9 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:04:58] "GET /v1/clusters/1213fa97-e91f-481f-aa52-391d3d265d55 HTTP/1.1" 201 3709 0.053234
+2026-12-21 10:05:00.654 679 INFO eventlet.wsgi.server 27 [req-478fc3ba-fca2-42e7-83cd-35bde80e98e7 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:05:00] "GET /v1/clusters?limit=20 HTTP/1.1" 200 5968 0.060301
+2026-12-21 10:05:00.668 679 INFO eventlet.wsgi.server 27 [req-7619aa6e-2e04-4bda-8140-673b95efb53d - - - - -] 10.20.0.11 - - [21/Dec/2026 10:05:00] "GET /v2/global_config HTTP/1.1" 201 25658 0.007390
+2026-12-21 10:05:00.698 679 INFO eventlet.wsgi.server 27 [req-794b70db-7447-44ce-bdaf-a7612dd8c977 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:05:00] "GET /v2/global_config HTTP/1.1" 201 25653 0.008008
+2026-12-21 10:05:02.093 679 INFO daisy.api.v2.tasks 611 [req-ca0ead22-3c70-4fa7-acc9-7981757414ea - - - - -] task Template_exportation_0, id 5f1d56fd-03ff-4a7c-886a-cec13d167e49, status processing
+2026-12-21 10:05:02.094 679 INFO eventlet.wsgi.server 27 [req-ca0ead22-3c70-4fa7-acc9-7981757414ea - - - - -] 10.20.0.11 - - [21/Dec/2026 10:05:02] "GET /v2/tasks/light_list?status=processing HTTP/1.1" 200 1033 0.008672
+2026-12-21 10:05:02.131 679 INFO eventlet.wsgi.server 27 [req-04a5d210-997c-42aa-974e-9a57d40e100d - - - - -] 10.20.0.11 - - [21/Dec/2026 10:05:02] "GET /v2/schemas/task HTTP/1.1" 200 1639 0.002478
+2026-12-21 10:05:02.160 679 INFO eventlet.wsgi.server 27 [req-a35e3a48-0aa7-4ed3-b953-521f69e56695 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:05:02] "GET /v2/tasks/light_list?status=aborting HTTP/1.1" 200 203 0.015266
+2026-12-21 10:05:02.259 679 INFO eventlet.wsgi.server 27 [req-0ebfecce-361a-4abe-a6cd-53ea8a55f9fa - - - - -] 10.20.0.11 - - [21/Dec/2026 10:05:02] "GET /v1/clusters?limit=20 HTTP/1.1" 200 5968 0.063224
+2026-12-21 10:05:15.524 679 INFO eventlet.wsgi.server 27 [req-2b53fcc7-72b0-471f-98ba-e27eb4835694 - - - - -] 10.20.0.100,10.20.0.12 - - [21/Dec/2026 10:05:15] "GET /v1/clusters HTTP/1.1" 200 5944 0.187303
+2026-12-21 10:05:15.651 679 INFO paas_lcm.api.cluster 114 [req-652cd600-f174-4c09-b9ec-82ba2b5457a3 - - - - -] scale in meta: {'cluster_id': '1213fa97-e91f-481f-aa52-391d3d265d55', 'type': 'scale_in', 'nodes_to_remove': ['7c076259-9928-4304-acec-162e6f6e6e4f', 'fc600d01-6b14-4cca-9065-319cb50c9835', 'df39368c-95b6-4846-8c66-2eb702fb9cb5']}
+2026-12-21 10:05:15.655 679 INFO paas_lcm.api.backends.driver 89 [req-652cd600-f174-4c09-b9ec-82ba2b5457a3 - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-21 10:05:15.658 679 INFO paas_lcm.common.utils 1681 [req-652cd600-f174-4c09-b9ec-82ba2b5457a3 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-21 10:05:16.681 679 INFO paas_lcm.common.utils 1681 [req-652cd600-f174-4c09-b9ec-82ba2b5457a3 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-21 10:05:17.703 679 INFO paas_lcm.common.utils 1681 [req-652cd600-f174-4c09-b9ec-82ba2b5457a3 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-21 10:05:18.728 679 INFO paas_lcm.common.utils 1681 [req-652cd600-f174-4c09-b9ec-82ba2b5457a3 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-21 10:05:19.751 679 INFO paas_lcm.common.utils 1681 [req-652cd600-f174-4c09-b9ec-82ba2b5457a3 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-21 10:05:20.773 679 INFO paas_lcm.common.utils 1681 [req-652cd600-f174-4c09-b9ec-82ba2b5457a3 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-21 10:05:21.795 679 INFO paas_lcm.common.utils 1681 [req-652cd600-f174-4c09-b9ec-82ba2b5457a3 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-21 10:05:22.817 679 INFO paas_lcm.common.utils 1681 [req-652cd600-f174-4c09-b9ec-82ba2b5457a3 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-21 10:05:23.839 679 INFO paas_lcm.common.utils 1681 [req-652cd600-f174-4c09-b9ec-82ba2b5457a3 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-21 10:05:24.861 679 INFO paas_lcm.common.utils 1681 [req-652cd600-f174-4c09-b9ec-82ba2b5457a3 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-21 10:05:25.883 679 ERROR paas_lcm.api.cluster 126 [req-652cd600-f174-4c09-b9ec-82ba2b5457a3 - - - - -] cluster scale in failed.: Cluster 1213fa97-e91f-481f-aa52-391d3d265d55 is configuring, do not operate.: Exception: Cluster 1213fa97-e91f-481f-aa52-391d3d265d55 is configuring, do not operate.
+2026-12-21 10:05:25.885 679 INFO eventlet.wsgi.server 27 [req-652cd600-f174-4c09-b9ec-82ba2b5457a3 - - - - -] 10.20.0.100,10.20.0.12 - - [21/Dec/2026 10:05:25] "POST /v2/cluster/scale_in HTTP/1.1" 400 242 10.341794
+2026-12-21 10:05:26.645 679 INFO paas_lcm.infra.repo.host_repo 138 [req-be09994a-b34c-4a02-9d1b-d291d9dd67ad - - - - -] get host records: 3
+2026-12-21 10:05:26.698 679 INFO eventlet.wsgi.server 27 [req-be09994a-b34c-4a02-9d1b-d291d9dd67ad - - - - -] 10.20.0.11 - - [21/Dec/2026 10:05:26] "GET /v2/healthz HTTP/1.1" 200 578 0.065990
+2026-12-21 10:05:57.672 679 INFO paas_lcm.infra.repo.host_repo 138 [req-b6e1a5fc-5e3e-46cf-a24f-a07f21e20c92 - - - - -] get host records: 3
+2026-12-21 10:05:57.774 679 INFO eventlet.wsgi.server 27 [req-b6e1a5fc-5e3e-46cf-a24f-a07f21e20c92 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:05:57] "GET /v2/healthz HTTP/1.1" 200 578 0.116343
+2026-12-21 10:06:21.149 679 INFO eventlet.wsgi.server 27 [req-4b44cdb6-bc94-4873-b987-17273b94b0f7 - - - - -] 10.20.0.100,10.20.0.12 - - [21/Dec/2026 10:06:21] "GET /v1/clusters HTTP/1.1" 200 5944 0.195399
+2026-12-21 10:06:31.047 679 INFO paas_lcm.infra.repo.host_repo 138 [req-00102fff-bec5-4e67-8b7e-dd48e38b2d59 - - - - -] get host records: 3
+2026-12-21 10:06:31.120 679 INFO eventlet.wsgi.server 27 [req-00102fff-bec5-4e67-8b7e-dd48e38b2d59 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:06:31] "GET /v2/healthz HTTP/1.1" 200 578 0.107480
+2026-12-21 10:06:32.740 679 INFO eventlet.wsgi.server 27 [req-ceb4b19f-c59f-496f-87fe-91fbc2f9a401 - - - - -] 10.20.0.100,10.20.0.12 - - [21/Dec/2026 10:06:32] "GET /v1/clusters HTTP/1.1" 200 5944 0.169017
+2026-12-21 10:06:57.379 679 INFO eventlet.wsgi.server 27 [req-2d78ae22-9d3a-4021-87a8-dc8451fa942f - - - - -] 10.20.0.100,10.20.0.12 - - [21/Dec/2026 10:06:57] "GET /v1/clusters HTTP/1.1" 200 5944 0.160445
+2026-12-21 10:07:01.649 679 INFO paas_lcm.infra.repo.host_repo 138 [req-fc53cbd0-812c-41c6-aaea-0044370c3bb9 - - - - -] get host records: 3
+2026-12-21 10:07:01.710 679 INFO eventlet.wsgi.server 27 [req-fc53cbd0-812c-41c6-aaea-0044370c3bb9 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:07:01] "GET /v2/healthz HTTP/1.1" 200 578 0.079422
+2026-12-21 10:07:32.626 679 INFO paas_lcm.infra.repo.host_repo 138 [req-a6f1936e-93df-4c7c-94ad-547247a32560 - - - - -] get host records: 3
+2026-12-21 10:09:50.385 679 INFO daisy.api.v2.tasks 611 [req-d126fb76-c63d-428f-b42e-39e630658240 - - - - -] task Dispatch_version_3, id 9694f4a2-7780-4fab-91d6-d18b9e545e16, status complete
+2026-12-21 10:09:50.385 679 INFO daisy.api.v2.tasks 611 [req-d126fb76-c63d-428f-b42e-39e630658240 - - - - -] task Batch_backup_3, id 953d545e-037e-49f1-8e5d-d7477c0244db, status complete
+2026-12-21 10:09:50.385 679 INFO daisy.api.v2.tasks 611 [req-d126fb76-c63d-428f-b42e-39e630658240 - - - - -] task Upgrade_precheck_3, id 97745602-0ff7-4783-bd74-6d54514d541b, status complete
+2026-12-21 10:09:50.386 679 INFO daisy.api.v2.tasks 611 [req-d126fb76-c63d-428f-b42e-39e630658240 - - - - -] task Upgrade_precheck_4, id 7a718b6c-96e4-4584-a1b0-804e505777e6, status complete
+2026-12-21 10:09:50.386 679 INFO daisy.api.v2.tasks 611 [req-d126fb76-c63d-428f-b42e-39e630658240 - - - - -] task Workgroup_upgrade_1, id acfb3583-aaa5-4908-8d41-d0906ba8421e, status complete
+2026-12-21 10:09:50.387 679 INFO daisy.api.v2.tasks 611 [req-d126fb76-c63d-428f-b42e-39e630658240 - - - - -] task Upgrade_group_upgradation_1, id 9305e2ae-8b78-4eec-9c54-9416810f7b73, status complete
+2026-12-21 10:09:50.387 679 INFO daisy.api.v2.tasks 611 [req-d126fb76-c63d-428f-b42e-39e630658240 - - - - -] task Dispatch_version_4, id 9f71f48e-b16e-4ba0-8b01-78fe3c05c0d6, status complete
+2026-12-21 10:09:50.387 679 INFO daisy.api.v2.tasks 611 [req-d126fb76-c63d-428f-b42e-39e630658240 - - - - -] task Batch_backup_4, id 15aefc7e-867e-4703-b49b-df387a40d668, status complete
+2026-12-21 10:09:50.388 679 INFO daisy.api.v2.tasks 611 [req-d126fb76-c63d-428f-b42e-39e630658240 - - - - -] task Upgrade_precheck_5, id f83474ff-4988-413f-a5f2-57bb192b4da0, status complete
+2026-12-21 10:09:50.388 679 INFO daisy.api.v2.tasks 611 [req-d126fb76-c63d-428f-b42e-39e630658240 - - - - -] task Upgrade_precheck_6, id 12de256d-3900-474f-b9c5-e5e5fb9390df, status complete
+2026-12-21 10:09:50.388 679 INFO daisy.api.v2.tasks 611 [req-d126fb76-c63d-428f-b42e-39e630658240 - - - - -] task Upgrade_group_upgradation_2, id ccb6fe69-d22f-492e-b0bc-00c1a2da3b54, status complete
+2026-12-21 10:09:50.389 679 INFO daisy.api.v2.tasks 611 [req-d126fb76-c63d-428f-b42e-39e630658240 - - - - -] task Paas_scale_out_4, id 11ffe3b0-7823-4319-9930-27c887511551, status complete
+2026-12-21 10:09:50.406 679 INFO eventlet.wsgi.server 27 [req-d126fb76-c63d-428f-b42e-39e630658240 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:09:50] "GET /v2/tasks/light_list?status=complete HTTP/1.1" 200 102553 0.041783
+2026-12-21 10:09:50.416 679 INFO eventlet.wsgi.server 27 [req-46f0222e-6eca-4fd7-8c9f-c57e51f606a3 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:09:50] "GET /v2/schemas/task HTTP/1.1" 200 1639 0.002046
+2026-12-21 10:09:50.458 679 INFO eventlet.wsgi.server 27 [req-5e7692a2-c6f0-4c7e-b0ef-a02be3fd6416 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:09:50] "GET /v2/tasks/light_list?status=aborted HTTP/1.1" 200 203 0.005643
+2026-12-21 10:09:50.565 679 INFO eventlet.wsgi.server 27 [req-4314bd3e-d9dd-4949-b256-ac14a5c8c369 - - - - -] 10.20.0.11 - - [21/Dec/2026 10:09:50] "GET /v1/clusters?limit=20 HTTP/1.1" 200 5968 0.059477
+2026-12-21 10:09:53.418 679 INFO daisy.api.v2.tasks 611 [req-4480259e-fa04-4823-9a0c-931002fc149b - - - - -] task Paas silence install_1, id c7728c9e-974a-4dc3-930e-dddb5119dfb8, status complete
+2026-12-21 10:09:53.419 679 INFO daisy.api.v2.tasks 611 [req-4480259e-fa04-4823-9a0c-931002fc149b - - - - -] task Batch_backup_2, id f40d07b8-00b2-4648-b7a7-6a55003a080d, status complete
+2026-12-21 10:09:53.419 679 INFO daisy.api.v2.tasks 611 [req-4480259e-fa04-4823-9a0c-931002fc149b - - - - -] task Upgrade_precheck_2, id b757e73d-2d74-46f3-b3d7-d8862e118c17, status complete
+2026-12-21 10:09:53.419 679 INFO daisy.api.v2.tasks 611 [req-4480259e-fa04-4823-9a0c-931002fc149b - - - - -] task Upgrade_common_service_1, id 6c23a5a7-d332-49cb-b939-800577276bf9, status complete
+2026-12-21 10:09:53.420 679 INFO daisy.api.v2.tasks 611 [req-4480259e-fa04-4823-9a0c-931002fc149b - - - - -] task Dispatch_version_0, id f192a9c8-dce2-4414-9743-e02be470d945, status complete

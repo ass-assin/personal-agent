@@ -1,0 +1,39 @@
+2026-11-24 09:41:16.921 start_deploy.sh start to kill daisyseed processes and umount host paths
+start to clean daisyseed namespace
+2026-11-24 09:41:16.962 cleanup_daisyseed.sh INFO start to clean daisyseed namespace
+cat: /media/daisyseed_linux_dev7.0_7274/rootfs/unshare_pid: No such file or directory
+2026-11-24 09:41:16.965 cleanup_daisyseed.sh WARNING empty unshare pid file, trying to find unshare pid by ps
+2026-11-24 09:41:16.981 cleanup_daisyseed.sh INFO successfully cleaned daisyseed namespace
+clean daisyseed namespace success
+2026-11-24 09:41:16.987 start_deploy.sh successfully created daisyseed namespace, PID: 12037
+2026-11-24 09:41:16.991 start_deploy.sh start to mount hosts system paths to rootfs
+2026-11-24 09:41:17.022 start_deploy.sh successfully mounted host paths to rootfs
+2026-11-24 09:41:17.029 start_deploy.sh successfully mounted daisyseed path to rootfs
+2026-11-24 09:41:17.046 start_deploy.sh successfully created devices in rootfs
+2026-11-24 09:41:17.048 start_deploy.sh start to get template paths
+2026-11-24 09:41:18.546 start_deploy.sh templates paths: 
+seed:/media/daisyseed_linux_dev7.0_7274/config_files/daisyseed.xlsx
+deploy:/media/daisyseed_linux_dev7.0_7274/config_files/openpalette.xlsm
+2026-11-24 09:41:18.566 start_deploy.sh templates copied to /tmp in rootfs
+2026-11-24 09:41:18.568 start_deploy.sh start to get versions and templates paths from configs
+2026-11-24 09:41:19.481 start_deploy.sh daisyseed paths to be mounted: 
+/media/daisyseed_linux_dev7.0_7274
+2026-11-24 09:41:19.484 start_deploy.sh start to umount daisyseed path
+2026-11-24 09:41:19.494 cleanup_daisyseed.sh INFO start to clean daisyseed namespace
+2026-11-24 09:41:19.500 cleanup_daisyseed.sh INFO killed namespace PID 12037 started by unshare PID 12033
+2026-11-24 09:41:19.502 cleanup_daisyseed.sh INFO cleaned daisyseed namespace started by pid 12033
+2026-11-24 09:41:19.504 cleanup_daisyseed.sh INFO successfully cleaned daisyseed namespace
+start_deploy.sh: line 143: 12033 Killed                  unshare --fork --mount --pid --mount-proc --propagation=slave bash -c "sleep infinity" > /dev/null 2>&1
+2026-11-24 09:41:19.509 start_deploy.sh successfully created daisyseed namespace, PID: 12126
+2026-11-24 09:41:19.515 start_deploy.sh start to mount hosts system paths to rootfs
+2026-11-24 09:41:19.521 start_deploy.sh successfully mounted host paths to rootfs
+2026-11-24 09:41:19.530 start_deploy.sh successfully mounted new mount points
+2026-11-24 09:41:19.531 start_deploy.sh starting daisyseed in /media/daisyseed_linux_dev7.0_7274/rootfs
+2026-11-24 09:41:19.537 start_deploy.sh wait max 60s for daisyseed app.py server to start
+2026-11-24 09:41:19.555 start_deploy.sh server_processes: 
+2026-11-24 09:41:21.575 start_deploy.sh server_processes: 12148
+2026-11-24 09:41:21.585 start_deploy.sh server_cmd: python3 /media/daisyseed_linux_dev7.0_7274/daisyseed/app.py
+2026-11-24 09:41:21.588 start_deploy.sh Found /media/daisyseed_linux_dev7.0_7274 in CMD
+2026-11-24 09:41:21.590 start_deploy.sh daisyseed app.py process started successfully
+2026-11-24 09:41:21.591 start_deploy.sh start to deploy
+{'deploy_config': '/tmp/seed_cmd.ini', 'redeploy': None, 'uninstall_paas': 'no', 'template_check': '', 'ignore_template_check_failure': 'no', 'uninstall_tcf': 'no', 'json': 'no'}

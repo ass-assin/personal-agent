@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 from typing import TYPE_CHECKING, Callable
 
 from ... import skills as skills_mod
@@ -33,6 +34,8 @@ class ToolRuntime:
     agents: "AgentRuntime | None" = None
     agent_id: str | None = None
     output_capture: dict | None = None
+    session: object | None = None
+    scheduler: object | None = None
 
 
 def _resolve_state_dependency(runtime: ToolRuntime,
@@ -58,6 +61,21 @@ def _resolve_shell_jobs_dependency(runtime: ToolRuntime,
                                    policy: Policy) -> tuple[object, str]:
     """run_shell 的可选任务表：没有任务表时退回同步超时行为。"""
     return runtime.jobs, ""
+
+
+def _resolve_session_env_dependency(runtime: ToolRuntime,
+                                    policy: Policy) -> tuple[object, str]:
+    """给 shell 注入当前会话日志路径，供任务收口时汇总消耗台账。"""
+    session = runtime.session
+    log = getattr(session, "log", None) if session is not None else None
+    path = getattr(log, "path", None) if log is not None else None
+    if not path:
+        return {}, ""
+    try:
+        path = str(Path(path).expanduser().resolve())
+    except OSError:
+        path = str(path)
+    return {"BWRAP_SESSION_LOG": path}, ""
 
 
 def _resolve_skills_dependency(runtime: ToolRuntime,
@@ -98,6 +116,24 @@ def _resolve_output_capture_dependency(runtime: ToolRuntime,
     return runtime.output_capture, ""
 
 
+def _resolve_session_dependency(runtime: ToolRuntime,
+                                policy: Policy) -> tuple[object, str]:
+    """当前会话对象（目标工具用）；没有会话时明确报错。"""
+    if runtime.session is None:
+        return None, "错误：会话状态工具只在有会话运行时可用（这里没有会话）"
+    return runtime.session, ""
+
+
+def _resolve_scheduler_dependency(runtime: ToolRuntime,
+                                  policy: Policy) -> tuple[object, str]:
+    """定时任务存储；缺省按当前日志目录现场构造（轻量、可重建）。"""
+    if runtime.scheduler is not None:
+        return runtime.scheduler, ""
+    from ...scheduler.store import SchedulerStore
+
+    return SchedulerStore(), ""
+
+
 # 依赖名 → 解析器。工具在 Tool.dependencies 里声明名字，执行时按声明顺序
 # 解析成关键字参数注入给 impl，所以「名字」同时就是 impl 的形参名。
 #
@@ -114,12 +150,15 @@ _DEPENDENCY_RESOLVERS: dict[
     "state": _resolve_state_dependency,
     "jobs": _resolve_jobs_dependency,
     "shell_jobs": _resolve_shell_jobs_dependency,
+    "session_env": _resolve_session_env_dependency,
     "skills": _resolve_skills_dependency,
     "ask_handler": _resolve_ask_handler_dependency,
     "scope": _resolve_scope_dependency,
     "agents": _resolve_agents_dependency,
     "agent_id": _resolve_agent_id_dependency,
     "_bwrap_output_capture": _resolve_output_capture_dependency,
+    "session": _resolve_session_dependency,
+    "scheduler": _resolve_scheduler_dependency,
 }
 
 # 工具实现可声明的运行时依赖（值名即注入时的关键字参数名）

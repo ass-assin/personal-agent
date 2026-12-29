@@ -1,0 +1,100 @@
+2026-12-23 23:00:23,731 INFO update_daisy_process [daisy_process_start] daisy process starts to update
+2026-12-23 23:00:23,773 INFO update_daisy_process [daisy_process_start] daisy process start database type:mysql+pymysql ip:127.0.0.1
+2026-12-23 23:00:23,810 INFO update_daisy_process [update_database_status] update database status successfully
+2026-12-23 23:00:23,810 INFO update_daisy_process [update_database_status] update database clove target status
+2026-12-23 23:00:23,813 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-23 23:00:23,825 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-23 23:00:23,836 INFO daisy.common.utils [change_file_user_and_group] /tmp/temp_files/cluster-list change: 
+2026-12-23 23:00:23,836 INFO update_daisy_process [delete_cluster_file] delete cluster file successfully
+2026-12-23 23:00:23,836 INFO update_daisy_process [daisy_process_start] daisy process updated successfully
+2026-12-23 23:21:37,584 INFO update_daisy_process [daisy_process_start] daisy process starts to update
+2026-12-23 23:21:37,591 WARNING oslo_db.sqlalchemy.engines [_vet_url] URL postgresql://daisy:***@193.101.3.13:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-23 23:21:37,627 INFO update_daisy_process [daisy_process_start] daisy process start database type:postgresql ip:193.101.3.13
+2026-12-23 23:21:37,628 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'crudini --get /etc/daisy/daisy-api.conf database connection'
+2026-12-23 23:21:37,711 INFO daisy.api.backends.common [check_db_connected] Current timestamp: 2026-12-23 23:21:37.710959+08:00
+2026-12-23 23:21:37,711 INFO daisy.api.backends.common [check_mysqld] Database connection and query execution were successful.
+2026-12-23 23:21:37,748 INFO update_daisy_process [update_database_status] update database status successfully
+2026-12-23 23:21:37,748 INFO update_daisy_process [update_database_status] update database clove target status
+2026-12-23 23:21:37,755 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-23 23:21:37,770 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-23 23:21:37,785 INFO daisy.common.utils [change_file_user_and_group] /tmp/temp_files/cluster-list change: 
+2026-12-23 23:21:37,785 INFO update_daisy_process [delete_cluster_file] delete cluster file successfully
+2026-12-23 23:21:37,786 INFO update_daisy_process [daisy_process_start] daisy process updated successfully
+2026-12-23 23:24:40,971 INFO update_daisy_process [daisy_process_start] daisy process starts to update
+2026-12-23 23:24:40,979 WARNING oslo_db.sqlalchemy.engines [_vet_url] URL postgresql://daisy:***@193.101.3.13:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-23 23:24:41,015 INFO update_daisy_process [daisy_process_start] daisy process start database type:postgresql ip:193.101.3.13
+2026-12-23 23:24:41,016 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'crudini --get /etc/daisy/daisy-api.conf database connection'
+2026-12-23 23:24:41,100 INFO daisy.api.backends.common [check_db_connected] Current timestamp: 2026-12-23 23:24:41.100162+08:00
+2026-12-23 23:24:41,101 INFO daisy.api.backends.common [check_mysqld] Database connection and query execution were successful.
+2026-12-23 23:24:41,138 INFO update_daisy_process [update_database_status] update database status successfully
+2026-12-23 23:24:41,138 INFO update_daisy_process [update_database_status] update database clove target status
+2026-12-23 23:24:41,145 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-23 23:24:41,161 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-23 23:24:41,176 INFO daisy.common.utils [change_file_user_and_group] /tmp/temp_files/cluster-list change: 
+2026-12-23 23:24:41,176 INFO update_daisy_process [delete_cluster_file] delete cluster file successfully
+2026-12-23 23:24:41,176 INFO update_daisy_process [daisy_process_start] daisy process updated successfully
+2026-12-24 01:05:04,317 INFO update_daisy_process [daisy_process_start] daisy process starts to update
+2026-12-24 01:05:04,325 WARNING oslo_db.sqlalchemy.engines [_vet_url] URL postgresql://daisy:***@193.101.3.13:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-24 01:05:04,366 INFO update_daisy_process [daisy_process_start] daisy process start database type:postgresql ip:193.101.3.13
+2026-12-24 01:05:04,367 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'crudini --get /etc/daisy/daisy-api.conf database connection'
+2026-12-24 01:05:04,466 INFO daisy.api.backends.common [check_db_connected] Current timestamp: 2026-12-24 01:05:04.466157+08:00
+2026-12-24 01:05:04,467 INFO daisy.api.backends.common [check_mysqld] Database connection and query execution were successful.
+2026-12-24 01:05:04,515 INFO update_daisy_process [update_database_status] update database status successfully
+2026-12-24 01:05:04,515 INFO update_daisy_process [update_database_status] update database clove target status
+2026-12-24 01:05:04,527 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-24 01:05:04,550 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-24 01:05:04,570 INFO daisy.common.utils [change_file_user_and_group] /tmp/temp_files/cluster-list change: 
+2026-12-24 01:05:04,570 INFO update_daisy_process [delete_cluster_file] delete cluster file successfully
+2026-12-24 01:05:04,570 INFO update_daisy_process [daisy_process_start] daisy process updated successfully
+2026-12-23 11:21:45,105 INFO update_daisy_process [daisy_process_start] daisy process starts to update
+2026-12-23 11:21:45,158 WARNING oslo_db.sqlalchemy.engines [_vet_url] URL postgresql://daisy:***@193.101.3.13:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-23 11:21:45,195 INFO update_daisy_process [daisy_process_start] daisy process start database type:postgresql ip:193.101.3.13
+2026-12-23 11:21:45,195 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'crudini --get /etc/daisy/daisy-api.conf database connection'
+2026-12-23 11:21:45,285 INFO daisy.api.backends.common [check_db_connected] Current timestamp: 2026-12-24 01:21:45.284907+08:00
+2026-12-23 11:21:45,285 INFO daisy.api.backends.common [check_mysqld] Database connection and query execution were successful.
+2026-12-23 11:21:45,351 INFO update_daisy_process [update_database_status] update database status successfully
+2026-12-23 11:21:45,384 INFO update_daisy_process [update_database_status] update database clove target status
+2026-12-23 11:21:45,434 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-23 11:21:45,552 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-23 11:21:45,573 INFO daisy.common.utils [change_file_user_and_group] /tmp/temp_files/cluster-list change: 
+2026-12-23 11:21:45,573 INFO update_daisy_process [delete_cluster_file] delete cluster file successfully
+2026-12-23 11:21:45,573 INFO update_daisy_process [daisy_process_start] daisy process updated successfully
+2026-12-24 01:40:43,218 INFO update_daisy_process [daisy_process_start] daisy process starts to update
+2026-12-24 01:40:43,230 WARNING oslo_db.sqlalchemy.engines [_vet_url] URL postgresql://daisy:***@193.101.3.13:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-24 01:40:43,341 INFO update_daisy_process [daisy_process_start] daisy process start database type:postgresql ip:193.101.3.13
+2026-12-24 01:40:43,342 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'crudini --get /etc/daisy/daisy-api.conf database connection'
+2026-12-24 01:40:43,432 INFO daisy.api.backends.common [check_db_connected] Current timestamp: 2026-12-24 01:40:43.431858+08:00
+2026-12-24 01:40:43,433 INFO daisy.api.backends.common [check_mysqld] Database connection and query execution were successful.
+2026-12-24 01:40:43,475 INFO update_daisy_process [update_database_status] update database status successfully
+2026-12-24 01:40:43,477 INFO update_daisy_process [update_database_status] update database clove target status
+2026-12-24 01:40:43,485 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-24 01:40:43,525 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-24 01:40:43,543 INFO daisy.common.utils [change_file_user_and_group] /tmp/temp_files/cluster-list change: 
+2026-12-24 01:40:43,543 INFO update_daisy_process [delete_cluster_file] delete cluster file successfully
+2026-12-24 01:40:43,543 INFO update_daisy_process [daisy_process_start] daisy process updated successfully
+2026-12-24 09:36:20,333 INFO update_daisy_process [daisy_process_start] daisy process starts to update
+2026-12-24 09:36:20,340 WARNING oslo_db.sqlalchemy.engines [_vet_url] URL postgresql://daisy:***@193.101.3.13:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-24 09:36:20,381 INFO update_daisy_process [daisy_process_start] daisy process start database type:postgresql ip:193.101.3.13
+2026-12-24 09:36:20,381 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'crudini --get /etc/daisy/daisy-api.conf database connection'
+2026-12-24 09:36:20,475 INFO daisy.api.backends.common [check_db_connected] Current timestamp: 2026-12-24 09:36:20.475238+08:00
+2026-12-24 09:36:20,476 INFO daisy.api.backends.common [check_mysqld] Database connection and query execution were successful.
+2026-12-24 09:36:20,513 INFO update_daisy_process [update_database_status] update database status successfully
+2026-12-24 09:36:20,513 INFO update_daisy_process [update_database_status] update database clove target status
+2026-12-24 09:36:20,520 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-24 09:36:20,540 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-24 09:36:20,561 INFO daisy.common.utils [change_file_user_and_group] /tmp/temp_files/cluster-list change: 
+2026-12-24 09:36:20,561 INFO update_daisy_process [delete_cluster_file] delete cluster file successfully
+2026-12-24 09:36:20,561 INFO update_daisy_process [daisy_process_start] daisy process updated successfully
+2026-12-24 14:11:16,649 INFO update_daisy_process [daisy_process_start] daisy process starts to update
+2026-12-24 14:11:16,656 WARNING oslo_db.sqlalchemy.engines [_vet_url] URL postgresql://daisy:***@193.101.3.13:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-24 14:11:16,694 INFO update_daisy_process [daisy_process_start] daisy process start database type:postgresql ip:193.101.3.13
+2026-12-24 14:11:16,694 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'crudini --get /etc/daisy/daisy-api.conf database connection'
+2026-12-24 14:11:16,784 INFO daisy.api.backends.common [check_db_connected] Current timestamp: 2026-12-24 14:11:16.783719+08:00
+2026-12-24 14:11:16,784 INFO daisy.api.backends.common [check_mysqld] Database connection and query execution were successful.
+2026-12-24 14:11:16,823 INFO update_daisy_process [update_database_status] update database status successfully
+2026-12-24 14:11:16,823 INFO update_daisy_process [update_database_status] update database clove target status
+2026-12-24 14:11:16,830 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-24 14:11:16,853 INFO paas_lcm.common.utils [__subprocess_check_output] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-24 14:11:16,872 INFO daisy.common.utils [change_file_user_and_group] /tmp/temp_files/cluster-list change: 
+2026-12-24 14:11:16,873 INFO update_daisy_process [delete_cluster_file] delete cluster file successfully
+2026-12-24 14:11:16,873 INFO update_daisy_process [daisy_process_start] daisy process updated successfully

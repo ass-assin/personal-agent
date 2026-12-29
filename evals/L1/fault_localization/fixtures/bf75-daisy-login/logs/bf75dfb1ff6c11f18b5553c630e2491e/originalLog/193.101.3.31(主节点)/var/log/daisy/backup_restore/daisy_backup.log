@@ -1,0 +1,7 @@
+2026-12-24 04:01:01.694 backup.sh INFO prepare backup success
+2026-12-24 04:01:01.745 backup.sh INFO backup daisy start
+2026-12-24 04:01:02.015 backup.sh INFO daisy container name is: daisy
+2026-12-24 04:01:19.758 backup.sh INFO backup daisy end
+2026-12-24 04:01:19.839 backup.sh INFO cp backup result to daisy backup path success
+2026-12-24 04:01:19.865 backup.sh INFO cleanup backup result success
+2026-12-24 04:01:19.891 backup.sh INFO backup daisy success

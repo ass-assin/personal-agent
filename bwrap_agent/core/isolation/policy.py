@@ -20,8 +20,9 @@
 
     ① canonical_path() 先 follow symlink
     ② deny_globs 命中 → 拒
-    ③ write：不在 writable_roots 里 → 拒
-    ④ read ：落在 hidden 里且不在任何可见根下 → 拒
+    ③ hidden：落在隐藏前缀里 → 拒（hidden 优先级高于普通只读可见根；
+       只有位于该 hidden 内部的更窄 visible root 才可重新暴露）
+    ④ write：不在 writable_roots 里 → 拒
     ⑤ 放行
 """
 
@@ -221,6 +222,23 @@ class Policy:
         """沙箱里可见的根：可写根 ∪ 只读根。"""
         return _unique_paths((*self.ro_roots, *self.writable))
 
+    def is_hidden(self, target: Path) -> bool:
+        """判断 canonical target 是否被 hidden 遮住。
+
+        可见根默认是项目根，不能因为它包含 hidden 就把 hidden 放出来；
+        只有位于 hidden 内部、比 hidden 更窄的显式可见根才是重新暴露。
+        """
+        for h in self.hidden:
+            if not is_under(target, h):
+                continue
+            if any(is_under(target, root)
+                   and is_under(root, h)
+                   and root != h
+                   for root in self.visible_roots()):
+                continue
+            return True
+        return False
+
     def with_mode(self, mode: Mode) -> "Policy":
         """升权/降权用的浅拷贝。"""
         return replace(self, mode=mode)
@@ -257,6 +275,15 @@ class Policy:
                 subject,
             )
 
+        if self.is_hidden(target):
+            return Denial(
+                "hidden-path",
+                f"路径 {target} 位于沙箱隐藏区（{', '.join(str(h) for h in self.hidden)}）。\n"
+                f"bash 里也看不到它，所以工具同样不读写。可见范围："
+                f"{', '.join(str(r) for r in self.visible_roots()) or '（无）'}",
+                subject,
+            )
+
         if action == "write":
             if self.mode == "read-only":
                 return Denial(
@@ -274,16 +301,6 @@ class Policy:
                 )
             return None
 
-        # ④ 读：hidden 里的东西，除非显式可见，否则一律拒
-        if any(is_under(target, h) for h in self.hidden):
-            if not any(is_under(target, root) for root in self.visible_roots()):
-                return Denial(
-                    "hidden-path",
-                    f"路径 {target} 位于沙箱隐藏区（{', '.join(str(h) for h in self.hidden)}）。\n"
-                    f"bash 里也看不到它，所以工具同样不读。可见范围："
-                    f"{', '.join(str(r) for r in self.visible_roots()) or '（无）'}",
-                    subject,
-                )
         return None
 
     # -- 挂载参数（bwrap 方言）---------------------------------------------
@@ -291,20 +308,30 @@ class Policy:
     def bwrap_mount_args(self) -> list[str]:
         """把策略翻译成 bwrap 挂载参数（不含命令部分）。
 
-        顺序有讲究：先 tmpfs 掉隐藏前缀，再把只读根挂出来，最后挂可写根
-        —— 后挂的覆盖先挂的，所以 `ro_roots=(项目,)` + `writable=(work,)`
-        的结果是「项目只读、其中 work/ 可写」。
+        顺序有讲究：先挂只读根和可写根，再 tmpfs 掉隐藏前缀；否则后挂的
+        父根会重新暴露隐藏区。hidden 内部如果有更窄的显式可见根，再最后
+        重新挂载，保留该根本身可见的语义。
         """
         if self.mode == "danger-full-access":
             return []
         args = ["--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp"]
-        for h in self.hidden:
-            args += ["--tmpfs", str(h)]
         for r in self.ro_roots:
             args += ["--ro-bind", str(r), str(r)]
         if self.mode == "workspace-write":
             for w in self.writable:
                 args += ["--bind", str(w), str(w)]
+        for h in self.hidden:
+            if h.is_dir():
+                args += ["--tmpfs", str(h)]
+            elif h.exists():
+                args += ["--ro-bind", "/dev/null", str(h)]
+        for root in self.visible_roots():
+            if not any(is_under(root, h) and root != h for h in self.hidden):
+                continue
+            if self.mode == "workspace-write" and root in self.writable:
+                args += ["--bind", str(root), str(root)]
+            else:
+                args += ["--ro-bind", str(root), str(root)]
         args += ["--chdir", str(self.cwd)]
         return args
 
@@ -328,6 +355,7 @@ def build_policy(
     *,
     ro: Iterable[str] = (),
     rw: Iterable[str] = (),
+    hidden: Iterable[str] = (),
     workdir: Path | str | None = None,
 ) -> Policy:
     """从命令行/环境变量构造策略。
@@ -336,6 +364,7 @@ def build_policy(
         mode: read-only / workspace-write / danger-full-access。
         ro: 额外只读可见的目录（如项目根 "."）。
         rw: 额外可写目录。
+        hidden: 沙箱中不可见（tmpfs 遮住）的目录或文件。
         workdir: 可写的工作目录，默认 work/。
     """
     work = canonical_path(workdir or DEFAULT_WORKDIR)
@@ -347,7 +376,7 @@ def build_policy(
         mode=mode,
         writable=tuple(writable),
         ro_roots=(canonical_path(PROJECT_ROOT), *(canonical_path(p) for p in ro)),
-        hidden=(),
+        hidden=tuple(canonical_path(p) for p in hidden),
         cwd=canonical_path(PROJECT_ROOT),
         memory_dir=memory,
     )

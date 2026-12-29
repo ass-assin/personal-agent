@@ -1,0 +1,31 @@
+2026-12-02 09:37:59.569 49753 INFO __main__ 145 [req-0c2352de-21a8-4a85-b1bb-b301ef5a58b4 - - - - -] kill all ocf running process before demote
+2026-12-02 09:37:59.571 49753 INFO __main__ 147 [req-0c2352de-21a8-4a85-b1bb-b301ef5a58b4 - - - - -] demote successfully
+2026-12-02 09:40:00.766 49831 INFO __main__ 145 [req-7ad1a348-9f2b-4907-b868-818ce36060fb - - - - -] kill all ocf running process before demote
+2026-12-02 09:40:00.767 49831 INFO __main__ 147 [req-7ad1a348-9f2b-4907-b868-818ce36060fb - - - - -] demote successfully
+2026-12-02 09:42:00.923 49909 INFO __main__ 145 [req-52580bba-22eb-49ba-ad91-3521e4c01b4a - - - - -] kill all ocf running process before demote
+2026-12-02 09:42:00.924 49909 INFO __main__ 147 [req-52580bba-22eb-49ba-ad91-3521e4c01b4a - - - - -] demote successfully
+2026-12-02 09:44:02.181 49987 INFO __main__ 145 [req-e4538b2b-8272-4b7a-8b92-2dbb26594c83 - - - - -] kill all ocf running process before demote
+2026-12-02 09:44:02.184 49987 INFO __main__ 147 [req-e4538b2b-8272-4b7a-8b92-2dbb26594c83 - - - - -] demote successfully
+2026-12-02 09:46:02.837 50066 INFO __main__ 145 [req-3d182cd3-fb82-4af6-a05d-c8b0cc6265b0 - - - - -] kill all ocf running process before demote
+2026-12-02 09:46:02.838 50066 INFO __main__ 147 [req-3d182cd3-fb82-4af6-a05d-c8b0cc6265b0 - - - - -] demote successfully
+2026-12-02 09:48:03.633 50142 INFO __main__ 145 [req-842069a0-9235-4454-a7c8-e6c583b151c5 - - - - -] kill all ocf running process before demote
+2026-12-02 09:48:03.635 50142 INFO __main__ 147 [req-842069a0-9235-4454-a7c8-e6c583b151c5 - - - - -] demote successfully
+2026-12-02 09:50:04.758 50214 INFO __main__ 145 [req-46630d94-59b0-40a7-8ef7-9115f2871269 - - - - -] kill all ocf running process before demote
+2026-12-02 09:50:04.759 50214 INFO __main__ 147 [req-46630d94-59b0-40a7-8ef7-9115f2871269 - - - - -] demote successfully
+2026-12-02 09:52:05.622 50292 INFO __main__ 145 [req-73e2713d-7009-4966-b200-b40bcd511da2 - - - - -] kill all ocf running process before demote
+2026-12-02 09:52:05.623 50292 INFO __main__ 147 [req-73e2713d-7009-4966-b200-b40bcd511da2 - - - - -] demote successfully
+2026-12-02 09:54:05.849 50370 INFO __main__ 145 [req-4d10df83-a759-4b2f-99e7-202cedeec7cf - - - - -] kill all ocf running process before demote
+2026-12-02 09:54:05.850 50370 INFO __main__ 147 [req-4d10df83-a759-4b2f-99e7-202cedeec7cf - - - - -] demote successfully
+2026-12-02 09:56:07.077 50448 INFO __main__ 145 [req-e205a833-72f5-4bb2-a657-917f64e97f85 - - - - -] kill all ocf running process before demote
+2026-12-02 09:56:07.080 50448 INFO __main__ 147 [req-e205a833-72f5-4bb2-a657-917f64e97f85 - - - - -] demote successfully
+2026-12-02 09:58:07.603 50526 INFO __main__ 145 [req-ebd8305d-fe83-4bbc-a22e-3f5b012c13b0 - - - - -] kill all ocf running process before demote
+2026-12-02 09:58:07.605 50526 INFO __main__ 147 [req-ebd8305d-fe83-4bbc-a22e-3f5b012c13b0 - - - - -] demote successfully
+2026-12-02 10:00:08.482 50613 INFO __main__ 145 [req-dd613392-7353-4dcb-ab53-22523f103db1 - - - - -] kill all ocf running process before demote
+2026-12-02 10:00:08.484 50613 INFO __main__ 147 [req-dd613392-7353-4dcb-ab53-22523f103db1 - - - - -] demote successfully
+2026-12-02 10:02:10.066 50691 INFO __main__ 145 [req-207cffae-0807-42cd-892c-20772785c6f1 - - - - -] kill all ocf running process before demote
+2026-12-02 10:02:10.068 50691 INFO __main__ 147 [req-207cffae-0807-42cd-892c-20772785c6f1 - - - - -] demote successfully
+2026-12-02 10:04:10.239 50900 INFO __main__ 145 [req-121b9651-539a-4025-a1d8-e2d9cdbfce54 - - - - -] kill all ocf running process before demote
+2026-12-02 10:04:10.241 50900 INFO __main__ 147 [req-121b9651-539a-4025-a1d8-e2d9cdbfce54 - - - - -] demote successfully
+2026-12-02 10:06:10.924 50971 INFO __main__ 145 [req-15678c4f-c355-4fa3-bf54-95fc79fae85c - - - - -] kill all ocf running process before demote
+2026-12-02 10:06:10.927 50971 INFO __main__ 147 [req-15678c4f-c355-4fa3-bf54-95fc79fae85c - - - - -] demote successfully
+2026-12-02 10:08:11.760 51046 INFO __main__ 145 [req-8378a231-f953-4486-9998-b09141c16343 - - - - -] kill all ocf running process before demote

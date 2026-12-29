@@ -1,0 +1,17 @@
+{
+  "id": "bf75-daisy-login",
+  "title": "场景2 基础网络改配后 daisy 前端登录鉴权失败",
+  "category": "fault_localization",
+  "fixture": "bf75-daisy-login",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/bf75-daisy-login.json",
+  "gold": "gold/bf75-daisy-login.json",
+  "prompt": "场景2：2026-12-24 15:07:38，基础网络改配成功后，daisy 前端登录鉴权失败。请只根据 work/logs 中的日志完成故障定界：判断归属组件、直接失败点、根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {"type": "diagnosis"}
+  ]
+}

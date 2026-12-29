@@ -1,0 +1,84 @@
+2026-12-10 12:03:25.948 433 INFO eventlet.wsgi.server 712 [req-80016114-cfaa-422b-b1b4-359d0bdd1f1a - - - - -] 188.87.23.55 - - [10/Dec/2026 12:03:25] "POST /v2/one_click_upgrade/check_upgrade_status HTTP/1.1" 200 205 0.019789
+2026-12-10 12:03:27.836 433 INFO alembic.runtime.migration 216 [req-5b438a27-a4a3-4d12-8140-e6b938cc84b9 - - - - -] Context impl PostgresqlImpl.
+2026-12-10 12:03:27.837 433 INFO alembic.runtime.migration 219 [req-5b438a27-a4a3-4d12-8140-e6b938cc84b9 - - - - -] Will assume transactional DDL.
+2026-12-10 12:03:27.854 433 INFO paas_lcm.workflow 57 [req-5b438a27-a4a3-4d12-8140-e6b938cc84b9 - - - - -] Workflow backend database upgraded successfully
+2026-12-10 12:03:27.855 433 INFO daisy.api.v2.tasks 632 [req-5b438a27-a4a3-4d12-8140-e6b938cc84b9 - - - - -] task Paas_scale_out_5, id 94018d2b-6f3e-4c62-a1d5-3b94de1367f3, status processing
+2026-12-10 12:03:27.855 433 INFO daisy.api.v2.tasks 632 [req-5b438a27-a4a3-4d12-8140-e6b938cc84b9 - - - - -] task Template_exportation_0, id aae92b9f-4f5d-45df-895a-51623ec7a18f, status processing
+2026-12-10 12:03:27.856 433 INFO daisy.api.v2.tasks 632 [req-5b438a27-a4a3-4d12-8140-e6b938cc84b9 - - - - -] task Upgrade_daisy_0, id 09e1a2a4-d239-4938-9dba-a523d1b46f41, status processing
+2026-12-10 12:03:27.872 433 INFO daisy.api.v2.tasks 656 [req-5b438a27-a4a3-4d12-8140-e6b938cc84b9 - - - - -] Paas Scale Out 94018d2b-6f3e-4c62-a1d5-3b94de1367f3 task stop flag is true
+2026-12-10 12:03:27.873 433 INFO daisy.api.v2.tasks 648 [req-5b438a27-a4a3-4d12-8140-e6b938cc84b9 - - - - -] task template_exportation task stop flag is false
+2026-12-10 12:03:27.896 433 INFO paas_lcm.domain.model.task.task 376 [req-5b438a27-a4a3-4d12-8140-e6b938cc84b9 - - - - -] action is operating: upgrade.upgrade_daisy
+2026-12-10 12:03:27.897 433 INFO daisy.api.v2.tasks 653 [req-5b438a27-a4a3-4d12-8140-e6b938cc84b9 - - - - -] Upgrade Daisy 09e1a2a4-d239-4938-9dba-a523d1b46f41 task stop flag is false
+2026-12-10 12:03:27.899 433 INFO eventlet.wsgi.server 712 [req-5b438a27-a4a3-4d12-8140-e6b938cc84b9 - - - - -] 188.87.23.55 - - [10/Dec/2026 12:03:27] "GET /v2/tasks/light_list?status=processing HTTP/1.1" 200 5966 1.922238
+2026-12-10 12:03:27.908 433 INFO eventlet.wsgi.server 712 [req-d1c499b8-4f8a-4553-9a00-b08807cdddad - - - - -] 188.87.23.55 - - [10/Dec/2026 12:03:27] "GET /v2/schemas/task HTTP/1.1" 200 1676 0.003412
+2026-12-14 09:50:33.961 426 INFO daisy.api.v2.tasks 632 [req-8e8415e9-1171-4bcb-bc44-02b6805eee0b - - - - -] task Paas_scale_out_5, id 94018d2b-6f3e-4c62-a1d5-3b94de1367f3, status processing
+2026-12-14 09:50:33.962 426 INFO daisy.api.v2.tasks 632 [req-8e8415e9-1171-4bcb-bc44-02b6805eee0b - - - - -] task Template_exportation_0, id aae92b9f-4f5d-45df-895a-51623ec7a18f, status processing
+2026-12-14 09:50:33.973 426 INFO daisy.api.v2.tasks 656 [req-8e8415e9-1171-4bcb-bc44-02b6805eee0b - - - - -] Paas Scale Out 94018d2b-6f3e-4c62-a1d5-3b94de1367f3 task stop flag is true
+2026-12-14 09:50:33.974 426 INFO daisy.api.v2.tasks 648 [req-8e8415e9-1171-4bcb-bc44-02b6805eee0b - - - - -] task template_exportation task stop flag is false
+2026-12-14 09:50:33.975 426 INFO eventlet.wsgi.server 712 [req-8e8415e9-1171-4bcb-bc44-02b6805eee0b - - - - -] 188.87.23.55 - - [14/Dec/2026 09:50:33] "GET /v2/tasks/light_list?status=processing HTTP/1.1" 200 4091 0.025502
+2026-12-14 10:00:10.890 426 INFO eventlet.wsgi.server 712 [req-6e66319a-160c-4e69-9b1e-39a7f6d6716d - - - - -] 10.166.204.130,188.87.23.223 - - [14/Dec/2026 10:00:10] "GET /v1/clusters HTTP/1.1" 200 3125 0.222373
+2026-12-14 10:00:11.039 426 INFO paas_lcm.api.cluster 125 [req-3347720b-dc2d-4bcd-98b3-786326b1bab7 - - - - -] scale in meta: {'cluster_id': '276836de-4209-4be6-8688-e1af28298338', 'type': 'scale_in', 'nodes_to_remove': ['8476567d-e1d1-4c4f-bff3-a1e920a8222f']}
+2026-12-14 10:00:11.047 426 INFO paas_lcm.api.backends.driver 89 [req-3347720b-dc2d-4bcd-98b3-786326b1bab7 - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-14 10:00:11.069 426 INFO paas_lcm.common.utils 1679 [req-3347720b-dc2d-4bcd-98b3-786326b1bab7 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-14 10:00:11.101 426 INFO paas_lcm.common.utils 3325 [req-3347720b-dc2d-4bcd-98b3-786326b1bab7 - - - - -] acquire cluster lock by /usr/local/lib/python3.11/site-packages/paas_lcm/common/utils.py;Func cluster_list_add;Line 3289, value: 276836de-4209-4be6-8688-e1af28298338
+2026-12-14 10:00:11.121 426 ERROR paas_lcm.api.backends.openpalette.api 183 [req-3347720b-dc2d-4bcd-98b3-786326b1bab7 - - - - -] scale out task Paas_scale_out_5 exists, can not create scale in tasks
+2026-12-14 10:00:11.121 426 INFO paas_lcm.common.utils 1679 [req-3347720b-dc2d-4bcd-98b3-786326b1bab7 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-14 10:00:11.155 426 INFO paas_lcm.common.utils 3355 [req-3347720b-dc2d-4bcd-98b3-786326b1bab7 - - - - -] release cluster lock by /usr/local/lib/python3.11/site-packages/paas_lcm/api/backends/openpalette/api.py;Func scale_in;Line 124, value: 276836de-4209-4be6-8688-e1af28298338
+2026-12-14 10:00:11.155 426 ERROR paas_lcm.api.backends.openpalette.api 161 [req-3347720b-dc2d-4bcd-98b3-786326b1bab7 - - - - -] cluster lock clear, cluster 276836de-4209-4be6-8688-e1af28298338 scale in failed, because scale out task Paas_scale_out_5 exists, can not create scale in tasks.: webob.exc.HTTPForbidden: scale out task Paas_scale_out_5 exists, can not create scale in tasks
+2026-12-14 10:00:11.155 426 ERROR paas_lcm.api.backends.openpalette.api Traceback (most recent call last):
+2026-12-14 10:00:11.155 426 ERROR paas_lcm.api.backends.openpalette.api   File "/usr/local/lib/python3.11/site-packages/paas_lcm/api/backends/openpalette/api.py", line 149, in scale_in
+2026-12-14 10:00:11.155 426 ERROR paas_lcm.api.backends.openpalette.api     self.check_can_create_scale_in_task(req, scale_in_type)
+2026-12-14 10:00:11.155 426 ERROR paas_lcm.api.backends.openpalette.api   File "/usr/local/lib/python3.11/site-packages/paas_lcm/api/backends/openpalette/api.py", line 184, in check_can_create_scale_in_task
+2026-12-14 10:00:11.155 426 ERROR paas_lcm.api.backends.openpalette.api     raise HTTPForbidden(explanation=msg)
+2026-12-14 10:00:11.155 426 ERROR paas_lcm.api.backends.openpalette.api webob.exc.HTTPForbidden: scale out task Paas_scale_out_5 exists, can not create scale in tasks
+2026-12-14 10:00:11.155 426 ERROR paas_lcm.api.backends.openpalette.api 
+2026-12-14 10:00:11.159 426 ERROR paas_lcm.api.cluster 137 [req-3347720b-dc2d-4bcd-98b3-786326b1bab7 - - - - -] cluster scale in failed.: scale out task Paas_scale_out_5 exists, can not create scale in tasks: webob.exc.HTTPForbidden: scale out task Paas_scale_out_5 exists, can not create scale in tasks
+2026-12-14 10:00:11.159 426 ERROR paas_lcm.api.cluster Traceback (most recent call last):
+2026-12-14 10:00:11.159 426 ERROR paas_lcm.api.cluster   File "/usr/local/lib/python3.11/site-packages/paas_lcm/api/cluster.py", line 133, in scale_in
+2026-12-14 10:00:11.159 426 ERROR paas_lcm.api.cluster     task_id = backend_driver.scale_in(req, meta)
+2026-12-14 10:00:11.159 426 ERROR paas_lcm.api.cluster               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-14 10:00:11.159 426 ERROR paas_lcm.api.cluster   File "/usr/local/lib/python3.11/site-packages/paas_lcm/api/backends/openpalette/api.py", line 149, in scale_in
+2026-12-14 10:00:11.159 426 ERROR paas_lcm.api.cluster     self.check_can_create_scale_in_task(req, scale_in_type)
+2026-12-14 10:00:11.159 426 ERROR paas_lcm.api.cluster   File "/usr/local/lib/python3.11/site-packages/paas_lcm/api/backends/openpalette/api.py", line 184, in check_can_create_scale_in_task
+2026-12-14 10:00:11.159 426 ERROR paas_lcm.api.cluster     raise HTTPForbidden(explanation=msg)
+2026-12-14 10:00:11.159 426 ERROR paas_lcm.api.cluster webob.exc.HTTPForbidden: scale out task Paas_scale_out_5 exists, can not create scale in tasks
+2026-12-14 10:00:11.159 426 ERROR paas_lcm.api.cluster 
+2026-12-14 10:00:11.163 426 INFO eventlet.wsgi.server 712 [req-3347720b-dc2d-4bcd-98b3-786326b1bab7 - - - - -] 10.166.204.130,188.87.23.231 - - [14/Dec/2026 10:00:11] "POST /v2/cluster/scale_in HTTP/1.1" 400 242 0.241637
+2026-12-14 10:00:20.677 426 INFO paas_lcm.infra.repo.host_repo 142 [req-16554ee3-bc48-48ac-8dde-40d96514f9b2 - - - - -] get host records: 3
+2026-12-15 11:27:49.924 426 INFO paas_lcm.infra.repo.host_repo 142 [req-2b93a9d7-99b2-4914-9ff2-149c36f5fc0a - - - - -] get host records: 3
+2026-12-15 11:27:50.005 426 INFO eventlet.wsgi.server 712 [req-2b93a9d7-99b2-4914-9ff2-149c36f5fc0a - - - - -] 188.87.23.55 - - [15/Dec/2026 11:27:50] "GET /v2/healthz HTTP/1.1" 200 578 0.104618
+2026-12-15 11:27:54.658 426 INFO paas_lcm.api.cluster 125 [req-e3dd435a-c076-49e0-a378-b5a4a66f3225 - - - - -] scale in meta: {'cluster_id': '276836de-4209-4be6-8688-e1af28298338', 'nodes_to_remove': ['8476567d-e1d1-4c4f-bff3-a1e920a8222f'], 'type': 'scale_in', 'auto_close_task': False}
+2026-12-15 11:27:54.663 426 INFO paas_lcm.api.backends.driver 89 [req-e3dd435a-c076-49e0-a378-b5a4a66f3225 - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-15 11:27:54.677 426 INFO paas_lcm.common.utils 1679 [req-e3dd435a-c076-49e0-a378-b5a4a66f3225 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-15 11:27:54.714 426 INFO paas_lcm.common.utils 3325 [req-e3dd435a-c076-49e0-a378-b5a4a66f3225 - - - - -] acquire cluster lock by /usr/local/lib/python3.11/site-packages/paas_lcm/common/utils.py;Func cluster_list_add;Line 3289, value: 276836de-4209-4be6-8688-e1af28298338
+2026-12-15 11:27:54.739 426 ERROR paas_lcm.api.backends.openpalette.api 183 [req-e3dd435a-c076-49e0-a378-b5a4a66f3225 - - - - -] scale out task Paas_scale_out_5 exists, can not create scale in tasks
+2026-12-15 11:27:54.741 426 INFO paas_lcm.common.utils 1679 [req-e3dd435a-c076-49e0-a378-b5a4a66f3225 - - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-15 11:27:54.777 426 INFO paas_lcm.common.utils 3355 [req-e3dd435a-c076-49e0-a378-b5a4a66f3225 - - - - -] release cluster lock by /usr/local/lib/python3.11/site-packages/paas_lcm/api/backends/openpalette/api.py;Func scale_in;Line 124, value: 276836de-4209-4be6-8688-e1af28298338
+2026-12-15 11:27:54.778 426 ERROR paas_lcm.api.backends.openpalette.api 161 [req-e3dd435a-c076-49e0-a378-b5a4a66f3225 - - - - -] cluster lock clear, cluster 276836de-4209-4be6-8688-e1af28298338 scale in failed, because scale out task Paas_scale_out_5 exists, can not create scale in tasks.: webob.exc.HTTPForbidden: scale out task Paas_scale_out_5 exists, can not create scale in tasks
+2026-12-15 11:27:54.778 426 ERROR paas_lcm.api.backends.openpalette.api Traceback (most recent call last):
+2026-12-15 11:27:54.778 426 ERROR paas_lcm.api.backends.openpalette.api   File "/usr/local/lib/python3.11/site-packages/paas_lcm/api/backends/openpalette/api.py", line 149, in scale_in
+2026-12-15 11:27:54.778 426 ERROR paas_lcm.api.backends.openpalette.api     self.check_can_create_scale_in_task(req, scale_in_type)
+2026-12-15 11:27:54.778 426 ERROR paas_lcm.api.backends.openpalette.api   File "/usr/local/lib/python3.11/site-packages/paas_lcm/api/backends/openpalette/api.py", line 184, in check_can_create_scale_in_task
+2026-12-15 11:27:54.778 426 ERROR paas_lcm.api.backends.openpalette.api     raise HTTPForbidden(explanation=msg)
+2026-12-15 11:27:54.778 426 ERROR paas_lcm.api.backends.openpalette.api webob.exc.HTTPForbidden: scale out task Paas_scale_out_5 exists, can not create scale in tasks
+2026-12-15 11:27:54.778 426 ERROR paas_lcm.api.backends.openpalette.api 
+2026-12-15 11:27:54.783 426 ERROR paas_lcm.api.cluster 137 [req-e3dd435a-c076-49e0-a378-b5a4a66f3225 - - - - -] cluster scale in failed.: scale out task Paas_scale_out_5 exists, can not create scale in tasks: webob.exc.HTTPForbidden: scale out task Paas_scale_out_5 exists, can not create scale in tasks
+2026-12-15 11:27:54.783 426 ERROR paas_lcm.api.cluster Traceback (most recent call last):
+2026-12-15 11:27:54.783 426 ERROR paas_lcm.api.cluster   File "/usr/local/lib/python3.11/site-packages/paas_lcm/api/cluster.py", line 133, in scale_in
+2026-12-15 11:27:54.783 426 ERROR paas_lcm.api.cluster     task_id = backend_driver.scale_in(req, meta)
+2026-12-15 11:27:54.783 426 ERROR paas_lcm.api.cluster               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-15 11:27:54.783 426 ERROR paas_lcm.api.cluster   File "/usr/local/lib/python3.11/site-packages/paas_lcm/api/backends/openpalette/api.py", line 149, in scale_in
+2026-12-15 11:27:54.783 426 ERROR paas_lcm.api.cluster     self.check_can_create_scale_in_task(req, scale_in_type)
+2026-12-15 11:27:54.783 426 ERROR paas_lcm.api.cluster   File "/usr/local/lib/python3.11/site-packages/paas_lcm/api/backends/openpalette/api.py", line 184, in check_can_create_scale_in_task
+2026-12-15 11:27:54.783 426 ERROR paas_lcm.api.cluster     raise HTTPForbidden(explanation=msg)
+2026-12-15 11:27:54.783 426 ERROR paas_lcm.api.cluster webob.exc.HTTPForbidden: scale out task Paas_scale_out_5 exists, can not create scale in tasks
+2026-12-15 11:27:54.783 426 ERROR paas_lcm.api.cluster 
+2026-12-15 11:27:54.792 426 INFO eventlet.wsgi.server 712 [req-e3dd435a-c076-49e0-a378-b5a4a66f3225 - - - - -] 188.87.23.55 - - [15/Dec/2026 11:27:54] "POST /v2/cluster/scale_in HTTP/1.1" 400 261 0.137198
+2026-12-15 11:28:22.975 426 INFO daisy.api.v2.tasks 632 [req-eac2fb43-53c2-4565-aa64-611435fc9529 - - - - -] task Paas_scale_in_3, id e18bdcfc-dddb-4828-ba34-3e33b9beb4bc, status complete
+2026-12-15 11:28:22.976 426 INFO daisy.api.v2.tasks 632 [req-eac2fb43-53c2-4565-aa64-611435fc9529 - - - - -] task Paas_scale_out_5, id 94018d2b-6f3e-4c62-a1d5-3b94de1367f3, status processing
+2026-12-15 11:28:22.977 426 INFO daisy.api.v2.tasks 632 [req-eac2fb43-53c2-4565-aa64-611435fc9529 - - - - -] task Paas_scale_in_4, id 08da37e8-b175-4879-bde7-d1ecd55023df, status complete
+2026-12-15 11:28:23.362 426 INFO eventlet.wsgi.server 712 [req-ef0d0994-bed8-4be1-a305-8daca9ad4f4b - - - - -] 188.87.23.55 - - [15/Dec/2026 11:28:23] "GET /v1/discover/nodes?limit=10000 HTTP/1.1" 200 7715 0.016526
+2026-12-15 11:28:23.390 426 INFO daisy.api.v2.tasks 632 [req-1450bc28-7745-4daa-acd8-3af59d228a95 - - - - -] task Paas_scale_out_5, id 94018d2b-6f3e-4c62-a1d5-3b94de1367f3, status processing
+2026-12-15 11:28:23.391 426 INFO daisy.api.v2.tasks 632 [req-1450bc28-7745-4daa-acd8-3af59d228a95 - - - - -] task Template_exportation_0, id aae92b9f-4f5d-45df-895a-51623ec7a18f, status processing
+2026-12-15 11:28:23.404 426 INFO daisy.api.v2.tasks 656 [req-1450bc28-7745-4daa-acd8-3af59d228a95 - - - - -] Paas Scale Out 94018d2b-6f3e-4c62-a1d5-3b94de1367f3 task stop flag is true
+2026-12-15 11:28:23.407 426 INFO daisy.api.v2.tasks 648 [req-1450bc28-7745-4daa-acd8-3af59d228a95 - - - - -] task template_exportation task stop flag is false

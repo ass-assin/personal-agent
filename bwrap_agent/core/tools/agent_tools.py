@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 from ..interaction import inbox as inbox_mod
 from ..isolation import policy as policy_mod
 from ..runtime import schema
+from ..runtime import validators as validators_mod
 
 if TYPE_CHECKING:
     from ..runtime.runtime import AgentHandle, AgentRuntime
@@ -73,14 +74,23 @@ def _resolve_target(agents: "AgentRuntime", current: "AgentHandle",
 
 
 def _normalize_spawn_arguments(
-        *, prompt: object, name: object, preset: object,
+        *, prompt: object, prompt_path: object, name: object, preset: object,
         model: object, base_url: object, temperature: object,
         max_output_tokens: object, allowed_tools: object,
         permission_mode: object, max_steps: object,
-        max_seconds: object, output_schema: object) -> tuple[dict | None, str]:
+        max_seconds: object, output_schema: object,
+        checkpoint_fraction: object = None,
+        checkpoint_artifact: object = None) -> tuple[dict | None, str]:
     """校验并归一化 spawn_agent 参数，返回 (参数, 错误信息)。"""
-    if not isinstance(prompt, str) or not prompt.strip():
+    if prompt is None and prompt_path is None:
+        return None, "错误：prompt 或 prompt_path 必须提供其一"
+    if prompt is not None and prompt_path is not None:
+        return None, "错误：prompt 和 prompt_path 只能提供其一"
+    if prompt is not None and (not isinstance(prompt, str) or not prompt.strip()):
         return None, "错误：prompt 必须是非空字符串"
+    if prompt_path is not None and (
+            not isinstance(prompt_path, str) or not prompt_path.strip()):
+        return None, "错误：prompt_path 必须是非空字符串"
     if name is not None and not isinstance(name, str):
         return None, "错误：name 必须是字符串"
     label = (name or "").strip() or "worker"
@@ -127,6 +137,18 @@ def _normalize_spawn_arguments(
         if not math.isfinite(seconds) or seconds < 0:
             return None, "错误：max_seconds 必须是非负数（0 表示不限制）"
         max_seconds = seconds
+    if checkpoint_fraction is not None:
+        if (not isinstance(checkpoint_fraction, (int, float))
+                or isinstance(checkpoint_fraction, bool)):
+            return None, "错误：checkpoint_fraction 必须是 0~1 之间的数字"
+        fraction = float(checkpoint_fraction)
+        if not math.isfinite(fraction) or not (0 < fraction < 1):
+            return None, "错误：checkpoint_fraction 必须满足 0 < x < 1"
+        checkpoint_fraction = fraction
+    if checkpoint_artifact is not None and (
+            not isinstance(checkpoint_artifact, str)
+            or not checkpoint_artifact.strip()):
+        return None, "错误：checkpoint_artifact 必须是非空字符串"
     if output_schema is not None:
         try:
             json.dumps(output_schema, ensure_ascii=False, allow_nan=False)
@@ -137,6 +159,8 @@ def _normalize_spawn_arguments(
         except ValueError as exc:
             return None, f"错误：{exc}"
     return {
+        "prompt": prompt,
+        "prompt_path": prompt_path,
         "label": label,
         "preset": preset,
         "model": model,
@@ -147,6 +171,8 @@ def _normalize_spawn_arguments(
         "permission_mode": permission_mode,
         "max_steps": max_steps,
         "max_seconds": max_seconds,
+        "checkpoint_fraction": checkpoint_fraction,
+        "checkpoint_artifact": checkpoint_artifact,
         "output_schema": output_schema,
     }, ""
 
@@ -245,7 +271,7 @@ def _build_child_model(base_model, args: dict):
     return dataclasses.replace(child_model, **updates)
 
 
-def _spawn_success_message(child) -> str:
+def _spawn_success_message(child, wall_clock_note: str = "") -> str:
     return (
         f"已启动子 agent {child.name}（agent_id={child.agent_id}，"
         f"session_id={child.descriptor.session_id}）。它在后台独立运行，"
@@ -253,14 +279,18 @@ def _spawn_success_message(child) -> str:
         f"可用 list_agents 查看状态，wait_agent(\"{child.agent_id}\") 等待结果，"
         f"send_message(\"{child.agent_id}\", ...) 补充要求，"
         f"interrupt_agent(\"{child.agent_id}\") 请求中断。"
+        f"{wall_clock_note}"
     )
 
 
 def spawn_agent(policy: "policy_mod.Policy", agents: "AgentRuntime",
                 agent_id: str,
-                prompt: str, name: str | None = None,
+                prompt: str | None = None, name: str | None = None,
+                prompt_path: str | None = None,
                 max_steps: int | None = None,
                 max_seconds: float | None = None,
+                checkpoint_fraction: float | None = None,
+                checkpoint_artifact: str | None = None,
                 output_schema: dict | None = None,
                 scope=None,
                 preset: str | None = None,
@@ -275,18 +305,33 @@ def spawn_agent(policy: "policy_mod.Policy", agents: "AgentRuntime",
     if error:
         return error
     args, error = _normalize_spawn_arguments(
-        prompt=prompt, name=name, preset=preset, model=model,
+        prompt=prompt, prompt_path=prompt_path, name=name, preset=preset, model=model,
         base_url=base_url, temperature=temperature,
         max_output_tokens=max_output_tokens, allowed_tools=allowed_tools,
         permission_mode=permission_mode, max_steps=max_steps,
-        max_seconds=max_seconds, output_schema=output_schema)
+        max_seconds=max_seconds, output_schema=output_schema,
+        checkpoint_fraction=checkpoint_fraction,
+        checkpoint_artifact=checkpoint_artifact)
     if error:
         return error
-    child_max_seconds, parent_exhausted = _cap_child_wall_clock(
-        policy, args["max_seconds"])
-    if parent_exhausted:
-        return ("错误：本轮墙钟预算已用尽，不能启动新的子 agent；"
-                "请立即收口本轮结果。")
+    prompt_text = args["prompt"]
+    if args["prompt_path"]:
+        resolved_prompt_path = policy.resolve_path(args["prompt_path"])
+        denial = policy.check_path(resolved_prompt_path, "read")
+        if denial is not None:
+            return "错误：无法读取 prompt_path：\n" + denial.render(policy.mode)
+        if not resolved_prompt_path.is_file():
+            return f"错误：prompt_path 不是文件：{resolved_prompt_path}"
+        try:
+            if resolved_prompt_path.stat().st_size > 2_000_000:
+                return (
+                    f"错误：prompt_path 文件过大（>2MB）：{resolved_prompt_path}"
+                )
+            prompt_text = resolved_prompt_path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            return f"错误：无法读取 prompt_path {resolved_prompt_path}：{exc}"
+        if not prompt_text.strip():
+            return f"错误：prompt_path 文件为空：{resolved_prompt_path}"
     try:
         parent_desc = parent.descriptor
         resolved_preset = None
@@ -302,6 +347,32 @@ def spawn_agent(policy: "policy_mod.Policy", agents: "AgentRuntime",
                     preset_parent, args["preset"], policy=policy)
             except presets_mod.PresetError as exc:
                 return f"错误：{exc}"
+        preset_budget = (
+            resolved_preset.budget if resolved_preset is not None else None
+        )
+        preset_steps = (
+            preset_budget.max_steps if preset_budget is not None else None
+        )
+        preset_seconds = (
+            preset_budget.max_seconds if preset_budget is not None else None
+        )
+        effective_steps = args["max_steps"]
+        if preset_steps is not None:
+            if effective_steps is None or effective_steps == 0:
+                effective_steps = preset_steps
+            elif preset_steps != 0:
+                effective_steps = min(effective_steps, preset_steps)
+        effective_seconds = args["max_seconds"]
+        if preset_seconds is not None:
+            if effective_seconds is None or effective_seconds == 0:
+                effective_seconds = preset_seconds
+            elif preset_seconds != 0:
+                effective_seconds = min(effective_seconds, preset_seconds)
+        child_max_seconds, parent_exhausted = _cap_child_wall_clock(
+            policy, effective_seconds)
+        if parent_exhausted:
+            return ("错误：本轮墙钟预算已用尽，不能启动新的子 agent；"
+                    "请立即收口本轮结果。")
         base_scope = (resolved_preset.tool_scope if resolved_preset is not None
                       else (scope if scope is not None
                             else parent_desc.tool_scope))
@@ -328,11 +399,15 @@ def spawn_agent(policy: "policy_mod.Policy", agents: "AgentRuntime",
             parent_desc, name=args["label"], model=child_model,
             prompt=child_prompt, tool_scope=child_tool_scope,
             policy=child_policy, output_schema=child_output_schema,
-            preset=args["preset"])
+            preset=args["preset"],
+            validators=(resolved_preset.validators
+                        if resolved_preset is not None else None))
         child = agents.spawn(parent, descriptor=child_desc)
         try:
-            agents.start_turn(child, prompt, max_steps=args["max_steps"],
-                              max_seconds=child_max_seconds)
+            agents.start_turn(child, prompt_text, max_steps=effective_steps,
+                              max_seconds=child_max_seconds,
+                              checkpoint_fraction=args["checkpoint_fraction"],
+                              checkpoint_artifact=args["checkpoint_artifact"])
         except BaseException:
             try:
                 agents.dispose(child.agent_id)
@@ -341,7 +416,20 @@ def spawn_agent(policy: "policy_mod.Policy", agents: "AgentRuntime",
             raise
     except Exception as exc:
         return f"错误：无法启动子 agent：{exc}"
-    return _spawn_success_message(child)
+    wall_clock_note = ""
+    if child_max_seconds is not None:
+        requested = effective_seconds
+        if requested is not None and requested > child_max_seconds:
+            wall_clock_note = (
+                f"\n注意：父会话剩余墙钟更短，子 agent 请求的 {requested:.0f}s "
+                f"已截断为 {child_max_seconds:.0f}s；请尽早收口。"
+            )
+        elif requested is None or requested == 0:
+            wall_clock_note = (
+                f"\n注意：子 agent 墙钟预算已按父会话剩余时间设为 "
+                f"{child_max_seconds:.0f}s；请在父预算内完成。"
+            )
+    return _spawn_success_message(child, wall_clock_note)
 
 
 def structured_output(policy: "policy_mod.Policy",
@@ -358,8 +446,17 @@ def structured_output(policy: "policy_mod.Policy",
     problems = schema.find_argument_violations(output_schema, payload)
     if problems:
         return schema.format_argument_error("structured_output", problems)
+    specs = _bwrap_output_capture.get("validators")
+    results = validators_mod.run_validators(
+        specs or [], payload, policy=policy,
+        session=_bwrap_output_capture.get("session"))
+    if any(result.problems for result in results):
+        return validators_mod.format_validator_error(results)
     _bwrap_output_capture["called"] = True
     _bwrap_output_capture["value"] = copy.deepcopy(payload)
+    if results:
+        _bwrap_output_capture["validator_results"] = [
+            result.audit() for result in results]
     return "已记录结构化输出，本轮将以此作为最终结果结束。"
 
 
@@ -416,10 +513,9 @@ def wait_agent(policy: "policy_mod.Policy", agents: "AgentRuntime",
     try:
         timeout = 60.0 if timeout_seconds is None else float(timeout_seconds)
     except (TypeError, ValueError):
-        return "错误：timeout_seconds 必须是数字（0-600 秒）"
+        return "错误：timeout_seconds 必须是数字"
     if timeout <= 0:
         return "错误：timeout_seconds 必须大于 0"
-    timeout = min(timeout, 600.0)
     if handle.state == "stopped" and handle.last_result is None and handle.last_error is None:
         return f"错误：agent {handle.name}（{handle.agent_id}）已停止，没有结果"
     parent_left = policy.time_left()

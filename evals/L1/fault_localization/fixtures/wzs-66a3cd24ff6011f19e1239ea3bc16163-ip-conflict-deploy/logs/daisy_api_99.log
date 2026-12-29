@@ -1,0 +1,331 @@
+2026-12-24 12:58:28.572 192 INFO daisy.cmd.api 133 [req-c392abc1-0f7b-4f8b-81cf-c251f09c19fc - - - - -] db type is mysql+pymysql
+2026-12-24 12:58:28.572 192 INFO daisy.cmd.api 168 [req-c392abc1-0f7b-4f8b-81cf-c251f09c19fc - - - - -] run keep_pxe_status in new process
+2026-12-24 12:58:28.885 353 INFO paas_lcm.infra.repo.host_repo 150 [req-22fd6cec-7994-4ec6-a31f-b0881e97c3f7 fake_user - - - -] get host records: 0
+2026-12-24 12:58:28.889 353 WARNING daisy.common.db_retry 66 [req-22fd6cec-7994-4ec6-a31f-b0881e97c3f7 fake_user - - - -] get retry strategy for exception: NotFound: paas_lcm.common.exception.NotFound: local host not found
+2026-12-24 12:58:28.889 353 WARNING daisy.common.db_retry 75 [req-22fd6cec-7994-4ec6-a31f-b0881e97c3f7 fake_user - - - -] no retry strategy found: paas_lcm.common.exception.NotFound: local host not found
+2026-12-24 12:58:28.890 353 WARNING daisy.cmd.keep_pxe_status 31 [req-22fd6cec-7994-4ec6-a31f-b0881e97c3f7 fake_user - - - -] not found host: local host not found, skip maintain pxe server: paas_lcm.common.exception.NotFound: local host not found
+2026-12-24 12:58:28.900 192 INFO paas_lcm.infra.shared_data.manager 18 [req-c392abc1-0f7b-4f8b-81cf-c251f09c19fc - - - - -] start shared data manager for 2 workers
+2026-12-24 12:58:31.382 192 INFO paas_lcm.api.thirdpkg_upgrade 16 [req-adeecafe-a8bd-4626-8f5b-c91189b821e4 fake user - - - -] init DH upgrade controller
+2026-12-24 12:58:31.383 192 INFO paas_lcm.api.thirdpkg_rollback 16 [req-adeecafe-a8bd-4626-8f5b-c91189b821e4 fake user - - - -] init DH rollback controller
+2026-12-24 12:58:31.546 192 INFO daisy.api.backends.plugins.clove.target 107 [req-adeecafe-a8bd-4626-8f5b-c91189b821e4 fake user - - - -] init clove config target
+2026-12-24 12:58:31.715 192 WARNING daisy.common.utils 490 [req-adeecafe-a8bd-4626-8f5b-c91189b821e4 fake user - - - -] The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-24 12:58:32.027 192 INFO daisy.common.wsgi 334 [req-adeecafe-a8bd-4626-8f5b-c91189b821e4 fake user - - - -] Starting 2 workers
+2026-12-24 12:58:32.031 192 INFO daisy.common.wsgi 446 [req-adeecafe-a8bd-4626-8f5b-c91189b821e4 fake user - - - -] Started child 729
+2026-12-24 12:58:32.035 729 INFO eventlet.wsgi.server 1068 [req-adeecafe-a8bd-4626-8f5b-c91189b821e4 fake user - - - -] (729) wsgi starting up on https://192.168.77.99:29292
+2026-12-24 12:58:32.036 192 INFO daisy.common.wsgi 446 [req-adeecafe-a8bd-4626-8f5b-c91189b821e4 fake user - - - -] Started child 730
+2026-12-24 12:58:32.038 192 INFO daisy.cmd.api 264 [-] wait master daisy-api up...
+2026-12-24 12:58:32.039 730 INFO eventlet.wsgi.server 1068 [req-adeecafe-a8bd-4626-8f5b-c91189b821e4 fake user - - - -] (730) wsgi starting up on https://192.168.77.99:29292
+2026-12-24 12:58:32.046 192 INFO daisy.cmd.api 233 [req-adeecafe-a8bd-4626-8f5b-c91189b821e4 fake user - - - -] main:Excuting execute_maintains_hook()
+2026-12-24 12:58:32.046 192 INFO daisy.cmd.api 218 [req-adeecafe-a8bd-4626-8f5b-c91189b821e4 fake user - - - -] start check database service...
+2026-12-24 12:58:32.309 729 INFO eventlet.wsgi.server 712 [req-5dfb6f60-31f6-4b17-a129-307ac6a656fe - - - - -] 192.168.77.99 - - [24/Dec/2026 12:58:32] "GET /v2/global_config HTTP/1.1" 201 210 0.254827
+2026-12-24 12:58:32.312 192 INFO daisy.cmd.api 247 [-] start execute universal hooks
+2026-12-24 12:58:32.312 192 INFO daisy.cmd.api 250 [-] clear trust key files
+2026-12-24 12:58:32.324 729 INFO daisy.api.v2.upgrade 312 [req-b43be14d-b705-49e8-be43-972116b00d26 - - - - -] start get backend driver
+2026-12-24 12:58:32.325 729 INFO paas_lcm.api.backends.driver 89 [req-b43be14d-b705-49e8-be43-972116b00d26 - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-24 12:58:32.325 729 INFO eventlet.wsgi.server 712 [req-b43be14d-b705-49e8-be43-972116b00d26 - - - - -] 192.168.77.99 - - [24/Dec/2026 12:58:32] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.003126
+2026-12-24 12:58:32.333 729 INFO paas_lcm.api.backends.openpalette.upgrade 148 [req-e68bcb12-288e-45f9-b4c9-df2ca085df05 fake_user - - - -] no openpalette cluster
+2026-12-24 12:58:32.618 730 INFO daisy.api.v2.upgrade 312 [req-ccddc0a1-afcb-4f51-bdae-39c644be0a44 - - - - -] start get backend driver
+2026-12-24 12:58:32.618 730 INFO paas_lcm.api.backends.driver 89 [req-ccddc0a1-afcb-4f51-bdae-39c644be0a44 - - - - -] Loading deployment backend 'thirdpkg.api.API'
+2026-12-24 12:58:32.619 730 INFO paas_lcm.api.backends.thirdpkg.common 172 [-] start check_thirdpkg_upgrade_or_rollback_result...
+2026-12-24 12:58:32.621 730 INFO eventlet.wsgi.server 712 [req-ccddc0a1-afcb-4f51-bdae-39c644be0a44 - - - - -] 192.168.77.99 - - [24/Dec/2026 12:58:32] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.284206
+2026-12-24 12:58:32.622 192 WARNING daisy.cmd.restart_check_os_upgrade 20 [-] Open restart_get_os_progress_flag failed: [Errno 2] No such file or directory: '/var/lib/daisy/restart_get_os_progress_flag'.: FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/daisy/restart_get_os_progress_flag'
+2026-12-24 12:58:32.635 730 INFO daisy.api.v2.upgrade 312 [req-5c921075-a45d-4e68-8400-c8b5baf1c010 - - - - -] start get backend driver
+2026-12-24 12:58:32.635 730 INFO paas_lcm.api.backends.driver 89 [req-5c921075-a45d-4e68-8400-c8b5baf1c010 - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-24 12:58:32.636 730 INFO eventlet.wsgi.server 712 [req-5c921075-a45d-4e68-8400-c8b5baf1c010 - - - - -] 192.168.77.99 - - [24/Dec/2026 12:58:32] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.003389
+2026-12-24 12:58:32.643 730 INFO paas_lcm.api.backends.openpalette.upgrade 148 [req-2db8fac6-0b6f-4c50-85f8-52da12f8be47 fake_user - - - -] no openpalette cluster
+2026-12-24 12:58:32.647 729 INFO daisy.api.v2.upgrade 312 [req-96eff751-fca1-4551-96f5-8b1b0ab31ad3 - - - - -] start get backend driver
+2026-12-24 12:58:32.648 729 INFO paas_lcm.api.backends.driver 89 [req-96eff751-fca1-4551-96f5-8b1b0ab31ad3 - - - - -] Loading deployment backend 'thirdpkg.api.API'
+2026-12-24 12:58:32.649 729 INFO paas_lcm.api.backends.thirdpkg.common 172 [-] start check_thirdpkg_upgrade_or_rollback_result...
+2026-12-24 12:58:32.650 729 INFO eventlet.wsgi.server 712 [req-96eff751-fca1-4551-96f5-8b1b0ab31ad3 - - - - -] 192.168.77.99 - - [24/Dec/2026 12:58:32] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.004871
+2026-12-24 12:58:32.651 192 INFO daisy.cmd.api 255 [-] execute universal hooks success
+2026-12-24 12:58:34.364 730 WARNING oslo_policy.policy 416 [req-4b174b30-f0b4-4dbf-856c-aa1aa31eaefe - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 12:58:34.364 730 WARNING oslo_policy.policy 416 [req-4b174b30-f0b4-4dbf-856c-aa1aa31eaefe - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 12:58:34.689 730 INFO eventlet.wsgi.server 712 [req-4b174b30-f0b4-4dbf-856c-aa1aa31eaefe - - - - -] 192.168.77.99 - - [24/Dec/2026 12:58:34] "GET /v1/clusters?limit=20&sort_key=name&sort_dir=asc HTTP/1.1" 200 1105 0.337961
+2026-12-24 12:58:35.885 729 WARNING oslo_policy.policy 416 [req-e448fc1e-2f66-432d-a29d-699f17997709 - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 12:58:35.886 729 WARNING oslo_policy.policy 416 [req-e448fc1e-2f66-432d-a29d-699f17997709 - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 12:58:35.912 729 INFO eventlet.wsgi.server 712 [req-e448fc1e-2f66-432d-a29d-699f17997709 - - - - -] 192.168.77.99 - - [24/Dec/2026 12:58:35] "GET /v1/clusters?limit=20&sort_key=name&sort_dir=asc&type=Default HTTP/1.1" 200 1105 0.038752
+2026-12-24 12:58:37.047 192 INFO daisy.cmd.api 208 [req-adeecafe-a8bd-4626-8f5b-c91189b821e4 fake user - - - -] start check keystone service...
+2026-12-24 12:58:37.049 192 INFO daisy.common.utils 2446 [req-adeecafe-a8bd-4626-8f5b-c91189b821e4 fake user - - - -] _check_keystone_service execute completely
+2026-12-24 12:58:37.049 192 INFO daisy.cmd.api 227 [req-adeecafe-a8bd-4626-8f5b-c91189b821e4 fake user - - - -] external services is normal.
+2026-12-24 12:58:37.057 192 INFO daisy.cmd.api 99 [req-1d90637a-b3e0-44c4-8225-640bcae5aece fake_user - - - -] master node: ha status is []
+2026-12-24 12:58:37.057 192 INFO daisy.cmd.api 236 [req-1d90637a-b3e0-44c4-8225-640bcae5aece fake_user - - - -] main: Executing master_maintains_hook()
+2026-12-24 12:58:37.058 192 INFO paas_lcm.common.utils 1679 [req-1d90637a-b3e0-44c4-8225-640bcae5aece fake_user - - - -] Execute command 'cd /var/lib/daisy/tecs/ && python update_daisy_process.py'
+2026-12-24 12:58:37.148 729 WARNING oslo_policy.policy 416 [req-67b3fa5e-bcf7-44b8-b107-d91311582e6d - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 12:58:37.149 729 WARNING oslo_policy.policy 416 [req-67b3fa5e-bcf7-44b8-b107-d91311582e6d - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 12:58:37.203 729 INFO eventlet.wsgi.server 712 [req-67b3fa5e-bcf7-44b8-b107-d91311582e6d - - - - -] 192.168.77.99 - - [24/Dec/2026 12:58:37] "GET /v1/roles/detail?limit=2000&cluster_id=56462f7e-6d16-45cf-8337-aa5759ff6043&name=reverse_proxy HTTP/1.1" 200 215 0.055897
+2026-12-24 12:58:38.583 729 INFO eventlet.wsgi.server 712 [req-9ec69587-f1a1-4786-bb79-2dc1ffea1d4f - - - - -] 192.168.77.99 - - [24/Dec/2026 12:58:38] "POST /v1/roles HTTP/1.1" 201 1122 0.054868
+2026-12-24 12:58:39.568 730 INFO eventlet.wsgi.server 712 [req-d9acdded-40af-4cc3-b0ac-ce42cff06fda - - - - -] 192.168.77.99 - - [24/Dec/2026 12:58:39] "GET /v2/global_config HTTP/1.1" 201 210 0.004433
+2026-12-24 12:58:39.741 729 INFO eventlet.wsgi.server 712 [req-8024d8c0-4cc6-4c25-9fcf-a3d8f4da0346 - - - - -] 192.168.77.99 - - [24/Dec/2026 12:58:39] "GET /v2/global_config HTTP/1.1" 201 210 0.005580
+2026-12-24 12:58:41.753 729 INFO paas_lcm.api.one_click_upgrade 173 [req-867932f4-a9b9-4a85-97b5-3e216dc977d1 - - - - -] no reboot task for openpalette cluster
+2026-12-24 12:58:41.754 729 INFO eventlet.wsgi.server 712 [req-867932f4-a9b9-4a85-97b5-3e216dc977d1 - - - - -] 192.168.77.99 - - [24/Dec/2026 12:58:41] "POST /v2/one_click_upgrade/check_upgrade_status HTTP/1.1" 200 205 0.011623
+2026-12-24 12:58:42.412 729 INFO alembic.runtime.migration 216 [req-daa9e73b-0885-4bd1-ac91-7b533df4545d - - - - -] Context impl MySQLImpl.
+2026-12-24 12:58:42.413 729 INFO alembic.runtime.migration 219 [req-daa9e73b-0885-4bd1-ac91-7b533df4545d - - - - -] Will assume non-transactional DDL.
+2026-12-24 12:58:42.482 729 INFO alembic.runtime.migration 622 [req-daa9e73b-0885-4bd1-ac91-7b533df4545d - - - - -] Running upgrade  -> 1cea328f0f65, initial_logbook_details_tables
+2026-12-24 12:58:43.035 729 INFO alembic.runtime.migration 622 [req-daa9e73b-0885-4bd1-ac91-7b533df4545d - - - - -] Running upgrade 1cea328f0f65 -> 1c783c0c2875, Replace exception and stacktrace with failure column
+2026-12-24 12:58:43.235 729 INFO alembic.runtime.migration 622 [req-daa9e73b-0885-4bd1-ac91-7b533df4545d - - - - -] Running upgrade 1c783c0c2875 -> 84d6e888850, Add task detail type
+2026-12-24 12:58:43.285 729 INFO alembic.runtime.migration 622 [req-daa9e73b-0885-4bd1-ac91-7b533df4545d - - - - -] Running upgrade 84d6e888850 -> 14b227d79a87
+2026-12-24 12:58:43.344 729 INFO alembic.runtime.migration 622 [req-daa9e73b-0885-4bd1-ac91-7b533df4545d - - - - -] Running upgrade 14b227d79a87 -> 589dccdf2b6e, Rename taskdetails to atomdetails
+2026-12-24 12:58:43.378 729 INFO alembic.runtime.migration 622 [req-daa9e73b-0885-4bd1-ac91-7b533df4545d - - - - -] Running upgrade 589dccdf2b6e -> 3162c0f3f8e4, Add 'revert_results' and 'revert_failure' atom detail column.
+2026-12-24 12:58:43.518 729 INFO alembic.runtime.migration 622 [req-daa9e73b-0885-4bd1-ac91-7b533df4545d - - - - -] Running upgrade 3162c0f3f8e4 -> 2ad4984f2864, Switch postgres to json native type.
+2026-12-24 12:58:43.520 729 INFO alembic.runtime.migration 622 [req-daa9e73b-0885-4bd1-ac91-7b533df4545d - - - - -] Running upgrade 2ad4984f2864 -> 0bc3e1a3c135, set_result_meduimtext_type
+2026-12-24 12:58:43.666 729 INFO alembic.runtime.migration 622 [req-daa9e73b-0885-4bd1-ac91-7b533df4545d - - - - -] Running upgrade 0bc3e1a3c135 -> 6df9422fcb43, fix flowdetails meta size
+2026-12-24 12:58:43.798 729 INFO alembic.runtime.migration 622 [req-daa9e73b-0885-4bd1-ac91-7b533df4545d - - - - -] Running upgrade 6df9422fcb43 -> 40fc8c914bd2, fix atomdetails failure size
+2026-12-24 12:58:44.037 729 INFO paas_lcm.workflow 57 [req-daa9e73b-0885-4bd1-ac91-7b533df4545d - - - - -] Workflow backend database upgraded successfully
+2026-12-24 12:58:44.038 729 INFO eventlet.wsgi.server 712 [req-daa9e73b-0885-4bd1-ac91-7b533df4545d - - - - -] 192.168.77.99 - - [24/Dec/2026 12:58:44] "GET /v2/tasks/light_list?status=processing HTTP/1.1" 200 203 2.271998
+2026-12-24 12:58:44.039 192 INFO Silence Install Restart 44 [req-1d90637a-b3e0-44c4-8225-640bcae5aece fake_user - - - -] no silence install task in processing.
+2026-12-24 12:58:44.051 730 INFO daisy.api.v2.upgrade 122 [req-a437e659-dd0a-48f1-8ff2-bebd08447ff0 - - - - -] start get backend driver
+2026-12-24 12:58:44.052 730 INFO paas_lcm.api.backends.driver 89 [req-a437e659-dd0a-48f1-8ff2-bebd08447ff0 - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-24 12:58:44.053 730 INFO eventlet.wsgi.server 712 [req-a437e659-dd0a-48f1-8ff2-bebd08447ff0 - - - - -] 192.168.77.99 - - [24/Dec/2026 12:58:44] "POST /v2/upgrade/check_reboot_result HTTP/1.1" 201 248 0.004086
+2026-12-24 12:58:44.054 192 INFO daisy.cmd.api 178 [req-1d90637a-b3e0-44c4-8225-640bcae5aece fake_user - - - -] start sync local host resolve
+2026-12-24 12:58:44.054 192 INFO paas_lcm.common.utils 1679 [req-1d90637a-b3e0-44c4-8225-640bcae5aece fake_user - - - -] Execute command 'python /var/lib/daisy/scripts/sync_local_host_resolv.py'
+2026-12-24 12:58:44.055 730 INFO paas_lcm.api.backends.openpalette.upgrade 96 [-] no openpalette cluster
+2026-12-24 12:58:46.766 1356 INFO paas_lcm.infra.repo.host_repo 150 [req-da702620-d920-431c-98e1-90d0b852cc3e - - - - -] get host records: 0
+2026-12-24 12:58:46.769 1356 WARNING daisy.common.db_retry 66 [req-da702620-d920-431c-98e1-90d0b852cc3e - - - - -] get retry strategy for exception: NotFound: paas_lcm.common.exception.NotFound: local host not found
+2026-12-24 12:58:46.769 1356 WARNING daisy.common.db_retry 75 [req-da702620-d920-431c-98e1-90d0b852cc3e - - - - -] no retry strategy found: paas_lcm.common.exception.NotFound: local host not found
+2026-12-24 12:58:46.770 1356 CRITICAL daisy 203 [req-da702620-d920-431c-98e1-90d0b852cc3e - - - - -] Unhandled error: paas_lcm.common.exception.NotFound: local host not found
+2026-12-24 12:58:46.770 1356 ERROR daisy Traceback (most recent call last):
+2026-12-24 12:58:46.770 1356 ERROR daisy   File "/var/lib/daisy/scripts/sync_local_host_resolv.py", line 17, in <module>
+2026-12-24 12:58:46.770 1356 ERROR daisy     main()
+2026-12-24 12:58:46.770 1356 ERROR daisy   File "/var/lib/daisy/scripts/sync_local_host_resolv.py", line 13, in main
+2026-12-24 12:58:46.770 1356 ERROR daisy     resolv_sync.FlagMonitor().sync_local_host_resolv()
+2026-12-24 12:58:46.770 1356 ERROR daisy   File "/usr/local/lib/python3.11/site-packages/daisy/cmd/resolv_sync.py", line 88, in sync_local_host_resolv
+2026-12-24 12:58:46.770 1356 ERROR daisy     host = repo.get_host_repo().get_local_host(ctx)
+2026-12-24 12:58:46.770 1356 ERROR daisy            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-24 12:58:46.770 1356 ERROR daisy   File "/usr/local/lib/python3.11/site-packages/daisy/common/db_retry.py", line 89, in wrapper
+2026-12-24 12:58:46.770 1356 ERROR daisy     return func(*args, **kwargs)
+2026-12-24 12:58:46.770 1356 ERROR daisy            ^^^^^^^^^^^^^^^^^^^^^
+2026-12-24 12:58:46.770 1356 ERROR daisy   File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/repo/host_repo.py", line 316, in get_local_host
+2026-12-24 12:58:46.770 1356 ERROR daisy     raise exception.NotFound('local host not found')
+2026-12-24 12:58:46.770 1356 ERROR daisy paas_lcm.common.exception.NotFound: local host not found
+2026-12-24 12:58:46.770 1356 ERROR daisy 
+2026-12-24 12:58:47.235 192 ERROR paas_lcm.common.utils 1695 [req-1d90637a-b3e0-44c4-8225-640bcae5aece fake_user - - - -] execute 'python /var/lib/daisy/scripts/sync_local_host_resolv.py' failed error message:  : subprocess.CalledProcessError: Command 'python /var/lib/daisy/scripts/sync_local_host_resolv.py' returned non-zero exit status 1.
+2026-12-24 12:58:47.236 192 WARNING paas_lcm.common.utils 1659 [req-1d90637a-b3e0-44c4-8225-640bcae5aece fake_user - - - -] call cmd failed with max retry times 3 or not 255 return code, stop retry: subprocess.CalledProcessError: Command 'python /var/lib/daisy/scripts/sync_local_host_resolv.py' returned non-zero exit status 1.
+2026-12-24 12:58:47.236 192 ERROR daisy.cmd.api 196 [req-1d90637a-b3e0-44c4-8225-640bcae5aece fake_user - - - -] execute hook job failed:Command 'python /var/lib/daisy/scripts/sync_local_host_resolv.py' returned non-zero exit status 1.: subprocess.CalledProcessError: Command 'python /var/lib/daisy/scripts/sync_local_host_resolv.py' returned non-zero exit status 1.
+2026-12-24 13:32:18.875 192 INFO daisy.common.wsgi 347 [req-1d90637a-b3e0-44c4-8225-640bcae5aece fake_user - - - -] Removed dead child 730
+2026-12-24 13:32:18.880 192 WARNING daisy.common.wsgi 352 [req-1d90637a-b3e0-44c4-8225-640bcae5aece fake_user - - - -] Unrecognized child 358
+2026-12-24 13:32:18.890 192 INFO daisy.common.wsgi 347 [req-1d90637a-b3e0-44c4-8225-640bcae5aece fake_user - - - -] Removed dead child 729
+2026-12-24 13:32:18.891 192 INFO daisy.common.wsgi 387 [req-1d90637a-b3e0-44c4-8225-640bcae5aece fake_user - - - -] Exited
+2026-12-24 13:32:18.891 192 INFO paas_lcm.infra.shared_data.manager 32 [req-1d90637a-b3e0-44c4-8225-640bcae5aece fake_user - - - -] shutdown shared data manager
+2026-12-24 13:32:39.982 61238 INFO daisy.cmd.api 133 [req-77b7fbdd-0e6a-4810-827d-aeab73b44944 - - - - -] db type is postgresql
+2026-12-24 13:32:40.068 61238 WARNING oslo_db.sqlalchemy.engines 144 [req-77b7fbdd-0e6a-4810-827d-aeab73b44944 - - - - -] URL postgresql://daisy:***@192.168.77.24:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-24 13:32:40.346 61238 INFO daisy.cmd.api 282 [req-77b7fbdd-0e6a-4810-827d-aeab73b44944 - - - - -] db migration is finished, current version is 261
+2026-12-24 13:32:40.346 61238 INFO daisy.cmd.api 168 [req-77b7fbdd-0e6a-4810-827d-aeab73b44944 - - - - -] run keep_pxe_status in new process
+2026-12-24 13:32:40.859 61376 INFO paas_lcm.infra.repo.host_repo 150 [req-c8a18497-bfa3-4313-aad5-121172b663f4 fake_user - - - -] get host records: 2
+2026-12-24 13:32:41.103 61376 ERROR paas_lcm.infra.repo.pxe_repo 60 [req-c8a18497-bfa3-4313-aad5-121172b663f4 fake_user - - - -] build pxe entity failed, eth_name is empty
+2026-12-24 13:32:41.104 61376 WARNING daisy.cmd.keep_pxe_status 31 [req-c8a18497-bfa3-4313-aad5-121172b663f4 fake_user - - - -] not found host: build pxe entity failed, eth_name is empty, skip maintain pxe server: paas_lcm.common.exception.NotFound: build pxe entity failed, eth_name is empty
+2026-12-24 13:32:41.121 61238 INFO paas_lcm.infra.shared_data.manager 16 [req-77b7fbdd-0e6a-4810-827d-aeab73b44944 - - - - -] no need to start shared data manager
+2026-12-24 13:32:45.896 61238 INFO paas_lcm.api.thirdpkg_upgrade 16 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] init DH upgrade controller
+2026-12-24 13:32:45.897 61238 INFO paas_lcm.api.thirdpkg_rollback 16 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] init DH rollback controller
+2026-12-24 13:32:46.148 61238 INFO daisy.api.backends.plugins.clove.target 107 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] init clove config target
+2026-12-24 13:32:46.419 61238 INFO paas_lcm.common.common 162 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] keystone_config: {'keystone_host': 'keystone-v1', 'keystone_vip': 'keystone-v1', 'use_ssl': False, 'project': 'admin'}
+2026-12-24 13:32:46.423 61238 WARNING daisy.common.utils 490 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-24 13:32:46.750 61238 INFO daisy.common.wsgi 322 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] Remove /tmp/temp_files/cluster-list
+2026-12-24 13:32:46.751 61238 INFO paas_lcm.common.utils 1679 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-24 13:32:46.777 61238 INFO paas_lcm.common.utils 1679 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-24 13:32:46.796 61238 INFO daisy.common.utils 2724 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] /tmp/temp_files/cluster-list change: 
+2026-12-24 13:32:46.797 61238 INFO daisy.common.wsgi 334 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] Starting 1 workers
+2026-12-24 13:32:46.804 61238 INFO daisy.common.wsgi 446 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] Started child 61394
+2026-12-24 13:32:46.805 61238 INFO daisy.cmd.api 264 [-] wait master daisy-api up...
+2026-12-24 13:32:46.815 61238 INFO daisy.cmd.api 233 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] main:Excuting execute_maintains_hook()
+2026-12-24 13:32:46.816 61238 INFO daisy.cmd.api 218 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] start check database service...
+2026-12-24 13:32:46.817 61238 INFO paas_lcm.common.utils 1679 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] Execute command 'crudini --get /etc/daisy/daisy-api.conf database connection'
+2026-12-24 13:32:46.828 61394 INFO eventlet.wsgi.server 1068 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] (61394) wsgi starting up on https://192.168.77.20:29292
+2026-12-24 13:32:46.847 61394 WARNING oslo_policy.policy 416 [req-630fe1d4-f68f-4fbe-8877-89b9536b243e - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 13:32:46.848 61394 WARNING oslo_policy.policy 416 [req-630fe1d4-f68f-4fbe-8877-89b9536b243e - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 13:32:46.918 61238 INFO paas_lcm.api.backends.common 1556 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] Current timestamp: 2026-12-24 13:32:46.917668+08:00
+2026-12-24 13:32:46.919 61238 INFO paas_lcm.api.backends.common 1580 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] Database connection and query execution were successful.
+2026-12-24 13:32:47.340 61394 INFO eventlet.wsgi.server 712 [req-d7fb777d-4ab4-4769-b893-fb02f6fea4fd - - - - -] 192.168.77.99 - - [24/Dec/2026 13:32:47] "GET /v2/global_config HTTP/1.1" 201 22322 0.036769
+2026-12-24 13:32:47.357 61394 INFO eventlet.wsgi.server 712 [req-630fe1d4-f68f-4fbe-8877-89b9536b243e - - - - -] 192.168.77.99 - - [24/Dec/2026 13:32:47] "GET /v2/global_config HTTP/1.1" 201 22322 0.511367
+2026-12-24 13:32:47.364 61238 INFO daisy.cmd.api 247 [-] start execute universal hooks
+2026-12-24 13:32:47.364 61238 INFO daisy.cmd.api 250 [-] clear trust key files
+2026-12-24 13:32:47.378 61394 INFO daisy.api.v2.upgrade 312 [req-3882c48a-1254-4869-afc1-95dd64972ca6 - - - - -] start get backend driver
+2026-12-24 13:32:47.378 61394 INFO paas_lcm.api.backends.driver 89 [req-3882c48a-1254-4869-afc1-95dd64972ca6 - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-24 13:32:47.385 61394 INFO eventlet.wsgi.server 712 [req-3882c48a-1254-4869-afc1-95dd64972ca6 - - - - -] 192.168.77.99 - - [24/Dec/2026 13:32:47] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.009360
+2026-12-24 13:32:47.399 61394 INFO daisy.api.v2.upgrade 312 [req-a0281109-c50a-4a01-b73b-292b1a79114c - - - - -] start get backend driver
+2026-12-24 13:32:47.399 61394 INFO paas_lcm.api.backends.driver 89 [req-a0281109-c50a-4a01-b73b-292b1a79114c - - - - -] Loading deployment backend 'thirdpkg.api.API'
+2026-12-24 13:32:47.407 61394 INFO paas_lcm.api.backends.thirdpkg.common 172 [-] start check_thirdpkg_upgrade_or_rollback_result...
+2026-12-24 13:32:47.424 61238 WARNING daisy.cmd.restart_check_os_upgrade 20 [-] Open restart_get_os_progress_flag failed: [Errno 2] No such file or directory: '/var/lib/daisy/restart_get_os_progress_flag'.: FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/daisy/restart_get_os_progress_flag'
+2026-12-24 13:32:47.428 61394 INFO eventlet.wsgi.server 712 [req-a0281109-c50a-4a01-b73b-292b1a79114c - - - - -] 192.168.77.99 - - [24/Dec/2026 13:32:47] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.030645
+2026-12-24 13:32:47.467 61394 INFO daisy.api.v2.upgrade 312 [req-c3fc8a1b-1383-4a8d-af7b-5a7447a20678 - - - - -] start get backend driver
+2026-12-24 13:32:47.467 61394 INFO paas_lcm.api.backends.driver 89 [req-c3fc8a1b-1383-4a8d-af7b-5a7447a20678 - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-24 13:32:47.487 61394 INFO eventlet.wsgi.server 712 [req-c3fc8a1b-1383-4a8d-af7b-5a7447a20678 - - - - -] 192.168.77.99 - - [24/Dec/2026 13:32:47] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.021559
+2026-12-24 13:32:47.492 61394 INFO eventlet.wsgi.server 712 [req-374f07f0-7398-4b54-9a3e-aae93d5f6d30 - - - - -] 192.168.77.99 - - [24/Dec/2026 13:32:47] "GET /v2/global_config HTTP/1.1" 201 22322 0.215344
+2026-12-24 13:32:47.525 61394 INFO daisy.api.v2.upgrade 312 [req-457e9f40-1c18-447e-97ae-b1de382364d6 - - - - -] start get backend driver
+2026-12-24 13:32:47.538 61394 INFO paas_lcm.api.backends.driver 89 [req-457e9f40-1c18-447e-97ae-b1de382364d6 - - - - -] Loading deployment backend 'thirdpkg.api.API'
+2026-12-24 13:32:47.545 61394 INFO paas_lcm.api.backends.thirdpkg.common 172 [-] start check_thirdpkg_upgrade_or_rollback_result...
+2026-12-24 13:32:47.554 61238 INFO daisy.cmd.api 255 [-] execute universal hooks success
+2026-12-24 13:32:47.555 61394 INFO eventlet.wsgi.server 712 [req-457e9f40-1c18-447e-97ae-b1de382364d6 - - - - -] 192.168.77.99 - - [24/Dec/2026 13:32:47] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.031728
+2026-12-24 13:32:47.575 61394 INFO paas_lcm.api.backends.openpalette.upgrade 157 [req-a329683b-fb8f-4c0e-9101-239e245e5010 fake_user - - - -] no thirdpkg is upgrading
+2026-12-24 13:32:47.603 61394 INFO paas_lcm.api.backends.openpalette.upgrade 157 [req-1a408a23-190b-4c67-96da-d69f89b36dd7 fake_user - - - -] no thirdpkg is upgrading
+2026-12-24 13:32:48.872 61394 INFO eventlet.wsgi.server 712 [req-37a235f6-d20f-47c2-aa3d-56d7e53feb18 - - - - -] 192.168.77.97 - - [24/Dec/2026 13:32:48] "GET /v2/global_config HTTP/1.1" 201 22322 0.010602
+2026-12-24 13:32:48.879 61394 INFO eventlet.wsgi.server 712 [req-03d6a91a-ddbb-4271-921d-e3cbfedf1889 - - - - -] 192.168.77.97 - - [24/Dec/2026 13:32:48] "GET /v2/global_config HTTP/1.1" 201 22322 0.012624
+2026-12-24 13:32:51.919 61238 INFO daisy.cmd.api 208 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] start check keystone service...
+2026-12-24 13:32:51.921 61238 INFO daisy.common.utils 2446 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] _check_keystone_service execute completely
+2026-12-24 13:32:51.921 61238 INFO daisy.cmd.api 227 [req-d0e423f0-93ba-4078-873d-48a9fd7df020 fake user - - - -] external services is normal.
+2026-12-24 13:32:52.027 61238 INFO daisy.cmd.api 126 [req-41cb2ded-7185-402e-ae72-1b8aa798f0c8 fake_user - - - -] get daisy_vip: 192.168.77.20
+2026-12-24 13:32:52.028 61238 INFO paas_lcm.common.utils 1679 [req-41cb2ded-7185-402e-ae72-1b8aa798f0c8 fake_user - - - -] Execute command 'ip addr show'
+2026-12-24 13:32:52.059 61238 INFO daisy.common.utils 1863 [req-41cb2ded-7185-402e-ae72-1b8aa798f0c8 fake_user - - - -] Find ip '192.168.77.20' in line '    inet 192.168.77.20/24 scope global secondary ens4'
+2026-12-24 13:32:52.059 61238 INFO daisy.cmd.api 148 [req-41cb2ded-7185-402e-ae72-1b8aa798f0c8 fake_user - - - -] wait_vip_or_any: We've got bind_host
+2026-12-24 13:32:52.059 61238 INFO daisy.cmd.api 236 [req-41cb2ded-7185-402e-ae72-1b8aa798f0c8 fake_user - - - -] main: Executing master_maintains_hook()
+2026-12-24 13:32:52.060 61238 INFO paas_lcm.common.utils 1679 [req-41cb2ded-7185-402e-ae72-1b8aa798f0c8 fake_user - - - -] Execute command 'cd /var/lib/daisy/tecs/ && python update_daisy_process.py'
+2026-12-24 13:32:54.540 61394 INFO eventlet.wsgi.server 712 [req-6c3f717d-ebd8-4b64-8a7b-c4d4512895b7 - - - - -] 192.168.77.97 - - [24/Dec/2026 13:32:54] "GET /v2/global_config HTTP/1.1" 201 22322 0.023130
+2026-12-24 13:32:54.573 61394 INFO daisy.api.v2.upgrade 312 [req-2f0de1f1-db94-4a6d-b222-afe98ebe3f02 - - - - -] start get backend driver
+2026-12-24 13:32:54.574 61394 INFO paas_lcm.api.backends.driver 89 [req-2f0de1f1-db94-4a6d-b222-afe98ebe3f02 - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-24 13:32:54.574 61394 INFO eventlet.wsgi.server 712 [req-2f0de1f1-db94-4a6d-b222-afe98ebe3f02 - - - - -] 192.168.77.97 - - [24/Dec/2026 13:32:54] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.003274
+2026-12-24 13:32:54.589 61394 INFO daisy.api.v2.upgrade 312 [req-386d59e0-e464-4453-afcd-a3603d04d410 - - - - -] start get backend driver
+2026-12-24 13:32:54.590 61394 INFO paas_lcm.api.backends.driver 89 [req-386d59e0-e464-4453-afcd-a3603d04d410 - - - - -] Loading deployment backend 'thirdpkg.api.API'
+2026-12-24 13:32:54.590 61394 INFO paas_lcm.api.backends.thirdpkg.common 172 [-] start check_thirdpkg_upgrade_or_rollback_result...
+2026-12-24 13:32:54.592 61394 INFO eventlet.wsgi.server 712 [req-386d59e0-e464-4453-afcd-a3603d04d410 - - - - -] 192.168.77.97 - - [24/Dec/2026 13:32:54] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.005275
+2026-12-24 13:32:54.629 61394 INFO daisy.api.v2.upgrade 312 [req-b099b4a1-6ddf-46b8-9148-b314c19f04ee - - - - -] start get backend driver
+2026-12-24 13:32:54.630 61394 INFO paas_lcm.api.backends.driver 89 [req-b099b4a1-6ddf-46b8-9148-b314c19f04ee - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-24 13:32:54.633 61394 INFO paas_lcm.api.backends.openpalette.upgrade 157 [req-b30d43f4-0fff-4908-8652-e87c5c9020ff fake_user - - - -] no thirdpkg is upgrading
+2026-12-24 13:32:54.636 61394 INFO eventlet.wsgi.server 712 [req-b099b4a1-6ddf-46b8-9148-b314c19f04ee - - - - -] 192.168.77.97 - - [24/Dec/2026 13:32:54] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.008735
+2026-12-24 13:32:54.655 61394 INFO daisy.api.v2.upgrade 312 [req-431b3610-919d-406f-9bed-be55ff4c4485 - - - - -] start get backend driver
+2026-12-24 13:32:54.656 61394 INFO paas_lcm.api.backends.driver 89 [req-431b3610-919d-406f-9bed-be55ff4c4485 - - - - -] Loading deployment backend 'thirdpkg.api.API'
+2026-12-24 13:32:54.657 61394 INFO paas_lcm.api.backends.thirdpkg.common 172 [-] start check_thirdpkg_upgrade_or_rollback_result...
+2026-12-24 13:32:54.660 61394 INFO eventlet.wsgi.server 712 [req-431b3610-919d-406f-9bed-be55ff4c4485 - - - - -] 192.168.77.97 - - [24/Dec/2026 13:32:54] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.007036
+2026-12-24 13:32:54.672 61394 INFO paas_lcm.api.backends.openpalette.upgrade 157 [req-5f20dd21-d5d6-4851-84c0-ae276fdacacb fake_user - - - -] no thirdpkg is upgrading
+2026-12-24 13:32:58.392 61394 INFO paas_lcm.api.one_click_upgrade 173 [req-e90d5eaf-6dff-40fc-8f08-e1cb20c2bc91 - - - - -] no reboot task for openpalette cluster
+2026-12-24 13:32:58.397 61394 INFO eventlet.wsgi.server 712 [req-e90d5eaf-6dff-40fc-8f08-e1cb20c2bc91 - - - - -] 192.168.77.99 - - [24/Dec/2026 13:32:58] "POST /v2/one_click_upgrade/check_upgrade_status HTTP/1.1" 200 205 0.020826
+2026-12-24 13:33:02.004 61394 INFO alembic.runtime.migration 216 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] Context impl PostgresqlImpl.
+2026-12-24 13:33:02.005 61394 INFO alembic.runtime.migration 219 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] Will assume transactional DDL.
+2026-12-24 13:33:02.070 61394 INFO alembic.runtime.migration 622 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] Running upgrade  -> 1cea328f0f65, initial_logbook_details_tables
+2026-12-24 13:33:02.274 61394 INFO alembic.runtime.migration 622 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] Running upgrade 1cea328f0f65 -> 1c783c0c2875, Replace exception and stacktrace with failure column
+2026-12-24 13:33:02.281 61394 INFO alembic.runtime.migration 622 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] Running upgrade 1c783c0c2875 -> 84d6e888850, Add task detail type
+2026-12-24 13:33:02.302 61394 INFO alembic.runtime.migration 622 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] Running upgrade 84d6e888850 -> 14b227d79a87
+2026-12-24 13:33:02.309 61394 INFO alembic.runtime.migration 622 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] Running upgrade 14b227d79a87 -> 589dccdf2b6e, Rename taskdetails to atomdetails
+2026-12-24 13:33:02.311 61394 INFO alembic.runtime.migration 622 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] Running upgrade 589dccdf2b6e -> 3162c0f3f8e4, Add 'revert_results' and 'revert_failure' atom detail column.
+2026-12-24 13:33:02.314 61394 INFO alembic.runtime.migration 622 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] Running upgrade 3162c0f3f8e4 -> 2ad4984f2864, Switch postgres to json native type.
+2026-12-24 13:33:02.735 61394 INFO alembic.runtime.migration 622 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] Running upgrade 2ad4984f2864 -> 0bc3e1a3c135, set_result_meduimtext_type
+2026-12-24 13:33:02.737 61394 INFO alembic.runtime.migration 622 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] Running upgrade 0bc3e1a3c135 -> 6df9422fcb43, fix flowdetails meta size
+2026-12-24 13:33:02.738 61394 INFO alembic.runtime.migration 622 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] Running upgrade 6df9422fcb43 -> 40fc8c914bd2, fix atomdetails failure size
+2026-12-24 13:33:03.171 61394 INFO paas_lcm.workflow 57 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] Workflow backend database upgraded successfully
+2026-12-24 13:33:03.172 61394 INFO daisy.api.v2.tasks 632 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] task Paas_silence_install_1, id 04541621-1234-4b59-93c2-286ecd7093d8, status processing
+2026-12-24 13:33:03.172 61394 INFO daisy.api.v2.tasks 648 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] task Paas Silence Install task stop flag is false
+2026-12-24 13:33:03.173 61394 INFO eventlet.wsgi.server 712 [req-11441ab9-2501-4dc7-a945-1d17592e3222 - - - - -] 192.168.77.99 - - [24/Dec/2026 13:33:03] "GET /v2/tasks/light_list?status=processing HTTP/1.1" 200 4039 4.764373
+2026-12-24 13:33:03.177 61394 INFO eventlet.wsgi.server 712 [req-bcfb85d3-bbfe-40b3-b342-b1e25d5a8248 - - - - -] 192.168.77.99 - - [24/Dec/2026 13:33:03] "GET /v2/schemas/task HTTP/1.1" 200 1676 0.001657
+2026-12-24 13:33:03.179 61238 INFO Silence Install Restart 44 [req-41cb2ded-7185-402e-ae72-1b8aa798f0c8 fake_user - - - -] no silence install task in processing.
+2026-12-24 13:33:03.191 61394 INFO daisy.api.v2.upgrade 122 [req-e99c03cb-610c-4c33-a53c-717019f8c5b6 - - - - -] start get backend driver
+2026-12-24 13:33:03.191 61394 INFO paas_lcm.api.backends.driver 89 [req-e99c03cb-610c-4c33-a53c-717019f8c5b6 - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-24 13:33:03.193 61394 INFO eventlet.wsgi.server 712 [req-e99c03cb-610c-4c33-a53c-717019f8c5b6 - - - - -] 192.168.77.99 - - [24/Dec/2026 13:33:03] "POST /v2/upgrade/check_reboot_result HTTP/1.1" 201 248 0.004389
+2026-12-24 13:33:03.194 61238 INFO daisy.cmd.api 178 [req-41cb2ded-7185-402e-ae72-1b8aa798f0c8 fake_user - - - -] start sync local host resolve
+2026-12-24 13:33:03.194 61238 INFO paas_lcm.common.utils 1679 [req-41cb2ded-7185-402e-ae72-1b8aa798f0c8 fake_user - - - -] Execute command 'python /var/lib/daisy/scripts/sync_local_host_resolv.py'
+2026-12-24 13:33:03.211 61394 INFO paas_lcm.api.backends.openpalette.upgrade 104 [-] no reboot task for openpalette cluster
+2026-12-24 13:33:06.786 61411 WARNING oslo_db.sqlalchemy.engines 144 [req-bb94f45e-2eb5-493f-86df-a52675c67a3d - - - - -] URL postgresql://daisy:***@192.168.77.24:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-24 13:33:06.876 61411 INFO paas_lcm.infra.repo.host_repo 150 [req-bb94f45e-2eb5-493f-86df-a52675c67a3d - - - - -] get host records: 2
+2026-12-24 13:33:08.094 61238 INFO daisy.cmd.api 181 [req-41cb2ded-7185-402e-ae72-1b8aa798f0c8 fake_user - - - -] sync local host resolve success
+2026-12-24 13:33:14.470 61394 INFO eventlet.wsgi.server 712 [req-b89dd647-5781-4c1c-a349-92f380748fa4 - - - - -] 192.168.77.97 - - [24/Dec/2026 13:33:14] "GET /v2/daisy_config/check_ha_status HTTP/1.1" 200 221 0.002098
+2026-12-24 13:34:25.900 61394 INFO eventlet.wsgi.server 712 [req-2ec7ad0e-6321-4266-9d35-9be174e3d434 - - - - -] 192.168.77.99 - - [24/Dec/2026 13:34:25] "GET /v2/global_config HTTP/1.1" 201 22322 0.007216
+2026-12-24 13:34:27.458 61394 INFO eventlet.wsgi.server 712 [req-23b9985b-5150-4d0b-9892-6950e297d8e8 - - - - -] 192.168.77.99 - - [24/Dec/2026 13:34:27] "GET /v2/global_config HTTP/1.1" 201 22322 0.014421
+2026-12-24 13:34:27.482 61394 INFO eventlet.wsgi.server 712 [req-2e600b71-6ed4-4e92-ad43-b2a690c1c632 - - - - -] 192.168.77.99 - - [24/Dec/2026 13:34:27] "GET /v2/global_config HTTP/1.1" 201 22322 0.005814
+2026-12-24 13:34:56.875 61394 WARNING oslo_policy.policy 416 [req-de248606-d4dd-4cb0-b3e4-540bd6ff8c08 - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 13:34:56.875 61394 WARNING oslo_policy.policy 416 [req-de248606-d4dd-4cb0-b3e4-540bd6ff8c08 - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 13:34:57.383 61394 INFO eventlet.wsgi.server 712 [req-de248606-d4dd-4cb0-b3e4-540bd6ff8c08 - - - - -] 192.168.77.97 - - [24/Dec/2026 13:34:57] "GET /v1/clusters HTTP/1.1" 200 2509 0.524848
+2026-12-24 13:34:57.469 61394 INFO eventlet.wsgi.server 712 [req-538573e4-f63d-424d-8836-d8eda1f094f2 - - - - -] 192.168.77.97 - - [24/Dec/2026 13:34:57] "POST /v2/check_after_install HTTP/1.1" 201 224 0.027948
+2026-12-24 13:34:57.483 61394 INFO paas_lcm.api.paas_silence_install.paas_deploy_check_step 189 [-] skip_ips:[], skipped_hosts_name:[]
+2026-12-24 13:34:57.484 61394 INFO paas_lcm.api.paas_silence_install.paas_deploy_check_step 41 [-] is_skip_failed_hosts:False, auto_retry: True
+2026-12-24 13:34:57.490 61394 INFO paas_lcm.api.paas_silence_install.paas_deploy_check_step 80 [-] cluster_config:{'paas_cluster': {'id': '50288ccd-f493-41b6-86e9-54e3f6ed18e6'}, 'deploy_progress': {'status': 'complete', 'progress': 100, 'messages': 'openpalette deployed successfully', 'need_reboot_hosts': [], 'deployed_steps': ['uninstall', 'create_uuid', 'deploy_prepare', 'deploy_check', 'deploy'], 'uninstall_paas': 0, 'uninstall': {'start_time': '2026-12-24 13:03:50', 'end_time': '2026-12-24 13:03:50'}, 'create_uuid': {'start_time': '2026-12-24 13:03:50', 'end_time': '2026-12-24 13:03:51'}, 'deploy_prepare': {'start_time': '2026-12-24 13:03:51', 'end_time': '2026-12-24 13:05:41'}, 'deploy_check': {'start_time': '2026-12-24 13:05:41', 'end_time': '2026-12-24 13:06:42'}, 'deploy': {'start_time': '2026-12-24 13:06:42', 'end_time': '2026-12-24 13:27:04'}}}
+2026-12-24 13:34:57.495 61394 INFO paas_lcm.api.backends.openpalette.common 163 [-] cosmos ip 192.168.77.99, port 2500
+2026-12-24 13:34:57.511 61394 INFO paas_lcm.api.paas_silence_install.paas_deploy_check_step 55 [-] First check, query last check result
+2026-12-24 13:34:57.511 61394 INFO paas_lcm.infra.client.cosmosclient 708 [-] do request cosmos, method: GET, url: /api/v1/paas/50288ccd-f493-41b6-86e9-54e3f6ed18e6/installation/after-checking
+2026-12-24 13:34:57.542 61394 INFO paas_lcm.infra.client.cosmosclient 692 [-] cosmos request GET https://192.168.77.99:2500/api/v1/paas/50288ccd-f493-41b6-86e9-54e3f6ed18e6/installation/after-checking, response 200 OK
+2026-12-24 13:34:57.542 61394 INFO paas_lcm.api.paas_silence_install.paas_deploy_check_step 89 [-] last check res: {'check_items': [], 'executor': '192.168.77.97', 'message': 'Check result: all the item checking passed.', 'progress': '100%', 'status': 'success', 'update_time': '2026-12-24  13:27:47'}
+2026-12-24 13:35:27.563 61394 INFO eventlet.wsgi.server 712 [req-95015565-714d-4256-9c2b-568d9e02dfe0 - - - - -] 192.168.77.97 - - [24/Dec/2026 13:35:27] "GET /v2/check_after_install HTTP/1.1" 201 323 0.034139
+2026-12-24 13:35:27.634 61394 INFO paas_lcm.api.backends.openpalette.common 163 [req-3d5bd5bf-4480-4c55-987e-fb91116ce537 - - - - -] cosmos ip 192.168.77.99, port 2500
+2026-12-24 13:35:27.639 61394 INFO paas_lcm.api.silence_install 765 [req-3d5bd5bf-4480-4c55-987e-fb91116ce537 - - - - -] Get paas version
+2026-12-24 13:35:27.639 61394 INFO paas_lcm.infra.client.cosmosclient 708 [req-3d5bd5bf-4480-4c55-987e-fb91116ce537 - - - - -] do request cosmos, method: GET, url: /api/v1/paas/50288ccd-f493-41b6-86e9-54e3f6ed18e6/version
+2026-12-24 13:35:27.675 61394 INFO paas_lcm.infra.client.cosmosclient 692 [req-3d5bd5bf-4480-4c55-987e-fb91116ce537 - - - - -] cosmos request GET https://192.168.77.99:2500/api/v1/paas/50288ccd-f493-41b6-86e9-54e3f6ed18e6/version, response 200 OK
+2026-12-24 13:35:27.676 61394 INFO paas_lcm.api.silence_install 773 [req-3d5bd5bf-4480-4c55-987e-fb91116ce537 - - - - -] Get version success:{'version': 'v7.27.10.01.b01'}
+2026-12-24 13:35:27.676 61394 INFO eventlet.wsgi.server 712 [req-3d5bd5bf-4480-4c55-987e-fb91116ce537 - - - - -] 192.168.77.97 - - [24/Dec/2026 13:35:27] "GET /v2/get_paas_version HTTP/1.1" 201 237 0.044115
+2026-12-24 13:35:36.958 61394 WARNING oslo_policy.policy 416 [req-d9a53140-0e35-45c6-95df-79bfb6939a2b - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 13:35:36.959 61394 WARNING oslo_policy.policy 416 [req-d9a53140-0e35-45c6-95df-79bfb6939a2b - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 13:35:36.965 61394 INFO eventlet.wsgi.server 712 [req-d9a53140-0e35-45c6-95df-79bfb6939a2b - - - - -] 192.168.77.97 - - [24/Dec/2026 13:35:36] "PUT /v2/hosts_column/ HTTP/1.1" 201 483 0.008603
+2026-12-24 13:35:37.141 61394 INFO eventlet.wsgi.server 712 [req-046bec51-f08f-4708-b6dc-449a9d38754c - - - - -] 192.168.77.97 - - [24/Dec/2026 13:35:37] "GET /v1/versions?target_name=common_service HTTP/1.1" 200 5122 0.068092
+2026-12-24 13:35:37.189 61394 WARNING oslo_policy.policy 416 [req-6df26efe-31b6-4753-859a-f1f00cd602c6 - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 13:35:37.189 61394 WARNING oslo_policy.policy 416 [req-6df26efe-31b6-4753-859a-f1f00cd602c6 - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 13:35:37.560 61394 INFO eventlet.wsgi.server 712 [req-6df26efe-31b6-4753-859a-f1f00cd602c6 - - - - -] 192.168.77.97 - - [24/Dec/2026 13:35:37] "PUT /v2/version_manage HTTP/1.1" 201 663 0.375433
+2026-12-24 13:35:37.655 61394 INFO eventlet.wsgi.server 712 [req-c981c490-c785-4098-9d0c-74cec6c93a0d - - - - -] 192.168.77.97 - - [24/Dec/2026 13:35:37] "PUT /v2/version_manage HTTP/1.1" 201 663 0.053344
+2026-12-24 13:35:37.740 61394 INFO eventlet.wsgi.server 712 [req-bc58255e-23d2-421d-b40d-f011febcf876 - - - - -] 192.168.77.97 - - [24/Dec/2026 13:35:37] "GET /v1/versions?target_name=daisy HTTP/1.1" 200 5113 0.019753
+2026-12-24 13:35:37.955 61394 INFO eventlet.wsgi.server 712 [req-d487f008-ed3e-4614-a5ad-19ffaf99dd91 - - - - -] 192.168.77.97 - - [24/Dec/2026 13:35:37] "PUT /v2/version_manage HTTP/1.1" 201 475 0.161800
+2026-12-24 13:35:38.100 61394 INFO eventlet.wsgi.server 712 [req-241373f0-2c77-4a7a-827c-d38120025fab - - - - -] 192.168.77.97 - - [24/Dec/2026 13:35:38] "PUT /v2/version_manage HTTP/1.1" 201 475 0.090467
+2026-12-24 13:36:53.942 61238 INFO daisy.common.wsgi 347 [req-41cb2ded-7185-402e-ae72-1b8aa798f0c8 fake_user - - - -] Removed dead child 61394
+2026-12-24 13:36:53.942 61238 INFO daisy.common.wsgi 387 [req-41cb2ded-7185-402e-ae72-1b8aa798f0c8 fake_user - - - -] Exited
+2026-12-24 13:37:14.494 61923 INFO daisy.cmd.api 133 [req-37aad3a8-4592-4189-9e71-6e8361ed7362 - - - - -] db type is postgresql
+2026-12-24 13:37:14.516 61923 WARNING oslo_db.sqlalchemy.engines 144 [req-37aad3a8-4592-4189-9e71-6e8361ed7362 - - - - -] URL postgresql://daisy:***@192.168.77.24:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-24 13:37:14.705 61923 INFO daisy.cmd.api 282 [req-37aad3a8-4592-4189-9e71-6e8361ed7362 - - - - -] db migration is finished, current version is 261
+2026-12-24 13:37:14.706 61923 INFO daisy.cmd.api 168 [req-37aad3a8-4592-4189-9e71-6e8361ed7362 - - - - -] run keep_pxe_status in new process
+2026-12-24 13:37:15.406 61949 INFO paas_lcm.infra.repo.host_repo 150 [req-8c344186-2b54-4b58-a698-27302c4d2bcf fake_user - - - -] get host records: 2
+2026-12-24 13:37:15.883 61949 ERROR paas_lcm.infra.repo.pxe_repo 60 [req-8c344186-2b54-4b58-a698-27302c4d2bcf fake_user - - - -] build pxe entity failed, eth_name is empty
+2026-12-24 13:37:15.884 61949 WARNING daisy.cmd.keep_pxe_status 31 [req-8c344186-2b54-4b58-a698-27302c4d2bcf fake_user - - - -] not found host: build pxe entity failed, eth_name is empty, skip maintain pxe server: paas_lcm.common.exception.NotFound: build pxe entity failed, eth_name is empty
+2026-12-24 13:37:15.911 61923 INFO paas_lcm.infra.shared_data.manager 16 [req-37aad3a8-4592-4189-9e71-6e8361ed7362 - - - - -] no need to start shared data manager
+2026-12-24 13:37:20.058 61923 INFO paas_lcm.api.thirdpkg_upgrade 16 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] init DH upgrade controller
+2026-12-24 13:37:20.058 61923 INFO paas_lcm.api.thirdpkg_rollback 16 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] init DH rollback controller
+2026-12-24 13:37:20.268 61923 INFO daisy.api.backends.plugins.clove.target 107 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] init clove config target
+2026-12-24 13:37:20.539 61923 INFO paas_lcm.common.common 162 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] keystone_config: {'keystone_host': 'keystone-v1', 'keystone_vip': 'keystone-v1', 'use_ssl': False, 'project': 'admin'}
+2026-12-24 13:37:20.545 61923 WARNING daisy.common.utils 490 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] The FIPS (FEDERAL INFORMATION PROCESSING STANDARDS) state that the SHA-1 is not suitable for general-purpose digital signature applications (as specified in FIPS 186-3) that require 112 bits of security. The default value is sha1 in Kilo for a smooth upgrade process, and it will be updated with sha256 in next release(L).
+2026-12-24 13:37:20.917 61923 INFO daisy.common.wsgi 322 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] Remove /tmp/temp_files/cluster-list
+2026-12-24 13:37:20.918 61923 INFO paas_lcm.common.utils 1679 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] Execute command 'echo -n | sudo tee /tmp/temp_files/cluster-list > /dev/null'
+2026-12-24 13:37:20.942 61923 INFO paas_lcm.common.utils 1679 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-24 13:37:20.982 61923 INFO daisy.common.utils 2724 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] /tmp/temp_files/cluster-list change: 
+2026-12-24 13:37:20.983 61923 INFO daisy.common.wsgi 334 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] Starting 1 workers
+2026-12-24 13:37:20.990 62079 INFO eventlet.wsgi.server 1068 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] (62079) wsgi starting up on https://127.0.0.1:29292
+2026-12-24 13:37:20.988 61923 INFO daisy.common.wsgi 446 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] Started child 62079
+2026-12-24 13:37:20.992 61923 INFO daisy.cmd.api 264 [-] wait master daisy-api up...
+2026-12-24 13:37:21.010 61923 INFO daisy.cmd.api 233 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] main:Excuting execute_maintains_hook()
+2026-12-24 13:37:21.010 61923 INFO daisy.cmd.api 218 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] start check database service...
+2026-12-24 13:37:21.014 61923 INFO paas_lcm.common.utils 1679 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] Execute command 'crudini --get /etc/daisy/daisy-api.conf database connection'
+2026-12-24 13:37:21.040 62079 WARNING oslo_policy.policy 416 [req-f1fd48da-4f35-440a-9d3b-89840a71d924 - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 13:37:21.041 62079 WARNING oslo_policy.policy 416 [req-f1fd48da-4f35-440a-9d3b-89840a71d924 - - - - -] JSON formatted policy_file support is deprecated since Victoria release. You need to use YAML format which will be default in future. You can use ``oslopolicy-convert-json-to-yaml`` tool to convert existing JSON-formatted policy file to YAML-formatted in backward compatible way: https://docs.openstack.org/oslo.policy/latest/cli/oslopolicy-convert-json-to-yaml.html.
+2026-12-24 13:37:21.322 61923 INFO paas_lcm.api.backends.common 1556 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] Current timestamp: 2026-12-24 13:37:21.315729+08:00
+2026-12-24 13:37:21.324 61923 INFO paas_lcm.api.backends.common 1580 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] Database connection and query execution were successful.
+2026-12-24 13:37:21.637 62079 INFO eventlet.wsgi.server 712 [req-f1fd48da-4f35-440a-9d3b-89840a71d924 - - - - -] 127.0.0.1 - - [24/Dec/2026 13:37:21] "GET /v2/global_config HTTP/1.1" 201 22322 0.602724
+2026-12-24 13:37:21.640 61923 INFO daisy.cmd.api 247 [-] start execute universal hooks
+2026-12-24 13:37:21.640 61923 INFO daisy.cmd.api 250 [-] clear trust key files
+2026-12-24 13:37:21.658 62079 INFO daisy.api.v2.upgrade 312 [req-9d8243a7-27fe-4961-afc6-50ad4133dfb7 - - - - -] start get backend driver
+2026-12-24 13:37:21.658 62079 INFO paas_lcm.api.backends.driver 89 [req-9d8243a7-27fe-4961-afc6-50ad4133dfb7 - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-24 13:37:21.659 62079 INFO eventlet.wsgi.server 712 [req-9d8243a7-27fe-4961-afc6-50ad4133dfb7 - - - - -] 127.0.0.1 - - [24/Dec/2026 13:37:21] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.003681
+2026-12-24 13:37:21.686 62079 INFO daisy.api.v2.upgrade 312 [req-6e05133a-544a-4320-afaa-b73383a2eefb - - - - -] start get backend driver
+2026-12-24 13:37:21.687 62079 INFO paas_lcm.api.backends.driver 89 [req-6e05133a-544a-4320-afaa-b73383a2eefb - - - - -] Loading deployment backend 'thirdpkg.api.API'
+2026-12-24 13:37:21.687 62079 INFO paas_lcm.api.backends.thirdpkg.common 172 [-] start check_thirdpkg_upgrade_or_rollback_result...
+2026-12-24 13:37:21.690 62079 INFO eventlet.wsgi.server 712 [req-6e05133a-544a-4320-afaa-b73383a2eefb - - - - -] 127.0.0.1 - - [24/Dec/2026 13:37:21] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.005500
+2026-12-24 13:37:21.690 61923 WARNING daisy.cmd.restart_check_os_upgrade 20 [-] Open restart_get_os_progress_flag failed: [Errno 2] No such file or directory: '/var/lib/daisy/restart_get_os_progress_flag'.: FileNotFoundError: [Errno 2] No such file or directory: '/var/lib/daisy/restart_get_os_progress_flag'
+2026-12-24 13:37:21.729 62079 INFO daisy.api.v2.upgrade 312 [req-58bcdcad-ff21-4bd2-9ce1-6234acad0da6 - - - - -] start get backend driver
+2026-12-24 13:37:21.729 62079 INFO paas_lcm.api.backends.driver 89 [req-58bcdcad-ff21-4bd2-9ce1-6234acad0da6 - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-24 13:37:21.732 62079 INFO eventlet.wsgi.server 712 [req-58bcdcad-ff21-4bd2-9ce1-6234acad0da6 - - - - -] 127.0.0.1 - - [24/Dec/2026 13:37:21] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.005265
+2026-12-24 13:37:21.745 62079 INFO paas_lcm.api.backends.openpalette.upgrade 157 [req-78cf383f-cdb2-43d7-bcce-9afb54ebb4f8 fake_user - - - -] no thirdpkg is upgrading
+2026-12-24 13:37:21.754 62079 INFO daisy.api.v2.upgrade 312 [req-a2b8070d-b2b5-495c-8d5c-27466dc9be50 - - - - -] start get backend driver
+2026-12-24 13:37:21.754 62079 INFO paas_lcm.api.backends.driver 89 [req-a2b8070d-b2b5-495c-8d5c-27466dc9be50 - - - - -] Loading deployment backend 'thirdpkg.api.API'
+2026-12-24 13:37:21.759 62079 INFO paas_lcm.api.backends.thirdpkg.common 172 [-] start check_thirdpkg_upgrade_or_rollback_result...
+2026-12-24 13:37:21.763 62079 INFO eventlet.wsgi.server 712 [req-a2b8070d-b2b5-495c-8d5c-27466dc9be50 - - - - -] 127.0.0.1 - - [24/Dec/2026 13:37:21] "POST /v2/upgrade/check_thirdpkg_upgrade_result HTTP/1.1" 200 205 0.011054
+2026-12-24 13:37:21.779 61923 INFO daisy.cmd.api 255 [-] execute universal hooks success
+2026-12-24 13:37:21.831 62079 INFO paas_lcm.api.backends.openpalette.upgrade 157 [req-7cbdffc9-4038-4586-88c1-8a58a36523f7 fake_user - - - -] no thirdpkg is upgrading
+2026-12-24 13:37:26.333 61923 INFO daisy.cmd.api 208 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] start check keystone service...
+2026-12-24 13:37:26.335 61923 INFO daisy.common.utils 2446 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] _check_keystone_service execute completely
+2026-12-24 13:37:26.335 61923 INFO daisy.cmd.api 227 [req-375b015a-217e-46db-a66e-ce4b1babee95 fake user - - - -] external services is normal.
+2026-12-24 13:37:26.381 61923 INFO daisy.cmd.api 126 [req-fce1bfab-afab-49f1-b619-fee843591e60 fake_user - - - -] get daisy_vip: 192.168.77.20
+2026-12-24 13:37:26.382 61923 INFO paas_lcm.common.utils 1679 [req-fce1bfab-afab-49f1-b619-fee843591e60 fake_user - - - -] Execute command 'ip addr show'
+2026-12-24 13:37:26.390 61923 INFO daisy.common.utils 1863 [req-fce1bfab-afab-49f1-b619-fee843591e60 fake_user - - - -] Find ip '192.168.77.20' in line '    inet 192.168.77.20/24 scope global secondary ens4'
+2026-12-24 13:37:26.391 61923 INFO daisy.cmd.api 148 [req-fce1bfab-afab-49f1-b619-fee843591e60 fake_user - - - -] wait_vip_or_any: We've got bind_host
+2026-12-24 13:37:26.391 61923 INFO daisy.cmd.api 236 [req-fce1bfab-afab-49f1-b619-fee843591e60 fake_user - - - -] main: Executing master_maintains_hook()
+2026-12-24 13:37:26.391 61923 INFO paas_lcm.common.utils 1679 [req-fce1bfab-afab-49f1-b619-fee843591e60 fake_user - - - -] Execute command 'cd /var/lib/daisy/tecs/ && python update_daisy_process.py'
+2026-12-24 13:37:26.773 62079 INFO eventlet.wsgi.server 712 [req-904be393-40f8-4159-a441-72f88df8fd34 - - - - -] 127.0.0.1 - - [24/Dec/2026 13:37:26] "GET /v2/global_config HTTP/1.1" 201 22322 0.029614
+2026-12-24 13:37:26.798 62079 INFO eventlet.wsgi.server 712 [req-126b18fe-3602-4aa6-9af0-c30870cc1d62 - - - - -] 127.0.0.1 - - [24/Dec/2026 13:37:26] "GET /v2/global_config HTTP/1.1" 201 22322 0.063812
+2026-12-24 13:37:34.157 62079 INFO paas_lcm.api.one_click_upgrade 173 [req-9f513e7b-b64b-4f75-b9d2-dd4d1c16380e - - - - -] no reboot task for openpalette cluster
+2026-12-24 13:37:34.158 62079 INFO eventlet.wsgi.server 712 [req-9f513e7b-b64b-4f75-b9d2-dd4d1c16380e - - - - -] 127.0.0.1 - - [24/Dec/2026 13:37:34] "POST /v2/one_click_upgrade/check_upgrade_status HTTP/1.1" 200 205 0.010322
+2026-12-24 13:37:34.996 62079 INFO alembic.runtime.migration 216 [req-eb707b75-c9fa-4f1a-9d47-d29e79fb4ed1 - - - - -] Context impl PostgresqlImpl.
+2026-12-24 13:37:34.997 62079 INFO alembic.runtime.migration 219 [req-eb707b75-c9fa-4f1a-9d47-d29e79fb4ed1 - - - - -] Will assume transactional DDL.
+2026-12-24 13:37:35.004 62079 INFO paas_lcm.workflow 57 [req-eb707b75-c9fa-4f1a-9d47-d29e79fb4ed1 - - - - -] Workflow backend database upgraded successfully
+2026-12-24 13:37:35.005 62079 INFO daisy.api.v2.tasks 632 [req-eb707b75-c9fa-4f1a-9d47-d29e79fb4ed1 - - - - -] task Paas_silence_install_1, id 04541621-1234-4b59-93c2-286ecd7093d8, status processing
+2026-12-24 13:37:35.005 62079 INFO daisy.api.v2.tasks 648 [req-eb707b75-c9fa-4f1a-9d47-d29e79fb4ed1 - - - - -] task Paas Silence Install task stop flag is false
+2026-12-24 13:37:35.008 62079 INFO eventlet.wsgi.server 712 [req-eb707b75-c9fa-4f1a-9d47-d29e79fb4ed1 - - - - -] 127.0.0.1 - - [24/Dec/2026 13:37:35] "GET /v2/tasks/light_list?status=processing HTTP/1.1" 200 4183 0.837067
+2026-12-24 13:37:35.012 61923 INFO Silence Install Restart 44 [req-fce1bfab-afab-49f1-b619-fee843591e60 fake_user - - - -] no silence install task in processing.
+2026-12-24 13:37:35.015 62079 INFO eventlet.wsgi.server 712 [req-84ac3105-2aad-45f5-ace9-f661eba67bf2 - - - - -] 127.0.0.1 - - [24/Dec/2026 13:37:35] "GET /v2/schemas/task HTTP/1.1" 200 1676 0.006695
+2026-12-24 13:37:35.024 62079 INFO daisy.api.v2.upgrade 122 [req-f39ee594-15bb-4d64-8c71-355100de6e65 - - - - -] start get backend driver
+2026-12-24 13:37:35.024 62079 INFO paas_lcm.api.backends.driver 89 [req-f39ee594-15bb-4d64-8c71-355100de6e65 - - - - -] Loading deployment backend 'openpalette.api.API'
+2026-12-24 13:37:35.026 61923 INFO daisy.cmd.api 178 [req-fce1bfab-afab-49f1-b619-fee843591e60 fake_user - - - -] start sync local host resolve
+2026-12-24 13:37:35.026 61923 INFO paas_lcm.common.utils 1679 [req-fce1bfab-afab-49f1-b619-fee843591e60 fake_user - - - -] Execute command 'python /var/lib/daisy/scripts/sync_local_host_resolv.py'
+2026-12-24 13:37:35.027 62079 INFO eventlet.wsgi.server 712 [req-f39ee594-15bb-4d64-8c71-355100de6e65 - - - - -] 127.0.0.1 - - [24/Dec/2026 13:37:35] "POST /v2/upgrade/check_reboot_result HTTP/1.1" 201 248 0.004923
+2026-12-24 13:37:35.051 62079 INFO paas_lcm.api.backends.openpalette.upgrade 104 [-] no reboot task for openpalette cluster
+2026-12-24 13:37:38.608 62102 WARNING oslo_db.sqlalchemy.engines 144 [req-e8ba7218-447f-43d5-b893-8ce8dad99cfb - - - - -] URL postgresql://daisy:***@192.168.77.24:1259/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-24 13:37:38.722 62102 INFO paas_lcm.infra.repo.host_repo 150 [req-e8ba7218-447f-43d5-b893-8ce8dad99cfb - - - - -] get host records: 2
+2026-12-24 13:37:40.185 61923 INFO daisy.cmd.api 181 [req-fce1bfab-afab-49f1-b619-fee843591e60 fake_user - - - -] sync local host resolve success

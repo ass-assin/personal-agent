@@ -1,0 +1,81 @@
+2026-12-13 18:14:13.659 145 WARNING calla.common.db_retry 55 [req-36224afc-42c7-437f-97c8-3343a77ef1a1 - - - - -] get retry strategy for exception: AttributeError
+2026-12-13 18:14:13.660 145 WARNING calla.common.db_retry 64 [req-36224afc-42c7-437f-97c8-3343a77ef1a1 - - - - -] no retry strategy found
+2026-12-13 18:14:13.677 145 INFO eventlet.wsgi.server 52 [req-36224afc-42c7-437f-97c8-3343a77ef1a1 - - - - -] 193.101.0.100 - - [13/Dec/2026 18:14:13] "POST /v1/add_task HTTP/1.1" 201 201 0.112421
+2026-12-13 18:14:22.081 145 INFO eventlet.wsgi.server 52 [req-98ddfc9d-7a30-4a76-bc6b-77a92cc5a65b - - - - -] 193.101.0.100 - - [13/Dec/2026 18:14:22] "GET /v1/template_config_progress HTTP/1.1" 200 844 0.027465
+2026-12-13 18:14:22.208 145 INFO calla.api.v1.tasks 112 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] task id: ee1a86c5-85d8-474c-b5fa-b50b3b149029, task status: success
+2026-12-13 18:14:22.209 145 INFO calla.api.v1.tasks 112 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] task id: aeb5a13f-1d15-46ba-83c4-75752bb1d64d, task status: success
+2026-12-13 18:14:22.210 145 INFO calla.api.v1.tasks 112 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] task id: cf20c357-15d9-49d9-8548-3752c6836c9a, task status: success
+2026-12-13 18:14:22.210 145 INFO calla.api.v1.tasks 112 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] task id: d8d7507c-c0f1-4e69-a22b-8295d758ce57, task status: success
+2026-12-13 18:14:22.211 145 INFO calla.api.v1.tasks 112 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] task id: 99911263-5f67-4ec1-9691-b8dea82709c5, task status: success
+2026-12-13 18:14:22.211 145 INFO calla.api.v1.tasks 112 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] task id: bf754284-07cd-4504-9bbe-95c08b1b6c2c, task status: success
+2026-12-13 18:14:22.211 145 INFO calla.api.v1.tasks 112 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] task id: 1dc33405-1f28-4cfa-b2b6-3f20ddcb0fd6, task status: success
+2026-12-13 18:14:22.212 145 INFO calla.api.v1.tasks 112 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] task id: b68fc177-3304-47d8-b91e-8ba86fb44a83, task status: success
+2026-12-13 18:14:22.212 145 INFO calla.api.v1.tasks 112 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] task id: bc807bd4-44f2-44ac-82fc-1cb6e2fd52ed, task status: success
+2026-12-13 18:14:22.213 145 INFO calla.api.v1.tasks 112 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] task id: 2c5de634-d876-4f88-8885-bc2ce92bd704, task status: success
+2026-12-13 18:14:22.213 145 INFO calla.api.v1.tasks 112 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] task id: dbfbbd4a-6b77-4249-a7d0-4f7e9e8d2f7d, task status: success
+2026-12-13 18:14:22.214 145 INFO calla.api.v1.tasks 112 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] task id: 76a02768-46c0-4fa5-8db1-6b70ab900856, task status: success
+2026-12-13 18:14:22.214 145 INFO calla.api.v1.tasks 112 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] task id: 2f339450-63e4-4e1f-b1c3-28f9ebf6647d, task status: success
+2026-12-13 18:14:22.214 145 INFO calla.api.v1.tasks 112 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] task id: 529a2c7d-d8b3-40a2-92a0-b74dd3f75805, task status: success
+2026-12-13 18:14:22.215 145 INFO calla.api.v1.tasks 112 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] task id: ede1f9ef-43f2-43f9-8679-d90a297f404b, task status: success
+2026-12-13 18:14:22.216 145 INFO eventlet.wsgi.server 52 [req-e3c8ba1a-9e0a-4c3e-b45b-b7d5101b4910 - - - - -] 193.101.0.100 - - [13/Dec/2026 18:14:22] "GET /v1/tasks HTTP/1.1" 200 7951 0.014843
+2026-12-13 18:14:25.333 145 INFO eventlet.wsgi.server 52 [req-725068fb-8cf1-467e-9acf-1d440c887c96 - - - - -] 193.101.0.100 - - [13/Dec/2026 18:14:25] "GET /v1/clouds HTTP/1.1" 200 267 0.007211
+2026-12-13 18:14:25.429 145 INFO eventlet.wsgi.server 52 [req-bc79ab58-0925-40aa-9e24-2a379a2573c6 - - - - -] 193.101.0.100 - - [13/Dec/2026 18:14:25] "POST /v1/configs HTTP/1.1" 201 376 0.028879
+2026-12-13 18:14:25.478 145 INFO calla.api.v1.ansible_configs 376 [req-6d84ad00-6fbc-43c6-a4c5-cf0028cb9b48 - - - - -] get_ansible_configs: config_item={'name': 'date time', 'tags': ['get'], 'params': {}}, host_ip_list=[]
+2026-12-13 18:14:25.512 145 INFO calla.api.calla_ansible.execute_config 340 [req-6d84ad00-6fbc-43c6-a4c5-cf0028cb9b48 - - - - -] Param for ansible config:
+2026-12-13 18:14:25.537 145 INFO calla.api.calla_ansible.execute_config 358 [req-06b5b014-7f54-4adf-a192-f5cf7345545c - - - - -] use default ansible_api.py
+2026-12-13 18:14:25.538 145 INFO calla.api.calla_ansible.execute_config 382 [req-06b5b014-7f54-4adf-a192-f5cf7345545c - - - - -] playbook yml name: /var/lib/calla/calla_playbook/datetime.yml
+2026-12-13 18:14:25.557 145 INFO calla.common.tecsclient 116 [req-0edfe98f-6cd8-4520-a87e-39a5c7f373b0 fake user - - - -] 
+2026-12-13 18:14:25.575 145 INFO eventlet.wsgi.server 52 [req-0edfe98f-6cd8-4520-a87e-39a5c7f373b0 fake user - - - -] 193.101.0.100 - - [13/Dec/2026 18:14:25] "GET /v1/get_paas_tree_config HTTP/1.1" 201 641 0.086785
+2026-12-13 18:14:29.402 145 INFO calla.api.v1.ansible_configs 385 [req-06b5b014-7f54-4adf-a192-f5cf7345545c - - - - -] get_ansible_configs result: [{'date time': {'complete_success': True, 'success': [{'193.101.0.100': [{'_ansible_no_log': False, 'action': 'shell', 'ansible_facts': {'discovered_interpreter_python': '/usr/bin/python3.11'}, 'changed': True, 'cmd': "date +'%Y-%m-%d %H:%M:%S'", 'delta': '0:00:00.006209', 'end': '2026-12-13 18:14:29.144599', 'invocation': {'module_args': {'_raw_params': "date +'%Y-%m-%d %H:%M:%S'", '_uses_shell': True, 'argv': None, 'chdir': None, 'creates': None, 'executable': None, 'removes': None, 'stdin': None, 'stdin_add_newline': True, 'strip_empty_ends': True}}, 'msg': '', 'rc': 0, 'start': '2026-12-13 18:14:29.138390', 'stderr': '', 'stderr_lines': [], 'stdout': '2026-12-13 18:14:29', 'stdout_lines': ['2026-12-13 18:14:29'], 'warnings': ['Platform linux on host 193.101.0.100 is using the discovered Python interpreter at /usr/bin/python3.11, but future installation of another Python interpreter could change the meaning of that path. See https://docs.ansible.com/ansible-core/2.15/reference_appendices/interpreter_discovery.html for more information.']}]}], 'failed': [], 'unreachable': []}}]
+2026-12-13 18:14:29.405 145 INFO calla.api.v1.ansible_configs 398 [req-06b5b014-7f54-4adf-a192-f5cf7345545c - - - - -] get_ansible_configs parse_result: {'name': 'date time', 'configs': [{'ip': '193.101.0.100', 'host_config': {'date_time': '2026-12-13 18:14:29'}}]}
+2026-12-13 18:14:29.406 145 INFO eventlet.wsgi.server 52 [req-06b5b014-7f54-4adf-a192-f5cf7345545c - - - - -] 193.101.0.100 - - [13/Dec/2026 18:14:29] "POST /v1/get_ansible_configs HTTP/1.1" 201 309 3.929567
+2026-12-13 18:14:46.601 145 INFO calla.api.calla_ansible.task_public 40 [req-a5369857-370e-461b-9b56-383d8ee064df - - - - -] publish messages {"action": "add", "data": {"id": "1f560688-06ac-4a16-b420-94c80f316b7c", "name": "\u66f4\u65b0paas\u914d\u7f6e", "target": "Cloud Environment", "progress": "20", "status": "processing", "messages": "", "params": "\u66f4\u65b0paas\u914d\u7f6e: {\"ntp_server\": \"10.30.1.105\", \"ntp_server_key\": \"\"}", "operator": "463f5f72aedd40209535d1ff750fbd47", "remote_ip": "N/A", "created_at": "2026-12-13 10:14:46"}} by websocket channel:task
+2026-12-13 18:14:46.607 145 INFO calla.api.v1.tasks 777 [req-a5369857-370e-461b-9b56-383d8ee064df - - - - -] task detail <calla.db.sqlalchemy.models.Task object at 0x7f257091e790>
+2026-12-13 18:14:46.615 145 INFO calla.api.calla_ansible.task_public 40 [req-a5369857-370e-461b-9b56-383d8ee064df - - - - -] publish messages {"action": "update", "data": {"id": "1f560688-06ac-4a16-b420-94c80f316b7c", "target_id": "1f8cebac-91c7-4adb-8d46-50168917eab7", "target_type": "cloud", "name": "update paas config", "progress": 30, "status": "processing", "messages": null, "updated_at": ""}} by websocket channel:task
+2026-12-13 18:14:46.635 145 INFO calla.common.system_mode 19 [req-a5369857-370e-461b-9b56-383d8ee064df - - - - -] get 404 from daisy security system mode url, no need validate
+2026-12-13 18:14:46.699 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:14:46.718 145 INFO calla.api.v1.tasks 777 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] task detail <calla.db.sqlalchemy.models.Task object at 0x7f2572f47a50>
+2026-12-13 18:14:46.724 145 INFO calla.api.calla_ansible.task_public 40 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] publish messages {"action": "update", "data": {"id": "1f560688-06ac-4a16-b420-94c80f316b7c", "target_id": "1f8cebac-91c7-4adb-8d46-50168917eab7", "target_type": "cloud", "name": "update paas config", "progress": 60, "status": "processing", "messages": null, "updated_at": ""}} by websocket channel:task
+2026-12-13 18:14:46.725 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:14:51.741 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:14:56.758 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:15:01.779 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:15:06.800 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:15:11.817 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:15:16.834 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:15:21.854 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:15:26.870 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:15:31.886 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:15:36.904 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:15:41.923 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:15:46.941 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:15:51.958 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:15:56.976 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:16:01.992 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:16:07.019 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:16:12.036 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:16:17.051 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:16:22.070 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:16:27.089 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:16:32.104 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:16:37.121 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:16:42.135 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:16:47.148 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:16:52.166 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:16:57.182 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:17:02.200 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:17:07.216 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:17:12.232 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:17:17.247 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:17:22.266 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:17:27.284 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:17:32.301 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:17:37.321 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:17:42.337 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:17:47.355 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:17:52.372 145 INFO calla.common.tecsclient 116 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 
+2026-12-13 18:17:52.386 145 ERROR paas_lcm.api.paas_backend 769 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] update paas config {'ntp_server': '10.30.1.105', 'ntp_server_key': ''} failed:out of time, paas config conf_version:8, failed:{'application': 'status_Global', 'subtrees': [{'treeKeyPath': 'status_ntp_server', 'treeValuePath': 'status_ntp_server_value', 'items': {'config_timeout_limit': '180', 'status_code': '0', 'update_time': '2026-07-08 18:08:34', 'x-app-conf-version': '2'}}, {'treeKeyPath': 'status_timezone', 'treeValuePath': 'status_timezone_value', 'items': {'config_timeout_limit': '180', 'status_code': '0', 'update_time': '2026-08-24 21:44:08', 'x-app-conf-version': '8'}}, {'treeKeyPath': 'status_ntp_server_key', 'treeValuePath': 'status_ntp_server_key_value', 'items': {'status_code': '0', 'update_time': '2026-07-08 18:08:34', 'x-app-conf-version': '2'}}]}: Exception: out of time, paas config conf_version:8, failed:{'application': 'status_Global', 'subtrees': [{'treeKeyPath': 'status_ntp_server', 'treeValuePath': 'status_ntp_server_value', 'items': {'config_timeout_limit': '180', 'status_code': '0', 'update_time': '2026-07-08 18:08:34', 'x-app-conf-version': '2'}}, {'treeKeyPath': 'status_timezone', 'treeValuePath': 'status_timezone_value', 'items': {'config_timeout_limit': '180', 'status_code': '0', 'update_time': '2026-08-24 21:44:08', 'x-app-conf-version': '8'}}, {'treeKeyPath': 'status_ntp_server_key', 'treeValuePath': 'status_ntp_server_key_value', 'items': {'status_code': '0', 'update_time': '2026-07-08 18:08:34', 'x-app-conf-version': '2'}}]}
+2026-12-13 18:17:52.391 145 INFO calla.api.v1.tasks 777 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] task detail <calla.db.sqlalchemy.models.Task object at 0x7f257092b610>
+2026-12-13 18:17:52.402 145 INFO calla.api.calla_ansible.task_public 40 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] publish messages {"action": "update", "data": {"id": "1f560688-06ac-4a16-b420-94c80f316b7c", "target_id": "1f8cebac-91c7-4adb-8d46-50168917eab7", "target_type": "cloud", "name": "update paas config", "progress": 20, "status": "failed", "messages": "update config failed", "updated_at": "2026-12-13 10:17:52"}} by websocket channel:task
+2026-12-13 18:17:52.404 145 INFO eventlet.wsgi.server 52 [req-3402566c-50c4-465a-a687-eef6a89afdc2 fake user - - - -] 172.17.0.16 - - [13/Dec/2026 18:17:52] "POST /v1/update_paas_tree_config HTTP/1.1" 403 234 185.900659
+2026-12-13 18:17:57.147 145 INFO eventlet.wsgi.server 52 [req-5943112a-28e6-43bf-bd0e-7aad1b44216c - - - - -] 193.101.0.100 - - [13/Dec/2026 18:17:57] "POST /v1/configs HTTP/1.1" 201 376 0.025057

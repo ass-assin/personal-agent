@@ -11,7 +11,7 @@ Actions 默认 90 天）、MLflow 用 `gc` 清空已删除 run 的产物、pytes
 * 计数规则下最新的一两次天然不会被删（``index < len-keep``），所以常规配置不会
   把刚跑完的副本清掉。
 
-目录名形如 ``20261213-151920`` / ``20261213-151920-replay``，按名字排序即时间序，
+目录名形如 ``20261213-151920`` / ``20261213-151920-replay`` / ``20261213-151920-fl``，按名字排序即时间序，
 所以不依赖 mtime（拷来拷去也不会乱）。解析不了名字的目录一律不动。
 """
 
@@ -27,11 +27,20 @@ ROOT = Path(__file__).resolve().parents[2]
 RUNS_DIR = ROOT / "evals" / "runs"
 HISTORY = ROOT / "evals" / "history.jsonl"
 REPLAY_SUFFIX = "-replay"
+FL_SUFFIX = "-fl"
+RUN_SUFFIXES = {"eval": "", "replay": REPLAY_SUFFIX, "fl": FL_SUFFIX}
+
+
+def _strip_suffix(name: str) -> str:
+    for suffix in (REPLAY_SUFFIX, FL_SUFFIX):
+        if name.endswith(suffix):
+            return name[: -len(suffix)]
+    return name
 
 
 def parse_stamp(name: str) -> datetime | None:
     """从目录名解析时间戳；不是本 runner 生成的目录返回 None。"""
-    stem = name[: -len(REPLAY_SUFFIX)] if name.endswith(REPLAY_SUFFIX) else name
+    stem = _strip_suffix(name)
     parts = stem.split("-")
     offset = 0
     if len(parts) == 3 and parts[2].isdigit():
@@ -48,7 +57,7 @@ def parse_stamp(name: str) -> datetime | None:
 
 def create_run_root(runs_dir: Path, *, kind: str = "eval") -> Path:
     """原子地创建本次运行的目录；同一秒内多次运行用数字后缀避让。"""
-    suffix = REPLAY_SUFFIX if kind == "replay" else ""
+    suffix = RUN_SUFFIXES.get(kind, "")
     stamp = time.strftime("%Y%m%d-%H%M%S")
     runs_dir.mkdir(parents=True, exist_ok=True)
     for index in range(1000):
@@ -63,7 +72,11 @@ def create_run_root(runs_dir: Path, *, kind: str = "eval") -> Path:
 
 
 def kind_of(name: str) -> str:
-    return "replay" if name.endswith(REPLAY_SUFFIX) else "eval"
+    if name.endswith(REPLAY_SUFFIX):
+        return "replay"
+    if name.endswith(FL_SUFFIX):
+        return "fl"
+    return "eval"
 
 
 def append_history(record: dict) -> None:

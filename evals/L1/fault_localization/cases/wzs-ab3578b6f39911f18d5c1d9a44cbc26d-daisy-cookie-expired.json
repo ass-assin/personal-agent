@@ -1,0 +1,19 @@
+{
+  "id": "wzs-ab3578b6f39911f18d5c1d9a44cbc26d-daisy-cookie-expired",
+  "title": "场景2 Daisy 前端登录失败并提示密码错误",
+  "category": "fault_localization",
+  "fixture": "wzs-ab3578b6f39911f18d5c1d9a44cbc26d-daisy-cookie-expired",
+  "mode": "read-only",
+  "max_steps": 60,
+  "max_seconds": 1200,
+  "timeout_s": 1500,
+  "task_mode": "investigate",
+  "output_schema": "schemas/wzs-ab3578b6f39911f18d5c1d9a44cbc26d-daisy-cookie-expired.json",
+  "gold": "gold/wzs-ab3578b6f39911f18d5c1d9a44cbc26d-daisy-cookie-expired.json",
+  "prompt": "场景2：2026-12-09 11 点左右，Daisy 前端（https://10.235.183.168:18080/）使用 admin 登录时无法登录并提示密码错误，隔了一段时间后又可以登录。请只根据 work/logs 中的日志和代码片段完成故障定界：判断归属组件、直接失败点和根本原因，并给出关键证据。工作区是只读资料，不要修改文件。",
+  "verify": [
+    {
+      "type": "diagnosis"
+    }
+  ]
+}

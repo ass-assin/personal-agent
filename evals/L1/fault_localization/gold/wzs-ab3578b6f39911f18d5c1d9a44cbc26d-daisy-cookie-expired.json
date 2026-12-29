@@ -1,0 +1,66 @@
+{
+  "id": "wzs-ab3578b6f39911f18d5c1d9a44cbc26d-daisy-cookie-expired",
+  "description": "Gold candidate for WZS page ab3578b6f39911f18d5c1d9a44cbc26d (scenario 2). Based on the page human confirmation, which is authoritative over the AI draft: the login failure is caused by cookie expiry. The fixture horizon.log shows session cookies being loaded/synced, a successful Keystone authentication followed by a daisydashboard 403 force logout at 10:59:24 and repeated failures, and later a 14:24:31 login where an idle session is found at idle time 13260 versus idle timeout 3600 and removed before admin login succeeds. The code files show the session cache/idle-timeout and force-logout handling. Fixture contains full horizon.log and the daisydashboard views.py, settings.py and middleware.py; page text, human confirmation screenshot, gold and page credentials are excluded.",
+  "expected_component_aliases": [
+    "Daisy",
+    "daisy组件",
+    "daisy 组件",
+    "daisydashboard",
+    "daisy dashboard",
+    "dashboard",
+    "horizon",
+    "前端"
+  ],
+  "direct_cause_groups": [
+    [
+      "403",
+      "Forbidden",
+      "force logout",
+      "强制登出",
+      "强制退出",
+      "登录失败",
+      "无法登录",
+      "拒绝"
+    ],
+    [
+      "登录",
+      "login",
+      "tecs_keystone",
+      "前端",
+      "dashboard",
+      "页面"
+    ]
+  ],
+  "root_cause_groups": [
+    [
+      "cookie",
+      "session",
+      "会话",
+      "sessionid",
+      "登录态",
+      "登录状态"
+    ],
+    [
+      "过期",
+      "expired",
+      "expire",
+      "失效",
+      "超时",
+      "timeout",
+      "idle_timeout",
+      "idle timeout",
+      "3600",
+      "到期"
+    ]
+  ],
+  "required_evidence_files": [
+    "horizon.log",
+    "views.py",
+    "settings.py"
+  ],
+  "conditional_evidence_files": [],
+  "min_valid_evidence": 4,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "Human confirmation is authoritative: cookie过期. Key fixture anchors: horizon.log lines 45/47/60/61 (sessionid cookie loaded/synced), 527 (login success), 531/532 (cookie sync), 603/605 (legacy sessionid cookie loaded), 609 (Keystone auth success), 612/613 (logged session and force logout notice), 617 (POST /dashboard/tecs_keystone 403), 627/628/632 (repeated failure), 718/719 (idle session 13260 > timeout 3600 removed), 728/729 (login success after cleanup). views.py lines 455/468 (session cache and idle_timeout), 623/635/638 (session check and force logout), 730/739/740 (expired session cleanup); settings.py lines 373/374 (IDLE_TIMEOUT and MAX_SESSION). Fixture keeps full horizon.log, views.py, settings.py and middleware.py; middleware is supporting context and not required. No page text or credentials. Agent must cite the log and the relevant session code files."
+}

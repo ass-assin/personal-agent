@@ -1,0 +1,21 @@
+{
+  "description": "daisy 故障定界：日志提取 worker（只读清洗日志，只写日志分析报告）",
+  "budget": {
+    "max_steps": 100,
+    "max_seconds": 720
+  },
+  "model": {
+    "max_output_tokens": 16384
+  },
+  "tool_scope": {
+    "permission_mode": "workspace-write",
+    "allowed_tools": [
+      "read_file",
+      "glob",
+      "grep",
+      "run_shell",
+      "write_file",
+      "edit_file"
+    ]
+  }
+}

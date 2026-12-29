@@ -1,0 +1,567 @@
+tianzhu package /var/lib/daisy/tianzhu.tar.gz exists, extracting...
+tianzhu package extracted successfully to /home/daisyData/versionfile
+2026-12-19 11:09:28.934 daisy_docker_upgrade.sh daisy container runtime upgrade from docker to docker
+2026-12-19 11:09:31.296 daisy_docker_upgrade.sh daisy image tar /var/lib/daisy/daisy-daisy-2020.7.25.40-8.1.10650.tar file exists, loading...
+Loaded image: daisy:daisy-2020.7.25.40-8.1.10650
+2026-12-19 11:10:09.397 daisy_docker_upgrade.sh daisy docker image 2020.7.25.40-8.1.10650 load successfully
+2026-12-19 11:10:09.398 daisy_docker_upgrade.sh upgrade_hosts_id: 98fa0b49-2384-4c5e-9a3c-d11a2f2d535c,ac2d2f88-8b1e-4cc6-8ba3-e5efce5967e5,fde8f5a6-c1f0-47e3-9ae5-4516c8fdd8f8
+daisy docker image is daisy:daisy-2020.7.25.40-8.1.10650 for daisy-2020.7.25.40-8.1.10650.x86_64
+2026-12-19 11:10:09.519 daisy_docker_upgrade.sh begin upgrade daisy
+2026-12-19 11:10:09.623 daisy_docker_upgrade.sh add container_runtime for base conf
+2026-12-19 11:10:09.651 daisy_docker_upgrade.sh old container is daisy, new container is daisy8110650, management ip is 192.170.201.143, tcf_scenario_id is 3
+2026-12-19 11:10:09.652 daisy_docker_upgrade.sh start package_daisy_config_files
+package_daisy_config_files start
+daisy new_container_name: daisy8110650
+daisy_management_ip: 192.170.201.143
+Created temporary directory: /home/daisyData/tmp/tempdir_pgoEsCZ
+start package container_config
+2026-12-19 11:10:09.827 daisy_docker_upgrade.sh save container runtime config to /home/daisyData/workdata/config_for_rollback/daisy8110650/ip_192.170.201.143_container_runtime.json
+{"before_upgrade":{"runtime":"docker","name":"daisy"},"after_upgrade":{"runtime":"docker","name":"daisy8110650"}}
+start package node_config
+tar: /usr/lib/systemd/system/daisy-api.socket: Warning: Cannot stat: No such file or directory
+tar: /usr/lib/systemd/system/daisy-api.service: Warning: Cannot stat: No such file or directory
+tar: /usr/lib/systemd/system/daisy-collect.service: Warning: Cannot stat: No such file or directory
+tar: /usr/lib/systemd/system/daisy-collect.timer: Warning: Cannot stat: No such file or directory
+tar: /usr/lib/systemd/system/daisy-container-manage.service: Warning: Cannot stat: No such file or directory
+tar: /usr/lib/systemd/system/calla-api.service: Warning: Cannot stat: No such file or directory
+tar: /usr/lib/systemd/system/calla-api.socket: Warning: Cannot stat: No such file or directory
+tar: /usr/lib/systemd/system/daisy-httpd.service: Warning: Cannot stat: No such file or directory
+tar: /usr/lib/systemd/system/daisy-httpd.socket: Warning: Cannot stat: No such file or directory
+Cleaning up temporary directory: /home/daisyData/tmp/tempdir_pgoEsCZ
+package_daisy_config_files end
+2026-12-19 11:10:10.928 daisy_docker_upgrade.sh selinux status is enabled, checking if daisy_t is active
+2026-12-19 11:10:12.632 daisy_docker_upgrade.sh daisy_t already active
+2026-12-19 11:10:12.633 daisy_docker_upgrade.sh prepare done, next start to upgrade daisy container
+Error: No such object: daisy8110650
+2026-12-19 11:10:12.724 daisy_docker_upgrade.sh new container daisy8110650 not running, start to upgrade
+create certificate directory and change its attributes
+chown: cannot access '/home/callaData/certificate/client.pem': No such file or directory
+chown: cannot access '/home/callaData/certificate/clientkey.pem': No such file or directory
+create tianzhu directories and set permissions
+/home/daisyData/usr_bin/clove-role exists, no need to create
+/home/daisyData/etc/resolv.conf is a file, no need to create
+chmod: cannot access '/home/tecs/getnodeinfo.sh.log': No such file or directory
+chmod: cannot access '/home/tecs/modify_nginx_daisy.log': No such file or directory
+chmod: cannot access '/home/tecs/upload_versions.log': No such file or directory
+start to prepare versionfile dir
+prepare versionfile dir success
+start to prepare workdata dir
+prepare workdata dir success
+net.core.somaxconn = 16384
+2026-12-19 11:10:16.702 daisy_docker_upgrade.sh clean new container cmd: docker rm -f daisy8110650
+Error response from daemon: No such container: daisy8110650
+2026-12-19 11:10:16.917 daisy_docker_upgrade.sh daisy run_opts is --security-opt=label=type:daisy_t --entrypoint=/var/lib/daisy/scripts/entrypoint.sh --net=host --read-only --cap-drop=all --cap-add=AUDIT_WRITE --cap-add=CHOWN --cap-add=DAC_OVERRIDE --cap-add=DAC_READ_SEARCH --cap-add=FOWNER --cap-add=FSETID --cap-add=KILL --cap-add=MKNOD --cap-add=NET_ADMIN --cap-add=NET_BIND_SERVICE --cap-add=NET_RAW --cap-add=SETGID --cap-add=SETPCAP --cap-add=SETUID --cap-add=SYS_ADMIN --cap-add=SYS_CHROOT --cap-add=SYS_PTRACE --cap-add=SYS_RESOURCE -e TMOUT=300 -e IP_ADDR_MANAGEMENT=192.170.201.143 -e EVENTLET_NO_GREENDNS=yes -e APPDATA=/tmp  -v /home/install_share:/home/install_share -v /home/daisyData/conf/flag/:/home/flag/ -v /home/daisyData/conf/configs:/var/lib/configs -v /tftpboot:/tftpboot -v /linuxinstall/:/linuxinstall -v /var/log:/var/log/rsyslog -v /etc/sysconfig/network-scripts:/etc/sysconfig/network-scripts -v /etc/localtime:/etc/localtime:ro -v /var/lib/tecs:/var/lib/tecs:ro -v /var/lib/caisson:/var/lib/caisson:ro -v /home/daisyData/workdata:/var/lib/daisy/workdata -v /home/daisyData/tmp:/tmp -v /home/daisyData/daisy_sshkey:/var/lib/daisy/.ssh -v /home/daisyData/etc/resolv.conf:/etc/resolv.conf -v /home/daisyData/bt:/var/lib/daisy/bt -v /home/daisyData/global:/var/lib/daisy/global -v /home/callaData/certificate_check:/var/lib/calla/certificate_check -v /home/callaData/storage_auto_config:/var/lib/calla/storage_auto_config -v /home/daisyData/caisson:/var/lib/daisy/caisson -v /home/daisyData/var_lib/clove:/var/lib/clove -v /home/daisyData/usr_bin/clove-role:/usr/bin/clove-role -v /home/daisyData/site-packages/clove:/usr/lib/python3.11/site-packages/clove -v /paasdata/op-data/tianzhu:/paasdata/op-data/tianzhu -v /paasdata/op-conf/tianzhu:/paasdata/op-conf/tianzhu --tmpfs /etc/https --tmpfs /home/tmp --memory=27G --cpu-quota=700000 --pids-limit=8192
+2026-12-19 11:10:16.943 daisy_docker_upgrade.sh run docker-manage upgrade /var/lib/daisy/scripts/daisy_upgrade.conf
+INFO     upgrading daisy8110650 ...
+INFO     daisy rename to daisy0.29967033211410876
+INFO     []
+INFO     old container daisy0.29967033211410876 is running,stop it...
+INFO     stopping daisy0.29967033211410876 ... may be a few seconds.
+INFO     "daisy0.29967033211410876" stopped
+INFO     check lv mount
+INFO     "daisy8110650" created!
+INFO     ['echo ok']
+INFO     ['/home/setup.sh']
+INFO     docker exec cmds ...
+INFO     clean container:daisy0.29967033211410876...
+INFO     daisy0.29967033211410876 has been monitoring!
+INFO     "daisy0.29967033211410876" removed!
+INFO     removing backup files ...
+INFO     remove container image:daisy:daisy-2020.7.24.30-8.1.6863
+...
+Untagged: daisy:daisy-2020.7.24.30-8.1.6863
+Deleted: sha256:48f57686c1eba34cb7b4d03950cd5053c29ae879aea50697936846c502fd62ac
+Deleted: sha256:388ddbc53eb2a46d20528eff107bca84d71c346811d9514b643b14e833a4817e
+2026-12-19 11:10:31.046 rootfs_readonly_patch.sh rootfs_readonly mode is deploy_upgrade
+2026-12-19 11:10:31.047 rootfs_readonly_patch.sh restore /run
+start to delete daisy image tar
+start to delete 6to2 backup data
+delete 6to2 backup data completed
+id: ‘calla’: no such user
+user calla not exist, no need delete
+group calla not exist, no need delete
+chmod: cannot access '/home/provider_install': No such file or directory
+/home/daisyData is not directory, is link
+/home/callaData is not directory, is link
+2026-12-19 11:10:31.974 daisy_docker_upgrade.sh upgrade daisy success
+2026-12-19 11:10:33  only 2 scenario need exec agile shell. skip.
+2026-12-19 11:10:34.054 daisy_docker_upgrade.sh finish upgrade
+2026-12-19 11:09:30.404 daisy_docker_upgrade.sh daisy container runtime upgrade from docker to docker
+2026-12-19 11:09:31.966 daisy_docker_upgrade.sh daisy image tar /var/lib/daisy/daisy-daisy-2020.7.25.40-8.1.10650.tar file exists, loading...
+2026-12-19 11:09:55.972 daisy_docker_upgrade.sh daisy docker image 2020.7.25.40-8.1.10650 load successfully
+2026-12-19 11:09:55.973 daisy_docker_upgrade.sh upgrade_hosts_id: 98fa0b49-2384-4c5e-9a3c-d11a2f2d535c,ac2d2f88-8b1e-4cc6-8ba3-e5efce5967e5,fde8f5a6-c1f0-47e3-9ae5-4516c8fdd8f8
+2026-12-19 11:09:56.062 daisy_docker_upgrade.sh begin upgrade daisy
+2026-12-19 11:09:56.200 daisy_docker_upgrade.sh add container_runtime for base conf
+2026-12-19 11:09:56.236 daisy_docker_upgrade.sh old container is daisy, new container is daisy8110650, management ip is 192.170.201.36, tcf_scenario_id is 3
+2026-12-19 11:09:56.238 daisy_docker_upgrade.sh start package_daisy_config_files
+daisy_management_ip: 192.170.201.36
+Created temporary directory: /home/daisyData/tmp/tempdir_aK0VfTL
+2026-12-19 11:09:56.385 daisy_docker_upgrade.sh save container runtime config to /home/daisyData/workdata/config_for_rollback/daisy8110650/ip_192.170.201.36_container_runtime.json
+Cleaning up temporary directory: /home/daisyData/tmp/tempdir_aK0VfTL
+2026-12-19 11:09:57.517 daisy_docker_upgrade.sh selinux status is enabled, checking if daisy_t is active
+2026-12-19 11:09:59.235 daisy_docker_upgrade.sh daisy_t already active
+2026-12-19 11:09:59.237 daisy_docker_upgrade.sh prepare done, next start to upgrade daisy container
+2026-12-19 11:09:59.589 daisy_docker_upgrade.sh new container daisy8110650 not running, start to upgrade
+2026-12-19 11:10:04.534 daisy_docker_upgrade.sh clean new container cmd: docker rm -f daisy8110650
+2026-12-19 11:10:04.758 daisy_docker_upgrade.sh daisy run_opts is --security-opt=label=type:daisy_t --entrypoint=/var/lib/daisy/scripts/entrypoint.sh --net=host --read-only --cap-drop=all --cap-add=AUDIT_WRITE --cap-add=CHOWN --cap-add=DAC_OVERRIDE --cap-add=DAC_READ_SEARCH --cap-add=FOWNER --cap-add=FSETID --cap-add=KILL --cap-add=MKNOD --cap-add=NET_ADMIN --cap-add=NET_BIND_SERVICE --cap-add=NET_RAW --cap-add=SETGID --cap-add=SETPCAP --cap-add=SETUID --cap-add=SYS_ADMIN --cap-add=SYS_CHROOT --cap-add=SYS_PTRACE --cap-add=SYS_RESOURCE -e TMOUT=300 -e IP_ADDR_MANAGEMENT=192.170.201.36 -e EVENTLET_NO_GREENDNS=yes -e APPDATA=/tmp  -v /home/install_share:/home/install_share -v /home/daisyData/conf/flag/:/home/flag/ -v /home/daisyData/conf/configs:/var/lib/configs -v /tftpboot:/tftpboot -v /linuxinstall/:/linuxinstall -v /var/log:/var/log/rsyslog -v /etc/sysconfig/network-scripts:/etc/sysconfig/network-scripts -v /etc/localtime:/etc/localtime:ro -v /var/lib/tecs:/var/lib/tecs:ro -v /var/lib/caisson:/var/lib/caisson:ro -v /home/daisyData/workdata:/var/lib/daisy/workdata -v /home/daisyData/tmp:/tmp -v /home/daisyData/daisy_sshkey:/var/lib/daisy/.ssh -v /home/daisyData/etc/resolv.conf:/etc/resolv.conf -v /home/daisyData/bt:/var/lib/daisy/bt -v /home/daisyData/global:/var/lib/daisy/global -v /home/callaData/certificate_check:/var/lib/calla/certificate_check -v /home/callaData/storage_auto_config:/var/lib/calla/storage_auto_config -v /home/daisyData/caisson:/var/lib/daisy/caisson -v /home/daisyData/var_lib/clove:/var/lib/clove -v /home/daisyData/usr_bin/clove-role:/usr/bin/clove-role -v /home/daisyData/site-packages/clove:/usr/lib/python3.11/site-packages/clove -v /paasdata/op-data/tianzhu:/paasdata/op-data/tianzhu -v /paasdata/op-conf/tianzhu:/paasdata/op-conf/tianzhu --tmpfs /etc/https --tmpfs /home/tmp --memory=27G --cpu-quota=700000 --pids-limit=8192
+2026-12-19 11:10:04.784 daisy_docker_upgrade.sh run docker-manage upgrade /var/lib/daisy/scripts/daisy_upgrade.conf
+INFO     daisy rename to daisy0.6861103566475866
+INFO     old container daisy0.6861103566475866 is running,stop it...
+INFO     stopping daisy0.6861103566475866 ... may be a few seconds.
+INFO     "daisy0.6861103566475866" stopped
+INFO     clean container:daisy0.6861103566475866...
+INFO     daisy0.6861103566475866 has been monitoring!
+INFO     "daisy0.6861103566475866" removed!
+2026-12-19 11:10:17.253 rootfs_readonly_patch.sh rootfs_readonly mode is deploy_upgrade
+2026-12-19 11:10:17.254 rootfs_readonly_patch.sh restore /run
+2026-12-19 11:10:18.223 daisy_docker_upgrade.sh upgrade daisy success
+2026-12-19 11:10:19  only 2 scenario need exec agile shell. skip.
+2026-12-19 11:10:20.082 daisy_docker_upgrade.sh finish upgrade
+2026-12-19 11:10:43.906 daisy_docker_upgrade.sh daisy container runtime upgrade from docker to docker
+2026-12-19 11:10:45.323 daisy_docker_upgrade.sh daisy image tar /var/lib/daisy/daisy-daisy-2020.7.25.40-8.1.10650.tar file exists, loading...
+2026-12-19 11:11:13.145 daisy_docker_upgrade.sh daisy docker image 2020.7.25.40-8.1.10650 load successfully
+2026-12-19 11:11:13.146 daisy_docker_upgrade.sh upgrade_hosts_id: 98fa0b49-2384-4c5e-9a3c-d11a2f2d535c,ac2d2f88-8b1e-4cc6-8ba3-e5efce5967e5,fde8f5a6-c1f0-47e3-9ae5-4516c8fdd8f8
+2026-12-19 11:11:13.273 daisy_docker_upgrade.sh begin upgrade daisy
+2026-12-19 11:11:13.372 daisy_docker_upgrade.sh add container_runtime for base conf
+2026-12-19 11:11:13.394 daisy_docker_upgrade.sh old container is daisy, new container is daisy8110650, management ip is 192.170.201.88, tcf_scenario_id is 3
+2026-12-19 11:11:13.396 daisy_docker_upgrade.sh start package_daisy_config_files
+daisy_management_ip: 192.170.201.88
+Created temporary directory: /home/daisyData/tmp/tempdir_g3MUnMG
+2026-12-19 11:11:13.506 daisy_docker_upgrade.sh save container runtime config to /home/daisyData/workdata/config_for_rollback/daisy8110650/ip_192.170.201.88_container_runtime.json
+Cleaning up temporary directory: /home/daisyData/tmp/tempdir_g3MUnMG
+2026-12-19 11:11:14.419 daisy_docker_upgrade.sh selinux status is enabled, checking if daisy_t is active
+2026-12-19 11:11:15.804 daisy_docker_upgrade.sh daisy_t already active
+2026-12-19 11:11:15.805 daisy_docker_upgrade.sh prepare done, next start to upgrade daisy container
+2026-12-19 11:11:17.899 confgen:82 INFO daisy vip is 192.170.201.2, set vip to daisy bind host directly
+/usr/local/lib/python3.11/site-packages/stevedore/extension.py:17: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+2026-12-19 11:11:20.738 pre:51 INFO start execute pre hook: upgrade_daisy_db
+2026-12-19 11:11:20.738 pre:28 INFO start upgrade daisy db
+2026-12-19 11:11:20.739 paas_lcm.common.utils:1672 INFO Execute command 'python /home/upgrade_db_for_daisy.py downgrade'
+2026-12-19 11:11:22.402 paas_lcm.common.utils:1672 INFO Execute command 'daisy-manage db_sync'
+2026-12-19 11:11:30.277 paas_lcm.common.utils:1672 INFO Execute command 'python /home/upgrade_db_for_daisy.py upgrade'
+2026-12-19 11:11:32.248 pre:32 INFO upgrade daisy db success
+2026-12-19 11:11:32.248 pre:53 INFO execute pre hook: upgrade_daisy_db success
+2026-12-19 11:11:32.248 pre:51 INFO start execute pre hook: upgrade_calla_db
+2026-12-19 11:11:32.248 pre:36 INFO start upgrade calla db
+2026-12-19 11:11:32.248 paas_lcm.common.utils:1672 INFO Execute command 'python /home/upgrade_db_for_calla.py downgrade'
+2026-12-19 11:11:33.911 paas_lcm.common.utils:1672 INFO Execute command 'calla-manage db_sync'
+2026-12-19 11:11:37.704 paas_lcm.common.utils:1672 INFO Execute command 'calla-manage pb_sync'
+2026-12-19 11:11:40.369 paas_lcm.common.utils:1672 INFO Execute command 'python /home/upgrade_db_for_calla.py upgrade'
+2026-12-19 11:11:41.649 pre:41 INFO upgrade calla db success
+2026-12-19 11:11:41.649 pre:53 INFO execute pre hook: upgrade_calla_db success
+2026-12-19 11:11:41.649 pre:51 INFO start execute pre hook: set_launch_on_demand_fg
+2026-12-19 11:11:41.660 oslo_db.sqlalchemy.engines:144 WARNING URL postgresql://daisy:***@192.170.201.196:1246/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-19 11:11:41.797 paas_lcm.infra.repo.host_repo:138 INFO get host records: 3
+2026-12-19 11:11:41.849 paas_lcm.common.utils:3279 INFO Acquiring cluster lock: trustme:192.170.201.88
+2026-12-19 11:11:41.850 paas_lcm.common.utils:1672 INFO Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-19 11:11:41.865 paas_lcm.common.utils:3327 INFO acquire cluster lock by /usr/local/lib/python3.11/site-packages/paas_lcm/common/utils.py;Func cluster_list_add;Line 3291, value: trustme:192.170.201.88
+2026-12-19 11:11:41.866 paas_lcm.common.trust_manager:29 INFO begin to trustme, ip is 192.170.201.88 and user is tecs
+2026-12-19 11:11:42.006 paas_lcm.common.trust_manager:58 INFO host 192.170.201.88 has been trusted
+2026-12-19 11:11:42.006 paas_lcm.common.utils:3284 INFO Releasing cluster lock: trustme:192.170.201.88
+2026-12-19 11:11:42.007 paas_lcm.common.utils:1672 INFO Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-19 11:11:42.022 paas_lcm.common.utils:3357 INFO release cluster lock by /usr/local/lib/python3.11/site-packages/paas_lcm/common/utils.py;Func get_cluster_lock;Line 3276, value: trustme:192.170.201.88
+2026-12-19 11:11:42.022 paas_lcm.infra.client.ssh_client:559 INFO Use paramiko for SSH on 192.170.201.88
+2026-12-19 11:11:42.557 paas_lcm.domain.model.host.host:443 INFO daisy container on host paas-controller-1(192.170.201.88) is daisy
+2026-12-19 11:11:42.557 paas_lcm.common.utils:1672 INFO Execute command 'clush -S -N -o -v -t 60 -u 600 -w 192.170.201.88 "sudo daisyctl exec daisy crudini --get /etc/daisy/daisy-api.conf DEFAULT bind_host"'
+2026-12-19 11:11:43.190 pre:53 INFO execute pre hook: set_launch_on_demand_fg success
+2026-12-19 11:11:43.638 daisy_docker_upgrade.sh execute pre hook success
+2026-12-19 11:11:43.704 daisy_docker_upgrade.sh new container daisy8110650 not running, start to upgrade
+2026-12-19 11:11:47.368 daisy_docker_upgrade.sh clean new container cmd: docker rm -f daisy8110650
+2026-12-19 11:11:47.587 daisy_docker_upgrade.sh daisy run_opts is --security-opt=label=type:daisy_t --entrypoint=/var/lib/daisy/scripts/entrypoint.sh --net=host --read-only --cap-drop=all --cap-add=AUDIT_WRITE --cap-add=CHOWN --cap-add=DAC_OVERRIDE --cap-add=DAC_READ_SEARCH --cap-add=FOWNER --cap-add=FSETID --cap-add=KILL --cap-add=MKNOD --cap-add=NET_ADMIN --cap-add=NET_BIND_SERVICE --cap-add=NET_RAW --cap-add=SETGID --cap-add=SETPCAP --cap-add=SETUID --cap-add=SYS_ADMIN --cap-add=SYS_CHROOT --cap-add=SYS_PTRACE --cap-add=SYS_RESOURCE -e TMOUT=300 -e IP_ADDR_MANAGEMENT=192.170.201.88 -e EVENTLET_NO_GREENDNS=yes -e APPDATA=/tmp  -v /home/install_share:/home/install_share -v /home/daisyData/conf/flag/:/home/flag/ -v /home/daisyData/conf/configs:/var/lib/configs -v /tftpboot:/tftpboot -v /linuxinstall/:/linuxinstall -v /var/log:/var/log/rsyslog -v /etc/sysconfig/network-scripts:/etc/sysconfig/network-scripts -v /etc/localtime:/etc/localtime:ro -v /var/lib/tecs:/var/lib/tecs:ro -v /var/lib/caisson:/var/lib/caisson:ro -v /home/daisyData/workdata:/var/lib/daisy/workdata -v /home/daisyData/tmp:/tmp -v /home/daisyData/daisy_sshkey:/var/lib/daisy/.ssh -v /home/daisyData/etc/resolv.conf:/etc/resolv.conf -v /home/daisyData/bt:/var/lib/daisy/bt -v /home/daisyData/global:/var/lib/daisy/global -v /home/callaData/certificate_check:/var/lib/calla/certificate_check -v /home/callaData/storage_auto_config:/var/lib/calla/storage_auto_config -v /home/daisyData/caisson:/var/lib/daisy/caisson -v /home/daisyData/var_lib/clove:/var/lib/clove -v /home/daisyData/usr_bin/clove-role:/usr/bin/clove-role -v /home/daisyData/site-packages/clove:/usr/lib/python3.11/site-packages/clove -v /paasdata/op-data/tianzhu:/paasdata/op-data/tianzhu -v /paasdata/op-conf/tianzhu:/paasdata/op-conf/tianzhu --tmpfs /etc/https --tmpfs /home/tmp --memory=27G --cpu-quota=700000 --pids-limit=8192
+2026-12-19 11:11:47.613 daisy_docker_upgrade.sh run docker-manage upgrade /var/lib/daisy/scripts/daisy_upgrade.conf
+INFO     daisy rename to daisy0.11285602999749433
+INFO     old container daisy0.11285602999749433 is running,stop it...
+INFO     stopping daisy0.11285602999749433 ... may be a few seconds.
+INFO     "daisy0.11285602999749433" stopped
+INFO     clean container:daisy0.11285602999749433...
+INFO     daisy0.11285602999749433 has been monitoring!
+INFO     "daisy0.11285602999749433" removed!
+2026-12-19 11:11:59.311 rootfs_readonly_patch.sh rootfs_readonly mode is deploy_upgrade
+2026-12-19 11:11:59.312 rootfs_readonly_patch.sh restore /run
+2026-12-19 11:12:00.173 daisy_docker_upgrade.sh entrypoint have exec finish, start to execute post hook...
+2026-12-19 11:12:04 - post - INFO - upgrade_hosts_id: ['98fa0b49-2384-4c5e-9a3c-d11a2f2d535c', 'ac2d2f88-8b1e-4cc6-8ba3-e5efce5967e5', 'fde8f5a6-c1f0-47e3-9ae5-4516c8fdd8f8']
+2026-12-19 11:12:04 - oslo_db.sqlalchemy.engines - WARNING - URL postgresql://daisy:***@192.170.201.196:1246/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-19 11:12:04 - paas_lcm.infra.repo.host_repo - INFO - get host records: 3
+2026-12-19 11:12:05 - paas_lcm.common.utils - INFO - Acquiring cluster lock: trustme:192.170.201.88
+2026-12-19 11:12:05 - paas_lcm.common.utils - INFO - /tmp/temp_files/cluster-list not exist
+2026-12-19 11:12:05 - paas_lcm.common.utils - INFO - Acquiring cluster lock: trustme:192.170.201.143
+2026-12-19 11:12:05 - paas_lcm.common.utils - INFO - Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-19 11:12:05 - paas_lcm.common.utils - INFO - Acquiring cluster lock: trustme:192.170.201.36
+2026-12-19 11:12:05 - paas_lcm.common.utils - INFO - acquire cluster lock by /usr/local/lib/python3.11/site-packages/paas_lcm/common/utils.py;Func cluster_list_add;Line 3291, value: trustme:192.170.201.88
+2026-12-19 11:12:05 - paas_lcm.common.trust_manager - INFO - begin to trustme, ip is 192.170.201.88 and user is tecs
+2026-12-19 11:12:05 - paas_lcm.common.utils - INFO - acquire cluster lock by /usr/local/lib/python3.11/site-packages/paas_lcm/common/utils.py;Func cluster_list_add;Line 3291, value: trustme:192.170.201.36
+2026-12-19 11:12:05 - paas_lcm.common.trust_manager - INFO - begin to trustme, ip is 192.170.201.36 and user is tecs
+2026-12-19 11:12:05 - paas_lcm.common.utils - INFO - acquire cluster lock by /usr/local/lib/python3.11/site-packages/paas_lcm/common/utils.py;Func cluster_list_add;Line 3291, value: trustme:192.170.201.143
+2026-12-19 11:12:05 - paas_lcm.common.trust_manager - INFO - begin to trustme, ip is 192.170.201.143 and user is tecs
+2026-12-19 11:12:05 - paas_lcm.common.trust_manager - INFO - host 192.170.201.143 has been trusted
+2026-12-19 11:12:05 - paas_lcm.common.utils - INFO - Releasing cluster lock: trustme:192.170.201.143
+2026-12-19 11:12:05 - paas_lcm.common.trust_manager - INFO - host 192.170.201.88 has been trusted
+2026-12-19 11:12:05 - paas_lcm.common.utils - INFO - Releasing cluster lock: trustme:192.170.201.88
+2026-12-19 11:12:05 - paas_lcm.common.utils - INFO - release cluster lock by /usr/local/lib/python3.11/site-packages/paas_lcm/common/utils.py;Func get_cluster_lock;Line 3276, value: trustme:192.170.201.143
+2026-12-19 11:12:05 - paas_lcm.domain.d_service.host.host - INFO - host paas-controller-2(192.170.201.143) trust me succeeded
+2026-12-19 11:12:05 - paas_lcm.common.utils - INFO - release cluster lock by /usr/local/lib/python3.11/site-packages/paas_lcm/common/utils.py;Func get_cluster_lock;Line 3276, value: trustme:192.170.201.88
+2026-12-19 11:12:05 - paas_lcm.domain.d_service.host.host - INFO - host paas-controller-1(192.170.201.88) trust me succeeded
+2026-12-19 11:12:05 - paas_lcm.common.trust_manager - INFO - host 192.170.201.36 has been trusted
+2026-12-19 11:12:05 - paas_lcm.common.utils - INFO - Releasing cluster lock: trustme:192.170.201.36
+2026-12-19 11:12:05 - paas_lcm.common.utils - INFO - release cluster lock by /usr/local/lib/python3.11/site-packages/paas_lcm/common/utils.py;Func get_cluster_lock;Line 3276, value: trustme:192.170.201.36
+2026-12-19 11:12:05 - paas_lcm.domain.d_service.host.host - INFO - host paas-controller-3(192.170.201.36) trust me succeeded
+2026-12-19 11:12:05 - post - INFO - start to execute clean_daisy_docker
+2026-12-19 11:12:05 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.143
+2026-12-19 11:12:05 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.88
+2026-12-19 11:12:05 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.36
+2026-12-19 11:12:05 - daisy_upgrade.post.clean_daisy_docker - INFO - host paas-controller-1(192.170.201.88) container names file content: {"old_container": "daisy", "new_container": "daisy8110650"}
+2026-12-19 11:12:05 - daisy_upgrade.post.clean_daisy_docker - INFO - host paas-controller-3(192.170.201.36) container names file content: {"old_container": "daisy", "new_container": "daisy8110650"}
+2026-12-19 11:12:05 - daisy_upgrade.post.clean_daisy_docker - INFO - host paas-controller-2(192.170.201.143) container names file content: {"old_container": "daisy", "new_container": "daisy8110650"}
+2026-12-19 11:12:06 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.143
+2026-12-19 11:12:06 - daisy_upgrade.post.clean_daisy_docker - INFO - host paas-controller-1(192.170.201.88) container runtime file content: {"before_upgrade":{"runtime":"docker","name":"daisy"},"after_upgrade":{"runtime":"docker","name":"daisy8110650"}}
+2026-12-19 11:12:06 - daisy_upgrade.post.clean_daisy_docker - INFO - host paas-controller-1(192.170.201.88) container runtime is not docker to containerd, skip clean
+2026-12-19 11:12:06 - daisy_upgrade.post.clean_daisy_docker - INFO - host paas-controller-3(192.170.201.36) container runtime file content: {"before_upgrade":{"runtime":"docker","name":"daisy"},"after_upgrade":{"runtime":"docker","name":"daisy8110650"}}
+2026-12-19 11:12:06 - daisy_upgrade.post.clean_daisy_docker - INFO - host paas-controller-3(192.170.201.36) container runtime is not docker to containerd, skip clean
+2026-12-19 11:12:06 - daisy_upgrade.post.clean_daisy_docker - INFO - host paas-controller-2(192.170.201.143) container runtime file content: {"before_upgrade":{"runtime":"docker","name":"daisy"},"after_upgrade":{"runtime":"docker","name":"daisy8110650"}}
+2026-12-19 11:12:06 - daisy_upgrade.post.clean_daisy_docker - INFO - host paas-controller-2(192.170.201.143) container runtime is not docker to containerd, skip clean
+2026-12-19 11:12:06 - post - INFO - execute clean_daisy_docker succeed
+2026-12-19 11:12:06 - post - INFO - start to execute load_plugins
+2026-12-19 11:12:06 - paas_lcm.common.utils - INFO - Execute command 'python /home/install_and_load_plugin.py'
+2026-12-19 11:12:06 - paas_lcm.common.utils - ERROR - execute 'python /home/install_and_load_plugin.py' failed error message:  python: can't open file '/home/install_and_load_plugin.py': [Errno 2] No such file or directory
+2026-12-19 11:12:06 - paas_lcm.common.utils - WARNING - call cmd failed with max retry times 3 or not 255 return code, stop retry
+2026-12-19 11:12:06 - post - ERROR - load plugin failed, err: Command 'python /home/install_and_load_plugin.py' returned non-zero exit status 2.
+Traceback (most recent call last):
+  File "/var/lib/daisy/scripts/daisy_upgrade/post/post.py", line 59, in load_plugins
+    utils.subprocess_check_output(
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/common/utils.py", line 1654, in subprocess_check_output
+    raise e from None
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/common/utils.py", line 1648, in subprocess_check_output
+    return __subprocess_check_output(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/common/utils.py", line 1689, in __subprocess_check_output
+    raise subprocess.CalledProcessError(return_code, print_cmd, output=msg)
+subprocess.CalledProcessError: Command 'python /home/install_and_load_plugin.py' returned non-zero exit status 2.
+2026-12-19 11:12:06 - post - INFO - execute load_plugins succeed
+2026-12-19 11:12:06 - post - INFO - start to execute sync_resolv_conf_to_daisy
+2026-12-19 11:12:06 - paas_lcm.api.backends.common - INFO - clush -o -q -S -N -w 192.170.201.88 sudo daisyctl ps | grep daisy | awk '{print $NF}'
+2026-12-19 11:12:06 - paas_lcm.api.backends.common - INFO - clush -o -q -S -N -w 192.170.201.88 sudo daisyctl cp /etc/resolv.conf daisy8110650:/tmp/
+2026-12-19 11:12:06 - paas_lcm.common.utils - INFO - Execute command 'clush -o -q -S -N -w 192.170.201.88 sudo daisyctl cp /etc/resolv.conf daisy8110650:/tmp/'
+2026-12-19 11:12:07 - paas_lcm.api.backends.common - INFO - clush -o -q -S -N -w 192.170.201.88 sudo daisyctl exec daisy8110650 sudo cp /tmp/resolv.conf /etc/
+2026-12-19 11:12:07 - paas_lcm.common.utils - INFO - Execute command 'clush -o -q -S -N -w 192.170.201.88 sudo daisyctl exec daisy8110650 sudo cp /tmp/resolv.conf /etc/'
+2026-12-19 11:12:08 - paas_lcm.api.backends.common - INFO - copy resolv file into daisy container on host 192.170.201.88 successfully
+2026-12-19 11:12:08 - paas_lcm.api.backends.common - INFO - clush -o -q -S -N -w 192.170.201.143 sudo daisyctl ps | grep daisy | awk '{print $NF}'
+2026-12-19 11:12:09 - paas_lcm.api.backends.common - INFO - clush -o -q -S -N -w 192.170.201.143 sudo daisyctl cp /etc/resolv.conf daisy8110650:/tmp/
+2026-12-19 11:12:09 - paas_lcm.common.utils - INFO - Execute command 'clush -o -q -S -N -w 192.170.201.143 sudo daisyctl cp /etc/resolv.conf daisy8110650:/tmp/'
+2026-12-19 11:12:10 - paas_lcm.api.backends.common - INFO - clush -o -q -S -N -w 192.170.201.143 sudo daisyctl exec daisy8110650 sudo cp /tmp/resolv.conf /etc/
+2026-12-19 11:12:10 - paas_lcm.common.utils - INFO - Execute command 'clush -o -q -S -N -w 192.170.201.143 sudo daisyctl exec daisy8110650 sudo cp /tmp/resolv.conf /etc/'
+2026-12-19 11:12:10 - paas_lcm.api.backends.common - INFO - copy resolv file into daisy container on host 192.170.201.143 successfully
+2026-12-19 11:12:10 - paas_lcm.api.backends.common - INFO - clush -o -q -S -N -w 192.170.201.36 sudo daisyctl ps | grep daisy | awk '{print $NF}'
+2026-12-19 11:12:11 - paas_lcm.api.backends.common - INFO - clush -o -q -S -N -w 192.170.201.36 sudo daisyctl cp /etc/resolv.conf daisy8110650:/tmp/
+2026-12-19 11:12:11 - paas_lcm.common.utils - INFO - Execute command 'clush -o -q -S -N -w 192.170.201.36 sudo daisyctl cp /etc/resolv.conf daisy8110650:/tmp/'
+2026-12-19 11:12:12 - paas_lcm.api.backends.common - INFO - clush -o -q -S -N -w 192.170.201.36 sudo daisyctl exec daisy8110650 sudo cp /tmp/resolv.conf /etc/
+2026-12-19 11:12:12 - paas_lcm.common.utils - INFO - Execute command 'clush -o -q -S -N -w 192.170.201.36 sudo daisyctl exec daisy8110650 sudo cp /tmp/resolv.conf /etc/'
+2026-12-19 11:12:13 - paas_lcm.api.backends.common - INFO - copy resolv file into daisy container on host 192.170.201.36 successfully
+2026-12-19 11:12:13 - post - INFO - execute sync_resolv_conf_to_daisy succeed
+2026-12-19 11:12:13 - post - INFO - start to execute update_endpoint
+2026-12-19 11:12:13 - daisy_upgrade.post.update_endpoint - INFO - begin to update endpoint to keystone for daisy upgrade
+2026-12-19 11:12:13 - paas_lcm.common.common - INFO - keystone_config: {'keystone_host': 'keystone-v1', 'keystone_vip': 'keystone-v1', 'use_ssl': False, 'project': 'admin'}
+2026-12-19 11:12:13 - paas_lcm.api.common - INFO - id:ac2d2f88-8b1e-4cc6-8ba3-e5efce5967e5, name:paas-controller-1, node_type:['caisson_node', 'PaaSController'], mark_replace:0
+2026-12-19 11:12:13 - paas_lcm.api.common - INFO - id:fde8f5a6-c1f0-47e3-9ae5-4516c8fdd8f8, name:paas-controller-2, node_type:['caisson_node', 'PaaSController'], mark_replace:0
+2026-12-19 11:12:13 - paas_lcm.api.common - INFO - id:98fa0b49-2384-4c5e-9a3c-d11a2f2d535c, name:paas-controller-3, node_type:['caisson_node', 'PaaSController'], mark_replace:0
+2026-12-19 11:12:13 - daisy_upgrade.post.update_endpoint - INFO - daisy_mgnt_vip: 192.170.201.2
+2026-12-19 11:12:13 - paas_lcm.api.backends.plugins.daisy_ha.config - INFO - daisy current endpoint: {'internal': {'id': '9f6788cc47194b1abcfd76d5e4ab8712', 'interface': 'internal', 'region_id': 'RegionOne', 'url': 'https://192.170.201.2:29292', 'region': 'RegionOne'}, 'public': {'id': '9b6ce4e034ac4775bf4db6458fcd2828', 'interface': 'public', 'region_id': 'RegionOne', 'url': 'https://10.156.3.52:29292', 'region': 'RegionOne'}}
+2026-12-19 11:12:13 - paas_lcm.api.backends.plugins.daisy_ha.config - INFO - endpoint vip: {'internal': '192.170.201.2', 'public': '10.156.3.52'}
+2026-12-19 11:12:13 - paas_lcm.api.backends.plugins.daisy_ha.config - INFO - calla current endpoint: {'internal': {'id': '1d281ab9d6394d7c9766034fdc043a32', 'interface': 'internal', 'region_id': 'RegionOne', 'url': 'https://192.170.201.2:19393', 'region': 'RegionOne'}, 'public': {'id': 'e50c63268c8b4253ad8e5d11f8b80b2a', 'interface': 'public', 'region_id': 'RegionOne', 'url': 'https://10.156.3.52:19393', 'region': 'RegionOne'}}
+2026-12-19 11:12:13 - daisy_upgrade.post.update_endpoint - INFO - update endpoint to keystone for daisy upgrade finish
+2026-12-19 11:12:13 - post - INFO - execute update_endpoint succeed
+2026-12-19 11:12:13 - post - INFO - start to execute fix_external_slb
+2026-12-19 11:12:13 - post - INFO - execute fix_external_slb succeed
+2026-12-19 11:12:13 - post - INFO - start to execute record_history_scenario
+2026-12-19 11:12:13 - paas_lcm.domain.action.switch_to_scenario_2.common - INFO - Starting to set upgrade path
+2026-12-19 11:12:13 - paas_lcm.domain.action.switch_to_scenario_2.common - INFO - TCF Scenario ID: 3, is_new_fusionized_tcf: None
+2026-12-19 11:12:13 - paas_lcm.domain.action.switch_to_scenario_2.common - INFO - Updated global config with new config items: {'daisy_sinking': True, 'auto_enhance': 'true', 'auto_enhance_template': 'default', 'syskey_attribute': {'rollback': {'mode': 600}, 'upgrade': {'mode': 600}, 'daisy_version': ''}, 'history_scenario': {'tcf_scenario_id': '3'}}
+2026-12-19 11:12:13 - paas_lcm.domain.action.switch_to_scenario_2.common - INFO - Completed setting upgrade path
+2026-12-19 11:12:13 - post - INFO - execute record_history_scenario succeed
+2026-12-19 11:12:13 - post - INFO - start to execute load_operation_patchs
+2026-12-19 11:12:13 - daisy_upgrade.post.operation_patch - INFO - begin load operation patchs [{'name': 'NginxToServicePatch', 'upgrade_type': 'post', 'rollback_type': 'pre', 'priority': 1}, {'name': 'MTLSPatch', 'upgrade_type': 'post', 'rollback_type': 'pre', 'priority': 2}, {'name': 'CleanExcelSensitiveInfoPatch', 'upgrade_type': 'pre', 'rollback_type': 'pre', 'priority': 3}, {'name': 'ModifyDirectoryModePatch', 'upgrade_type': 'pre', 'rollback_type': 'pre', 'priority': 4}, {'name': 'DelExtraSlbPatch', 'upgrade_type': 'post', 'rollback_type': 'pre', 'priority': 5}, {'name': 'UpdateSyskey', 'upgrade_type': 'post', 'rollback_type': 'pre', 'priority': 7}, {'name': 'WorkgroupFailedHostsSkipFeaturePatch', 'upgrade_type': 'pre', 'rollback_type': 'pre', 'priority': 8}, {'name': 'DaisySyskeyUpdate', 'upgrade_type': 'post', 'priority': 1}] to db
+2026-12-19 11:12:13 - daisy_upgrade.post.operation_patch - INFO - load operation patchs to db success
+2026-12-19 11:12:13 - post - INFO - execute load_operation_patchs succeed
+2026-12-19 11:12:13 - post - INFO - start to execute update_features
+2026-12-19 11:12:13 - daisy_upgrade.post.feature_update - INFO - feature gate daisy_rollback.skip_failed_hosts not found, adding it
+2026-12-19 11:12:13 - daisy_upgrade.post.feature_update - INFO - add feature gate daisy_rollback.skip_failed_hosts
+2026-12-19 11:12:13 - daisy_upgrade.post.feature_update - INFO - add feature gate del_dynamic_br_dir_when_rollback
+2026-12-19 11:12:13 - post - INFO - execute update_features succeed
+2026-12-19 11:12:13 - post - INFO - start to execute record_seed_customize_image_partition
+2026-12-19 11:12:13 - daisy_upgrade.post.os_customize - INFO - env var customize_image_partition is empty, skip record seed customize_image_partition
+2026-12-19 11:12:13 - post - INFO - execute record_seed_customize_image_partition succeed
+2026-12-19 11:12:13 - post - INFO - start to execute refresh_syskey_attr
+2026-12-19 11:12:13 - paas_lcm.common.utils - INFO - Execute command 'rpm -q daisy --qf '%{VERSION}-%{RELEASE}''
+2026-12-19 11:12:13 - daisy_upgrade.post.sshkey - INFO - refresh new syskey attr is:{'rollback': {'mode': 600}, 'upgrade': {'mode': 600}, 'daisy_version': '2020.7.25.40-8.1.10650'}
+2026-12-19 11:12:13 - post - INFO - execute refresh_syskey_attr succeed
+2026-12-19 11:12:13 - post - INFO - start to execute update_config_for_daisy_rollback
+2026-12-19 11:12:13 - daisy_upgrade.post.daisy_version_history - INFO - history scenario is not 6
+2026-12-19 11:12:13 - daisy_upgrade.post.daisy_version_history - INFO - support rollback_daisy
+2026-12-19 11:12:13 - daisy_upgrade.post.daisy_version_history - INFO - feature_rollback_daisy:False, feature_rollback_daisy_menu:True,is_show:True
+2026-12-19 11:12:13 - post - INFO - execute update_config_for_daisy_rollback succeed
+2026-12-19 11:12:13 - post - INFO - start to execute init_paas_system_mode
+2026-12-19 11:12:13 - post - INFO - execute init_paas_system_mode succeed
+2026-12-19 11:12:13 - post - INFO - start to execute sync_confgen
+2026-12-19 11:12:13 - daisy_upgrade.post.syncthing_confgen - INFO - begin to generate syncthing conf for daisy upgrade
+2026-12-19 11:12:13 - paas_lcm.infra.repo.host_repo - INFO - get host records: 3
+2026-12-19 11:12:13 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.88
+2026-12-19 11:12:14 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.88
+2026-12-19 11:12:14 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.143
+2026-12-19 11:12:14 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.36
+2026-12-19 11:12:15 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.36
+2026-12-19 11:12:15 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - get all host device info [{'device_id': 'WTLIPI7-RC3WJFB-75QHASS-AX65FFR-3QZGB6L-MAUYI5Q-TJRZV2G-HVNSCAU', 'ip': '192.170.201.88', 'local_host': False}, {'device_id': 'JA5FPWV-Y6VQOUF-YJ2GY7D-UNVFAQA-CMTXZVY-TSQTOJW-YA7QET2-RWM3ZQU', 'ip': '192.170.201.143', 'local_host': False}, {'device_id': 'ZP5D5NE-YBPX4P4-Z74LD6V-LICZCI2-ZMAD5MH-YEVN5AF-YCIQMYM-LTU3KQB', 'ip': '192.170.201.36', 'local_host': False}]
+2026-12-19 11:12:15 - paas_lcm.infra.repo.host_repo - INFO - get host records: 3
+2026-12-19 11:12:15 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.88
+2026-12-19 11:12:15 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - copy /var/lib/daisy/scripts/daisy_syncthing_config.xml into container success
+2026-12-19 11:12:15 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - insert 3 device element in daisy-versionfile success
+2026-12-19 11:12:15 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - insert 3 device element in daisy-log success
+2026-12-19 11:12:15 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - insert 3 device element in calla-playbook success
+2026-12-19 11:12:15 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - insert 3 device element in calla-certificate success
+2026-12-19 11:12:15 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - insert 3 device element in daisy-workdata success
+2026-12-19 11:12:15 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - all device insert into folder success
+2026-12-19 11:12:15 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - insert 3 device element in configuration success
+2026-12-19 11:12:15 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - rendering listen_address in configuration success
+2026-12-19 11:12:15 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - syncthing configuration file /tmp/192.170.201.88-config.xml generate successfully!
+2026-12-19 11:12:15 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - syncthing configuration file /tmp/192.170.201.143-config.xml generate successfully!
+2026-12-19 11:12:15 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - syncthing configuration file /tmp/192.170.201.36-config.xml generate successfully!
+2026-12-19 11:12:15 - paas_lcm.domain.common.file.local_file_ssh - INFO - copy /tmp/192.170.201.88-config.xml to remote start
+2026-12-19 11:12:15 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SCP on 192.170.201.88
+2026-12-19 11:12:16 - paas_lcm.infra.client.ssh_client - INFO - upload /tmp/192.170.201.88-config.xml to 192.170.201.88:/paasdata/offline/tcf-tmp/tmp.46xJOG6GAS/config.xml
+2026-12-19 11:12:16 - paas_lcm.common.utils - INFO - Execute command 'sudo sha256sum /tmp/192.170.201.88-config.xml | awk '{print $1}''
+2026-12-19 11:12:16 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.88
+2026-12-19 11:12:16 - paas_lcm.domain.common.file.local_file_ssh - INFO - checksum local:6bac9ef2b64f133dc1049e5cb8ebd86e21f8de40b3ec264cf061d74edb0eecfe, remote:6bac9ef2b64f133dc1049e5cb8ebd86e21f8de40b3ec264cf061d74edb0eecfe
+2026-12-19 11:12:16 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.143
+2026-12-19 11:12:16 - paas_lcm.domain.common.file.local_file_ssh - INFO - copy /tmp/192.170.201.143-config.xml to remote start
+2026-12-19 11:12:16 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SCP on 192.170.201.143
+2026-12-19 11:12:16 - paas_lcm.infra.client.ssh_client - INFO - upload /tmp/192.170.201.143-config.xml to 192.170.201.143:/paasdata/offline/tcf-tmp/tmp.8bKeckiqct/config.xml
+2026-12-19 11:12:16 - paas_lcm.common.utils - INFO - Execute command 'sudo sha256sum /tmp/192.170.201.143-config.xml | awk '{print $1}''
+2026-12-19 11:12:17 - paas_lcm.domain.common.file.local_file_ssh - INFO - checksum local:9812ac53283e25db8dc0a6b9b3fd114a82750228a73760a855ae01d2062926bf, remote:9812ac53283e25db8dc0a6b9b3fd114a82750228a73760a855ae01d2062926bf
+2026-12-19 11:12:17 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.143
+2026-12-19 11:12:17 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.36
+2026-12-19 11:12:17 - paas_lcm.domain.common.file.local_file_ssh - INFO - copy /tmp/192.170.201.36-config.xml to remote start
+2026-12-19 11:12:17 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SCP on 192.170.201.36
+2026-12-19 11:12:17 - paas_lcm.infra.client.ssh_client - INFO - upload /tmp/192.170.201.36-config.xml to 192.170.201.36:/paasdata/offline/tcf-tmp/tmp.wZa9MEUK65/config.xml
+2026-12-19 11:12:17 - paas_lcm.common.utils - INFO - Execute command 'sudo sha256sum /tmp/192.170.201.36-config.xml | awk '{print $1}''
+2026-12-19 11:12:18 - paas_lcm.domain.common.file.local_file_ssh - INFO - checksum local:39fb933d1797849a0e9ad504753779b2a3a98d5fb3799045014e0af26cb11102, remote:39fb933d1797849a0e9ad504753779b2a3a98d5fb3799045014e0af26cb11102
+2026-12-19 11:12:18 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.36
+2026-12-19 11:12:18 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - syncthing conf upload all host success
+2026-12-19 11:12:18 - paas_lcm.common.utils - INFO - Execute command 'sudo rm -f /tmp/192.170.201.88-config.xml'
+2026-12-19 11:12:18 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - clear /tmp/192.170.201.88-config.xml success
+2026-12-19 11:12:18 - paas_lcm.common.utils - INFO - Execute command 'sudo rm -f /tmp/192.170.201.143-config.xml'
+2026-12-19 11:12:18 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - clear /tmp/192.170.201.143-config.xml success
+2026-12-19 11:12:18 - paas_lcm.common.utils - INFO - Execute command 'sudo rm -f /tmp/192.170.201.36-config.xml'
+2026-12-19 11:12:18 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - clear /tmp/192.170.201.36-config.xml success
+2026-12-19 11:12:18 - paas_lcm.common.utils - INFO - Execute command 'sudo rm -f /var/log/tmp_config.xml'
+2026-12-19 11:12:18 - paas_lcm.domain.action.syncthing_confgen.syncthing_confgen - INFO - clear /var/log/tmp_config.xml success
+2026-12-19 11:12:18 - daisy_upgrade.post.syncthing_confgen - INFO - generate syncthing conf for daisy upgrade finish
+2026-12-19 11:12:18 - post - INFO - execute sync_confgen succeed
+2026-12-19 11:12:18 - post - INFO - start to execute fix_nginx_conf
+2026-12-19 11:12:18 - paas_lcm.common.common - INFO - keystone_config: {'keystone_host': 'keystone-v1', 'use_ssl': False, 'project': 'admin'}
+2026-12-19 11:12:18 - paas_lcm.api.backends.openpalette.msbclient - ERROR - failed to call msb api, err: {"code":"404","message":"config file is not found"}
+, host: 192.170.201.189, port: 1128, url: /include/nginx_daisy.conf, params: {'headers': {'User-Agent': 'python-client', 'content-type': 'application/json', 'Accept': 'application/json'}}
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/api/backends/openpalette/msbclient.py", line 102, in do_request
+    res = super(MSBServiceClient, self).do_request(method, action,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 90, in wrapped
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 503, in do_request
+    return self._do_request(method=method, url=url,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 108, in wrapped
+    return func(self, method, url, body, headers, use_ssl=use_ssl)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/retrying.py", line 49, in wrapped_f
+    return Retrying(*dargs, **dkw).call(f, *args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/retrying.py", line 206, in call
+    return attempt.get(self._wrap_exception)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/retrying.py", line 247, in get
+    six.reraise(self.value[0], self.value[1], self.value[2])
+  File "/usr/local/lib/python3.11/site-packages/six.py", line 693, in reraise
+    raise value
+  File "/usr/local/lib/python3.11/site-packages/retrying.py", line 200, in call
+    attempt = Attempt(fn(*args, **kwargs), attempt_number, False)
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 565, in _do_request
+    return self._do_request_without_retry(method, url, body, headers, use_ssl)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 626, in _do_request_without_retry
+    return self.response_handler.handle(status_code, res, self, headers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 182, in handle
+    return super().handle(status_code, res, client, headers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 171, in handle
+    return self._next_handler.handle(status_code, res, client, headers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 189, in handle
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 199, in handle
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 206, in handle
+  File "/usr/local/lib/python3.11/site-packages/paas_lcm/infra/client/client.py", line 212, in handle
+    raise exception.NotFound(res.read())
+paas_lcm.common.exception.NotFound: {"code":"404","message":"config file is not found"}
+
+2026-12-19 11:12:18 - paas_lcm.api.backends.openpalette.msbclient - INFO - msb retrun error type: <class 'paas_lcm.common.exception.NotFound'>
+2026-12-19 11:12:18 - paas_lcm.common.msb_service - WARNING - daisy nginx conf not found
+2026-12-19 11:12:18 - daisy_upgrade.post.fix_nginx_daisy_conf - INFO - no daisy nginx conf, skip
+2026-12-19 11:12:18 - post - INFO - execute fix_nginx_conf succeed
+2026-12-19 11:12:18 - post - INFO - start to execute complete_task_flow
+2026-12-19 11:12:18 - daisy_upgrade.post.oneclick_upgrade - INFO - No task found for type one_click_upgrade
+2026-12-19 11:12:18 - daisy_upgrade.post.oneclick_upgrade - INFO - No task found for type silence_upgrade
+2026-12-19 11:12:18 - post - INFO - execute complete_task_flow succeed
+2026-12-19 11:12:18 - post - INFO - start to execute clean_minion_hosts_common_service_versions
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host 4f62ac69-22d1-4350-9069-87a4bc3f1da6
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host aa9073df-6520-4c62-85e9-4ba6817069df
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host 920b4664-70d6-4558-b667-4296fea75161
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host f0e26f5a-b9c9-4ab8-8674-d61a72b6498f
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host bc1a8d64-16c6-41b4-8b81-bea355f1d38c
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host bb67c6df-0d57-4d1a-8cbe-b9e6c3556a48
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host 8654b4be-a938-4de4-b773-e770d058886d
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host b1c8fe5f-b39e-4b15-9f48-a7c80369ff03
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host ac8dea96-54db-446b-a78c-59c503b6fb78
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host d1ef630b-d517-47d7-a422-9f97bca78d4a
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host 193858ac-4a74-419b-8d26-afaa1ec39c8a
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host 3dd4cf60-3b41-47de-b27d-1cda2d8af880
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host 2f1ab9c1-d58b-4529-bd0b-e48045b8646b
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host e2393e1d-e232-43f8-bace-7687887b0a9c
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host a82c24ca-e491-4738-bd82-61f237ec8c27
+2026-12-19 11:12:18 - daisy_upgrade.post.scenario_3 - INFO - clean_minion_common_service_versions for host 96c146ab-3155-407c-b2d5-0797e9de7060
+2026-12-19 11:12:18 - post - INFO - execute clean_minion_hosts_common_service_versions succeed
+2026-12-19 11:12:18 - post - INFO - start to execute update_syskey_for_daisy_upgrade
+2026-12-19 11:12:18 - daisy_upgrade.post.syskey_update - INFO - begin to update syskey for daisy upgrade
+2026-12-19 11:12:18 - paas_lcm.domain.action.syskey_update.syskey_update_action - INFO - operation name is: DaisySyskeyUpdate
+2026-12-19 11:12:18 - paas_lcm.domain.action.syskey_update.syskey_update_action - INFO - patch DaisySyskeyUpdate status is done, no require upgrade.
+2026-12-19 11:12:18 - daisy_upgrade.post.syskey_update - INFO - update syskey for daisy upgrade finish
+2026-12-19 11:12:18 - post - INFO - execute update_syskey_for_daisy_upgrade succeed
+2026-12-19 11:12:18 - post - INFO - start to execute add_net_om_for_senario_6
+2026-12-19 11:12:18 - daisy_upgrade.post.add_net_om_plane - INFO - Not scenario 6 and old fusionized TCF, skip
+2026-12-19 11:12:18 - post - INFO - execute add_net_om_for_senario_6 succeed
+2026-12-19 11:12:18 - post - INFO - start to execute sync_net_iapi_for_scenario_6
+2026-12-19 11:12:18 - daisy_upgrade.post.sync_net_iapi_plane - INFO - Not scenario 6 and old fusionized TCF, skip
+2026-12-19 11:12:18 - post - INFO - execute sync_net_iapi_for_scenario_6 succeed
+2026-12-19 11:12:18 - post - INFO - start to execute apply_task_restart
+2026-12-19 11:12:18 - daisy_upgrade.post.silence_task - INFO - no need operate tasks
+2026-12-19 11:12:18 - post - INFO - execute apply_task_restart succeed
+2026-12-19 11:12:18 - post - INFO - start to execute clean_6to2_data
+2026-12-19 11:12:18 - post - INFO - execute clean_6to2_data succeed
+2026-12-19 11:12:18 - post - INFO - start to execute enable_check_tool_in_2_3_6
+2026-12-19 11:12:18 - post - INFO - execute enable_check_tool_in_2_3_6 succeed
+2026-12-19 11:12:18 - post - INFO - start to execute update_pxe_system_config
+2026-12-19 11:12:18 - daisy_upgrade.post.update_pxe_sys_config - INFO - pxe config file /var/log/ironic/pxe.json not exist
+2026-12-19 11:12:18 - daisy_upgrade.post.update_pxe_sys_config - INFO - add pxe server info success, config: {'status': 'down'}
+2026-12-19 11:12:18 - post - INFO - execute update_pxe_system_config succeed
+2026-12-19 11:12:18 - post - INFO - start to execute sync_daisy_version_to_confcenter
+2026-12-19 11:12:18 - daisy_upgrade.post.sync_confcenter - INFO - not scenario 2, skip sync daisy version to confcenter
+2026-12-19 11:12:18 - post - INFO - execute sync_daisy_version_to_confcenter succeed
+2026-12-19 11:12:18 - post - INFO - start to execute cosmos_upgrade
+2026-12-19 11:12:18 - paas_lcm.domain.model.action.cosmos.action - INFO - add cosmos upgrade operation
+2026-12-19 11:12:18 - paas_lcm.domain.model.action.base - INFO - reset flow action Cosmos Upgrade progress with operations ['CosmosUpgradeOperation']
+2026-12-19 11:12:18 - paas_lcm.domain.model.action.base - INFO - reset operation: CosmosUpgradeOperation
+2026-12-19 11:12:18 - paas_lcm.infra.repo.host_repo - INFO - get host records: 3
+2026-12-19 11:12:18 - paas_lcm.domain.model.action.base - INFO - start to do flow action Cosmos Upgrade, progress: {'status': 'operating', 'progress': 0, 'messages': '', 'start_time': '2026-12-19T03:12:18Z', 'end_time': '', 'sub_progress': [{'name': 'CosmosUpgradeOperation', 'status': 'operating', 'progress': 0, 'messages': 'starting', 'version_name': '', 'start_time': '2026-12-19T03:12:18Z', 'end_time': '', 'time_stats': {'start_time': '2026-12-19T03:12:18Z', 'end_time': '', 'duration': ''}}], 'time_stats': {'start_time': '2026-12-19T03:12:18Z', 'end_time': '', 'duration': ''}, 'status_count': {'total': 0, 'success': 0, 'failed': 0, 'operating': 0, 'skipped': 0}}
+2026-12-19 11:12:18 - paas_lcm.domain.model.operation.base - INFO - start execute operation cosmos upgrade
+2026-12-19 11:12:18 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.88
+2026-12-19 11:12:18 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.143
+2026-12-19 11:12:19 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.88
+2026-12-19 11:12:19 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.143
+2026-12-19 11:12:19 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.36
+2026-12-19 11:12:19 - paas_lcm.domain.model.operation.cosmos.deploy - INFO - host paas-controller-1(192.170.201.88) execute cosmos upgrade prepare step success
+2026-12-19 11:12:19 - paas_lcm.domain.model.operation.cosmos.deploy - INFO - host paas-controller-2(192.170.201.143) execute cosmos upgrade prepare step success
+2026-12-19 11:12:19 - paas_lcm.domain.model.operation.cosmos.deploy - INFO - host paas-controller-3(192.170.201.36) execute cosmos upgrade prepare step success
+2026-12-19 11:12:52 - paas_lcm.domain.model.operation.cosmos.deploy - INFO - host paas-controller-1(192.170.201.88) execute cosmos rpm manage script step success
+2026-12-19 11:12:55 - paas_lcm.domain.model.operation.cosmos.deploy - INFO - host paas-controller-3(192.170.201.36) execute cosmos rpm manage script step success
+2026-12-19 11:12:55 - paas_lcm.domain.model.operation.cosmos.deploy - INFO - host paas-controller-2(192.170.201.143) execute cosmos rpm manage script step success
+2026-12-19 11:12:55 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.88
+2026-12-19 11:12:55 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.36
+2026-12-19 11:12:55 - paas_lcm.infra.client.ssh_client - INFO - Use paramiko for SSH on 192.170.201.143
+2026-12-19 11:13:27 - paas_lcm.domain.model.operation.cosmos.deploy - INFO - host paas-controller-3(192.170.201.36) build cosmos cluster step success
+2026-12-19 11:13:27 - paas_lcm.domain.model.operation.cosmos.deploy - INFO - host paas-controller-1(192.170.201.88) build cosmos cluster step success
+2026-12-19 11:13:37 - paas_lcm.domain.model.operation.cosmos.deploy - INFO - host paas-controller-2(192.170.201.143) build cosmos cluster step success
+2026-12-19 11:13:38 - paas_lcm.domain.model.operation.base - INFO - finish execute operation cosmos upgrade
+2026-12-19 11:13:38 - paas_lcm.domain.model.action.base - INFO - flow action Cosmos Upgrade progress: {'status': 'complete', 'progress': 100, 'messages': 'total 3, operating 0, success 3, failed 0', 'start_time': '2026-12-19T03:12:18Z', 'end_time': '2026-12-19T03:13:38Z', 'sub_progress': [{'name': 'CosmosUpgradeOperation', 'status': 'complete', 'progress': 100, 'messages': 'total 3, operating 0, success 3, failed 0', 'version_name': '', 'start_time': '2026-12-19T03:12:18Z', 'end_time': '2026-12-19T03:13:38Z', 'time_stats': {'start_time': '2026-12-19T03:12:18Z', 'end_time': '2026-12-19T03:13:38Z', 'duration': 80}}], 'time_stats': {'start_time': '2026-12-19T03:12:18Z', 'end_time': '2026-12-19T03:13:38Z', 'duration': 80}, 'status_count': {'total': 0, 'success': 0, 'failed': 0, 'operating': 0, 'skipped': 0}}
+2026-12-19 11:13:38 - daisy_upgrade.post.cosmos_upgrade - INFO - Cosmos Upgrade status is complete
+2026-12-19 11:13:38 - post - INFO - execute cosmos_upgrade succeed
+2026-12-19 11:13:38 - post - INFO - start to execute sync_portal_port
+2026-12-19 11:13:39 - daisy_upgrade.post.sync_portal_port - INFO - portal port fix completed successfully
+2026-12-19 11:13:39 - post - INFO - execute sync_portal_port succeed
+2026-12-19 11:13:40.218 daisy_docker_upgrade.sh sudo pcs resource clear daisy_mgnt_vip --retry_wait=12
+[2026-12-19 11:13:40][2781186] init send_req_wait_dft:600 => 60
+[2026-12-19 11:13:40][2781186] todo: resource clear daisy_mgnt_vip wait:12s,options:{'--retry_wait': '12', '--log_error': 'true'}
+[2026-12-19 11:13:40][2781186] not exist pids:[285043] changed:True
+[2026-12-19 11:13:40][2781186] to write pids:[2781186]
+[2026-12-19 11:13:40][2781186] to pcs_rpc rpc_cmd run on 192.170.201.143
+[2026-12-19 11:13:40][2781186] Ok: pcs_rpc rpc_cmd run on 192.170.201.143,magic_data:
+[2026-12-19 11:13:40][2781186] run ok. merged_pids[0]:[] 
+2026-12-19 11:13:40.941 daisy_docker_upgrade.sh adjust daisy ha resource constraint
+[2026-12-19 11:13:41][2781407] todo: constraint colocation remove daisy_docker_manage_res-master daisy_mgnt_vip wait:0s,options:{'--log_error': 'true'}
+[2026-12-19 11:13:41][2781407] not exist pids:[2781186] changed:True
+[2026-12-19 11:13:41][2781407] to write pids:[2781407]
+[2026-12-19 11:13:41][2781407] to pcs_rpc rpc_cmd run on 192.170.201.143
+[2026-12-19 11:13:43][2781407] Ok: pcs_rpc rpc_cmd run on 192.170.201.143,magic_data:
+[2026-12-19 11:13:43][2781407] run ok. merged_pids[0]:[] 
+[2026-12-19 11:13:43][2781900] todo: constraint colocation add daisy_docker_manage_res-master with daisy_mgnt_vip wait:0s,options:{'--log_error': 'true'}
+[2026-12-19 11:13:43][2781900] not exist pids:[2781407] changed:True
+[2026-12-19 11:13:43][2781900] to write pids:[2781900]
+[2026-12-19 11:13:43][2781900] to pcs_rpc rpc_cmd run on 192.170.201.143
+[2026-12-19 11:13:44][2781900] Ok: pcs_rpc rpc_cmd run on 192.170.201.143,magic_data:
+[2026-12-19 11:13:44][2781900] run ok. merged_pids[0]:[] 
+[2026-12-19 11:13:44][2782495] todo: constraint order start daisy_mgnt_vip then promote daisy_docker_manage_res wait:0s,options:{'--log_error': 'true'}
+[2026-12-19 11:13:44][2782495] not exist pids:[2781900] changed:True
+[2026-12-19 11:13:44][2782495] to write pids:[2782495]
+[2026-12-19 11:13:44][2782495] to pcs_rpc rpc_cmd run on 192.170.201.143
+[2026-12-19 11:13:45][2782495] Ok: pcs_rpc rpc_cmd run on 192.170.201.143,magic_data:
+[2026-12-19 11:13:45][2782495] run ok. merged_pids[0]:[] 
+[2026-12-19 11:13:45][2782755] todo: resource meta daisy_docker_manage_res migration-threshold=5 resource-stickiness=100 failure-timeout=600s wait:0s,options:{'--log_error': 'true'}
+[2026-12-19 11:13:45][2782755] not exist pids:[2782495] changed:True
+[2026-12-19 11:13:45][2782755] to write pids:[2782755]
+[2026-12-19 11:13:45][2782755] to pcs_rpc rpc_cmd run on 192.170.201.143
+[2026-12-19 11:13:46][2782755] Ok: pcs_rpc rpc_cmd run on 192.170.201.143,magic_data:
+[2026-12-19 11:13:46][2782755] run ok. merged_pids[0]:[] 
+2026-12-19 11:13:46.995 daisy_docker_upgrade.sh recover daisy pcs resources
+[2026-12-19 11:13:47][2783350] todo: resource enable daisy_syncthing-clone wait:0s,options:{'--log_error': 'true'}
+[2026-12-19 11:13:47][2783350] not exist pids:[2782755] changed:True
+[2026-12-19 11:13:47][2783350] to write pids:[2783350]
+[2026-12-19 11:13:47][2783350] to pcs_rpc rpc_cmd run on 192.170.201.143
+[2026-12-19 11:13:47][2783350] Ok: pcs_rpc rpc_cmd run on 192.170.201.143,magic_data:
+[2026-12-19 11:13:47][2783350] run ok. merged_pids[0]:[] 
+[2026-12-19 11:13:47][2783472] todo: property set unmanaged=false wait:600s,options:{'--wait': '600', '--log_error': 'true'}
+[2026-12-19 11:13:47][2783472] not exist pids:[2783350] changed:True
+[2026-12-19 11:13:47][2783472] to write pids:[2783472]
+[2026-12-19 11:13:47][2783472] to pcs_rpc rpc_cmd run on 192.170.201.143
+[2026-12-19 11:13:47][2783472] Ok: pcs_rpc rpc_cmd run on 192.170.201.143,magic_data:
+[2026-12-19 11:13:47][2783472] run ok. merged_pids[0]:[] 
+[2026-12-19 11:13:48][2783647] todo: resource meta daisy_docker_manage_res is-managed=True wait:0s,options:{'--log_error': 'true'}
+[2026-12-19 11:13:48][2783647] not exist pids:[2783472] changed:True
+[2026-12-19 11:13:48][2783647] to write pids:[2783647]
+[2026-12-19 11:13:48][2783647] to pcs_rpc rpc_cmd run on 192.170.201.143
+[2026-12-19 11:13:48][2783647] Ok: pcs_rpc rpc_cmd run on 192.170.201.143,magic_data:
+[2026-12-19 11:13:48][2783647] run ok. merged_pids[0]:[] 
+[2026-12-19 11:13:48][2783838] todo: resource manage daisy_mgnt_vip wait:0s,options:{'--log_error': 'true'}
+[2026-12-19 11:13:48][2783838] not exist pids:[2783647] changed:True
+[2026-12-19 11:13:48][2783838] to write pids:[2783838]
+[2026-12-19 11:13:48][2783838] to pcs_rpc rpc_cmd run on 192.170.201.143
+[2026-12-19 11:13:49][2783838] Ok: pcs_rpc rpc_cmd run on 192.170.201.143,magic_data:
+[2026-12-19 11:13:49][2783838] run ok. merged_pids[0]:[] 
+2026-12-19 11:13:49.289 daisy_docker_upgrade.sh run inc_backup_os.py in daisy master container
+2026-12-19 11:13:52.390 oslo_db.sqlalchemy.engines:144 WARNING URL postgresql://daisy:***@192.170.201.196:1246/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-19 11:13:52.549 paas_lcm.infra.repo.host_repo:138 INFO get host records: 3
+2026-12-19 11:13:52.612 inc_backup_os:61 INFO host paas-controller-1(192.170.201.88) has no backup info, no need inc backup os
+2026-12-19 11:13:52.612 inc_backup_os:61 INFO host paas-controller-2(192.170.201.143) has no backup info, no need inc backup os
+2026-12-19 11:13:52.612 inc_backup_os:61 INFO host paas-controller-3(192.170.201.36) has no backup info, no need inc backup os
+2026-12-19 11:13:52.949 daisy_docker_upgrade.sh master daisy upgrade success, new_version_id: d285138e-c9ae-4d33-bf06-f39c3d5d62eb
+2026-12-19 11:13:57 - __main__ - INFO - action is: upgrade, status is: success, rpm_name is: 2020.7.25.40-8.1.10650, version_id is: d285138e-c9ae-4d33-bf06-f39c3d5d62eb, host_ids: 98fa0b49-2384-4c5e-9a3c-d11a2f2d535c,ac2d2f88-8b1e-4cc6-8ba3-e5efce5967e5,fde8f5a6-c1f0-47e3-9ae5-4516c8fdd8f8, is_6to2 is: None, error_msg: master daisy failed
+2026-12-19 11:13:57 - __main__ - INFO - operate_type: upgrade daisy_version: 2020.7.25.40-8.1.10650 daisy_version_id: d285138e-c9ae-4d33-bf06-f39c3d5d62eb hosts_id: ['98fa0b49-2384-4c5e-9a3c-d11a2f2d535c', 'ac2d2f88-8b1e-4cc6-8ba3-e5efce5967e5', 'fde8f5a6-c1f0-47e3-9ae5-4516c8fdd8f8'] is_6to2: None
+2026-12-19 11:13:57 - oslo_db.sqlalchemy.engines - WARNING - URL postgresql://daisy:***@192.170.201.196:1246/daisy?connect_timeout=30&keepalives=1&keepalives_count=6&keepalives_idle=120&keepalives_interval=10 does not contain a '+drivername' portion, and will make use of a default driver.  A full dbname+drivername:// protocol is recommended.
+2026-12-19 11:13:57 - __main__ - INFO - get version info: {'id': 'd285138e-c9ae-4d33-bf06-f39c3d5d62eb', 'name': 'TCFV7.25.40.06F20_daisy-2020.7.25.40-8.1.10650-26433383.zncgsl6.x86_64.rpm'}
+2026-12-19 11:13:57 - __main__ - INFO - get daisy upgrade task b54de1a4-d93a-4cc8-8748-39911bd44fe4 type is: Daisy Upgrade
+2026-12-19 11:13:57 - paas_lcm.infra.repo.host_repo - INFO - get host records: 3
+2026-12-19 11:13:57 - __main__ - INFO - task b54de1a4-d93a-4cc8-8748-39911bd44fe4 has no daisy version, set version to d285138e-c9ae-4d33-bf06-f39c3d5d62eb
+2026-12-19 11:13:57 - paas_lcm.infra.repo.host_repo - INFO - batch update target status: updates 1, inserts 0, deletes 0
+2026-12-19 11:13:57 - paas_lcm.infra.repo.host_repo - INFO - update host versions: updates 0, inserts 1, deletes 1
+2026-12-19 11:13:57 - __main__ - INFO - set status success
+2026-12-19 11:13:58.570 daisy_docker_upgrade.sh upgrade daisy success
+2026-12-19 11:14:00  only 2 scenario need exec agile shell. skip.
+2026-12-19 11:14:00.237 daisy_docker_upgrade.sh finish upgrade

@@ -1,0 +1,21 @@
+{
+  "issue_id": "DEMO-001",
+  "issue_info": {
+    "tcf_scene": "一键式升级",
+    "issue_involved_function": "升级",
+    "issue_description": "升级过程中 daisy 接口返回失败"
+  },
+  "env_type": "ssh",
+  "output_dir": "work/DEMO-001/faults",
+  "ssh_env_info": {
+    "ip": "10.0.0.10",
+    "jump_ip": "10.0.0.10",
+    "port": 22,
+    "username": "ubuntu",
+    "password": "change-me",
+    "root_password": "change-me-root",
+    "controller_ips": ["10.0.0.10"],
+    "log_directories": ["/var/log/zte"],
+    "timeout": 120
+  }
+}

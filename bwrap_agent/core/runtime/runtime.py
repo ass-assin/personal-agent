@@ -27,6 +27,7 @@ from typing import TYPE_CHECKING, Any, Callable, TypeVar
 from ...core.interaction.inbox import AgentInbox, InboxMessage
 from ..isolation import policy as policy_mod
 from .agent import AgentDescriptor
+from . import validators as validators_mod
 
 if TYPE_CHECKING:
     from ...session.runlog import RunLog
@@ -56,6 +57,7 @@ class _TurnConfig:
     run_config: Any
     approve: Any
     ask_handler: Any
+    validators: Any = None
 
 
 def _has_any_value(*values: Any) -> bool:
@@ -66,10 +68,11 @@ def _validate_spawn_arguments(
         descriptor: AgentDescriptor | None, *,
         name, agent_id, session_id, session, log, log_dir,
         model, prompt, tool_scope, policy,
-        output_schema, preset) -> None:
+        output_schema, preset,
+        validators=None) -> None:
     """校验 spawn 的入参组合；不涉及运行时状态。"""
     builder_values = (name, agent_id, session_id, model, prompt, tool_scope,
-                      policy, output_schema, preset)
+                      policy, output_schema, preset, validators)
     if descriptor is not None:
         if not isinstance(descriptor, AgentDescriptor):
             raise TypeError("descriptor 必须是 AgentDescriptor")
@@ -85,7 +88,8 @@ def _validate_spawn_arguments(
 def _descriptor_with_overrides(
         base: AgentDescriptor, *,
         model=None, prompt=None, tool_scope=None, policy=None,
-        output_schema=None, preset=None) -> AgentDescriptor:
+        output_schema=None, preset=None,
+        validators=None) -> AgentDescriptor:
     """用非 None 的覆盖值更新 descriptor，保留其余字段。"""
     return dataclasses.replace(
         base,
@@ -95,6 +99,8 @@ def _descriptor_with_overrides(
         policy=policy if policy is not None else base.policy,
         output_schema=(output_schema if output_schema is not None
                        else base.output_schema),
+        validators=(validators if validators is not None
+                    else base.validators),
         preset=preset if preset is not None else base.preset,
     )
 
@@ -542,7 +548,8 @@ class AgentRuntime:
               log_dir: Path | str | None = None,
               inbox: AgentInbox | None = None,
               model=None, prompt=None, tool_scope=None, policy=None,
-              output_schema=None, preset=None) -> AgentHandle:
+              output_schema=None, preset=None,
+              validators=None) -> AgentHandle:
         """从已注册的父 agent 派生一个子 agent，并分配独立 session。
 
         ``parent`` 可以是父 agent 的 id、``AgentHandle`` 或 ``AgentDescriptor``。
@@ -562,12 +569,14 @@ class AgentRuntime:
         ``max_concurrent`` 限制。
         """
         builder_values = (name, agent_id, session_id, model, prompt,
-                          tool_scope, policy, output_schema, preset)
+                          tool_scope, policy, output_schema, preset,
+                          validators)
         _validate_spawn_arguments(
             descriptor, name=name, agent_id=agent_id, session_id=session_id,
             session=session, log=log, log_dir=log_dir, model=model,
             prompt=prompt, tool_scope=tool_scope, policy=policy,
-            output_schema=output_schema, preset=preset)
+            output_schema=output_schema, preset=preset,
+            validators=validators)
         with self._lock:
             parent_handle = self._require_parent_locked(parent, "spawn")
             parent_desc = parent_handle.descriptor
@@ -582,7 +591,8 @@ class AgentRuntime:
                 name=name, agent_id=agent_id, session_id=session_id,
                 model=model, prompt=prompt, tool_scope=tool_scope,
                 policy=policy, output_schema=output_schema,
-                preset=preset)
+                preset=preset,
+                validators=validators)
             # 先在锁内做完轻量校验，避免拒绝时创建 session/日志文件。
             if child_desc.agent_id in self._agents:
                 raise ValueError(f"agent 已注册: {child_desc.agent_id}")
@@ -634,7 +644,8 @@ class AgentRuntime:
             descriptor: AgentDescriptor | None, *,
             session: Session | None, has_builder_args: bool,
             name, agent_id, session_id, model, prompt, tool_scope,
-            policy, output_schema, preset) -> AgentDescriptor:
+            policy, output_schema, preset,
+            validators=None) -> AgentDescriptor:
         if descriptor is None and session is not None and not has_builder_args:
             self._check_child_descriptor(parent_desc, session.agent)
             return session.agent
@@ -667,6 +678,8 @@ class AgentRuntime:
                               else resolved.tool_scope)
                 output_schema = (output_schema if output_schema is not None
                                  else resolved.output_schema)
+                if validators is None:
+                    validators = resolved.validators
                 if (policy is None and parent_desc.policy is not None
                         and resolved.tool_scope is not None):
                     scope_mode = resolved.tool_scope.permission_mode
@@ -678,7 +691,8 @@ class AgentRuntime:
                 parent_desc, name=name or "worker", agent_id=agent_id,
                 session_id=session_id, model=model, prompt=prompt,
                 tool_scope=tool_scope, policy=policy,
-                output_schema=output_schema, preset=preset)
+                output_schema=output_schema, preset=preset,
+                validators=validators)
         self._check_child_descriptor(parent_desc, descriptor)
         return descriptor
 
@@ -728,6 +742,9 @@ class AgentRuntime:
             output_schema=(child_desc.output_schema
                            if child_desc.output_schema is not None
                            else canonical.output_schema),
+            validators=(child_desc.validators
+                        if child_desc.validators is not None
+                        else canonical.validators),
             preset=child_desc.preset if child_desc.preset is not None else canonical.preset,
         )
         session.agent = canonical
@@ -742,7 +759,8 @@ class AgentRuntime:
                parent: str | AgentHandle | AgentDescriptor | None = None,
                inbox: AgentInbox | None = None,
                model=None, prompt=None, tool_scope=None, policy=None,
-               output_schema=None, preset=None) -> AgentHandle:
+               output_schema=None, preset=None,
+               validators=None) -> AgentHandle:
         """冷恢复一个已持久化的 agent 会话并重新注册。
 
         可以传 ``path``（会话文件或 RunLog），也可以传 ``session_id``/``agent_id``
@@ -770,13 +788,15 @@ class AgentRuntime:
                 canonical = self._build_resumed_root_descriptor(
                     base, events, policy=policy, model=model,
                     prompt=prompt, tool_scope=tool_scope,
-                    output_schema=output_schema, preset=preset)
+                    output_schema=output_schema, preset=preset,
+                    validators=validators)
             else:
                 canonical = self._build_resumed_child_descriptor(
                     base, events, parent_handle,
                      policy=policy, model=model, prompt=prompt,
                      tool_scope=tool_scope, output_schema=output_schema,
-                     preset=preset)
+                     preset=preset,
+                     validators=validators)
             canonical = self._with_api_key_fallback(canonical, parent_handle)
             session.agent = canonical
             session.log.agent_id = canonical.agent_id
@@ -861,7 +881,7 @@ class AgentRuntime:
             self, base: AgentDescriptor, events: list[dict], *,
             policy=None, model=None, prompt=None,
             tool_scope=None, output_schema=None,
-            preset=None) -> AgentDescriptor:
+            preset=None, validators=None) -> AgentDescriptor:
         from ...session import session as session_mod
 
         if not base.is_root:
@@ -875,13 +895,14 @@ class AgentRuntime:
         return _descriptor_with_overrides(
             base, model=model, prompt=prompt, tool_scope=tool_scope,
             policy=final_policy, output_schema=output_schema,
-            preset=preset)
+            preset=preset, validators=validators)
 
     def _build_resumed_child_descriptor(
             self, base: AgentDescriptor, events: list[dict],
             parent_handle: AgentHandle, *,
             policy=None, model=None, prompt=None, tool_scope=None,
-            output_schema=None, preset=None) -> AgentDescriptor:
+            output_schema=None, preset=None,
+            validators=None) -> AgentDescriptor:
         if base.is_root:
             raise ValueError(f"根 agent 不能指定 parent: {base.agent_id}")
         parent_desc = parent_handle.descriptor
@@ -909,11 +930,18 @@ class AgentRuntime:
         resolved_preset = (preset if preset is not None else
                            (base.preset if base.preset is not None
                             else parent_desc.preset))
+        if validators is not None:
+            resolved_validators = validators
+        elif base.validators is not None:
+            resolved_validators = base.validators
+        else:
+            resolved_validators = parent_desc.validators
         canonical = _descriptor_with_overrides(
             base, model=resolved_model, prompt=resolved_prompt,
             tool_scope=resolved_scope, policy=final_policy,
             output_schema=output_schema,
-            preset=resolved_preset)
+            preset=resolved_preset,
+            validators=resolved_validators)
         self._check_child_descriptor(parent_desc, canonical)
         return canonical
 
@@ -1065,6 +1093,8 @@ class AgentRuntime:
                    notify_parent: bool = True,
                    max_steps: int | None = None,
                    max_seconds: float | None = None,
+                   checkpoint_fraction: float | None = None,
+                   checkpoint_artifact: str | None = None,
                    mcp=None,
                    jobs=None,
                    policy=None,
@@ -1100,6 +1130,8 @@ class AgentRuntime:
         work = self._make_turn_work(
             handle, task, verbose=verbose, notify_parent=notify_parent,
             max_steps=max_steps, max_seconds=max_seconds,
+            checkpoint_fraction=checkpoint_fraction,
+            checkpoint_artifact=checkpoint_artifact,
             desc=desc, config=config)
         return handle.start(work, name=f"agent-turn-{handle.agent_id}")
 
@@ -1170,6 +1202,14 @@ class AgentRuntime:
         effective_run_config = (
             run_config if run_config is not None
             else shared.get("run_config"))
+        if desc.validators is not None:
+            raw_validators = desc.validators
+        elif effective_run_config is not None:
+            raw_validators = getattr(effective_run_config, "validators", None)
+        else:
+            raw_validators = None
+        effective_validators = validators_mod.normalize_validators(
+            raw_validators, label="validators")
         effective_ask_handler = (
             ask_handler if ask_handler is not None
             else shared.get("ask_handler"))
@@ -1189,6 +1229,7 @@ class AgentRuntime:
             run_config=effective_run_config,
             approve=effective_approve,
             ask_handler=effective_ask_handler,
+            validators=effective_validators,
         )
 
     def _sync_effective_turn_config(
@@ -1199,7 +1240,8 @@ class AgentRuntime:
             desc.model is None and config.model is not None
             or desc.prompt is None and config.prompt is not None
             or desc.tool_scope is None and config.tool_scope is not None
-            or desc.policy is None and config.policy is not None)
+            or desc.policy is None and config.policy is not None
+            or (desc.validators is None and config.validators is not None))
         if not needs_update:
             return desc
         handle.descriptor = dataclasses.replace(
@@ -1211,6 +1253,10 @@ class AgentRuntime:
                 else config.tool_scope),
             policy=(
                 desc.policy if desc.policy is not None else config.policy),
+            validators=(
+                desc.validators
+                if desc.validators is not None
+                else config.validators),
         )
         desc = handle.descriptor
         current = handle.session.agent
@@ -1229,6 +1275,10 @@ class AgentRuntime:
                 policy=(
                     current.policy if current.policy is not None
                     else desc.policy),
+                validators=(
+                    current.validators
+                    if current.validators is not None
+                    else desc.validators),
             )
         return desc
 
@@ -1236,6 +1286,8 @@ class AgentRuntime:
             self, handle: AgentHandle, task: str, *,
             verbose: bool, notify_parent: bool,
             max_steps: int | None, max_seconds: float | None,
+            checkpoint_fraction: float | None,
+            checkpoint_artifact: str | None,
             desc: AgentDescriptor, config: _TurnConfig):
         from ...loop import entry as entry_mod
 
@@ -1244,7 +1296,10 @@ class AgentRuntime:
             started_at = time.monotonic()
             kwargs = self._build_turn_kwargs(
                 h, verbose=verbose, max_steps=max_steps,
-                max_seconds=max_seconds, desc=desc, config=config)
+                max_seconds=max_seconds,
+                checkpoint_fraction=checkpoint_fraction,
+                checkpoint_artifact=checkpoint_artifact,
+                desc=desc, config=config)
             try:
                 answer = entry_mod.run_turn(task, **kwargs)
             except BaseException as exc:
@@ -1275,7 +1330,10 @@ class AgentRuntime:
     def _build_turn_kwargs(
             self, handle: AgentHandle, *,
             verbose: bool, max_steps: int | None,
-            max_seconds: float | None, desc: AgentDescriptor,
+            max_seconds: float | None,
+            checkpoint_fraction: float | None,
+            checkpoint_artifact: str | None,
+            desc: AgentDescriptor,
             config: _TurnConfig) -> dict[str, Any]:
         kwargs: dict[str, Any] = {
             "turn_session": handle.session,
@@ -1283,6 +1341,8 @@ class AgentRuntime:
             "verbose": verbose,
             "max_steps": max_steps,
             "max_seconds": max_seconds,
+            "checkpoint_fraction": checkpoint_fraction,
+            "checkpoint_artifact": checkpoint_artifact,
             "mcp": config.mcp,
             "jobs": config.jobs,
             "tool_scope": desc.tool_scope,
@@ -1302,6 +1362,8 @@ class AgentRuntime:
             kwargs["ask_handler"] = config.ask_handler
         if desc.output_schema is not None:
             kwargs["output_schema"] = desc.output_schema
+        if config.validators is not None:
+            kwargs["validators"] = config.validators
         return kwargs
 
     def run_turn(self, agent_id: str | AgentHandle, task: str, **kwargs) -> str:

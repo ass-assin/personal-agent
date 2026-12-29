@@ -200,12 +200,13 @@ class ExecutionMixin:
         """跑一步；返回 (是否已给出最终回答, 回答内容)。"""
         if self.cancel_event is not None and self.cancel_event.is_set():
             raise TurnCancelled("agent 已请求中断")
-        self._inject_steering(step)
         self._inject_job_notifications(step)
         ContextMixin._maybe_compact_context(self, step)
         ContextMixin._refresh_instructions(self, step)
         ContextMixin._refresh_memory(self, step)
         ContextMixin._refresh_skills(self, step)
+        self._inject_time(step)
+        self._inject_steering(step)
         if self.verbose:
             console.heartbeat(f"[llm] 第 {step} 步：请求模型 …")
         started = time.monotonic()
@@ -220,6 +221,26 @@ class ExecutionMixin:
             if self.cancel_event is not None and self.cancel_event.is_set():
                 raise TurnCancelled("agent 已请求中断")
             calls = message.get("tool_calls") or []
+            if calls and self.finish_reason == "length":
+                # 输出被截断时工具参数可能不完整（常见于长 content 变成 {}）。
+                # 不执行这些调用，也不把带 tool_calls 的 assistant 消息写进历史：
+                # 否则会留下一个没有结果的 tool call，并让模型误以为调用已发生。
+                names = [
+                    ((call.get("function") or {}).get("name") or "?")
+                    for call in calls
+                ]
+                self.sess.event(
+                    "output_truncated", step=step,
+                    max_tokens=self._max_output_tokens(),
+                    empty=not bool(str(message.get("content") or "").strip()),
+                    truncated_tool_calls=len(calls),
+                    tools=names,
+                )
+                note = prompts.TRUNCATED_TOOL_CALL_NOTE
+                self.messages.append({"role": "user", "content": note})
+                self.sess.notice(note, step=step)
+                calls = []
+                return False, ""
             if not calls:
                 if (self._structured_capture is not None
                         and not self._structured_capture.get("called")):
@@ -247,8 +268,10 @@ class ExecutionMixin:
                 self.messages.append({"role": "assistant", "content": answer})
                 self.sess.assistant({"role": "assistant", "content": answer},
                                     step=step)
+                validator_results = self._structured_capture.get(
+                    "validator_results")
                 self.sess.event("structured_output", step=step, value=value,
-                                answer=answer)
+                                answer=answer, validators=validator_results)
                 return True, self._close_turn_completed(answer, step)
             return False, ""
         except BaseException as exc:      # 先定 outcome，再原样上抛
@@ -259,6 +282,19 @@ class ExecutionMixin:
                                tool_results=results[0],
                                n_messages=len(self.messages),
                                elapsed_s=round(time.monotonic() - started, 3))
+            self._last_visible_at = time.monotonic()
+
+    def _inject_time(self, step: int) -> None:
+        """每步末尾追加当前时间提醒（带距上一条模型可见消息的间隔）。
+
+        ephemeral 消息不落 session 事件，只在本次请求的尾部出现；已有消息前缀
+        不修改，provider 的前缀 KV cache 仍可复用。
+        """
+        now = time.monotonic()
+        elapsed = (None if self._last_visible_at is None
+                   else max(0.0, now - self._last_visible_at))
+        self.messages.append(
+            compaction.ephemeral_message(prompts.time_message(elapsed_s=elapsed)))
 
     def _ask_model(self, step: int) -> dict:
         """请求模型；provider 报上下文溢出就先强折一次再试。
@@ -381,11 +417,11 @@ class ExecutionMixin:
         if not items or digest == self.todos_digest:
             return
         self.todos_digest = digest
+        # 结构事件：把最新快照写进会话日志，跨 turn/resume 可恢复。
+        self.sess.todo_write(items, step=step, reason=reason)
         rendered = tools.render_todos(items)
         self.messages.append(compaction.ephemeral_user(
             f"{prompts.TODO_HEADER}\n{rendered}"))
-        self.sess.event("todo", step=step, items=items, rendered=rendered,
-                        **({"reason": reason} if reason else {}))
 
     def _check_for_no_progress(self, step: int) -> None:
         """三种「没有进展」的形态，阈值与文案都不同。
@@ -713,6 +749,7 @@ class ExecutionMixin:
                 agents=self.agents,
                 agent_id=self.agent_id,
                 output_capture=self._structured_capture,
+                session=self.sess,
             )
             return tools.run_tool(name, args, self.policy,
                                   approve=self._ask_for_approval, runtime=runtime,

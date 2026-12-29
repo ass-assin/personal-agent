@@ -1,0 +1,204 @@
+2026-12-07 16:17:15.889 382 INFO daisy.api.silence_install.common 849 [-] new target_metas: {'Update Syskey': {'status': 'operating', 'progress': 0, 'messages': 'ready to update syskey', 'target_name': 'Update Syskey', 'step': 'Update Syskey', 'is_success': 0, 'start_time': ''}}
+2026-12-07 16:17:15.900 382 INFO daisy.api.silence_install.common 810 [-] new targets_progress={'versions': [{'target': 'openpalette', 'name': 'TCFV7.24.30.06F21_PICTV7.24.30.06.F21_20250314145940_paas.tar.gz', 'patch_ids': []}, {'target': 'common_service', 'name': 'TCFV7.24.30.06F21_common-service-ume-v7.24.30_rel-23953.tar.gz', 'patch_ids': []}], 'is_skip_failed_cie': False, 'Include PaaS Nodes': {'status': 'complete', 'progress': 100, 'messages': 'include paas nodes successfully', 'target_name': 'Include Paas Nodes', 'step': 'Include PaaS Nodes', 'is_success': 1, 'start_time': '2026-12-07 15:26:48', 'end_time': '2026-12-07 15:29:09'}, 'PaaS Deploy': {'status': 'complete', 'progress': 100, 'messages': 'openpalette deployed successfully', 'need_reboot_hosts': [], 'deployed_steps': ['uninstall', 'create_uuid', 'deploy_prepare', 'deploy_check', 'deploy'], 'uninstall_paas': 0, 'uninstall': {'start_time': '2026-12-07 15:29:10', 'end_time': '2026-12-07 15:29:10'}, 'create_uuid': {'start_time': '2026-12-07 15:29:10', 'end_time': '2026-12-07 15:29:10'}, 'deploy_prepare': {'start_time': '2026-12-07 15:29:10', 'end_time': '2026-12-07 15:31:41'}, 'deploy_check': {'start_time': '2026-12-07 15:31:41', 'end_time': '2026-12-07 15:33:32'}, 'deploy': {'start_time': '2026-12-07 15:33:32', 'end_time': '2026-12-07 16:16:56'}, 'target_name': 'PaaS Deploy', 'step': 'PaaS Deploy', 'is_success': 1, 'start_time': '2026-12-07 15:29:09', 'end_time': '2026-12-07 16:17:13'}, 'Caisson UME Config': {'end_time': '2026-12-07 16:17:15'}, 'Reboot OS': {'end_time': '2026-12-07 16:17:15'}, 'Update Syskey': {'status': 'operating', 'progress': 0, 'messages': 'ready to update syskey', 'target_name': 'Update Syskey', 'step': 'Update Syskey', 'is_success': 0, 'start_time': ''}}
+2026-12-07 16:17:15.932 382 INFO daisy.api.silence_install.common 783 [-] update_step_execute_start_time, step_name: Update Syskey
+2026-12-07 16:17:15.944 382 INFO daisy.api.silence_install.common 786 [-] cur targets_progress: {'versions': [{'target': 'openpalette', 'name': 'TCFV7.24.30.06F21_PICTV7.24.30.06.F21_20250314145940_paas.tar.gz', 'patch_ids': []}, {'target': 'common_service', 'name': 'TCFV7.24.30.06F21_common-service-ume-v7.24.30_rel-23953.tar.gz', 'patch_ids': []}], 'is_skip_failed_cie': False, 'Include PaaS Nodes': {'status': 'complete', 'progress': 100, 'messages': 'include paas nodes successfully', 'target_name': 'Include Paas Nodes', 'step': 'Include PaaS Nodes', 'is_success': 1, 'start_time': '2026-12-07 15:26:48', 'end_time': '2026-12-07 15:29:09'}, 'PaaS Deploy': {'status': 'complete', 'progress': 100, 'messages': 'openpalette deployed successfully', 'need_reboot_hosts': [], 'deployed_steps': ['uninstall', 'create_uuid', 'deploy_prepare', 'deploy_check', 'deploy'], 'uninstall_paas': 0, 'uninstall': {'start_time': '2026-12-07 15:29:10', 'end_time': '2026-12-07 15:29:10'}, 'create_uuid': {'start_time': '2026-12-07 15:29:10', 'end_time': '2026-12-07 15:29:10'}, 'deploy_prepare': {'start_time': '2026-12-07 15:29:10', 'end_time': '2026-12-07 15:31:41'}, 'deploy_check': {'start_time': '2026-12-07 15:31:41', 'end_time': '2026-12-07 15:33:32'}, 'deploy': {'start_time': '2026-12-07 15:33:32', 'end_time': '2026-12-07 16:16:56'}, 'target_name': 'PaaS Deploy', 'step': 'PaaS Deploy', 'is_success': 1, 'start_time': '2026-12-07 15:29:09', 'end_time': '2026-12-07 16:17:13'}, 'Caisson UME Config': {'end_time': '2026-12-07 16:17:15'}, 'Reboot OS': {'end_time': '2026-12-07 16:17:15'}, 'Update Syskey': {'status': 'operating', 'progress': 0, 'messages': 'ready to update syskey', 'target_name': 'Update Syskey', 'step': 'Update Syskey', 'is_success': 0, 'start_time': ''}}
+2026-12-07 16:17:16.034 382 INFO paas_lcm.api.paas_silence_install.syskey_update_step 116 [-] generating unique syskey
+2026-12-07 16:17:16.060 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'test -d /paasdata/offline/tcf-tmp && echo "dir exist" || echo "not found"' on 101.0.0.18
+2026-12-07 16:17:16.061 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'test -d /paasdata/offline/tcf-tmp && echo "dir exist" || echo "not found"' on 101.0.0.17
+2026-12-07 16:17:16.077 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:16.108 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:16.151 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:16.218 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:16.249 382 INFO paas_lcm.domain.common.file.local_file_ssh 34 [-] copy /var/lib/configs/.syskey to remote start
+2026-12-07 16:17:16.250 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'mkdir -p /paasdata/offline/tcf-tmp/70e9d008-46fa-4bb2-885c-12b084e48000' on 101.0.0.17
+2026-12-07 16:17:16.269 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:16.343 382 INFO paas_lcm.domain.common.file.local_file_ssh 34 [-] copy /var/lib/configs/.syskey to remote start
+2026-12-07 16:17:16.343 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'mkdir -p /paasdata/offline/tcf-tmp/cdd60726-cdac-4af9-b675-d6d47750457a' on 101.0.0.18
+2026-12-07 16:17:16.361 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:16.398 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:16.475 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:16.506 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:16.531 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:16.623 382 INFO paramiko.transport.sftp 169 [-] [chan 0] Opened sftp connection (server version 3)
+2026-12-07 16:17:16.623 382 INFO paas_lcm.common.ssh_client 86 [-] upload /var/lib/configs/.syskey to 101.0.0.17:/paasdata/offline/tcf-tmp/70e9d008-46fa-4bb2-885c-12b084e48000/.syskey
+2026-12-07 16:17:16.626 382 INFO paramiko.transport.sftp 169 [-] [chan 0] sftp session closed.
+2026-12-07 16:17:16.626 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo mkdir -p /home/daisyData/conf/configs&& sudo mv /paasdata/offline/tcf-tmp/70e9d008-46fa-4bb2-885c-12b084e48000/.syskey /home/daisyData/conf/configs/.syskey&& sudo chown daisy:daisy /home/daisyData/conf/configs/.syskey&& sudo chmod 600 /home/daisyData/conf/configs/.syskey' on 101.0.0.17
+2026-12-07 16:17:16.644 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:16.675 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:16.733 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:16.773 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:16.880 382 INFO paramiko.transport.sftp 169 [-] [chan 0] Opened sftp connection (server version 3)
+2026-12-07 16:17:16.881 382 INFO paas_lcm.common.ssh_client 86 [-] upload /var/lib/configs/.syskey to 101.0.0.18:/paasdata/offline/tcf-tmp/cdd60726-cdac-4af9-b675-d6d47750457a/.syskey
+2026-12-07 16:17:16.911 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo sha256sum /home/daisyData/conf/configs/.syskey' on 101.0.0.17
+2026-12-07 16:17:16.930 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:16.931 382 INFO paramiko.transport.sftp 169 [-] [chan 0] sftp session closed.
+2026-12-07 16:17:16.931 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo mkdir -p /home/daisyData/conf/configs&& sudo mv /paasdata/offline/tcf-tmp/cdd60726-cdac-4af9-b675-d6d47750457a/.syskey /home/daisyData/conf/configs/.syskey&& sudo chown daisy:daisy /home/daisyData/conf/configs/.syskey&& sudo chmod 600 /home/daisyData/conf/configs/.syskey' on 101.0.0.18
+2026-12-07 16:17:16.974 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:16.979 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:17.057 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:17.101 382 INFO paas_lcm.common.utils 2148 [-] Execute command 'sudo sha256sum /var/lib/configs/.syskey | awk '{print $1}''
+2026-12-07 16:17:17.139 382 INFO paas_lcm.domain.common.file.local_file_ssh 50 [-] checksum local:921db39b4025ce161961bc74bc8ce9d4716b7eefdec7bd8885e4ad2990c6c5fc, remote:921db39b4025ce161961bc74bc8ce9d4716b7eefdec7bd8885e4ad2990c6c5fc
+2026-12-07 16:17:17.140 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo rm -rf /paasdata/offline/tcf-tmp/70e9d008-46fa-4bb2-885c-12b084e48000' on 101.0.0.17
+2026-12-07 16:17:17.155 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:17.198 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:17.267 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo sha256sum /home/daisyData/conf/configs/.syskey' on 101.0.0.18
+2026-12-07 16:17:17.282 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:17.337 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:17.422 382 INFO paas_lcm.common.utils 2148 [-] Execute command 'sudo sha256sum /var/lib/configs/.syskey | awk '{print $1}''
+2026-12-07 16:17:17.437 382 INFO paas_lcm.domain.common.file.local_file_ssh 50 [-] checksum local:921db39b4025ce161961bc74bc8ce9d4716b7eefdec7bd8885e4ad2990c6c5fc, remote:921db39b4025ce161961bc74bc8ce9d4716b7eefdec7bd8885e4ad2990c6c5fc
+2026-12-07 16:17:17.438 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo rm -rf /paasdata/offline/tcf-tmp/cdd60726-cdac-4af9-b675-d6d47750457a' on 101.0.0.18
+2026-12-07 16:17:17.451 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:17.527 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:17.615 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 62 [-] successfully generated unique syskey
+2026-12-07 16:17:17.616 382 INFO paas_lcm.api.paas_silence_install.syskey_update_step 116 [-] updating encrypted templates
+2026-12-07 16:17:17.618 382 INFO paas_lcm.common.file_encrypt 175 [-] File /var/lib/daisy/versionfile/openpalette/Openpalette.xlsm.encrypt already decrypt to file stream.
+2026-12-07 16:17:17.621 382 INFO paas_lcm.common.file_encrypt 182 [-] Successfully generated encrypted file /var/lib/daisy/versionfile/openpalette/Openpalette.xlsm.encrypt, output file is /var/lib/daisy/versionfile/openpalette/Openpalette.xlsm.encrypt
+2026-12-07 16:17:17.621 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 211 [-] Successfully updated syskey for /var/lib/daisy/versionfile/openpalette/Openpalette.xlsm.encrypt.
+2026-12-07 16:17:17.622 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 212 [-] Successfully updated syskey for encrypted templates.
+2026-12-07 16:17:17.622 382 INFO paas_lcm.api.paas_silence_install.syskey_update_step 116 [-] updating encrypted config files
+2026-12-07 16:17:17.625 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'test -d /paasdata/offline/tcf-tmp && echo "dir exist" || echo "not found"' on 101.0.0.18
+2026-12-07 16:17:17.625 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'test -d /paasdata/offline/tcf-tmp && echo "dir exist" || echo "not found"' on 101.0.0.17
+2026-12-07 16:17:17.639 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:17.663 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:17.671 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:17.778 382 INFO paas_lcm.domain.common.file.local_file_ssh 34 [-] copy /var/lib/configs/base.conf to remote start
+2026-12-07 16:17:17.779 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'mkdir -p /paasdata/offline/tcf-tmp/0faa2dad-4d23-49f4-89b3-76a73ebaeef3' on 101.0.0.18
+2026-12-07 16:17:17.794 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:17.812 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:17.836 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:17.917 382 INFO paas_lcm.domain.common.file.local_file_ssh 34 [-] copy /var/lib/configs/base.conf to remote start
+2026-12-07 16:17:17.917 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'mkdir -p /paasdata/offline/tcf-tmp/cd7fda2d-31f8-460b-a37c-65f044df6d29' on 101.0.0.17
+2026-12-07 16:17:17.934 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:17.937 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:17.996 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:17.999 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:18.077 382 INFO paramiko.transport.sftp 169 [-] [chan 0] Opened sftp connection (server version 3)
+2026-12-07 16:17:18.078 382 INFO paas_lcm.common.ssh_client 86 [-] upload /var/lib/configs/base.conf to 101.0.0.18:/paasdata/offline/tcf-tmp/0faa2dad-4d23-49f4-89b3-76a73ebaeef3/base.conf
+2026-12-07 16:17:18.088 382 INFO paramiko.transport.sftp 169 [-] [chan 0] sftp session closed.
+2026-12-07 16:17:18.089 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo mkdir -p /home/daisyData/conf/configs&& sudo mv /paasdata/offline/tcf-tmp/0faa2dad-4d23-49f4-89b3-76a73ebaeef3/base.conf /home/daisyData/conf/configs/base.conf&& sudo chown tecs:tecs /home/daisyData/conf/configs/base.conf&& sudo chmod 600 /home/daisyData/conf/configs/base.conf' on 101.0.0.18
+2026-12-07 16:17:18.104 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:18.110 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:18.145 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:18.160 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:18.259 382 INFO paramiko.transport.sftp 169 [-] [chan 0] Opened sftp connection (server version 3)
+2026-12-07 16:17:18.259 382 INFO paas_lcm.common.ssh_client 86 [-] upload /var/lib/configs/base.conf to 101.0.0.17:/paasdata/offline/tcf-tmp/cd7fda2d-31f8-460b-a37c-65f044df6d29/base.conf
+2026-12-07 16:17:18.279 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo sha256sum /home/daisyData/conf/configs/base.conf' on 101.0.0.18
+2026-12-07 16:17:18.289 382 INFO paramiko.transport.sftp 169 [-] [chan 0] sftp session closed.
+2026-12-07 16:17:18.290 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo mkdir -p /home/daisyData/conf/configs&& sudo mv /paasdata/offline/tcf-tmp/cd7fda2d-31f8-460b-a37c-65f044df6d29/base.conf /home/daisyData/conf/configs/base.conf&& sudo chown tecs:tecs /home/daisyData/conf/configs/base.conf&& sudo chmod 600 /home/daisyData/conf/configs/base.conf' on 101.0.0.17
+2026-12-07 16:17:18.301 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:18.352 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:18.382 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:18.455 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:18.477 382 INFO paas_lcm.common.utils 2148 [-] Execute command 'sudo sha256sum /var/lib/configs/base.conf | awk '{print $1}''
+2026-12-07 16:17:18.492 382 INFO paas_lcm.domain.common.file.local_file_ssh 50 [-] checksum local:e1879be31d0a484fc753a42d0214688a2b61e424772dc9a3be6bcc947e5896fc, remote:e1879be31d0a484fc753a42d0214688a2b61e424772dc9a3be6bcc947e5896fc
+2026-12-07 16:17:18.493 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo rm -rf /paasdata/offline/tcf-tmp/0faa2dad-4d23-49f4-89b3-76a73ebaeef3' on 101.0.0.18
+2026-12-07 16:17:18.506 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:18.593 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:18.628 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo sha256sum /home/daisyData/conf/configs/base.conf' on 101.0.0.17
+2026-12-07 16:17:18.645 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:18.765 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:18.907 382 INFO paas_lcm.common.utils 2148 [-] Execute command 'sudo sha256sum /var/lib/configs/base.conf | awk '{print $1}''
+2026-12-07 16:17:18.922 382 INFO paas_lcm.domain.common.file.local_file_ssh 50 [-] checksum local:e1879be31d0a484fc753a42d0214688a2b61e424772dc9a3be6bcc947e5896fc, remote:e1879be31d0a484fc753a42d0214688a2b61e424772dc9a3be6bcc947e5896fc
+2026-12-07 16:17:18.922 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo rm -rf /paasdata/offline/tcf-tmp/cd7fda2d-31f8-460b-a37c-65f044df6d29' on 101.0.0.17
+2026-12-07 16:17:18.972 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:19.095 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:19.232 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'test -d /paasdata/offline/tcf-tmp && echo "dir exist" || echo "not found"' on 101.0.0.18
+2026-12-07 16:17:19.233 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'test -d /paasdata/offline/tcf-tmp && echo "dir exist" || echo "not found"' on 101.0.0.17
+2026-12-07 16:17:19.252 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:19.268 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:19.293 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:19.327 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:19.380 382 INFO paas_lcm.domain.common.file.local_file_ssh 34 [-] copy /var/lib/daisy/daisy_install/daisy.conf to remote start
+2026-12-07 16:17:19.380 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'mkdir -p /paasdata/offline/tcf-tmp/494dc3c3-c999-40f0-bece-74c83e5db12f' on 101.0.0.18
+2026-12-07 16:17:19.396 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:19.430 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:19.436 382 INFO paas_lcm.domain.common.file.local_file_ssh 34 [-] copy /var/lib/daisy/daisy_install/daisy.conf to remote start
+2026-12-07 16:17:19.437 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'mkdir -p /paasdata/offline/tcf-tmp/e1ebc000-bf69-4473-8a8b-c535b6b7ee82' on 101.0.0.17
+2026-12-07 16:17:19.480 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:19.534 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:19.572 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:19.581 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:19.659 382 INFO paramiko.transport.sftp 169 [-] [chan 0] Opened sftp connection (server version 3)
+2026-12-07 16:17:19.659 382 INFO paas_lcm.common.ssh_client 86 [-] upload /var/lib/daisy/daisy_install/daisy.conf to 101.0.0.18:/paasdata/offline/tcf-tmp/494dc3c3-c999-40f0-bece-74c83e5db12f/daisy.conf
+2026-12-07 16:17:19.683 382 INFO paramiko.transport.sftp 169 [-] [chan 0] sftp session closed.
+2026-12-07 16:17:19.684 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo mkdir -p /home/daisyData/conf/daisy/daisy_install&& sudo mv /paasdata/offline/tcf-tmp/494dc3c3-c999-40f0-bece-74c83e5db12f/daisy.conf /home/daisyData/conf/daisy/daisy_install/daisy.conf&& sudo chown tecs:tecs /home/daisyData/conf/daisy/daisy_install/daisy.conf&& sudo chmod 600 /home/daisyData/conf/daisy/daisy_install/daisy.conf' on 101.0.0.18
+2026-12-07 16:17:19.703 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:19.722 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:19.737 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:19.836 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:19.887 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo sha256sum /home/daisyData/conf/daisy/daisy_install/daisy.conf' on 101.0.0.18
+2026-12-07 16:17:19.901 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:19.959 382 INFO paramiko.transport.sftp 169 [-] [chan 0] Opened sftp connection (server version 3)
+2026-12-07 16:17:19.959 382 INFO paas_lcm.common.ssh_client 86 [-] upload /var/lib/daisy/daisy_install/daisy.conf to 101.0.0.17:/paasdata/offline/tcf-tmp/e1ebc000-bf69-4473-8a8b-c535b6b7ee82/daisy.conf
+2026-12-07 16:17:19.980 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:20.025 382 INFO paramiko.transport.sftp 169 [-] [chan 0] sftp session closed.
+2026-12-07 16:17:20.026 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo mkdir -p /home/daisyData/conf/daisy/daisy_install&& sudo mv /paasdata/offline/tcf-tmp/e1ebc000-bf69-4473-8a8b-c535b6b7ee82/daisy.conf /home/daisyData/conf/daisy/daisy_install/daisy.conf&& sudo chown tecs:tecs /home/daisyData/conf/daisy/daisy_install/daisy.conf&& sudo chmod 600 /home/daisyData/conf/daisy/daisy_install/daisy.conf' on 101.0.0.17
+2026-12-07 16:17:20.072 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:20.081 382 INFO paas_lcm.common.utils 2148 [-] Execute command 'sudo sha256sum /var/lib/daisy/daisy_install/daisy.conf | awk '{print $1}''
+2026-12-07 16:17:20.097 382 INFO paas_lcm.domain.common.file.local_file_ssh 50 [-] checksum local:d69d319fa05a09909a1530d450d7330551a72b39d513fd16f1b23d066e67e624, remote:d69d319fa05a09909a1530d450d7330551a72b39d513fd16f1b23d066e67e624
+2026-12-07 16:17:20.098 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo rm -rf /paasdata/offline/tcf-tmp/494dc3c3-c999-40f0-bece-74c83e5db12f' on 101.0.0.18
+2026-12-07 16:17:20.112 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:20.136 382 INFO paas_lcm.common.utils 2148 [-] Execute command 'clush -o -q -N -S -u 20 -t 20 -w 101.0.0.19 'sudo cat /etc/tecs_user''
+2026-12-07 16:17:20.161 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:20.175 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:20.366 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo sha256sum /home/daisyData/conf/daisy/daisy_install/daisy.conf' on 101.0.0.17
+2026-12-07 16:17:20.395 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:20.438 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:20.445 382 ERROR paas_lcm.common.utils 2164 [-] execute 'clush -o -q -N -S -u 20 -t 20 -w 101.0.0.19 'sudo cat /etc/tecs_user'' failed error message:  clush: 101.0.0.19: exited with exit code 255: subprocess.CalledProcessError: Command 'clush -o -q -N -S -u 20 -t 20 -w 101.0.0.19 'sudo cat /etc/tecs_user'' returned non-zero exit status 255.
+2026-12-07 16:17:20.446 382 WARNING paas_lcm.common.utils 2128 [-] call cmd failed with max retry times 3 or not 255 return code, stop retry: subprocess.CalledProcessError: Command 'clush -o -q -N -S -u 20 -t 20 -w 101.0.0.19 'sudo cat /etc/tecs_user'' returned non-zero exit status 255.
+2026-12-07 16:17:20.446 382 WARNING paas_lcm.api.backends.common 3359 [-] /etc/tecs_user file:execute 'clush -o -q -N -S -u 20 -t 20 -w 101.0.0.19 'sudo cat /etc/tecs_user'' failed error message:  clush: 101.0.0.19: exited with exit code 255: subprocess.CalledProcessError: Command 'clush -o -q -N -S -u 20 -t 20 -w 101.0.0.19 'sudo cat /etc/tecs_user'' returned non-zero exit status 255.
+2026-12-07 16:17:20.447 382 INFO paas_lcm.common.devent 85 [-] execute work target /usr/local/lib/python3.11/site-packages/paas_lcm/api/backends/common.py:modify_new_passwordL3335S result:{'result': 0}
+2026-12-07 16:17:20.562 382 INFO paas_lcm.common.utils 2148 [-] Execute command 'sudo sha256sum /var/lib/daisy/daisy_install/daisy.conf | awk '{print $1}''
+2026-12-07 16:17:20.584 382 INFO paas_lcm.domain.common.file.local_file_ssh 50 [-] checksum local:d69d319fa05a09909a1530d450d7330551a72b39d513fd16f1b23d066e67e624, remote:d69d319fa05a09909a1530d450d7330551a72b39d513fd16f1b23d066e67e624
+2026-12-07 16:17:20.584 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo rm -rf /paasdata/offline/tcf-tmp/e1ebc000-bf69-4473-8a8b-c535b6b7ee82' on 101.0.0.17
+2026-12-07 16:17:20.605 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:20.656 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:20.777 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 245 [-] Successfully updated syskey for config files
+2026-12-07 16:17:20.777 382 INFO paas_lcm.api.paas_silence_install.syskey_update_step 116 [-] updating encrypted database fields for daisy
+2026-12-07 16:17:20.797 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 269 [-] Updating syskey in table hosts, field ipmi_password
+2026-12-07 16:17:20.797 382 WARNING paas_lcm.domain.action.syskey_update.syskey_update 273 [-] Field ipmi_password in table hosts not found, skipping.
+2026-12-07 16:17:20.797 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 269 [-] Updating syskey in table hosts, field root_pwd
+2026-12-07 16:17:20.806 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 269 [-] Updating syskey in table clusters, field components_pwd
+2026-12-07 16:17:20.816 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 269 [-] Updating syskey in table discover_hosts, field passwd
+2026-12-07 16:17:20.820 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 269 [-] Updating syskey in table discover_hosts, field ipmi_passwd
+2026-12-07 16:17:20.879 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 269 [-] Updating syskey in table cinder_volumes, field user_pwd
+2026-12-07 16:17:20.884 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 269 [-] Updating syskey in table cinder_volumes, field root_pwd
+2026-12-07 16:17:20.888 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 269 [-] Updating syskey in table cinder_volumes, field ceph_node_password
+2026-12-07 16:17:20.903 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 269 [-] Updating syskey in table backup_server, field passwd
+2026-12-07 16:17:20.927 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 269 [-] Updating syskey in table backup_encryption_strategy, field passwd
+2026-12-07 16:17:20.939 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 287 [-] Successfully updated syskey for database fields
+2026-12-07 16:17:20.940 382 INFO paas_lcm.api.paas_silence_install.syskey_update_step 116 [-] updating encrypted database fields for calla
+2026-12-07 16:17:21.065 382 INFO paas_lcm.api.paas_silence_install.syskey_update_step 116 [-] deleting syskey file on hosts
+2026-12-07 16:17:21.066 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo rm -f /etc/.syskey' on 101.0.0.16
+2026-12-07 16:17:21.068 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo rm -f /etc/.syskey' on 101.0.0.18
+2026-12-07 16:17:21.069 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo rm -f /etc/.syskey' on 101.0.0.17
+2026-12-07 16:17:21.080 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:21.093 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:21.111 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:21.123 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:21.153 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:21.231 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:21.267 385 INFO daisy.api.silence_install.silence_manage 550 [req-4fadd1eb-431c-4c82-9639-a32c4acc2051 - - - - -] all_progress: {'task_progress': {'step_count': 6, 'step_names': ['Include PaaS Nodes', 'PaaS Deploy', 'Caisson UME Config', 'Reboot OS', 'Update Syskey', 'Daisy HA config'], 'is_complete': 0, 'is_pause': 0, 'exec_count': 4, 'cur_step': 'Update Syskey', 'cur_messages': 'ready to update syskey', 'allow_uninstall_paas': 0, 'progress': 80}, 'host_progress': [], 'silence_status': 'processing', 'workflow_detail': {'status': 'RUNNING', 'tasks': [{'status': 'SUCCESS', 'cost_time': '0:02:21', 'name': 'Include PaaS Nodes', 'msg': 'include paas nodes successfully', 'progress': 100, 'start_time': '2026-12-07 15:26:48', 'description': {'en': 'Include PaaS Nodes', 'zh': 'PaaS节点纳管'}, 'end_time': '2026-12-07 15:29:09'}, {'status': 'SUCCESS', 'cost_time': '0:48:04', 'name': 'PaaS Deploy', 'msg': 'openpalette deployed successfully', 'progress': 100, 'start_time': '2026-12-07 15:29:09', 'description': {'en': 'PaaS Deploy', 'zh': 'PaaS部署'}, 'end_time': '2026-12-07 16:17:13', 'tasks': [{'status': 'SUCCESS', 'cost_time': '0:00:00', 'name': 'uninstall', 'msg': '', 'progress': 100, 'start_time': '2026-12-07 15:29:10', 'description': {'en': 'uninstall', 'zh': '卸载'}, 'end_time': '2026-12-07 15:29:10'}, {'status': 'SUCCESS', 'cost_time': '0:00:00', 'name': 'create_uuid', 'msg': '', 'progress': 100, 'start_time': '2026-12-07 15:29:10', 'description': {'en': 'create_uuid', 'zh': '创建PaaS uuid'}, 'end_time': '2026-12-07 15:29:10'}, {'status': 'SUCCESS', 'cost_time': '0:02:31', 'name': 'deploy_prepare', 'msg': '', 'progress': 100, 'start_time': '2026-12-07 15:29:10', 'description': {'en': 'deploy_prepare', 'zh': '部署前准备'}, 'end_time': '2026-12-07 15:31:41'}, {'status': 'SUCCESS', 'cost_time': '0:01:51', 'name': 'deploy_check', 'msg': '', 'progress': 100, 'start_time': '2026-12-07 15:31:41', 'description': {'en': 'deploy_check', 'zh': '部署前检查'}, 'end_time': '2026-12-07 15:33:32'}, {'status': 'SUCCESS', 'cost_time': '0:43:24', 'name': 'deploy', 'msg': '', 'progress': 100, 'start_time': '2026-12-07 15:33:32', 'description': {'en': 'deploy', 'zh': '部署'}, 'end_time': '2026-12-07 16:16:56'}]}, {'status': 'PENDING', 'cost_time': '', 'name': 'Caisson UME Config', 'msg': '', 'progress': 0, 'start_time': '', 'description': {'en': 'Caisson UME Config', 'zh': 'UME公共组件配置'}, 'end_time': '2026-12-07 16:17:15'}, {'status': 'PENDING', 'cost_time': '', 'name': 'Reboot OS', 'msg': '', 'progress': 0, 'start_time': '', 'description': {'en': 'Reboot OS', 'zh': '重启OS'}, 'end_time': '2026-12-07 16:17:15'}, {'status': 'RUNNING', 'cost_time': '', 'name': 'Update Syskey', 'msg': 'ready to update syskey', 'progress': 0, 'start_time': '2026-12-07 16:17:15', 'description': {'en': 'Update Syskey', 'zh': 'Update Syskey'}, 'end_time': ''}]}}
+2026-12-07 16:17:21.268 385 INFO eventlet.wsgi.server 27 [req-4fadd1eb-431c-4c82-9639-a32c4acc2051 - - - - -] 101.0.0.16 - - [07/Dec/2026 16:17:21] "GET /v2/silence_install_list HTTP/1.1" 201 3081 0.046167
+2026-12-07 16:17:21.327 382 INFO paas_lcm.domain.action.syskey_update.syskey_update 37 [-] successfully deleted syskey file on hosts
+2026-12-07 16:17:21.328 382 INFO paas_lcm.api.paas_silence_install.syskey_update_step 116 [-] creating symbol link on hosts
+2026-12-07 16:17:21.328 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo ln -sf /home/daisyData/conf/configs/.syskey /etc/.syskey' on 101.0.0.16
+2026-12-07 16:17:21.329 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo ln -sf /home/daisyData/conf/configs/.syskey /etc/.syskey' on 101.0.0.18
+2026-12-07 16:17:21.330 382 INFO paas_lcm.common.ssh_client 156 [-] executing 'sudo ln -sf /home/daisyData/conf/configs/.syskey /etc/.syskey' on 101.0.0.17
+2026-12-07 16:17:21.339 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:21.345 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:21.365 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:21.366 382 INFO paramiko.transport 1944 [-] Connected (version 2.0, client OpenSSH_8.5)
+2026-12-07 16:17:21.376 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:21.491 382 INFO paramiko.transport 1944 [-] Authentication (password) successful!
+2026-12-07 16:17:21.590 382 INFO paas_lcm.api.paas_silence_install.syskey_update_step 85 [-] updated syskey successfully
+2026-12-07 16:17:21.591 382 INFO paas_lcm.api.paas_silence_install.syskey_update_step 95 [-] update silence task meta: {'Update Syskey': {'status': 'complete', 'progress': 100, 'messages': 'updated syskey successfully'}}
+2026-12-07 16:17:36.384 382 INFO daisy.api.silence_install.silence_manage 550 [req-ef28c44c-4cac-4a95-8023-e101a8a95f71 - - - - -] all_progress: {'task_progress': {'step_count': 6, 'step_names': ['Include PaaS Nodes', 'PaaS Deploy', 'Caisson UME Config', 'Reboot OS', 'Update Syskey', 'Daisy HA config'], 'is_complete': 0, 'is_pause': 0, 'exec_count': 4, 'cur_step': 'Update Syskey', 'cur_messages': 'ready to update syskey', 'allow_uninstall_paas': 0, 'progress': 80}, 'host_progress': [], 'silence_status': 'processing', 'workflow_detail': {'status': 'RUNNING', 'tasks': [{'status': 'SUCCESS', 'cost_time': '0:02:21', 'name': 'Include PaaS Nodes', 'msg': 'include paas nodes successfully', 'progress': 100, 'start_time': '2026-12-07 15:26:48', 'description': {'en': 'Include PaaS Nodes', 'zh': 'PaaS节点纳管'}, 'end_time': '2026-12-07 15:29:09'}, {'status': 'SUCCESS', 'cost_time': '0:48:04', 'name': 'PaaS Deploy', 'msg': 'openpalette deployed successfully', 'progress': 100, 'start_time': '2026-12-07 15:29:09', 'description': {'en': 'PaaS Deploy', 'zh': 'PaaS部署'}, 'end_time': '2026-12-07 16:17:13', 'tasks': [{'status': 'SUCCESS', 'cost_time': '0:00:00', 'name': 'uninstall', 'msg': '', 'progress': 100, 'start_time': '2026-12-07 15:29:10', 'description': {'en': 'uninstall', 'zh': '卸载'}, 'end_time': '2026-12-07 15:29:10'}, {'status': 'SUCCESS', 'cost_time': '0:00:00', 'name': 'create_uuid', 'msg': '', 'progress': 100, 'start_time': '2026-12-07 15:29:10', 'description': {'en': 'create_uuid', 'zh': '创建PaaS uuid'}, 'end_time': '2026-12-07 15:29:10'}, {'status': 'SUCCESS', 'cost_time': '0:02:31', 'name': 'deploy_prepare', 'msg': '', 'progress': 100, 'start_time': '2026-12-07 15:29:10', 'description': {'en': 'deploy_prepare', 'zh': '部署前准备'}, 'end_time': '2026-12-07 15:31:41'}, {'status': 'SUCCESS', 'cost_time': '0:01:51', 'name': 'deploy_check', 'msg': '', 'progress': 100, 'start_time': '2026-12-07 15:31:41', 'description': {'en': 'deploy_check', 'zh': '部署前检查'}, 'end_time': '2026-12-07 15:33:32'}, {'status': 'SUCCESS', 'cost_time': '0:43:24', 'name': 'deploy', 'msg': '', 'progress': 100, 'start_time': '2026-12-07 15:33:32', 'description': {'en': 'deploy', 'zh': '部署'}, 'end_time': '2026-12-07 16:16:56'}]}, {'status': 'PENDING', 'cost_time': '', 'name': 'Caisson UME Config', 'msg': '', 'progress': 0, 'start_time': '', 'description': {'en': 'Caisson UME Config', 'zh': 'UME公共组件配置'}, 'end_time': '2026-12-07 16:17:15'}, {'status': 'PENDING', 'cost_time': '', 'name': 'Reboot OS', 'msg': '', 'progress': 0, 'start_time': '', 'description': {'en': 'Reboot OS', 'zh': '重启OS'}, 'end_time': '2026-12-07 16:17:15'}, {'status': 'RUNNING', 'cost_time': '', 'name': 'Update Syskey', 'msg': 'ready to update syskey', 'progress': 0, 'start_time': '2026-12-07 16:17:15', 'description': {'en': 'Update Syskey', 'zh': 'Update Syskey'}, 'end_time': ''}]}}
+2026-12-07 16:17:36.385 382 INFO eventlet.wsgi.server 27 [req-ef28c44c-4cac-4a95-8023-e101a8a95f71 - - - - -] 101.0.0.16 - - [07/Dec/2026 16:17:36] "GET /v2/silence_install_list HTTP/1.1" 201 3081 0.037753
+2026-12-07 16:17:41.626 382 INFO paas_lcm.api.paas_silence_install.syskey_update_step 109 [-] update syskey progress: [{'status': 'complete', 'progress': 100, 'messages': 'updated syskey successfully', 'target_name': 'Update Syskey'}]
+2026-12-07 16:17:41.637 382 INFO daisy.api.silence_install.common 849 [-] new target_metas: {'Update Syskey': {'status': 'complete', 'progress': 100, 'messages': 'updated syskey successfully', 'target_name': 'Update Syskey', 'step': 'Update Syskey', 'is_success': 1, 'start_time': '2026-12-07 16:17:15'}}
+2026-12-07 16:17:41.646 382 INFO daisy.api.silence_install.common 810 [-] new targets_progress={'versions': [{'target': 'openpalette', 'name': 'TCFV7.24.30.06F21_PICTV7.24.30.06.F21_20250314145940_paas.tar.gz', 'patch_ids': []}, {'target': 'common_service', 'name': 'TCFV7.24.30.06F21_common-service-ume-v7.24.30_rel-23953.tar.gz', 'patch_ids': []}], 'is_skip_failed_cie': False, 'Include PaaS Nodes': {'status': 'complete', 'progress': 100, 'messages': 'include paas nodes successfully', 'target_name': 'Include Paas Nodes', 'step': 'Include PaaS Nodes', 'is_success': 1, 'start_time': '2026-12-07 15:26:48', 'end_time': '2026-12-07 15:29:09'}, 'PaaS Deploy': {'status': 'complete', 'progress': 100, 'messages': 'openpalette deployed successfully', 'need_reboot_hosts': [], 'deployed_steps': ['uninstall', 'create_uuid', 'deploy_prepare', 'deploy_check', 'deploy'], 'uninstall_paas': 0, 'uninstall': {'start_time': '2026-12-07 15:29:10', 'end_time': '2026-12-07 15:29:10'}, 'create_uuid': {'start_time': '2026-12-07 15:29:10', 'end_time': '2026-12-07 15:29:10'}, 'deploy_prepare': {'start_time': '2026-12-07 15:29:10', 'end_time': '2026-12-07 15:31:41'}, 'deploy_check': {'start_time': '2026-12-07 15:31:41', 'end_time': '2026-12-07 15:33:32'}, 'deploy': {'start_time': '2026-12-07 15:33:32', 'end_time': '2026-12-07 16:16:56'}, 'target_name': 'PaaS Deploy', 'step': 'PaaS Deploy', 'is_success': 1, 'start_time': '2026-12-07 15:29:09', 'end_time': '2026-12-07 16:17:13'}, 'Caisson UME Config': {'end_time': '2026-12-07 16:17:15'}, 'Reboot OS': {'end_time': '2026-12-07 16:17:15'}, 'Update Syskey': {'status': 'complete', 'progress': 100, 'messages': 'updated syskey successfully', 'target_name': 'Update Syskey', 'step': 'Update Syskey', 'is_success': 1, 'start_time': '2026-12-07 16:17:15'}}
+2026-12-07 16:17:41.699 382 INFO paas_lcm.common.utils 2148 [-] Execute command 'sudo chown daisy:daisy /tmp/temp_files/cluster-list'
+2026-12-07 16:17:41.712 382 INFO daisy.common.utils 3172 [-] /tmp/temp_files/cluster-list change: 
+2026-12-07 16:17:41.713 382 INFO daisy.api.silence_install.common 762 [-] update_step_execute_end_time, step_name: Update Syskey
+2026-12-07 16:17:41.744 382 INFO daisy.api.silence_install.silence_manage 209 [-] Silent exec: progress=[{'status': 'complete', 'progress': 100, 'messages': 'updated syskey successfully', 'target_name': 'Update Syskey', 'step': 'Update Syskey', 'is_success': 1, 'start_time': '2026-12-07 16:17:15'}]

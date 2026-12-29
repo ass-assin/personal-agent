@@ -1,0 +1,71 @@
+2026-12-14 08:07:26.219 confgen:79 INFO daisy is single node, set host mgnt ip to daisy bind host directly
+2026-12-14 08:07:26.229 confgen:316 INFO update local_settings keystone conf
+2026-12-14 08:07:26.230 confgen:448 INFO start generate rsyslog conf file
+2026-12-14 08:07:26.248 confgen:403 INFO get daisy host ips: ['193.168.0.1']
+2026-12-14 08:07:26.250 confgen:431 INFO end generate rsyslog conf file
+2026-12-14 08:07:26.611 daisy.common.cert_generator:323 INFO daisy certificates in /var/lib/configs/ssl are valid
+2026-12-14 08:07:26.676 entrypoint.sh generate component configs successfully
+2026-12-14 08:07:26.677 entrypoint.sh start to prepare ssh configs
+2026-12-14 08:07:26.683 entrypoint.sh prepare ssh configs done
+2026-12-14 08:07:26.684 entrypoint.sh start to generate supervisord config
+2026-12-14 08:07:26.814 entrypoint.sh generate supervisord config done
+2026-12-14 08:07:26.814 entrypoint.sh start to clean cluster list
+2026-12-14 08:07:26.816 entrypoint.sh clean cluster list done
+2026-12-14 08:07:26.816 entrypoint.sh start to clear daisy_collect_result.json
+2026-12-14 08:07:26.818 entrypoint.sh clear daisy_collect_result.json done
+2026-12-14 08:07:26.818 entrypoint.sh start supervisord
+2026-12-18 16:40:44.158 entrypoint.sh start to exec rootfs_readonly_patch.sh
+2026-12-18 16:40:44.163 rootfs_readonly_patch.sh rootfs_readonly mode is start
+2026-12-18 16:40:44.165 rootfs_readonly_patch.sh restore daisyrc_admin
+2026-12-18 16:40:44.170 rootfs_readonly_patch.sh restore configs from /var/lib/daisy/rootfs_readonly_bak/config_files to /var/lib/configs
+cp: error writing '/var/lib/configs/daisy/daisy-api.conf': No space left on device
+cp: error writing '/var/lib/configs/daisy/daisy-registry.conf': No space left on device
+cp: error writing '/var/lib/configs/calla/calla-api.conf': No space left on device
+2026-12-18 16:40:44.187 rootfs_readonly_patch.sh restore fluent_bit
+2026-12-18 16:40:44.190 rootfs_readonly_patch.sh restore default key
+2026-12-18 16:40:44.193 rootfs_readonly_patch.sh restore tmpfs dirs
+2026-12-18 16:40:45.333 entrypoint.sh generate component configs
+Traceback (most recent call last):
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 526, in <module>
+    main()
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 478, in main
+    func(config)
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 216, in gen_daisy_api_conf
+    daisy_api_conf.set('database', 'connection',
+  File "/usr/lib64/python3.11/configparser.py", line 1222, in set
+    super().set(section, option, value)
+  File "/usr/lib64/python3.11/configparser.py", line 918, in set
+    raise NoSectionError(section) from None
+configparser.NoSectionError: No section: 'database'
+2026-12-18 16:40:46.416 entrypoint.sh failed to generate component configs
+Traceback (most recent call last):
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 526, in <module>
+    main()
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 478, in main
+    func(config)
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 216, in gen_daisy_api_conf
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 526, in <module>
+    main()
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 478, in main
+    func(config)
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 216, in gen_daisy_api_conf
+    daisy_api_conf.set('database', 'connection',
+  File "/usr/lib64/python3.11/configparser.py", line 1222, in set
+    super().set(section, option, value)
+  File "/usr/lib64/python3.11/configparser.py", line 918, in set
+    raise NoSectionError(section) from None
+configparser.NoSectionError: No section: 'database'
+2026-12-21 15:46:12.261 entrypoint.sh failed to generate component configs
+Traceback (most recent call last):
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 526, in <module>
+    main()
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 478, in main
+    func(config)
+  File "/var/lib/daisy/scripts/entrypoint/confgen.py", line 216, in gen_daisy_api_conf
+    daisy_api_conf.set('database', 'connection',
+  File "/usr/lib64/python3.11/configparser.py", line 1222, in set
+    super().set(section, option, value)
+  File "/usr/lib64/python3.11/configparser.py", line 918, in set
+    raise NoSectionError(section) from None
+configparser.NoSectionError: No section: 'database'
+2026-12-21 15:46:18.244 entrypoint.sh failed to generate component configs

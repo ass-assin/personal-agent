@@ -133,12 +133,12 @@ class TestRunnerBudget(unittest.TestCase):
         policy = build_policy("workspace-write", workdir=work)
         return loop.TurnRunner(session.Session(), policy, verbose=False, **kwargs)
 
-    def test_default_wall_clock_is_ten_minutes(self):
+    def test_default_wall_clock_is_thirty_minutes(self):
         with tempfile.TemporaryDirectory() as tmp:
             runner = self._runner(Path(tmp))
             self.assertTrue(runner.time_budget.limited)
             self.assertEqual(runner.time_budget.max_seconds, config.MAX_SECONDS)
-            self.assertEqual(config.MAX_SECONDS, 600)
+            self.assertEqual(config.MAX_SECONDS, 1800)
 
     def test_zero_disables_wall_clock(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -196,6 +196,30 @@ class TestRunnerBudget(unittest.TestCase):
 
     def test_time_note_mentions_seconds(self):
         self.assertIn("30", prompts.time_budget_note(30))
+
+    def test_checkpoint_reminder_injected_once_at_fraction(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runner = self._runner(
+                Path(tmp), max_steps=10,
+                checkpoint_fraction=0.7,
+                checkpoint_artifact="artifacts/code_explore.json",
+            )
+            runner._maybe_checkpoint(6)
+            self.assertFalse(
+                [e for e in runner.sess.events
+                 if e.get("kind") == "checkpoint_reminder"]
+            )
+            runner._maybe_checkpoint(7)
+            runner._maybe_checkpoint(8)
+            hits = [e for e in runner.sess.events
+                    if e.get("kind") == "checkpoint_reminder"]
+            self.assertEqual(len(hits), 1)
+            self.assertEqual(hits[0]["step"], 7)
+            notes = [m for m in runner.messages
+                     if m["role"] == "user"
+                     and "checkpoint 硬提醒" in (m.get("content") or "")]
+            self.assertEqual(len(notes), 1)
+            self.assertIn("artifacts/code_explore.json", notes[0]["content"])
 
 
 class TestSameErrorBreaker(unittest.TestCase):

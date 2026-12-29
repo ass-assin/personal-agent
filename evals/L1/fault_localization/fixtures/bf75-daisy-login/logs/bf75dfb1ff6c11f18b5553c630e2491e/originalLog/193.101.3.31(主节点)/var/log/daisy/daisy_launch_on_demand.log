@@ -1,0 +1,30 @@
+[2026-12-23 23:24:12,868 41 INFO] exec command:sudo daisyctl ps | grep daisy | awk '{print $NF}'
+[2026-12-23 23:24:12,968 70 INFO] start launch on demand config....
+[2026-12-23 23:24:12,969 58 INFO] execute command: sudo chmod 640 /var/log/daisy/daisy_launch_on_demand.log
+[2026-12-23 23:24:12,969 41 INFO] exec command:sudo chmod 640 /var/log/daisy/daisy_launch_on_demand.log
+[2026-12-23 23:24:12,985 83 INFO] start to execute bind_local_host.py
+[2026-12-23 23:24:12,985 41 INFO] exec command:sudo daisyctl exec --privileged daisy python /var/lib/daisy/paas/launch_on_demand/bind_local_host.py
+[2026-12-23 23:24:22,317 93 INFO] execute /var/lib/daisy/paas/launch_on_demand/bind_local_host.py successfully
+[2026-12-23 23:24:22,317 97 INFO] start to reload daisy service:sudo supervisorctl reload
+[2026-12-23 23:24:22,317 41 INFO] exec command:sudo daisyctl exec --privileged daisy sudo supervisorctl reload
+[2026-12-23 23:24:22,598 115 INFO] start check daisy service by cmd:['sudo netstat -nap | grep -E "127.0.0.1:29292|::1:29292"', 'sudo netstat -nap | grep -E "127.0.0.1:18080|::1:18080"', 'sudo netstat -nap | grep -E "127.0.0.1:19393|::1:19393"']
+[2026-12-23 23:24:24,600 118 INFO] checking daisy service...
+[2026-12-23 23:24:24,600 41 INFO] exec command:sudo netstat -nap | grep -E "127.0.0.1:29292|::1:29292"
+[2026-12-23 23:24:26,762 118 INFO] checking daisy service...
+[2026-12-23 23:24:26,762 41 INFO] exec command:sudo netstat -nap | grep -E "127.0.0.1:29292|::1:29292"
+[2026-12-23 23:24:28,919 118 INFO] checking daisy service...
+[2026-12-23 23:24:28,919 41 INFO] exec command:sudo netstat -nap | grep -E "127.0.0.1:29292|::1:29292"
+[2026-12-23 23:24:31,074 118 INFO] checking daisy service...
+[2026-12-23 23:24:31,074 41 INFO] exec command:sudo netstat -nap | grep -E "127.0.0.1:29292|::1:29292"
+[2026-12-23 23:24:31,232 41 INFO] exec command:sudo netstat -nap | grep -E "127.0.0.1:18080|::1:18080"
+[2026-12-23 23:24:31,377 41 INFO] exec command:sudo netstat -nap | grep -E "127.0.0.1:19393|::1:19393"
+[2026-12-23 23:24:31,517 125 INFO] check service finished by ['sudo netstat -nap | grep -E "127.0.0.1:29292|::1:29292"', 'sudo netstat -nap | grep -E "127.0.0.1:18080|::1:18080"', 'sudo netstat -nap | grep -E "127.0.0.1:19393|::1:19393"']
+[2026-12-23 23:24:31,518 132 INFO] start to start socket on localhost
+[2026-12-23 23:24:31,518 41 INFO] exec command:sudo systemctl start calla-api.socket daisy-api.socket daisy-httpd.socket&& sudo systemctl enable calla-api.socket daisy-api.socket daisy-httpd.socket
+[2026-12-23 23:24:31,992 115 INFO] start check daisy service by cmd:['sudo netstat -nap |grep 29292| grep systemd']
+[2026-12-23 23:24:33,994 118 INFO] checking daisy service...
+[2026-12-23 23:24:33,994 41 INFO] exec command:sudo netstat -nap |grep 29292| grep systemd
+[2026-12-23 23:24:34,148 125 INFO] check service finished by ['sudo netstat -nap |grep 29292| grep systemd']
+[2026-12-23 23:24:34,148 144 INFO] start to start timer and timer-services
+[2026-12-23 23:24:34,148 41 INFO] exec command:sudo systemctl enable daisy-collect.timer&&sudo systemctl start daisy-collect.timer
+[2026-12-23 23:24:34,621 80 INFO] end launch on demand config...

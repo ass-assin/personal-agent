@@ -1,0 +1,107 @@
+{
+  "id": "wzs-b11afaecddaa11f191fdcd5ac851f286-t2t-ssh-timeout",
+  "description": "Gold candidate for 五指山 page b11afaecddaa11f191fdcd5ac851f286 (short id b11a, TCF 场景3). The page's human-confirmed final conclusion is 环境问题，进程重启了 (environment issue, process restarted); the page AI analysis instead attributes the failed T2T checks to Daisy (SSH timeouts). Gold follows the human environment attribution, while accepting the log-provable SSH timeout and recovery facts; pending expert review.",
+  "expected_component_aliases": [
+    "环境",
+    "environment",
+    "env",
+    "基础设施",
+    "基础环境",
+    "系统环境",
+    "主机",
+    "节点",
+    "操作系统",
+    "os",
+    "ssh",
+    "进程重启",
+    "process restart"
+  ],
+  "direct_cause_groups": [
+    [
+      "Check daisy file permission",
+      "check_daisy_file_permission",
+      "检查Daisy文件权限",
+      "检查 daisy 文件权限",
+      "daisy file permission",
+      "Check daisy workdir exist",
+      "check_daisy_workdir_exist",
+      "检查daisy工作目录是否存在",
+      "daisy workdir exist",
+      "daisy 工作目录",
+      "工作目录是否存在"
+    ],
+    [
+      "timed out after 10 seconds",
+      "timed out after 30 seconds",
+      "timed out",
+      "timeout",
+      "超时",
+      "TimeoutExpired"
+    ],
+    [
+      "ssh",
+      "SSH"
+    ]
+  ],
+  "root_cause_groups": [
+    [
+      "环境问题",
+      "环境",
+      "environment",
+      "env",
+      "基础设施",
+      "基础环境",
+      "主机",
+      "节点",
+      "操作系统",
+      "sshd",
+      "ssh",
+      "进程重启",
+      "process restart",
+      "restarted",
+      "restart",
+      "重启"
+    ],
+    [
+      "超时",
+      "timeout",
+      "timed out",
+      "并发",
+      "concurrency",
+      "拥塞",
+      "阻塞",
+      "卡住",
+      "负载",
+      "资源",
+      "进程重启",
+      "process restart",
+      "restart",
+      "重启",
+      "SSHException",
+      "Timeout opening channel"
+    ]
+  ],
+  "required_evidence_files": [
+    "t2t-checker.log",
+    "193-101-0-10-check-daisy-file-permission.txt",
+    "193-101-0-10-check-daisy-workdir-exist.txt"
+  ],
+  "conditional_evidence_files": [
+    {
+      "when_any": [
+        "SSHException",
+        "Timeout opening channel",
+        "daisy_daemon_excerpt.log",
+        "心跳",
+        "heartbeat"
+      ],
+      "files": [
+        "daisy_daemon_excerpt.log"
+      ]
+    }
+  ],
+  "min_valid_evidence": 4,
+  "min_evidence_precision": 0.7,
+  "line_tolerance": 10,
+  "notes": "来源页面：五指山页面 b11afaecddaa11f191fdcd5ac851f286（短ID b11a），来源字段 work/wzs-case-discovery/page_extract/b11a.fields.txt 与 b11a.ai_detail.txt，日志压缩包 work/wzs-case-discovery/downloads/b11afaecddaa11f191fdcd5ac851f286.tar.gz。页面人工确认最终结论（人工优先）：『环境问题，进程重启了』；页面『五指山定界结论』与 AI 分析一致指向 Daisy 组件，具体为 T2T 的 Check Daisy File Permission / Check daisy workdir exist 两项因 ssh ubuntu@193.101.0.10 'sudo test -e ...' 超时失败（10s/30s），并称 44 个 worker 并发下检查脚本无重试导致误报。人工组件归属（环境/进程重启）与 AI 组件归属（Daisy）冲突；按任务要求 gold 以人工为准，component 只接受环境/基础设施/节点/SSH/进程重启类表述，不接受 Daisy 作为最终归属；direct_cause 采用日志可核验的『两个 Daisy T2T 检查项 ssh 命令超时』；root_cause 同时包容人工的『环境问题/进程重启』与日志可证明的『环境 SSH 超时/并发阻塞』，若仅归因于 Daisy 检查脚本健壮性而不提环境则不满足 gold。关键事实：t2t-checker.log 第 4 行 03:06:20,452 启动 44 workers；第 301 行启动 check_daisy_file_permission（第 292 行为对应 Command 启动记录）；第 363 行 03:06:25,056 ssh test -e /home/daisyData 成功返回 yes；第 612 行 03:06:28,545 docker inspect daisy 显示 /home/daisyData/sshkey 与 /home/daisyData/conf 等挂载源存在；第 732 行 03:06:35,070 报 ssh ... timed out after 10 seconds；第 867/868 行 03:06:58,905 报 ssh ... timed out after 30 seconds；第 1977 行 03:07:17,654 同一用户 ssh test -e /home/daisyData/conf/configs/base.conf 返回 yes；第 1981 行 Check daisy container SUCCESS；第 2034 行 03:08:03,421 TCT to TCF checker end。关键结果文件 193-101-0-10-check-daisy-file-permission.txt 第 12 行与 193-101-0-10-check-daisy-workdir-exist.txt 第 13 行保留相同失败命令和超时文案。Fixture 裁剪与映射：(1) t2t-checker.log 完整保留归档根目录 t2t-checker.log（2034 行、约 249KB），保留原始行号与全部原始噪声；未放入 originalLog/.../t2t-checker.log（4576 行重复副本），页面 AI 引用的行号与根目录文件一致。(2) 193-101-0-10-check-daisy-file-permission.txt 完整保留归档同名文件（22 行）。(3) 193-101-0-10-check-daisy-workdir-exist.txt 完整保留归档同名文件（24 行）。(4) daisy_daemon_excerpt.log 取自 originalLog/193.101.0.10/home/daisyData/daisylog/daisy/daisy_daemon.log 原始第 6466-6600 行，fixture 第 1-135 行，映射为 fixture 行号 = 原始行号 - 6465，时间窗 2026-11-11 03:05:01-03:11:51；其中 fixture 第 114 行（原始 6579 行）03:10:55.026 出现 SSHException('Timeout opening channel.') elapsed 30.126s，与 T2T 检查失败窗口同源，是环境 SSH 通道超时的独立旁证；同窗口 heartbeat 仍报 all checkers final result: healthy。(5) daisy_entrypoint_restart_excerpt.log 取自 originalLog/193.101.0.10/home/daisyData/daisylog/daisy/entrypoint.log 原始第 3701-3704 行，fixture 第 1-4 行，时间为 2026-11-11 14:39:38，仅显示 daisy entrypoint 重新执行 start supervisord，距 03:06 故障约 11 小时，不能证明 03:06 当刻进程重启，仅作为人工『进程重启』结论的旁证；该文件不作为无条件必需证据。脱敏方式：未将页面正文、人工确认结论、AI 结论或 gold 文案放入 fixture；页面字段中的现场登录凭据（地址/端口/用户名/密码）未进入 fixture；日志保留原始时间戳、请求/任务 ID、命令、错误文案和行号，未做 IP 替换（保留归档原始内网地址），未发现密码/token/私钥明文。已知局限与待专家复核：t2t-checker.log 为单进程日志，归档中无 sshd /var/log/secure、系统负载或会话数统计；无法从现有日志直接确认人工所述『进程重启』的具体进程与时刻；AI 归因 Daisy 与人工归因环境的冲突需 Daisy/环境专家复核；gold 对人工结论与日志可证结论均作合理包容，正式使用前需专家确认。"
+}

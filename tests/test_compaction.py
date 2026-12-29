@@ -462,7 +462,7 @@ class TestAgentIntegration(unittest.TestCase):
                 return {"role": "assistant", "content": "OK"}
             # 摘要请求靠**最后一条消息里的压缩指令**识别：摘要请求现在复用会话
             # 的 system 提示词（为了前缀缓存），系统提示词里没有「压缩器」字样了。
-            if comp.COMPACTION_MARK in last:
+            if comp.COMPACTION_INSTRUCTION in last:
                 state["summaries"] += 1
                 if usage_out is not None:
                     usage_out.update({"prompt_tokens": 900, "completion_tokens": 60})
@@ -603,7 +603,7 @@ class TestAgentIntegration(unittest.TestCase):
                  if str(m.get("content") or "").startswith(prompts.TODO_HEADER)]
         self.assertEqual(len(heads), 1)
         self.assertIn("读代码", heads[0]["content"])
-        todos = [e for e in sess.events if e.get("kind") == "todo"]
+        todos = [e for e in sess.events if e.get("kind") == "todo/write"]
         self.assertEqual(len(todos), 1)
         self.assertEqual(todos[0]["reason"], "after-compaction")
         self.assertEqual(todos[0]["step"], 4)
@@ -626,7 +626,8 @@ class TestAgentIntegration(unittest.TestCase):
         heads = [m for m in runner.messages
                  if str(m.get("content") or "").startswith(prompts.TODO_HEADER)]
         self.assertEqual(len(heads), 1)
-        self.assertFalse([e for e in sess.events if e.get("kind") == "todo"])
+        self.assertFalse([e for e in sess.events
+                          if e.get("kind") == "todo/write"])
 
     def test_summary_failure_does_not_commit(self):
         # 摘要生成失败时**不折叠**：宁可让上下文继续涨（交给溢出强折/报错收口），
@@ -636,7 +637,7 @@ class TestAgentIntegration(unittest.TestCase):
         def fake(messages, tool_specs=None, *, log=None, usage_out=None,
                  finish_out=None):
             last = str((messages[-1] if messages else {}).get("content") or "")
-            if comp.COMPACTION_MARK in last:
+            if comp.COMPACTION_INSTRUCTION in last:
                 return {"role": "assistant", "content": "   "}   # 空摘要
             state["n"] += 1
             n = state["n"]
@@ -673,7 +674,7 @@ class TestAgentIntegration(unittest.TestCase):
             last = str((messages[-1] if messages else {}).get("content") or "")
             if comp.SUMMARY_CHECK_MARK in last:
                 return {"role": "assistant", "content": "OK"}
-            if comp.COMPACTION_MARK in last:
+            if comp.COMPACTION_INSTRUCTION in last:
                 return {"role": "assistant", "content": "摘要"}
             state["n"] += 1
             n = state["n"]
@@ -729,7 +730,7 @@ class TestSummaryRequest(unittest.TestCase):
         self.assertEqual(request[1], convo[1])          # 原样引用，不拍平
         self.assertEqual(request[2], convo[2])
         self.assertEqual(request[-1]["role"], "user")
-        self.assertIn(comp.COMPACTION_MARK, request[-1]["content"])
+        self.assertEqual(request[-1]["content"], comp.COMPACTION_INSTRUCTION)
 
     def test_instruction_asks_to_merge_prior_checkpoint(self):
         text = comp.COMPACTION_INSTRUCTION
@@ -816,6 +817,27 @@ class TestSummaryRequest(unittest.TestCase):
 
         self.assertIsNone(comp.summarize_prefix(
             [{"role": "user", "content": "x"}], complete))
+
+    def test_summarize_check_uses_task_mode(self):
+        seen = []
+
+        def complete(messages, specs, *, usage_out=None, finish_out=None):
+            last = str((messages[-1] if messages else {}).get("content") or "")
+            seen.append(last)
+            if comp.SUMMARY_CHECK_MARK in last:
+                return {"role": "assistant", "content": "OK"}
+            return {"role": "assistant", "content": "摘要正文"}
+
+        comp.summarize_prefix(
+            [{"role": "user", "content": "x"}], complete, task_mode="investigate")
+        comp.summarize_prefix(
+            [{"role": "user", "content": "x"}], complete)
+        investigate_check = seen[1]
+        generic_check = seen[3]
+        self.assertIn("证据索引", investigate_check)
+        self.assertIn("候选假设", investigate_check)
+        self.assertNotIn("证据索引", generic_check)
+        self.assertNotIn("候选假设", generic_check)
 
     def test_summarize_rejects_truncated_summary(self):
         def complete(messages, specs, *, usage_out=None, finish_out=None):

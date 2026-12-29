@@ -1,0 +1,21 @@
+{
+  "description": "daisy 故障定界：代码探索 worker（只读源码，仅写 code_explore.json；仅该 worker 允许 CodeGraph）",
+  "budget": {
+      "max_steps": 120,
+      "max_seconds": 1500
+  },
+  "model": {
+    "max_output_tokens": 16384
+  },
+  "tool_scope": {
+    "permission_mode": "workspace-write",
+    "allowed_tools": [
+      "read_file",
+      "glob",
+      "grep",
+      "write_file",
+      "mcp_load_tools",
+      "mcp__codegraph__codegraph_explore"
+    ]
+  }
+}

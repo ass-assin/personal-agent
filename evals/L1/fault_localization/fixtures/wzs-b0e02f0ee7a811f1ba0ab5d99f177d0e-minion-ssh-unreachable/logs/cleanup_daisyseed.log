@@ -1,0 +1,7 @@
+2026-11-24 09:41:16.962 cleanup_daisyseed.sh INFO start to clean daisyseed namespace
+2026-11-24 09:41:16.965 cleanup_daisyseed.sh WARNING empty unshare pid file, trying to find unshare pid by ps
+2026-11-24 09:41:16.981 cleanup_daisyseed.sh INFO successfully cleaned daisyseed namespace
+2026-11-24 09:41:19.494 cleanup_daisyseed.sh INFO start to clean daisyseed namespace
+2026-11-24 09:41:19.500 cleanup_daisyseed.sh INFO killed namespace PID 12037 started by unshare PID 12033
+2026-11-24 09:41:19.502 cleanup_daisyseed.sh INFO cleaned daisyseed namespace started by pid 12033
+2026-11-24 09:41:19.504 cleanup_daisyseed.sh INFO successfully cleaned daisyseed namespace

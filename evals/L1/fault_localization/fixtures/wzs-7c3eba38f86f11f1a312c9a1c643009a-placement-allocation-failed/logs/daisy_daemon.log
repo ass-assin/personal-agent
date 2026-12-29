@@ -1,0 +1,14 @@
+2026-12-15 18:07:33.007 240 INFO daisy.cmd.heartbeat 87 [req-3fdb911e-37fe-4be1-81b3-0fb2fee3160d fake_user - - - -] collected all checkers result: {'ContainerChecker': {'status': 'healthy', 'messages': 'ContainerChecker is healthy'}, 'DirChecker': {'status': 'healthy', 'messages': 'DirChecker is healthy'}, 'SyncthingChecker': {'status': 'healthy', 'messages': 'SyncthingChecker is healthy'}}
+2026-12-15 18:07:33.007 240 INFO daisy.cmd.heartbeat 89 [req-3fdb911e-37fe-4be1-81b3-0fb2fee3160d fake_user - - - -] all checkers final result: healthy, 
+2026-12-15 18:07:33.019 240 INFO paas_lcm.infra.repo.host_repo 142 [req-3fdb911e-37fe-4be1-81b3-0fb2fee3160d fake_user - - - -] get host records: 3
+2026-12-15 18:07:39.411 240 INFO paas_lcm.domain.task_monitor.daemon 160 [req-3fdb911e-37fe-4be1-81b3-0fb2fee3160d fake_user - - - -] time_now: 2026-12-15 10:07:39.410933, updated_at: 2026-12-08 20:00:25.159761, duration: 569234.251172
+2026-12-15 18:07:39.411 240 INFO paas_lcm.domain.task_monitor.daemon 143 [req-3fdb911e-37fe-4be1-81b3-0fb2fee3160d fake_user - - - -] task aae92b9f-4f5d-45df-895a-51623ec7a18f is timeout for 1800 seconds
+2026-12-15 18:07:39.412 240 INFO paas_lcm.domain.task_monitor.daemon 148 [req-3fdb911e-37fe-4be1-81b3-0fb2fee3160d fake_user - - - -] start recycle task Template_exportation_0, func is <function recycle_timeout_task at 0x7f3755b57b00>
+2026-12-15 18:07:43.114 240 WARNING paas_lcm.domain.log_agent.log_agent 48 [req-3fdb911e-37fe-4be1-81b3-0fb2fee3160d fake_user - - - -] aggregated logs have been removed
+2026-12-15 18:07:44.172 240 INFO paas_lcm.domain.task_monitor.daemon 113 [req-3fdb911e-37fe-4be1-81b3-0fb2fee3160d fake_user - - - -] update calla process success
+2026-12-15 18:07:50.998 240 INFO paas_lcm.infra.repo.host_repo 142 [req-3fdb911e-37fe-4be1-81b3-0fb2fee3160d fake_user - - - -] get host records: 3
+2026-12-15 18:08:03.074 240 INFO daisy.cmd.heartbeat 40 [req-3fdb911e-37fe-4be1-81b3-0fb2fee3160d fake_user - - - -] checkers already initialized
+2026-12-15 18:08:03.075 240 INFO daisy.cmd.heartbeat 49 [req-3fdb911e-37fe-4be1-81b3-0fb2fee3160d fake_user - - - -] it's time to execute checkers
+2026-12-15 18:08:03.075 240 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 75 [req-3fdb911e-37fe-4be1-81b3-0fb2fee3160d fake_user - - - -] start execute container checkers
+2026-12-15 18:08:03.076 240 INFO paas_lcm.domain.model.heratbeat.checkers.container_checker 80 [req-3fdb911e-37fe-4be1-81b3-0fb2fee3160d fake_user - - - -] start execute ContainerChecker
+2026-12-15 18:08:03.076 240 INFO paas_lcm.common.utils 1679 [req-3fdb911e-37fe-4be1-81b3-0fb2fee3160d fake_user - - - -] Execute command 'sudo supervisorctl status | grep -v daisy_daemon|grep -v rsyslog| awk '{print $2}''

@@ -10,7 +10,7 @@ from ..runtime import spill
 from ..runtime.atomic import write_bytes_atomically
 from ..isolation.policy import Policy
 from .constants import (
-    GLOB_INLINE_CHARS, GLOB_LIMIT, GREP_COLLECT, GREP_FILE_LIMIT,
+    GLOB_INLINE_CHARS, GLOB_LIMIT, GREP_COLLECT, GREP_PREFIX_BYTES,
     GREP_INLINE_CHARS, GREP_LIMIT, READ_LIMIT_DEFAULT, READ_LIMIT_MAX,
     READ_LINE_MAX, READ_MAX_BYTES, WRITE_LIMIT,
 )
@@ -170,6 +170,8 @@ class _Matches:
     lines: list[str]
     scanned: int = 0
     capped: bool = False
+    skipped_binary: int = 0
+    skipped_unreadable: int = 0
 
 
 def _collect_matches(policy: Policy, base: Path, rx: re.Pattern[str],
@@ -180,25 +182,23 @@ def _collect_matches(policy: Policy, base: Path, rx: re.Pattern[str],
         if include and not _glob_matches(rel, include):
             continue
         try:
-            st = p.stat()
+            with p.open("rb") as handle:
+                prefix = handle.read(GREP_PREFIX_BYTES)
+            if b"\x00" in prefix:  # 二进制
+                out.skipped_binary += 1
+                continue
+            with p.open("r", encoding="utf-8", errors="replace") as handle:
+                out.scanned += 1
+                for lineno, raw_line in enumerate(handle, 1):
+                    line = raw_line.rstrip("\r\n")
+                    if rx.search(line):
+                        out.lines.append(f"{rel}:{lineno}: {line[:400]}")
+                        if len(out.lines) >= GREP_COLLECT:
+                            out.capped = True
+                            return out
         except OSError:
+            out.skipped_unreadable += 1
             continue
-        if st.st_size > GREP_FILE_LIMIT:
-            continue
-        try:
-            raw = p.read_bytes()
-        except OSError:
-            continue
-        if b"\x00" in raw[:8192]:  # 二进制
-            continue
-        out.scanned += 1
-        text = raw.decode("utf-8", errors="replace")
-        for lineno, line in enumerate(text.splitlines(), 1):
-            if rx.search(line):
-                out.lines.append(f"{rel}:{lineno}: {line[:400]}")
-                if len(out.lines) >= GREP_COLLECT:
-                    out.capped = True
-                    return out
     return out
 
 
@@ -215,7 +215,9 @@ def grep(policy: Policy, pattern: str, path: str = ".", include: str | None = No
 
     found = _collect_matches(policy, base, rx, include)
     head = f"[grep: {pattern} @ {base} 扫描 {found.scanned} 个文件，命中 {len(found.lines)} 条" + \
-        (f"，已达到收集上限 {GREP_COLLECT}" if found.capped else "") + "]"
+        (f"，已达到收集上限 {GREP_COLLECT}" if found.capped else "") + \
+        (f"，跳过二进制 {found.skipped_binary} 个" if found.skipped_binary else "") + \
+        (f"，无法读取 {found.skipped_unreadable} 个" if found.skipped_unreadable else "") + "]"
     if not found.lines:
         return head + "\n（无匹配）"
     shown = _take_lines(found.lines, GREP_INLINE_CHARS, GREP_LIMIT)
@@ -227,19 +229,34 @@ def grep(policy: Policy, pattern: str, path: str = ".", include: str | None = No
             f"{spill.display_path(path)}（用 read_file offset/limit，或缩小 include/pattern）]")
 
 
-def write_file(policy: Policy, path: str, content: str) -> str:
+def write_file(policy: Policy, path: str, content: str,
+               append: bool = False) -> str:
     target = policy.resolve_path(path)
     if (msg := _denial_text_for_path(policy, target, "write")):
         return msg
-    data = str(content)
-    raw = data.encode("utf-8")
-    if len(raw) > WRITE_LIMIT:
-        return f"错误：内容 {len(raw)} 字节，超过上限 {WRITE_LIMIT} 字节"
+    payload = str(content).encode("utf-8")
+    if len(payload) > WRITE_LIMIT:
+        return f"错误：内容 {len(payload)} 字节，超过上限 {WRITE_LIMIT} 字节"
+    raw = payload
+    if append:
+        existing = b""
+        if target.exists():
+            if not target.is_file():
+                return f"错误：{target} 不是文件"
+            try:
+                existing = target.read_bytes()
+            except OSError as exc:
+                return f"错误：读取失败：{exc}"
+        raw = existing + payload
+        if len(raw) > WRITE_LIMIT:
+            return f"错误：追加后内容 {len(raw)} 字节，超过上限 {WRITE_LIMIT} 字节"
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
         write_bytes_atomically(target, raw)
     except OSError as exc:
         return f"错误：写入失败：{exc}"
+    if append:
+        return f"已追加 {len(payload)} 字节 → {target}（共 {len(raw)} 字节）"
     return f"已写入 {len(raw)} 字节 → {target}"
 
 
